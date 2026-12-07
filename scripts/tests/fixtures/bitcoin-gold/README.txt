@@ -1,0 +1,1 @@
+Recorded 2026-10-08 from the public Coin Metrics asset-metrics API (BTC, PriceUSD+BlkCnt, 2026-10-02 through 2026-10-07), WGC annual 2026 USD/oz chart and ECB eurofxref-hist.xml. Coin Metrics anchor day excluded, WGC system metadata removed, ECB reduced to USD observations since 2026-09-30. Values unchanged. This is a network response fixture, not fabricated price data.

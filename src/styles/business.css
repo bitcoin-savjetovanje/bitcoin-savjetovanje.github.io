@@ -358,6 +358,11 @@
   list-style: none;
 }
 
+.business-agenda > .business-text-link {
+  grid-column: 2;
+  justify-self: start;
+}
+
 .business-editorial-list li {
   display: grid;
   grid-template-columns: 2.4rem minmax(0, 1fr);
@@ -1697,6 +1702,10 @@
   .business-one-pager-founder,
   .business-one-pager-final {
     grid-template-columns: 1fr;
+  }
+
+  .business-agenda > .business-text-link {
+    grid-column: 1;
   }
 
   .business-purpose,

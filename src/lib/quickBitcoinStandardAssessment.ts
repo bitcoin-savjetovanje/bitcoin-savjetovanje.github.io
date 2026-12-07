@@ -422,7 +422,7 @@ export const quickAssessmentResultContent = {
       kind: "conversation",
       eyebrow: "Mogući sljedeći korak",
       title: "Provjerite djeluju li svi dijelovi kao jedan sustav",
-      label: "Dogovorite uvodni razgovor",
+      label: "Rezervirajte razgovor",
       href: CONVERSATION_PATH,
       analyticsId: "assessment-book-call",
     },

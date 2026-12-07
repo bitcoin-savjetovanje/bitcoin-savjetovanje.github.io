@@ -526,8 +526,8 @@ function FamilyServicePaths() {
         ))}
       </div>
       <p className="family-services__note">
-        Ne morate unaprijed znati koji vam oblik rada treba. Uvodni razgovor
-        služi upravo tome.
+        Ne morate unaprijed znati koji vam oblik rada treba. Individualni
+        razgovor služi upravo tome.
       </p>
     </section>
   )

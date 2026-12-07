@@ -156,7 +156,7 @@ export function Budget() {
           <article>
             <h2>
               Proračun nije ograničenje,
-              <br />
+              <br />{" "}
               nego jasnoća
             </h2>
             <ul className="budget-check-list">

@@ -1,0 +1,270 @@
+/* Shared by the graph and its keys on the page. */
+.trend-page,
+html.trend-chart {
+  --trend-line-btc: #007bff;
+  --trend-line-pl0: #008000;
+  --trend-halving: rgba(16, 32, 51, 0.38);
+}
+.dark .trend-page,
+html.trend-chart.dark {
+  --trend-halving: #a7b3b6;
+}
+
+.trend-page {
+  --trend-btc: #205e96;
+  --trend-pl0: #24674d;
+  --trend-pl-3: #375875;
+  --trend-pl-2: #46758b;
+  --trend-pl-1: #548689;
+  --trend-pl1: #77835e;
+  --trend-pl2: #967838;
+  --trend-pl3: #946029;
+  --trend-pl4: #a85939;
+  --trend-pl5: #9c414b;
+  --trend-guide: #5e6a71;
+  --trend-paper: #fffdf8;
+  --trend-ink: #292925;
+  --trend-muted: #565c5c;
+  --trend-rule: #dcdad1;
+  --trend-accent: #825110;
+  --trend-low: var(--trend-pl-3);
+  --trend-high: var(--trend-pl3);
+}
+
+html.dark:has(.trend-page),
+.dark .trend-page {
+  color-scheme: dark;
+  --trend-btc: #83b9ee;
+  --trend-pl0: #81c9a6;
+  --trend-pl-3: #88adc9;
+  --trend-pl-2: #7eb4c3;
+  --trend-pl-1: #90bdb7;
+  --trend-pl1: #b7bf8a;
+  --trend-pl2: #d0b570;
+  --trend-pl3: #e1ad72;
+  --trend-pl4: #e59477;
+  --trend-pl5: #e78d94;
+  --trend-guide: #a7b3b6;
+  --trend-paper: #202725;
+  --trend-ink: #f0eee6;
+  --trend-muted: #c1c6be;
+  --trend-rule: #46504a;
+  --trend-accent: #edbe79;
+}
+
+.trend-page {
+  --primary: var(--trend-accent);
+  --ring: var(--trend-accent);
+  --foreground: var(--trend-ink);
+  --muted-foreground: var(--trend-muted);
+  --card: var(--trend-paper);
+  --border: var(--trend-rule);
+  --shadow-border: 0 0 0 1px var(--trend-rule);
+  overflow: clip;
+  color: var(--foreground);
+}
+
+html.dark:has(.trend-page) {
+  --foreground: var(--trend-ink);
+  --muted-foreground: var(--trend-muted);
+  --border: var(--trend-rule);
+  --card: var(--trend-paper);
+  --popover: var(--trend-paper);
+  --popover-foreground: var(--trend-ink);
+  --accent-foreground: var(--trend-ink);
+  --background: #191e1c;
+  --muted: #2a322e;
+  --accent: #303933;
+  --input: #647169;
+  --card-foreground: var(--trend-ink);
+  --primary-foreground: #221e17;
+}
+
+.trend-page .lucide {
+  stroke-width: 1.8;
+  flex-shrink: 0;
+}
+.trend-page ::selection {
+  background: color-mix(in srgb, var(--trend-btc) 24%, var(--trend-paper));
+}
+.trend-page :focus-visible {
+  outline: 2px solid var(--trend-accent);
+  outline-offset: 3px;
+}
+.trend-page input {
+  caret-color: var(--trend-accent);
+}
+.trend-page .trend-hero-image {
+  overflow: clip;
+  border-radius: 16px;
+}
+.trend-page .trend-hero-image img {
+  display: block;
+}
+.trend-page .trend-main-action,
+.trend-page .trend-main-action:hover {
+  background: #e8ab48;
+  color: #281e0f;
+  border-color: transparent;
+}
+.trend-page .trend-main-action:hover {
+  background: #f0b857;
+}
+.trend-page .trend-secondary-action {
+  color: var(--trend-ink);
+  background: var(--trend-paper);
+  border-color: var(--trend-rule);
+}
+.trend-page .trend-secondary-action:hover {
+  background: var(--muted);
+}
+.trend-page .trend-frame {
+  background: var(--trend-paper);
+  border: 1px solid var(--trend-rule);
+  border-radius: 16px;
+  overflow: clip;
+}
+.trend-page .trend-activation {
+  background: var(--trend-paper);
+  border: 1px solid var(--trend-rule);
+}
+.trend-page .trend-caption {
+  display: grid;
+  gap: 0.75rem;
+}
+.trend-page .trend-keys {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.4rem;
+  row-gap: 0.35rem;
+  color: var(--trend-ink);
+  font-weight: 600;
+}
+.trend-page .trend-keys li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.trend-mark {
+  display: block;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 1.25rem;
+}
+.trend-mark--price {
+  color: var(--trend-line-btc);
+}
+.trend-mark--model {
+  color: var(--trend-line-pl0);
+}
+.trend-mark--halving {
+  color: var(--trend-halving);
+}
+.trend-keys .trend-mark {
+  width: 1.7rem;
+}
+.trend-page .trend-price {
+  --series-ink: var(--trend-btc);
+}
+.trend-page .trend-model {
+  --series-ink: var(--trend-pl0);
+}
+.trend-page .trend-history--below {
+  --series-ink: var(--trend-low);
+}
+.trend-page .trend-history--above {
+  --series-ink: var(--trend-high);
+}
+.trend-page .trend-history--fit {
+  --series-ink: var(--trend-pl0);
+}
+.trend-page .trend-value-panel {
+  background: color-mix(in srgb, var(--series-ink) 6%, var(--trend-paper));
+  border: 1px solid color-mix(in srgb, var(--series-ink) 19%, var(--trend-rule));
+}
+.trend-page .trend-value-panel .trend-value {
+  color: var(--series-ink);
+}
+.trend-page .trend-history-icon {
+  color: var(--series-ink);
+}
+.trend-page .trend-history-track {
+  display: block;
+  height: 5px;
+  background: color-mix(in srgb, var(--series-ink) 15%, var(--trend-paper));
+  border-radius: 5px;
+  overflow: hidden;
+}
+.trend-page .trend-history-track > span {
+  display: block;
+  height: 100%;
+  background: var(--series-ink);
+  border-radius: inherit;
+}
+.trend-page .trend-metrics {
+  border-block: 1px solid var(--trend-rule);
+}
+.trend-page .trend-metrics > div {
+  min-width: 0;
+  padding-block: 1rem;
+}
+.trend-page .trend-metrics > div + div {
+  border-top: 1px solid var(--trend-rule);
+}
+.trend-page .trend-metrics dt {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.trend-page .trend-metrics dt svg {
+  width: 1rem;
+  height: 1rem;
+}
+.trend-page .trend-note {
+  border-top: 1px solid var(--trend-rule);
+}
+.trend-page .trend-rate {
+  color: var(--series-ink);
+}
+.trend-page .trend-projection-card {
+  min-width: 0;
+  background: var(--trend-paper);
+  border: 1px solid var(--trend-rule);
+}
+.trend-page .trend-gauge {
+  background: color-mix(in srgb, var(--trend-pl0) 4%, var(--trend-paper));
+}
+.trend-page .trend-gauge text {
+  font-variant-numeric: tabular-nums;
+}
+.trend-page .trend-guide-mark {
+  align-self: start;
+  margin-top: 0.2rem;
+}
+@media (min-width: 640px) {
+  .trend-page .trend-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-block: 1.15rem;
+  }
+  .trend-page .trend-metrics > div {
+    padding: 0 1rem;
+  }
+  .trend-page .trend-metrics > div:first-child {
+    padding-left: 0;
+  }
+  .trend-page .trend-metrics > div:last-child {
+    padding-right: 0;
+  }
+  .trend-page .trend-metrics > div + div {
+    border-top: 0;
+    border-left: 1px solid var(--trend-rule);
+  }
+}
+@media (min-width: 900px) {
+  .trend-page .trend-caption {
+    grid-template-columns: auto minmax(15rem, 67ch);
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+}

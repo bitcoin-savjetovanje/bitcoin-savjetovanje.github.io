@@ -1,6 +1,4 @@
 import {
-  BITCOIN_ADVICE_PATH,
-  BITCOIN_CONSULTATION_PATH,
   BITCOIN_MONEY_PATH,
   BITCOIN_STANDARD_CHECK_PATH,
   BITCOIN_TODAY_PATH,
@@ -15,15 +13,13 @@ import {
   MISSED_BITCOIN_PATH,
   NET_WORTH_PATH,
   PAVAO_PAHLJINA_PATH,
-  PERSONAL_BITCOIN_STANDARD_PATH,
   PRIVACY_PATH,
   SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
   SITE_UPDATED_AT,
   SITE_URL,
+  SUPPORT_WORK_PATH,
   TIME_VOLATILITY_PATH,
   LONG_TERM_TREND_PATH,
-  bitcoinAdviceSeo,
-  bitcoinConsultationSeo,
   bitcoinMoneySeo,
   bitcoinStandardCheckSeo,
   bitcoinTodaySeo,
@@ -39,11 +35,11 @@ import {
   homeSeo,
   missedBitcoinSeo,
   netWorthSeo,
-  personalBitcoinStandardSeo,
   pavaoPahljinaSeo,
   privacySeo,
   samplePersonalBitcoinStandardSeo,
   securitySeo,
+  supportWorkSeo,
   timeVolatilitySeo,
   longTermTrendSeo,
 } from "./site"
@@ -62,13 +58,11 @@ export type ClientRouteType =
   | "long-term-trend"
   | "bitcoin-today"
   | "custody-security"
-  | "bitcoin-advice"
   | "missed-bitcoin"
   | "business-bitcoin"
   | "business-bitcoin-one-pager"
   | "conversation"
-  | "bitcoin-consultation"
-  | "personal-bitcoin-standard"
+  | "support-work"
   | "sample-personal-bitcoin-standard"
   | "bitcoin-standard-check"
   | "guides-index"
@@ -237,15 +231,6 @@ export const custodySecurityRoute = clientRoute({
   ...socialImages.custodySecurity,
 })
 
-export const bitcoinAdviceRoute = clientRoute({
-  path: BITCOIN_ADVICE_PATH,
-  title: bitcoinAdviceSeo.title,
-  description: bitcoinAdviceSeo.description,
-  canonical: bitcoinAdviceSeo.canonical,
-  type: "bitcoin-advice",
-  ...socialImages.bitcoinAdvice,
-})
-
 export const missedBitcoinRoute = clientRoute({
   path: MISSED_BITCOIN_PATH,
   title: missedBitcoinSeo.title,
@@ -282,22 +267,13 @@ export const conversationRoute = clientRoute({
   ...socialImages.conversation,
 })
 
-export const bitcoinConsultationRoute = clientRoute({
-  path: BITCOIN_CONSULTATION_PATH,
-  title: bitcoinConsultationSeo.title,
-  description: bitcoinConsultationSeo.description,
-  canonical: bitcoinConsultationSeo.canonical,
-  type: "bitcoin-consultation",
-  ...socialImages.bitcoinConsultation,
-})
-
-export const personalBitcoinStandardRoute = clientRoute({
-  path: PERSONAL_BITCOIN_STANDARD_PATH,
-  title: personalBitcoinStandardSeo.title,
-  description: personalBitcoinStandardSeo.description,
-  canonical: personalBitcoinStandardSeo.canonical,
-  type: "personal-bitcoin-standard",
-  ...socialImages.personalBitcoinStandard,
+export const supportWorkRoute = clientRoute({
+  path: SUPPORT_WORK_PATH,
+  title: supportWorkSeo.title,
+  description: supportWorkSeo.description,
+  canonical: supportWorkSeo.canonical,
+  type: "support-work",
+  ...socialImages.guidesIndex,
 })
 
 export const samplePersonalBitcoinStandardRoute = clientRoute({

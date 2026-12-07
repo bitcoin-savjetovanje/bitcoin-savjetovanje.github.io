@@ -1065,18 +1065,185 @@
     var(--card);
 }
 
+.bitcoin-energy-scene__crop {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+.bitcoin-energy-scene__frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 150cqh);
+  aspect-ratio: 3 / 2;
+  translate: -50% -50%;
+}
+
+.bitcoin-energy-scene__frame img {
+  display: block;
+  will-change: auto;
+}
+
+.bitcoin-energy-story--comparison .bitcoin-energy-story__description {
+  font-size: 0.875rem;
+}
+
+.bitcoin-energy-story--comparison small {
+  font-size: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bitcoin-energy-scene__frame::before,
+  .bitcoin-energy-scene__frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .bitcoin-energy-scene--naselje .bitcoin-energy-scene__frame::before,
+  .bitcoin-energy-scene--naselje .bitcoin-energy-scene__frame::after {
+    background: #101d2a;
+    mix-blend-mode: multiply;
+    animation: bitcoin-energy-window 9s ease-in-out infinite;
+  }
+
+  .bitcoin-energy-scene--naselje .bitcoin-energy-scene__frame::before {
+    clip-path: polygon(46% 55.8%, 52.1% 55.2%, 52.1% 65.6%, 46% 66.4%);
+    animation-delay: -5s;
+  }
+
+  .bitcoin-energy-scene--naselje .bitcoin-energy-scene__frame::after {
+    clip-path: polygon(67.4% 54.4%, 72.2% 54.2%, 72.3% 64.1%, 67.4% 64.5%);
+    animation-duration: 12s;
+  }
+
+  .bitcoin-energy-scene--kamion .bitcoin-energy-scene__frame {
+    animation: bitcoin-energy-truck-track 11s ease-in-out infinite alternate;
+  }
+
+  .bitcoin-energy-scene--kamion .bitcoin-energy-scene__frame::before {
+    clip-path: polygon(9.3% 41%, 49% 21.5%, 49% 59.6%, 9.3% 61.1%);
+    background: linear-gradient(
+        105deg,
+        transparent 37%,
+        #ffe2aa 49%,
+        transparent 60%
+      )
+      100% 0 / 240% 100%;
+    mix-blend-mode: soft-light;
+    animation: bitcoin-energy-trailer-reflection 6s ease-in-out infinite;
+  }
+
+  .bitcoin-energy-scene--aluminij .bitcoin-energy-scene__frame::before {
+    clip-path: polygon(
+      37.6% 26.5%,
+      44.8% 29.2%,
+      47% 36%,
+      51.1% 54%,
+      53.5% 74.3%,
+      49.6% 75%,
+      46.6% 55%,
+      42.2% 38%
+    );
+    background: linear-gradient(
+        165deg,
+        transparent 28%,
+        #f0f9ff 46%,
+        transparent 64%
+      )
+      0 0 / 100% 25%;
+    mix-blend-mode: soft-light;
+    animation: bitcoin-energy-metal-flow 2.6s linear infinite;
+  }
+
+  .bitcoin-energy-scene--aluminij .bitcoin-energy-scene__frame::after {
+    inset: 71.9% auto auto 44.1%;
+    width: 15%;
+    height: 5.3%;
+    background: radial-gradient(
+      ellipse,
+      transparent 44%,
+      #f4faff 57%,
+      transparent 70%
+    );
+    animation: bitcoin-energy-metal-ripple 3.1s ease-out infinite;
+  }
+}
+
+@keyframes bitcoin-energy-window {
+  0%,
+  18%,
+  100% {
+    opacity: 0.72;
+  }
+  38%,
+  79% {
+    opacity: 0.02;
+  }
+}
+
+@keyframes bitcoin-energy-truck-track {
+  0% {
+    transform: scale(1.055) translate(-1.6%);
+  }
+  100% {
+    transform: scale(1.035) translate(1.2%);
+  }
+}
+
+@keyframes bitcoin-energy-trailer-reflection {
+  0% {
+    background-position: 100% 0;
+    opacity: 0;
+  }
+  20%,
+  65% {
+    opacity: 0.6;
+  }
+  90%,
+  100% {
+    background-position: 0 0;
+    opacity: 0;
+  }
+}
+
+@keyframes bitcoin-energy-metal-flow {
+  0% {
+    background-position-y: 0;
+  }
+  100% {
+    background-position-y: 33.3333%;
+  }
+}
+
+@keyframes bitcoin-energy-metal-ripple {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  23% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
 @media (max-width: 1050px) {
   .bitcoin-energy-pulse__stories {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .bitcoin-energy-story--krsko {
+  .bitcoin-energy-story:last-child {
     display: grid;
     grid-column: 1 / -1;
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   }
 
-  .bitcoin-energy-story--krsko .bitcoin-energy-story__image {
+  .bitcoin-energy-story:last-child .bitcoin-energy-story__image {
     height: 100%;
     min-height: 340px;
   }
@@ -1115,12 +1282,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .bitcoin-energy-story--krsko {
+  .bitcoin-energy-story:last-child {
     display: flex;
     grid-column: auto;
   }
 
-  .bitcoin-energy-story--krsko .bitcoin-energy-story__image {
+  .bitcoin-energy-story:last-child .bitcoin-energy-story__image {
     height: 240px;
     min-height: 0;
   }
@@ -1189,7 +1356,7 @@
 
   .bitcoin-energy-story__image,
   .bitcoin-energy-story__water-stage,
-  .bitcoin-energy-story--krsko .bitcoin-energy-story__image {
+  .bitcoin-energy-story:last-child .bitcoin-energy-story__image {
     height: 220px;
   }
 

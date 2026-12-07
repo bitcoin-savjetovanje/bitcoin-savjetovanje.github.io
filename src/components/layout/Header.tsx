@@ -41,13 +41,6 @@ function routeActiveHref(pathname: string) {
         )
       }
 
-      if (linkPath === "/osobni-bitcoin-standard") {
-        return (
-          normalizedPath === linkPath ||
-          normalizedPath.startsWith(`${linkPath}/`)
-        )
-      }
-
       return linkPath === normalizedPath
     })?.href ?? ""
   )
@@ -203,7 +196,7 @@ export function Header({ currentPath }: HeaderProps) {
                 className="cta-primary site-header__cta"
               >
                 <a href={CONVERSATION_PATH} data-cta="header-intro-call">
-                  Dogovorite razgovor
+                  Rezervirajte razgovor
                 </a>
               </Button>
             ) : null}
@@ -268,7 +261,7 @@ export function Header({ currentPath }: HeaderProps) {
               onClick={() => setMobileMenuOpen(false)}
               data-cta="mobile-menu-intro-call"
             >
-              Dogovorite razgovor
+              Rezervirajte razgovor
             </a>
           ) : null}
         </nav>

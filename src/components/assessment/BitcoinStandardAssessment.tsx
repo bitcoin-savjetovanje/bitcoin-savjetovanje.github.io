@@ -47,7 +47,7 @@ const recommendationCopy = {
   },
   system: {
     title: "Pravila treba povezati u jedan sustav.",
-    copy: "Dva ili više prioritetnih područja, odnosno širi obrazac djelomičnih pravila, mogu upućivati na to da osobni Bitcoin standard ima smisla. Uvodni razgovor služi da to provjerimo, ne da unaprijed prodamo paket.",
+    copy: "Dva ili više prioritetnih područja, odnosno širi obrazac djelomičnih pravila, mogu upućivati na to da osobni Bitcoin standard ima smisla. Uvodni razgovor služi da provjerimo koji je sljedeći korak smislen.",
   },
   maintenance: {
     title: "Temelji postoje; sada ih treba održavati.",

@@ -1,8 +1,6 @@
 import { audiencePages } from "./audiences"
 import { guideHref, guides, type Guide, type GuideSection } from "./guides"
 import {
-  BITCOIN_ADVICE_PATH,
-  BITCOIN_CONSULTATION_PATH,
   BITCOIN_MONEY_PATH,
   BITCOIN_STANDARD_CHECK_PATH,
   BITCOIN_TODAY_PATH,
@@ -17,13 +15,10 @@ import {
   MISSED_BITCOIN_PATH,
   NET_WORTH_PATH,
   PAVAO_PAHLJINA_PATH,
-  PERSONAL_BITCOIN_STANDARD_PATH,
   PRIVACY_PATH,
   SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
   TIME_VOLATILITY_PATH,
   LONG_TERM_TREND_PATH,
-  bitcoinAdviceSeo,
-  bitcoinConsultationSeo,
   bitcoinMoneySeo,
   bitcoinStandardCheckSeo,
   bitcoinTodaySeo,
@@ -39,7 +34,6 @@ import {
   homeSeo,
   missedBitcoinSeo,
   netWorthSeo,
-  personalBitcoinStandardSeo,
   pavaoPahljinaSeo,
   privacySeo,
   samplePersonalBitcoinStandardSeo,
@@ -253,15 +247,6 @@ const pageEntries: SearchEntry[] = [
       "skrbništvo sigurnost privatni ključevi sigurnosna kopija oporavak kontinuitet pravno nasljeđivanje",
   },
   {
-    title: plainTitle(bitcoinAdviceSeo.title),
-    description: bitcoinAdviceSeo.description,
-    href: BITCOIN_ADVICE_PATH,
-    kind: "Stranica",
-    category: "Usluge",
-    keywords:
-      "bitcoin savjetovanje hrvatska jedan na jedan sigurnost dug obitelj",
-  },
-  {
     title: plainTitle(missedBitcoinSeo.title),
     description: missedBitcoinSeo.description,
     href: MISSED_BITCOIN_PATH,
@@ -297,29 +282,13 @@ const pageEntries: SearchEntry[] = [
     keywords: "razgovor uvodni poziv konzultacija dogovoriti termin",
   },
   {
-    title: plainTitle(bitcoinConsultationSeo.title),
-    description: bitcoinConsultationSeo.description,
-    href: BITCOIN_CONSULTATION_PATH,
-    kind: "Stranica",
-    category: "Usluge",
-    keywords: "bitcoin konzultacija dubinski razgovor pitanje",
-  },
-  {
-    title: plainTitle(personalBitcoinStandardSeo.title),
-    description: personalBitcoinStandardSeo.description,
-    href: PERSONAL_BITCOIN_STANDARD_PATH,
-    kind: "Stranica",
-    category: "Usluge",
-    keywords: "osobni bitcoin standard program sustav odluka",
-  },
-  {
     title: plainTitle(samplePersonalBitcoinStandardSeo.title),
     description: samplePersonalBitcoinStandardSeo.description,
     href: SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
     kind: "Stranica",
-    category: "Program",
+    category: "Primjer rada",
     keywords:
-      "primjer osobnog bitcoin standarda rezultat rada struktura odluke program",
+      "primjer osobnog bitcoin standarda rezultat rada struktura odluke",
   },
   {
     title: plainTitle(bitcoinStandardCheckSeo.title),

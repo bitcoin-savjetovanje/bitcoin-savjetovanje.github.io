@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/formatDate"
 import {
   ArrowLeft,
   ArrowRight,
@@ -277,11 +278,7 @@ function AssessmentResult({
   const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle")
   const headingRef = useRef<HTMLHeadingElement>(null)
   const content = quickAssessmentResultContent[result.key]
-  const date = new Intl.DateTimeFormat("hr-HR", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(new Date())
+  const date = formatDate(new Date(), "Europe/Zagreb") ?? "—"
   const organizedDimensions = QUICK_ASSESSMENT_DIMENSION_IDS.filter(
     (dimension) =>
       result.dimensionScores[dimension].normalizedScore >= 0.75 &&

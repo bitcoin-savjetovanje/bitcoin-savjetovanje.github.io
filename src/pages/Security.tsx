@@ -691,8 +691,8 @@ function SecurityServicePaths() {
         </div>
 
         <p className="security-v2-services__note">
-          Ne morate unaprijed znati koji vam oblik rada treba. Uvodni razgovor
-          služi upravo tome.
+          Ne morate unaprijed znati koji vam oblik rada treba. Individualni
+          razgovor služi upravo tome.
         </p>
       </div>
     </section>
@@ -771,7 +771,7 @@ function SecurityFinalCta() {
               data-cta="security-final-conversation"
             >
               <CalendarDays aria-hidden="true" />
-              Dogovorite 15-minutni sigurnosni razgovor
+              Rezervirajte sigurnosni razgovor
             </a>
           </Button>
           <a

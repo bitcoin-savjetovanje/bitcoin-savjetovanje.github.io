@@ -1009,6 +1009,13 @@
   line-height: 1.1;
 }
 
+.bitcoin-today-trend-detail {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+}
+
 .bitcoin-today-gauge-wrap {
   padding: 2.5rem 1.4rem 0.3rem;
 }

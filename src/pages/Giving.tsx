@@ -125,7 +125,7 @@ export function Giving() {
           }}
           actions={[
             {
-              label: "Dogovorite uvodni razgovor",
+              label: "Rezervirajte razgovor",
               href: CONVERSATION_PATH,
               dataCta: "giving-intro-call",
               icon: <CalendarDays className="size-4" aria-hidden="true" />,
@@ -159,7 +159,7 @@ export function Giving() {
           <article>
             <h2>
               Davanje nije višak,
-              <br />
+              <br />{" "}
               nego pravilo
             </h2>
             <ul className="budget-check-list">

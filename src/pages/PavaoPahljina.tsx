@@ -12,7 +12,6 @@ import { Button } from "@/components/ui/button"
 import { pavaoPahljinaRoute } from "@/content/clientRoutes"
 import {
   BITCOIN_AS_MONEY_REPOSITORY_URL,
-  BITCOIN_CONSULTATION_PATH,
   BITCOIN_STANDARD_CHECK_PATH,
   CONVERSATION_PATH,
   DVADESET_JEDAN_URL,
@@ -20,7 +19,7 @@ import {
   PAVAO_PAHLJINA_GITHUB_URL,
   PAVAO_PAHLJINA_LINKEDIN_URL,
   PAVAO_PAHLJINA_X_URL,
-  PERSONAL_BITCOIN_STANDARD_PATH,
+  SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
   SAIFEDEAN_AMMOUS_URL,
   STEMI_URL,
 } from "@/content/site"
@@ -42,7 +41,7 @@ const timelineItems = [
     copy: "Rad na obrazovanju, podcastima, izdavaštvu, internetskoj trgovini i drugim operativnim dijelovima Bitcoin poslovanja.",
   },
   {
-    year: "Listopad 2020.",
+    year: "10.2020.",
     title: "Puni Bitcoin standard",
     copy: "Bitcoin postaje primarni novac za prihod, proračun, štednju i potrošnju.",
   },
@@ -287,7 +286,7 @@ export function PavaoPahljina() {
                 className="founder-text-link founder-hero__conversation"
                 data-cta="pavao-hero-conversation"
               >
-                Dogovorite uvodni razgovor
+                Rezervirajte razgovor
                 <ArrowUpRight aria-hidden="true" />
               </a>
             </div>
@@ -312,7 +311,7 @@ export function PavaoPahljina() {
             <div className="founder-story__layout">
               <div className="founder-prose">
                 <p>
-                  Bitcoin sam prvi put kupio u srpnju 2014., kada je vrijedio
+                  Bitcoin sam prvi put kupio u 07.2014., kada je vrijedio
                   približno 600 američkih dolara. Kupio sam ga samo za približno
                   20 dolara, jer pristup nižoj cijeni nije bio isto što i
                   razumijevanje Bitcoina.
@@ -324,7 +323,7 @@ export function PavaoPahljina() {
                   Bitcoin stvarno postao primarni novac.
                 </p>
                 <p>
-                  Na puni Bitcoin standard prešao sam u listopadu 2020. To ne
+                  Na puni Bitcoin standard prešao sam u 10.2020. To ne
                   znači da Bitcoin nikada ne prodajem ili ne trošim. U eurima
                   držim operativni iznos potreban za bliska plaćanja, a Bitcoin
                   prema potrebi redovito trošim ili razmjenjujem u eure.
@@ -441,25 +440,25 @@ export function PavaoPahljina() {
             </ol>
             <div className="founder-situations__next">
               <p>
-                Za jedno jasno pitanje često je dovoljna Bitcoin konzultacija.
-                Kada su proračun, dug, imovina, trošenje i sigurnost međusobno
-                povezani, potreban je širi proces.
+                Nekada je dovoljan jedan odgovor. Kada su proračun, dug,
+                imovina, trošenje i sigurnost međusobno povezani, opseg rada
+                prilagođavamo stvarnoj situaciji.
               </p>
               <div>
                 <a
-                  href={BITCOIN_CONSULTATION_PATH}
+                  href={CONVERSATION_PATH}
                   className="founder-text-link"
                   data-link="pavao-situations-consultation"
                 >
-                  Pogledajte Bitcoin konzultaciju
+                  Rezervirajte razgovor
                   <ArrowUpRight aria-hidden="true" />
                 </a>
                 <a
-                  href={PERSONAL_BITCOIN_STANDARD_PATH}
+                  href={SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH}
                   className="founder-text-link"
                   data-link="pavao-situations-personal-standard"
                 >
-                  Pogledajte Osobni Bitcoin standard
+                  Pogledajte ogledni rezultat individualnog rada
                   <ArrowUpRight aria-hidden="true" />
                 </a>
               </div>
@@ -563,7 +562,7 @@ export function PavaoPahljina() {
               <p className="founder-eyebrow">Sljedeći korak</p>
               <h2>Ne morate unaprijed znati koju uslugu trebate.</h2>
               <p>
-                Uvodni razgovor služi tome da utvrdimo postoji li jedno
+                Individualni razgovor služi tome da utvrdimo postoji li jedno
                 konkretno pitanje, potreba za Bitcoin konzultacijom ili smislen
                 razlog za izgradnju cijelog osobnog Bitcoin standarda.
               </p>
@@ -576,7 +575,7 @@ export function PavaoPahljina() {
               >
                 <a href={CONVERSATION_PATH} data-cta="pavao-final-conversation">
                   <CalendarDays aria-hidden="true" />
-                  Dogovorite 15-minutni razgovor
+                  Rezervirajte razgovor
                 </a>
               </Button>
               <a
@@ -588,8 +587,8 @@ export function PavaoPahljina() {
                 <ArrowUpRight aria-hidden="true" />
               </a>
               <p>
-                Razgovor je bez naknade i bez obveze. Ako je za vaše pitanje
-                dovoljan vodič ili drugi stručnjak, to ću otvoreno reći.
+                Nema plaćanja unaprijed. Ako je za vaše pitanje dovoljan vodič
+                ili drugi stručnjak, to ću otvoreno reći.
               </p>
             </div>
           </div>

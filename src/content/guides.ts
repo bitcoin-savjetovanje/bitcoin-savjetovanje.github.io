@@ -179,6 +179,11 @@ export const guideCategories = [
 export type GuideCategory = (typeof guideCategories)[number]
 export type GuideDifficulty = "Početno" | "Srednje" | "Napredno"
 export type GuideFreshness = "stabilno" | "često se mijenja"
+export type GuideEditorialReview = {
+  status: "reviewed" | "review-needed"
+  reviewedAt?: string
+  note?: string
+}
 export type GuideTheme =
   | "budget"
   | "debt"
@@ -267,6 +272,7 @@ export type Guide = {
   category: GuideCategory
   difficulty?: GuideDifficulty
   freshness?: GuideFreshness
+  editorialReview?: GuideEditorialReview
   theme?: GuideTheme
   cover?: GuideCover
   safetyNote?: string
@@ -386,9 +392,11 @@ const guideEntries: Guide[] = [
     metaDescription:
       "Što kupujete Zabinim Bitcoin ETF certifikatom, kada vrijedi zaštita glavnice, koliki su troškovi i što ograničenje prinosa znači za mogući rast.",
     excerpt:
-      "Zaštita glavnice ima cijenu: troškove, rok, rizik izdavatelja i ograničenje prinosa na 50%.",
+      "Zaštita glavnice ima cijenu: troškove, rok, rizik izdavatelja i ograničenje prinosa na 50 %.",
     category: "Neto imovina",
     difficulty: "Napredno",
+    freshness: "često se mijenja",
+    editorialReview: { status: "review-needed" },
     theme: "worth",
     order: 92.5,
     readingMinutes: 10,
@@ -417,15 +425,15 @@ const guideEntries: Guide[] = [
       variant: "full-width",
       title: "Službena stranica proizvoda",
       caption:
-        "Screenshot službene Zaba stranice za certifikat sa 100% zaštitom glavnice povezan s Bitcoin ETF-om.",
+        "Screenshot službene Zaba stranice za certifikat sa 100 % zaštitom glavnice povezan s Bitcoin ETF-om.",
       src: "/images/zaba-bitcoin-etf-certifikat-product-page-20260618.jpg",
-      alt: "Screenshot službene stranice Zagrebačke banke s naslovom Certifikat sa 100% zaštitom glavnice – Bitcoin ETF",
+      alt: "Screenshot službene stranice Zagrebačke banke s naslovom Certifikat sa 100 % zaštitom glavnice – Bitcoin ETF",
       href: "https://www.zaba.hr/home/certifikat-sa-100-zastitom-glavnice-kripto",
       credit: "Izvor: zaba.hr",
     },
     statusNotes: [
-      "Objavljeno i provjereno: 18. lipnja 2026.",
-      "Razdoblje upisa: 12. lipnja – 20. srpnja 2026., ili ranije u slučaju dosezanja maksimalnog iznosa izdanja.",
+      "Objavljeno i provjereno: 18.06.2026.",
+      "Razdoblje upisa: 12.06.2026. – 20.07.2026., ili ranije u slučaju dosezanja maksimalnog iznosa izdanja.",
     ],
     summary: {
       title: "Sažetak u 30 sekundi",
@@ -434,7 +442,7 @@ const guideEntries: Guide[] = [
         "Iznos za izračun isplate iznosi 1.000 USD.",
         "Minimalna isplata na dospijeću iznosi 1.000 USD, pod uvjetom da izdavatelj ispuni svoju obvezu.",
         "Maksimalna isplata iznosi 1.500 USD.",
-        "Maksimalni prinos na stvarno uplaćenih 1.020 USD iznosi 47,06%, odnosno približno 7,75% godišnje prije zasebnog skrbništva, osobnog poreznog tretmana i valutnog učinka.",
+        "Maksimalni prinos na stvarno uplaćenih 1.020 USD iznosi 47,06 %, odnosno približno 7,75 % godišnje prije zasebnog skrbništva, osobnog poreznog tretmana i valutnog učinka.",
         "Kupac ne posjeduje Bitcoin ni udjel u IBIT-u, nego dužnički certifikat čija isplata ovisi o kretanju IBIT-a.",
         "Zaštita vrijedi samo na dospijeću; prijevremeni izlazak može dovesti do gubitka.",
       ],
@@ -462,7 +470,7 @@ const guideEntries: Guide[] = [
         },
         items: [
           "To znači da kupac certifikata nema Bitcoin. Nema privatne ključeve. Nema ni izravna prava prema IBIT-u. Posjeduje dužnički instrument koji je izdao UniCredit.",
-          "IBIT sam po sebi naplaćuje sponzorsku naknadu od 0,25% godišnje. Ta se naknada ne pojavljuje kao zaseban račun Zabinom klijentu, nego je ugrađena u kretanje vrijednosti IBIT-a, jer trust prodaje dio Bitcoina radi podmirenja svojih troškova.",
+          "IBIT sam po sebi naplaćuje sponzorsku naknadu od 0,25 % godišnje. Ta se naknada ne pojavljuje kao zaseban račun Zabinom klijentu, nego je ugrađena u kretanje vrijednosti IBIT-a, jer trust prodaje dio Bitcoina radi podmirenja svojih troškova.",
         ],
         visual: zabaSectionImage(
           "Tri sloja nisu ista stvar.",
@@ -491,13 +499,13 @@ const guideEntries: Guide[] = [
             label: "najviša isplata po certifikatu na dospijeću",
           },
           {
-            value: "23. rujna 2031.",
+            value: "23.09.2031.",
             label: "datum dospijeća iz dokumentacije proizvoda",
           },
         ],
         items: [
           "Pojednostavljena formula glasi: Isplata = min(1.500, max(1.000, 1.000 × završna cijena IBIT-a / početna cijena IBIT-a)).",
-          "KID navodi početni datum promatranja 21. srpnja 2026., završni datum promatranja 16. rujna 2031. i dospijeće 23. rujna 2031.",
+          "KID navodi početni datum promatranja 21.07.2026., završni datum promatranja 16.09.2031. i dospijeće 23.09.2031.",
           "Primjeri po jednom certifikatu:",
         ],
         table: {
@@ -507,37 +515,37 @@ const guideEntries: Guide[] = [
             "Prinos na uplaćenih 1.020 USD",
           ],
           rows: [
-            ["–50%", "1.000 USD", "–1,96%"],
-            ["0%", "1.000 USD", "–1,96%"],
-            ["+2%", "1.020 USD", "0% prije skrbništva"],
-            ["+35%", "1.350 USD", "+32,35%"],
-            ["+50%", "1.500 USD", "+47,06%"],
-            ["+100%", "1.500 USD", "+47,06%"],
-            ["+500%", "1.500 USD", "+47,06%"],
+            ["–50 %", "1.000 USD", "–1,96 %"],
+            ["0 %", "1.000 USD", "–1,96 %"],
+            ["+2 %", "1.020 USD", "0 % prije skrbništva"],
+            ["+35 %", "1.350 USD", "+32,35 %"],
+            ["+50 %", "1.500 USD", "+47,06 %"],
+            ["+100 %", "1.500 USD", "+47,06 %"],
+            ["+500 %", "1.500 USD", "+47,06 %"],
           ],
         },
         subsections: [
           {
             heading: "Maksimalni prinos",
             body: [
-              "Maksimalni prinos od 50% računa se na nominalnih 1.000 USD. Budući da je klijent stvarno uplatio 1.020 USD, njegov maksimalni ukupni prinos na uplaćeni novac iznosi: 1.500 / 1.020 − 1 = 47,06%.",
-              "Tijekom približno 5,17 godina to odgovara složenom godišnjem prinosu od oko: (1.500 / 1.020)^(1/5,17) − 1 ≈ 7,75%.",
-              "KID za svoj primjer navodi približno 7,7% godišnje nakon troškova samog proizvoda.",
+              "Maksimalni prinos od 50 % računa se na nominalnih 1.000 USD. Budući da je klijent stvarno uplatio 1.020 USD, njegov maksimalni ukupni prinos na uplaćeni novac iznosi: 1.500 / 1.020 − 1 = 47,06 %.",
+              "Tijekom približno 5,17 godina to odgovara složenom godišnjem prinosu od oko: (1.500 / 1.020)^(1/5,17) − 1 ≈ 7,75 %.",
+              "KID za svoj primjer navodi približno 7,7 % godišnje nakon troškova samog proizvoda.",
             ],
           },
         ],
         visual: zabaSectionImage(
           "Isplata se kreće unutar zadanog raspona.",
-          "Na dospijeću postoji donja granica izračuna, ali postoji i gornja granica koja zaustavlja prinos iznad 50% nominale.",
+          "Na dospijeću postoji donja granica izračuna, ali postoji i gornja granica koja zaustavlja prinos iznad 50 % nominale.",
           "zaba-bitcoin-certifikat-raspon-isplate-20260630.webp",
           "Mediteranska kamena scena s Bitcoin simbolom između niske kamene podloge i prozirnog gornjeg ograničenja"
         ),
       },
       {
-        heading: "Što znači 100% zaštita glavnice",
+        heading: "Što znači 100 % zaštita glavnice",
         body: [
           "Najpreciznije je reći:",
-          "Na dospijeću je zaštićeno 100% iznosa izračuna od 1.000 USD po certifikatu, pod uvjetom da izdavatelj ispuni svoje obveze.",
+          "Na dospijeću je zaštićeno 100 % iznosa izračuna od 1.000 USD po certifikatu, pod uvjetom da izdavatelj ispuni svoje obveze.",
           "Nije zaštićeno:",
         ],
         table: {
@@ -557,7 +565,7 @@ const guideEntries: Guide[] = [
             ["rizik izdavatelja", "UniCredit možda neće moći ispuniti obvezu"],
             [
               "kupovna moć izražena u Bitcoinu",
-              "Bitcoin može porasti mnogo više od 50%",
+              "Bitcoin može porasti mnogo više od 50 %",
             ],
           ],
         },
@@ -590,13 +598,13 @@ const guideEntries: Guide[] = [
         heading: "Koliki su troškovi",
         body: [
           "Na javnoj stranici istaknuti su:",
-          "ulazna naknada od 2%",
-          "skrbnička naknada od 0,16% plus PDV godišnje, odnosno približno 0,20% s PDV-om.",
+          "ulazna naknada od 2 %",
+          "skrbnička naknada od 0,16 % plus PDV godišnje, odnosno približno 0,20 % s PDV-om.",
           "Regulatorni dokumenti pokazuju širu sliku.",
           "KID za pretpostavljeno ulaganje od 10.000 USD prikazuje:",
           "588 USD troškova proizvoda pri držanju do dospijeća",
-          "godišnji utjecaj troškova od 1,3%",
-          "očekivani godišnji prinos od 9% prije troškova i 7,7% nakon troškova proizvoda.",
+          "godišnji utjecaj troškova od 1,3 %",
+          "očekivani godišnji prinos od 9 % prije troškova i 7,7 % nakon troškova proizvoda.",
           "Zabin zaseban dokument o troškovima za pretpostavljenih 10.000 USD prikazuje:",
         ],
         calloutTitle: "Trošak nije samo jedna naknada",
@@ -610,7 +618,7 @@ const guideEntries: Guide[] = [
             ["Trošak usluge i skrbništva", "100 USD"],
             ["Ukupni zbroj troškova i naknada", "738 USD"],
             ["Procijenjeni utjecaj na povrat pri dospijeću", "688 USD"],
-            ["Godišnji utjecaj na povrat pri dospijeću", "1,50%"],
+            ["Godišnji utjecaj na povrat pri dospijeću", "1,50 %"],
           ],
         },
         cards: [
@@ -631,7 +639,7 @@ const guideEntries: Guide[] = [
           "Poticaj distributeru od 400 USD uključen je u iskazane troškove proizvoda i nije dodatna naknada povrh ukupnog iznosa.",
           "Dokumenti koriste različite pojmove: ukupni trošak, trošak proizvoda, trošak usluge i utjecaj troškova na povrat. Zato ih ne treba nekritički zbrajati.",
           "Najpošteniji sažetak glasi:",
-          "Vidljivi agio iznosi 2%, ali ukupni ekonomski trošak proizvoda veći je od samog agija. Zabin dokument procjenjuje ukupan godišnji utjecaj troškova pri držanju do dospijeća na približno 1,5%.",
+          "Vidljivi agio iznosi 2 %, ali ukupni ekonomski trošak proizvoda veći je od samog agija. Zabin dokument procjenjuje ukupan godišnji utjecaj troškova pri držanju do dospijeća na približno 1,5 %.",
         ],
         visual: zabaSectionImage(
           "Troškovi su slojeviti.",
@@ -645,11 +653,11 @@ const guideEntries: Guide[] = [
         body: [
           "Za ovu usporedbu koristim Leo Heartov model koji vrijeme Bitcoina izražava kroz blokove i halving cikluse.",
           "To nije kristalna kugla. Model ne obvezuje tržište da slijedi određenu cijenu. Visoki povijesni R² ne predstavlja vjerojatnost budućeg ishoda. Model služi kao okvir za procjenu dugoročnog smjera i relativnog položaja tržišne cijene.",
-          "Prema očitanju modela na dan 18. lipnja 2026.:",
+          "Prema očitanju modela na dan 18.06.2026.:",
         ],
         calloutTitle: "Važna metodološka napomena",
         callout:
-          "Certifikat svoj prinos računa prema promjeni zaključne cijene IBIT-a između 21. srpnja 2026. i 16. rujna 2031. Power Law usporedba u nastavku polazi od tržišne cijene Bitcoina 18. lipnja 2026. Zato ona nije projekcija stvarne isplate certifikata, nego ilustracija reda veličine mogućeg oportunitetnog troška.",
+          "Certifikat svoj prinos računa prema promjeni zaključne cijene IBIT-a između 21.07.2026. i 16.09.2031. Power Law usporedba u nastavku polazi od tržišne cijene Bitcoina 18.06.2026. Zato ona nije projekcija stvarne isplate certifikata, nego ilustracija reda veličine mogućeg oportunitetnog troška.",
         link: {
           before: "Izvor:",
           label: "Leo Heartov model",
@@ -679,9 +687,9 @@ const guideEntries: Guide[] = [
         ],
         visual: {
           type: "chart-gallery",
-          title: "Power Law scenariji za rujan 2031.",
+          title: "Power Law scenariji za 09.2031.",
           caption:
-            "Četiri očitanja Leo Heartova modela prikazuju raspon od PL-3 do PL5. Screenshoti su očitanja za 15. rujna 2031.; izračuni u tekstu koriste 16. rujna 2031. iz zasebnog očitanja.",
+            "Četiri očitanja Leo Heartova modela prikazuju raspon od PL-3 do PL5. Screenshoti su očitanja za 15.09.2031.; izračuni u tekstu koriste 16.09.2031. iz zasebnog očitanja.",
           items: [
             {
               name: "PL-3: tri standardne devijacije ispod trenda",
@@ -689,7 +697,7 @@ const guideEntries: Guide[] = [
               description:
                 "Konzervativniji modelni scenarij ispod dugoročnog trenda.",
               src: "/images/power-law-pl-minus-3-20310915.png",
-              alt: "Power Law graf s PL-3 linijom i očitanjem oko 256.469 USD za rujan 2031.",
+              alt: "Power Law graf s PL-3 linijom i očitanjem oko 256.469 USD za 09.2031.",
               href: "https://bitcoinwave.net/rootchart.htm",
               credit: "Izvor: bitcoinwave.net/rootchart.htm",
             },
@@ -699,7 +707,7 @@ const guideEntries: Guide[] = [
               description:
                 "Donji scenarij koji pokazuje red veličine ispod medijalnog trenda.",
               src: "/images/power-law-pl-minus-2-20310915.png",
-              alt: "Power Law graf s PL-2 linijom i očitanjem oko 298.523 USD za rujan 2031.",
+              alt: "Power Law graf s PL-2 linijom i očitanjem oko 298.523 USD za 09.2031.",
               href: "https://bitcoinwave.net/rootchart.htm",
               credit: "Izvor: bitcoinwave.net/rootchart.htm",
             },
@@ -709,7 +717,7 @@ const guideEntries: Guide[] = [
               description:
                 "Medijalna linija modela, najbliža vrijednosti korištenoj u glavnom izračunu.",
               src: "/images/power-law-pl0-20310915.png",
-              alt: "Power Law graf s PL0 medijalnom linijom i očitanjem oko 404.449 USD za rujan 2031.",
+              alt: "Power Law graf s PL0 medijalnom linijom i očitanjem oko 404.449 USD za 09.2031.",
               href: "https://bitcoinwave.net/rootchart.htm",
               credit: "Izvor: bitcoinwave.net/rootchart.htm",
             },
@@ -719,7 +727,7 @@ const guideEntries: Guide[] = [
               description:
                 "Gornji ekstremni scenarij koji pokazuje širinu modela, ne prognozu.",
               src: "/images/power-law-pl5-20310915.png",
-              alt: "Power Law graf s PL5 linijom i očitanjem oko 864.129 USD za rujan 2031.",
+              alt: "Power Law graf s PL5 linijom i očitanjem oko 864.129 USD za 09.2031.",
               href: "https://bitcoinwave.net/rootchart.htm",
               credit: "Izvor: bitcoinwave.net/rootchart.htm",
             },
@@ -727,10 +735,10 @@ const guideEntries: Guide[] = [
         },
         subsections: [
           {
-            heading: "Za 16. rujna 2031.",
+            heading: "Za 16.09.2031.",
             body: [
-              "Današnja cijena je približno 36,6% ispod medijalnog trenda i 3,9% ispod linije –2 standardne devijacije.",
-              "Za 16. rujna 2031.:",
+              "Današnja cijena je približno 36,6 % ispod medijalnog trenda i 3,9 % ispod linije –2 standardne devijacije.",
+              "Za 16.09.2031.:",
             ],
             table: {
               columns: ["Linija", "USD"],
@@ -743,17 +751,17 @@ const guideEntries: Guide[] = [
           {
             heading: "Donji scenarij modela",
             body: [
-              "298.818 ÷ 64.362 − 1 = 364,28%",
-              "Bitcoin bi bio 4,64 puta skuplji, što odgovara približno 34,0% godišnje.",
+              "298.818 ÷ 64.362 − 1 = 364,28 %",
+              "Bitcoin bi bio 4,64 puta skuplji, što odgovara približno 34,0 % godišnje.",
             ],
           },
           {
             heading: "Medijalni scenarij modela",
             body: [
-              "404.820 ÷ 64.362 − 1 = 528,97%",
-              "Bitcoin bi bio 6,29 puta skuplji, što odgovara približno 42,0% godišnje.",
-              "Drugi scenarij uključuje povratak cijene s današnjeg izrazito niskog položaja prema medijalnoj liniji. Sama medijalna linija od 101.508 do 404.820 raste približno 30,2% godišnje.",
-              "Čak i donji modelni scenarij daleko prelazi ograničenje certifikata od 50%.",
+              "404.820 ÷ 64.362 − 1 = 528,97 %",
+              "Bitcoin bi bio 6,29 puta skuplji, što odgovara približno 42,0 % godišnje.",
+              "Drugi scenarij uključuje povratak cijene s današnjeg izrazito niskog položaja prema medijalnoj liniji. Sama medijalna linija od 101.508 do 404.820 raste približno 30,2 % godišnje.",
+              "Čak i donji modelni scenarij daleko prelazi ograničenje certifikata od 50 %.",
             ],
           },
         ],
@@ -764,7 +772,7 @@ const guideEntries: Guide[] = [
           "Deset certifikata košta 10.200 USD.",
           "Maksimalna isplata certifikata iznosi:",
           "10×1.500=15.000 USD",
-          "Da je istih 10.200 USD 18. lipnja 2026. pretvoreno izravno u Bitcoin po cijeni od 64.362 USD, dobilo bi se približno:",
+          "Da je istih 10.200 USD 18.06.2026. pretvoreno izravno u Bitcoin po cijeni od 64.362 USD, dobilo bi se približno:",
           "10.200 / 64.362 = 0,15848 BTC",
           "Modelni ishodi bili bi:",
         ],
@@ -773,7 +781,7 @@ const guideEntries: Guide[] = [
           "Razlika u ovim scenarijima nije novac koji banka dodatno naplaćuje, nego rast kojega se klijent odriče kada prihvati gornju granicu isplate.",
         table: {
           columns: [
-            "Scenarij za 16. 9. 2031.",
+            "Scenarij za 16.09.2031.",
             "Ilustrativna vrijednost 0,15848 BTC",
             "Maksimalna isplata certifikata",
           ],
@@ -789,7 +797,7 @@ const guideEntries: Guide[] = [
           "početnih 10.200 USD predstavlja 0,15848 BTC",
           "15.000 USD pri cijeni od 298.818 USD predstavlja 0,05020 BTC",
           "15.000 USD pri cijeni od 404.820 USD predstavlja 0,03705 BTC",
-          "U modelnim scenarijima maksimalna isplata certifikata izgubila bi približno 68,3%, odnosno 76,6% početne kupovne moći izražene u Bitcoinu.",
+          "U modelnim scenarijima maksimalna isplata certifikata izgubila bi približno 68,3 %, odnosno 76,6 % početne kupovne moći izražene u Bitcoinu.",
         ],
         visual: zabaSectionImage(
           "Ograničena isplata mijenja mogući ishod.",
@@ -803,7 +811,7 @@ const guideEntries: Guide[] = [
         body: ["Proizvod može biti racionalan za osobu koja:"],
         calloutTitle: "Ovo nije početnički proizvod",
         callout:
-          "Prikladnost ovisi o roku, valuti, znanju, toleranciji na rizik izdavatelja i spremnosti da se rast iznad 50% prepusti.",
+          "Prikladnost ovisi o roku, valuti, znanju, toleranciji na rizik izdavatelja i spremnosti da se rast iznad 50 % prepusti.",
         cards: [
           {
             title: "Rok odgovara cilju",
@@ -820,9 +828,9 @@ const guideEntries: Guide[] = [
         ],
         items: [
           "već ima imovinu i obveze u USD",
-          "neće trebati novac prije rujna 2031.",
+          "neće trebati novac prije 09.2031.",
           "ne želi samostalno skrbništvo",
-          "nominalnu zaštitu u USD cijeni više od mogućeg rasta iznad 50%",
+          "nominalnu zaštitu u USD cijeni više od mogućeg rasta iznad 50 %",
           "razumije strukturirane proizvode i rizik izdavatelja",
           "prihvaća da nema Bitcoin ni izravna prava prema IBIT-u.",
           "Službena dokumentacija proizvod ne svrstava u početnički „probni” instrument. Negativno ciljano tržište obuhvaća osobe bez prethodnog znanja i osobe samo s osnovnom razinom znanja, dok javna stranica navodi naprednu razinu znanja i iskustva.",
@@ -864,7 +872,7 @@ const guideEntries: Guide[] = [
           "prihvaća rizik izdavatelja",
           "prihvaća troškove, ograničenu likvidnost i mogućnost gubitka pri izlasku prije dospijeća",
           "prihvaća USD valutni rezultat",
-          "odriče se rasta iznad 50%.",
+          "odriče se rasta iznad 50 %.",
         ],
         subsections: [
           {
@@ -904,17 +912,17 @@ const guideEntries: Guide[] = [
         links: [
           {
             label:
-              "Službena stranica proizvoda Zagrebačke banke: Certifikat sa 100% zaštitom glavnice – Bitcoin ETF",
+              "Službena stranica proizvoda Zagrebačke banke: Certifikat sa 100 % zaštitom glavnice – Bitcoin ETF",
             href: "https://www.zaba.hr/home/certifikat-sa-100-zastitom-glavnice-kripto",
           },
           {
             label:
-              "Dokument s ključnim informacijama, ažuriran 8. lipnja 2026. — dostupan u kartici Dokumenti službene stranice proizvoda",
+              "Dokument s ključnim informacijama, ažuriran 08.06.2026. — dostupan u kartici Dokumenti službene stranice proizvoda",
             href: "https://www.zaba.hr/home/certifikat-sa-100-zastitom-glavnice-kripto",
           },
           {
             label:
-              "Informacije o troškovima, naknadama i negativnom ciljanom tržištu, 12. lipnja 2026. — dostupno u kartici Dokumenti službene stranice proizvoda",
+              "Informacije o troškovima, naknadama i negativnom ciljanom tržištu, 12.06.2026. — dostupno u kartici Dokumenti službene stranice proizvoda",
             href: "https://www.zaba.hr/home/certifikat-sa-100-zastitom-glavnice-kripto",
           },
           {
@@ -927,18 +935,18 @@ const guideEntries: Guide[] = [
           },
         ],
         items: [
-          "Brojke, dokumenti i dostupnost proizvoda provjereni su 18. lipnja 2026.",
+          "Brojke, dokumenti i dostupnost proizvoda provjereni su 18.06.2026.",
         ],
       },
     ],
-    finalCta: "Dogovorite uvodni razgovor",
+    finalCta: "Rezervirajte razgovor",
     finalCtaTitle:
       "Razmišljate kako se proizvod povezan s Bitcoinom uklapa u vašu imovinu?",
     finalCtaPrompt:
-      "Ne morate unaprijed imati spreman odgovor. U kratkom uvodnom razgovoru možemo razjasniti što zapravo posjedujete, koje rizike preuzimate, čega se odričete i koja pitanja trebate postaviti prije vlastite odluke.",
+      "Ne morate unaprijed imati spreman odgovor. U individualnom razgovoru možemo razjasniti što zapravo posjedujete, koje rizike preuzimate, čega se odričete i koja pitanja trebate postaviti prije vlastite odluke.",
     finalCtaPromptStandalone: true,
     finalCtaNote:
-      "Razgovor je bez naknade i obveze. Ne upravljam vašim novcem i odluka uvijek ostaje vaša.",
+      "Nema plaćanja unaprijed. Savjetovanje radi po Value for Value principu, a odluka uvijek ostaje vaša.",
   },
   {
     slug: "svaki-euro-ima-namjenu",
@@ -1732,7 +1740,7 @@ const guideEntries: Guide[] = [
         heading: "Niža cijena nije isto što i bolji trenutak",
         body: [
           "Jedna od najčešćih rečenica koju ljudi izgovore kada počnu ozbiljnije gledati Bitcoin glasi: “Da sam barem ušao ranije.” Na prvi pogled, ta rečenica zvuči razumno. Bitcoin je nekada vrijedio nekoliko dolara, zatim nekoliko stotina dolara, zatim nekoliko tisuća dolara. Tko danas gleda povijesni graf, lako može steći dojam da je pravi trenutak već prošao.",
-          "Ali taj pogled propušta najvažniji dio priče. Kada sam prvi put kupio Bitcoin u srpnju 2014., cijena je bila oko 600 dolara po Bitcoinu. Kupio sam oko 20 dolara vrijednosti Bitcoina, više kao pokus nego kao ozbiljan financijski korak. Cijena je bila niska, ali moje razumijevanje nije bilo dovoljno za veliku odluku.",
+          "Ali taj pogled propušta najvažniji dio priče. Kada sam prvi put kupio Bitcoin u 07.2014., cijena je bila oko 600 dolara po Bitcoinu. Kupio sam oko 20 dolara vrijednosti Bitcoina, više kao pokus nego kao ozbiljan financijski korak. Cijena je bila niska, ali moje razumijevanje nije bilo dovoljno za veliku odluku.",
           "Nije dovoljno da je cijena niska. Trebate znati što radite, zašto to radite, koliko rizika preuzimate, što očekujete i što ćete napraviti ako cijena snažno poraste ili snažno padne. Niska cijena bez razumijevanja često ne vodi do dobre odluke. Vodi do pokusa, zaborava, panike, prerane prodaje ili potpunog odustajanja.",
         ],
       },
@@ -2039,7 +2047,7 @@ const guideEntries: Guide[] = [
       {
         heading: "Diverzifikacija ili razvodnjavanje?",
         body: [
-          "Kada netko kaže da ima “80% Bitcoin i 20% kriptovalute”, to može zvučati razumno. Ali treba pitati: što tih 20% stvarno radi? Smanjuje li rizik ili uvodi nove rizike koje osoba ne razumije dovoljno?",
+          "Kada netko kaže da ima “80 % Bitcoin i 20 % kriptovalute”, to može zvučati razumno. Ali treba pitati: što tih 20 % stvarno radi? Smanjuje li rizik ili uvodi nove rizike koje osoba ne razumije dovoljno?",
           "Ako je Bitcoin novac, a ostale kriptovalute rizične investicije, tada taj omjer nije samo diverzifikacija. To je odluka da dio novca izložite investicijama koje moraju nadmašiti Bitcoin.",
           "To može imati smisla za osobu koja se profesionalno bavi tim tržištem, ima jasnu tezu, razumije rizike, zna što prati i zna kada izlazi. Ali za osobu koja ima posao, obitelj, firmu, dug, nekretninu, sigurnosna pitanja i ograničeno vrijeme, to može biti skupi zaobilazni put.",
           "Ponekad ljudi ne diverzificiraju zato što su sigurni u bolju tezu, nego zato što se boje da će propustiti nešto drugo. To nije strategija. To je nemir.",
@@ -2458,6 +2466,7 @@ const guideEntries: Guide[] = [
     category: "Vrijeme i volatilnost",
     difficulty: "Napredno",
     freshness: "često se mijenja",
+    editorialReview: { status: "review-needed" },
     theme: "time",
     safetyNote:
       "Ovaj vodič nije investicijski, porezni ni pravni savjet. Ne preporučuje kupnju ili prodaju Bitcoina, dionica, burzovnih fondova ili drugih financijskih instrumenata. Svrha mu je pomoći vam razumjeti razliku između Bitcoina kao novca, financijske izloženosti Bitcoinu i osobnih pravila za odluke kroz volatilnost.",
@@ -2643,7 +2652,7 @@ const guideEntries: Guide[] = [
         heading: "Pitanja nakon razvrstavanja",
         body: [
           "Nakon razvrstavanja postavite nekoliko pitanja. Koji dio je novac? Koji dio je financijski instrument? Koji dio je potreban za kratke obveze? Koji dio ovisi o skrbniku ili izdavatelju? Koji dio obitelj razumije?",
-          "Zatim dodajte dva stresna pitanja. Koji dio bi stvorio problem ako cijena padne 50%? Koji dio bi stvorio problem ako cijena naglo poraste i izazove loše odluke?",
+          "Zatim dodajte dva stresna pitanja. Koji dio bi stvorio problem ako cijena padne 50 %? Koji dio bi stvorio problem ako cijena naglo poraste i izazove loše odluke?",
           "Ova pitanja ne služe tome da sve prodate ili sve kupite. Služe tome da prestanete miješati uloge. Bitcoin kao novac, financijska izloženost Bitcoinu, proizvodna imovina, potrošna dobra i dug ne nose isti zadatak.",
         ],
         link: {
@@ -2676,7 +2685,8 @@ const guideEntries: Guide[] = [
       "Ciklusi mogu biti koristan kontekst, ali osobni Bitcoin plan ne smije ovisiti o pogađanju jednog kvartala.",
     category: "Vrijeme i volatilnost",
     difficulty: "Srednje",
-    freshness: "stabilno",
+    freshness: "često se mijenja",
+    editorialReview: { status: "review-needed" },
     theme: "time",
     order: 79,
     publishedAt: "2026-06-03",
@@ -2731,7 +2741,7 @@ const guideEntries: Guide[] = [
           "To se prije nije događalo na taj način.",
           "Jedna od popularnih ideja među Bitcoin investitorima bila je da dno sljedećeg bear marketa više ne pada ispod vrha prethodnog bull marketa. U ranijim ciklusima ta se ideja činila uvjerljivom. Ali 2022. ju je tržište slomilo.",
           "Ako je jedan poznati obrazac već prestao vrijediti, treba biti oprezan s pretpostavkom da će drugi obrazac sigurno nastaviti vrijediti.",
-          "Treće, Bitcoin je u ožujku 2024. napravio novi povijesni vrh prije četvrtog halvinga.",
+          "Treće, Bitcoin je u 03.2024. napravio novi povijesni vrh prije četvrtog halvinga.",
           "To je možda najvažnija promjena.",
           "U ranijim ciklusima uobičajena je priča bila da halving dođe prvi, a tek nakon toga, s određenim vremenskim odmakom, dolazi veliki rast i novi vrh. Ali 2024. Bitcoin je već prije halvinga došao na novu najvišu cijenu u povijesti.",
           "To ne znači da halving više nije važan.",
@@ -3117,6 +3127,7 @@ const guideEntries: Guide[] = [
     category: "Neto imovina",
     difficulty: "Napredno",
     freshness: "često se mijenja",
+    editorialReview: { status: "review-needed" },
     order: 92,
     publishedAt: "2026-05-12",
     updatedAt: "2026-07-01",
@@ -3186,7 +3197,7 @@ const guideEntries: Guide[] = [
       {
         heading: "Spot Bitcoin ETF-ovi",
         body: [
-          "U siječnju 2024. američka Komisija za vrijednosne papire odobrila je uvrštenje i trgovanje više spot Bitcoin proizvoda kojima se trguje na burzi. Time je Bitcoin ušao u standardni brokerski i institucionalni okvir na način koji prije nije postojao u SAD-u.",
+          "U 01.2024. američka Komisija za vrijednosne papire odobrila je uvrštenje i trgovanje više spot Bitcoin proizvoda kojima se trguje na burzi. Time je Bitcoin ušao u standardni brokerski i institucionalni okvir na način koji prije nije postojao u SAD-u.",
           "Među najpoznatijim proizvodima su BlackRock iShares Bitcoin Trust — IBIT, Fidelity Wise Origin Bitcoin Fund — FBTC, Bitwise Bitcoin ETF — BITB, ARK 21Shares Bitcoin ETF — ARKB, Franklin Bitcoin ETF — EZBC, Invesco Galaxy Bitcoin ETF — BTCO, VanEck Bitcoin Trust — HODL, WisdomTree Bitcoin Fund — BTCW i Grayscale Bitcoin Trust — GBTC.",
           "Za osobu koja već ima brokerski račun i portfelj vrijednosnih papira, to je velika promjena.",
           "Bitcoin više nije dostupan samo kroz burze za kriptoimovinu ili vlastiti novčanik. Može biti i dio portfelja vrijednosnih papira.",
@@ -3454,8 +3465,8 @@ const guideEntries: Guide[] = [
         heading: "STRC: Stretch kao drukčiji proizvod",
         body: [
           "STRC je Strategyjev Stretch, promjenjiva povlaštena dionica bez dospijeća.",
-          "Strategy ga opisuje kao kratkoročni visokoprinosni kreditni proizvod koji trenutačno plaća 11,50% godišnje dividende u gotovini, mjesečno, s promjenjivom stopom koja se prilagođava kako bi se trgovanje održavalo oko 100 dolara nominalne vrijednosti i smanjila volatilnost cijene.",
-          "Tu treba biti vrlo oprezan. Trenutna stopa od 11,50% nije zajamčena zauvijek. Stopa se može mijenjati. Dividenda se isplaćuje samo ako je proglasi nadležno tijelo kompanije i ako postoje zakonski raspoloživa sredstva.",
+          "Strategy ga opisuje kao kratkoročni visokoprinosni kreditni proizvod koji trenutačno plaća 11,50 % godišnje dividende u gotovini, mjesečno, s promjenjivom stopom koja se prilagođava kako bi se trgovanje održavalo oko 100 dolara nominalne vrijednosti i smanjila volatilnost cijene.",
+          "Tu treba biti vrlo oprezan. Trenutna stopa od 11,50 % nije zajamčena zauvijek. Stopa se može mijenjati. Dividenda se isplaćuje samo ako je proglasi nadležno tijelo kompanije i ako postoje zakonski raspoloživa sredstva.",
           "Drugim riječima: nije riječ o obveznici bez rizika, novcu ili bitcoinu u vlastitom posjedu.",
           "Strategy je predložio češću, polumjesečnu isplatu dividendi, s ciljem poboljšanja likvidnosti i stabilnosti cijene.",
           "Zato ga treba čitati drukčije od obične dionice MSTR-a. MSTR privlači veću volatilnost, dok STRC pokušava ponuditi profil bliži nominalnoj vrijednosti od 100 dolara i redovitom novčanom toku.",
@@ -3484,7 +3495,7 @@ const guideEntries: Guide[] = [
         heading: "Zašto bi obitelj gledala STRC?",
         body: [
           "Neka obitelj možda ne želi samo držati bitcoin. Možda želi dio portfelja koji ima novčani tok. Možda želi manju volatilnost od MSTR-a. Možda želi vrijednosni papir koji se pokušava održavati oko 100 dolara.",
-          "Možda joj 10% godišnjeg prinosa, ako bi se takav prinos u nekom razdoblju stabilizirao, izgleda kao zanimljiv dio kapitalnog portfelja.",
+          "Možda joj 10 % godišnjeg prinosa, ako bi se takav prinos u nekom razdoblju stabilizirao, izgleda kao zanimljiv dio kapitalnog portfelja.",
           "Ali tu treba biti vrlo oprezan. Dividenda nije isto što i sigurnost. Visok prinos nikada ne dolazi bez rizika.",
           "STRC ima rizike: rizik Strategyja kao kompanije, rizik Bitcoin cijene, rizik kapitalne strukture, rizik sposobnosti isplate dividendi, rizik promjene tržišnih uvjeta, rizik likvidnosti, rizik regulatornih promjena, rizik da se cijena ne održi oko 100 dolara i rizik da ulagač ne razumije senioritet i uvjete instrumenta.",
           "Zato STRC ne bih stavio u kategoriju novca, nego u kategoriju kapitalnih dobara, odnosno vrijednosnih papira.",
@@ -3564,7 +3575,7 @@ const guideEntries: Guide[] = [
         heading: "Kako razmišljati o riziku i prinosu?",
         body: [
           "Kod svakog od ovih proizvoda treba pitati što točno posjedujem, tko drži bitcoin, tko ima ključeve, gdje je rizik skrbnika, gdje je pravni rizik i gdje je tržišni rizik.",
-          "Treba pitati postoji li prihod, odakle dolazi taj prihod, što se događa ako Bitcoin padne 50%, što se događa ako tržište izgubi povjerenje, što se događa ako kompanija ne može izdavati nove instrumente i što se događa ako obitelj mora naslijediti taj proizvod.",
+          "Treba pitati postoji li prihod, odakle dolazi taj prihod, što se događa ako Bitcoin padne 50 %, što se događa ako tržište izgubi povjerenje, što se događa ako kompanija ne može izdavati nove instrumente i što se događa ako obitelj mora naslijediti taj proizvod.",
           "Nije dovoljno gledati samo očekivani prinos. Treba gledati što se događa u lošem scenariju.",
         ],
         calloutTitle: "Prinos dolazi tek nakon strukture",
@@ -3672,6 +3683,7 @@ const guideEntries: Guide[] = [
     category: "Neto imovina",
     difficulty: "Napredno",
     freshness: "često se mijenja",
+    editorialReview: { status: "review-needed" },
     theme: "worth",
     order: 93,
     publishedAt: "2026-06-03",
@@ -3810,12 +3822,12 @@ const guideEntries: Guide[] = [
         heading: "Stresno ispitivanje bilance",
         body: [
           "Stresno ispitivanje nije pesimizam. To je način da se odluka donese prije panike.",
-          "Što bi se dogodilo ako Bitcoin padne 50%? Što ako pristup tržištima kapitala nestane na godinu dana? Što ako se dividende moraju plaćati iz pričuve? Što ako se potražnja za novim instrumentima uspori?",
+          "Što bi se dogodilo ako Bitcoin padne 50 %? Što ako pristup tržištima kapitala nestane na godinu dana? Što ako se dividende moraju plaćati iz pričuve? Što ako se potražnja za novim instrumentima uspori?",
           "Što ako obična dionica padne? Što ako tržište izgubi povjerenje u izdavatelja? Što ako založeni Bitcoin mora biti prodan? Što ako dug dospijeva u najgorem trenutku?",
           "Ako odgovor nije jasan, problem nije samo u instrumentu. Problem je u tome što odluka nije prošla kroz loš scenarij prije nego što je donesena.",
         ],
         items: [
-          "Bitcoin padne 50%.",
+          "Bitcoin padne 50 %.",
           "Pristup tržištima kapitala nestane na godinu dana.",
           "Dividende se moraju plaćati iz pričuve.",
           "Potražnja za novim instrumentima se uspori.",
@@ -3880,7 +3892,7 @@ const guideEntries: Guide[] = [
         body: [
           "Prije nego kupite instrument povezan s Bitcoinom, odgovorite na ova pitanja.",
           "Posjedujem li Bitcoin ili potraživanje prema nekome? Tko kontrolira Bitcoin? Je li Bitcoin založen? Postoji li dug? Kada dug dospijeva? Postoji li pričuva za dividende?",
-          "Kako se dividenda isplaćuje? Što se događa ako Bitcoin padne 50%? Što se događa ako tržište kapitala zatvori vrata? Mogu li biti razrijeđen kao dioničar?",
+          "Kako se dividenda isplaćuje? Što se događa ako Bitcoin padne 50 %? Što se događa ako tržište kapitala zatvori vrata? Mogu li biti razrijeđen kao dioničar?",
           "Koliki je moj povrat izražen u Bitcoinu, a ne samo u eurima ili dolarima? Razumijem li tko prvi prima novac ako stvari krenu loše? Je li ovo ulaganje ili samo složeniji način da izbjegnem držati Bitcoin?",
         ],
         items: [
@@ -3891,7 +3903,7 @@ const guideEntries: Guide[] = [
           "Kada dug dospijeva?",
           "Postoji li pričuva za dividende?",
           "Kako se dividenda isplaćuje?",
-          "Što se događa ako Bitcoin padne 50%?",
+          "Što se događa ako Bitcoin padne 50 %?",
           "Što se događa ako tržište kapitala zatvori vrata?",
           "Mogu li biti razrijeđen kao dioničar?",
           "Koliki je moj povrat izražen u Bitcoinu, a ne samo u eurima ili dolarima?",
@@ -3923,10 +3935,10 @@ const guideEntries: Guide[] = [
         },
       },
     ],
-    finalCta: "Dogovorite 15-minutni razgovor",
+    finalCta: "Rezervirajte razgovor",
     finalCtaTitle: "Želite razumjeti što Bitcoin znači za vašu bilancu?",
     finalCtaPrompt:
-      "U 15 minuta možemo vidjeti gdje ste sada: proračun, dug, Bitcoin, likvidnost, neto imovina i sigurnost.",
+      "Možemo vidjeti gdje ste sada: proračun, dug, Bitcoin, likvidnost, neto imovina i sigurnost.",
   },
   {
     slug: "bitcoin-kao-stopa-prepreke",
@@ -4210,6 +4222,7 @@ const guideEntries: Guide[] = [
     category: "Bitcoin kao novac",
     difficulty: "Napredno",
     freshness: "često se mijenja",
+    editorialReview: { status: "review-needed" },
     order: 72,
     publishedAt: "2026-06-01",
     updatedAt: "2026-06-01",
@@ -4360,6 +4373,7 @@ const guideEntries: Guide[] = [
     category: "Bitcoin kao novac",
     difficulty: "Napredno",
     freshness: "često se mijenja",
+    editorialReview: { status: "review-needed" },
     theme: "bitcoin",
     order: 73,
     publishedAt: "2026-06-11",
@@ -4417,7 +4431,7 @@ const guideEntries: Guide[] = [
         body: [
           "Digitalni kredit je kreditni instrument koji se oslanja na Bitcoin kao temeljnu imovinu.",
           "To može značiti vrijednosni papir, preferencijalnu dionicu, kreditni proizvod ili yield instrument čija logika proizlazi iz Bitcoin-backed kapitalne strukture.",
-          "Saylor i Cole tvrde da takvi instrumenti imaju važnu ulogu jer ne može svaki investitor držati imovinu koja može pasti 30%, 40% ili 50% u relativno kratkom roku. Obitelj koja treba novac za školarinu, kompanija koja upravlja likvidnošću ili fond koji ima mandat za kreditne instrumente neće nužno kupiti spot Bitcoin.",
+          "Saylor i Cole tvrde da takvi instrumenti imaju važnu ulogu jer ne može svaki investitor držati imovinu koja može pasti 30 %, 40 % ili 50 % u relativno kratkom roku. Obitelj koja treba novac za školarinu, kompanija koja upravlja likvidnošću ili fond koji ima mandat za kreditne instrumente neće nužno kupiti spot Bitcoin.",
           "Ali možda može kupiti instrument koji ima nižu volatilnost, isplaćuje prinos, denominiran je u dolaru ili drugoj fiat valuti, a u pozadini se oslanja na Bitcoin.",
           "Tu digitalni kredit postaje most između dvije realnosti: Bitcoin standarda i fiat financijskog sustava.",
         ],
@@ -4451,7 +4465,7 @@ const guideEntries: Guide[] = [
           {
             value: "15–30 bilijuna USD",
             label:
-              "potencijalnih 5–10% globalnog kredita koji bi mogao prijeći u Bitcoin-backed kreditne instrumente",
+              "potencijalnih 5–10 % globalnog kredita koji bi mogao prijeći u Bitcoin-backed kreditne instrumente",
           },
           {
             value: "1.000 bilijuna USD",
@@ -4462,27 +4476,27 @@ const guideEntries: Guide[] = [
             label: "zaokružena procjena kapitala u Bitcoinu",
           },
           {
-            value: "99,9%",
+            value: "99,9 %",
             label:
               "udio globalnog kapitala koji je još uvijek na fiat standardu",
           },
           {
-            value: "99,99999%",
+            value: "99,99999 %",
             label:
               "tvrdnja o udjelu svjetskih cijena denominiranih u fiat valutama",
           },
           {
-            value: "50–51%",
+            value: "50–51 %",
             label:
               "pad Bitcoina od razine oko 125.000 USD u primjeru iz razgovora",
           },
           {
-            value: "90%",
+            value: "90 %",
             label:
               "procjena koliko je digitalni kredit uspio skinuti Bitcoin volatilnosti",
           },
           {
-            value: "95%",
+            value: "95 %",
             label: "ambiciozni cilj uklanjanja volatilnosti",
           },
           {
@@ -4490,29 +4504,29 @@ const guideEntries: Guide[] = [
             label: "spomenuta Bitcoin volatilnost kroz zadnjih 12 mjeseci",
           },
           {
-            value: "68–69%",
+            value: "68–69 %",
             label: "procjena Bitcoin dominacije bez stablecoina",
           },
           {
-            value: "7%+",
+            value: "7 %+",
             label:
               "prag prinosa koji Saylor navodi kao relevantan za nadmašivanje monetarnog obezvređenja",
           },
           {
-            value: "3%–3,2% godišnje",
+            value: "3 %–3,2 % godišnje",
             label:
               "minimalan rast Bitcoina koji se spominje kao važan za održivost kreditne strukture",
           },
           {
-            value: "8,5% godišnje",
+            value: "8,5 % godišnje",
             label: "procijenjeni dugoročni trošak kapitala u jednom primjeru",
           },
           {
-            value: "10% godišnje",
+            value: "10 % godišnje",
             label: "prag iznad kojeg equity strategija može nadmašiti Bitcoin",
           },
           {
-            value: "20%, 30%, 40% CAGR",
+            value: "20 %, 30 %, 40 % CAGR",
             label:
               "Coleov right-tail scenarij za Bitcoin u sljedećih 10–15 godina",
           },
@@ -4528,16 +4542,16 @@ const guideEntries: Guide[] = [
         ],
         items: [
           "Kompanija ne može riskirati operativnu likvidnost.",
-          "Obitelj ne može držati novac za školarinu u imovini koja može pasti 50%.",
+          "Obitelj ne može držati novac za školarinu u imovini koja može pasti 50 %.",
           "Fond menadžer ima mandate i limite rizika.",
           "Korporativna riznica mora opravdati kratkoročne gubitke.",
           "Investicijski odbor često želi stabilnost i predvidljivost.",
         ],
       },
       {
-        heading: "Što znači “skinuti 90% volatilnosti”?",
+        heading: "Što znači “skinuti 90 % volatilnosti”?",
         body: [
-          "Jedna od najzanimljivijih tvrdnji iz razgovora jest da digitalni kredit može ukloniti približno 90% Bitcoin volatilnosti.",
+          "Jedna od najzanimljivijih tvrdnji iz razgovora jest da digitalni kredit može ukloniti približno 90 % Bitcoin volatilnosti.",
           "To ne znači da rizik nestaje. To znači da se rizik preraspodjeljuje kroz kapitalnu strukturu.",
           "Pojednostavljeno, spot Bitcoin nosi punu volatilnost. Equity Bitcoin treasury kompanije može imati pojačanu volatilnost. Kreditni instrument može imati nižu volatilnost. Digitalni novac želi biti gotovo bez volatilnosti prema fiat valuti.",
         ],
@@ -4577,7 +4591,7 @@ const guideEntries: Guide[] = [
         body: [
           "Najvažnija makro brojka iz razgovora je 300 bilijuna USD globalnog kreditnog tržišta.",
           "Saylorova ambicija nije da cijelo tržište prijeđe na Bitcoin-backed kredit. Njegova teza je da bi i mali postotak bio ogroman.",
-          "Ako samo 5% globalnog kreditnog tržišta prijeđe u Bitcoin-backed instrumente, to je oko 15 bilijuna USD. Ako prijeđe 10%, to je oko 30 bilijuna USD.",
+          "Ako samo 5 % globalnog kreditnog tržišta prijeđe u Bitcoin-backed instrumente, to je oko 15 bilijuna USD. Ako prijeđe 10 %, to je oko 30 bilijuna USD.",
           "U kontekstu Bitcoina, to su ogromne brojke. Zato je digitalni kredit potencijalno veća priča od same kategorije još jedan financijski proizvod.",
           "Radi se o pokušaju da Bitcoin postane kolateralni i kapitalni temelj za dio globalnog kreditnog sustava.",
         ],
@@ -4945,7 +4959,7 @@ const guideEntries: Guide[] = [
         ],
       },
     ],
-    finalCta: "Imate poslovnu Bitcoin odluku? Dogovorite uvodni razgovor.",
+    finalCta: "Imate poslovnu Bitcoin odluku? Rezervirajte razgovor.",
     finalCtaPrompt:
       "Ako niste sigurni koji je poslovni novac stvarno slobodan, to je dobro pitanje za uvodni razgovor.",
   },
@@ -4961,6 +4975,7 @@ const guideEntries: Guide[] = [
     category: "Poslovanje",
     difficulty: "Srednje",
     freshness: "često se mijenja",
+    editorialReview: { status: "review-needed" },
     theme: "bitcoin",
     order: 19,
     readingMinutes: 12,
@@ -5113,7 +5128,7 @@ const guideEntries: Guide[] = [
               "Model 1: Lokalni procesor koji kupcu omogućuje Bitcoin, a poslovanju euro",
             body: [
               "PayCek i Electrocoin su relevantni lokalni pojmovi kada hrvatsko poslovanje želi brzo omogućiti Bitcoin plaćanje, a primati eure. Taj model je praktičan kada poslovanje ne želi izravno upravljati privatnim ključevima i želi podršku na hrvatskom jeziku.",
-              "Prema Hanfa objavi od 9. travnja 2026., Electrocoin d.o.o. dobio je Hanfino odobrenje za rad kao pružatelj usluga povezanih s kriptoimovinom prema MiCA okviru. Takve informacije treba uvijek provjeriti na službenom izvoru jer se regulatorni status i opseg usluga mogu mijenjati.",
+              "Prema Hanfa objavi od 09.04.2026., Electrocoin d.o.o. dobio je Hanfino odobrenje za rad kao pružatelj usluga povezanih s kriptoimovinom prema MiCA okviru. Takve informacije treba uvijek provjeriti na službenom izvoru jer se regulatorni status i opseg usluga mogu mijenjati.",
               "Ovaj model je dobar kada poslovanje želi brzo omogućiti Bitcoin plaćanje, primati eure, izbjeći izravno upravljanje privatnim ključevima, imati podršku na hrvatskom jeziku i uklopiti plaćanje u postojeće prodajne procese.",
             ],
             callout:
@@ -5397,12 +5412,12 @@ const guideEntries: Guide[] = [
         "kako komunicirati Bitcoin plaćanja prema kupcima",
       ],
       finalText:
-        "Uvodni razgovor je najjednostavniji prvi korak prema implementaciji koja odgovara vašem poslovanju.",
-      label: "Dogovorite uvodni razgovor",
+        "Individualni razgovor je najjednostavniji prvi korak prema implementaciji koja odgovara vašem poslovanju.",
+      label: "Rezervirajte razgovor",
       href: "/razgovor/",
       dataCta: "guide-business-bitcoin-payments-final",
     },
-    finalCta: "Dogovorite uvodni razgovor",
+    finalCta: "Rezervirajte razgovor",
     hideDefaultFinalCta: true,
   },
   {

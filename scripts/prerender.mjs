@@ -7,6 +7,12 @@ const distDir = path.join(root, "dist")
 const serverEntry = path.join(root, "dist-ssr", "entry-server.js")
 const templatePath = path.join(distDir, "index.html")
 const legacyRedirects = {
+  "/bitcoin-savjetovanje": "/",
+  "/bitcoin-savjetovanje/": "/",
+  "/bitcoin-konzultacija": "/razgovor/",
+  "/bitcoin-konzultacija/": "/razgovor/",
+  "/osobni-bitcoin-standard": "/",
+  "/osobni-bitcoin-standard/": "/",
   "/downloads/7-provjera-osobnog-bitcoin-standarda.pdf":
     "/provjera-bitcoin-standarda/",
   "/osobni-bitcoin-standard/primjer/": "/primjer-osobnog-bitcoin-standarda/",

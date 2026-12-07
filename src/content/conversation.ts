@@ -121,15 +121,15 @@ export const conversationOutcomes = [
   {
     title: "Bitcoin konzultacija",
     copy: "Jedno unaprijed definirano pitanje, pripremljeni razgovor od 60 minuta i pisani sažetak.",
-    price: "200 €",
-    href: "/bitcoin-konzultacija/",
+    price: "Value for Value",
+    href: "/razgovor/",
     dataLink: "conversation-bitcoin-consultation",
   },
   {
-    title: "Osobni Bitcoin standard",
-    copy: "Povezivanje proračuna, duga, imovine, korištenja Bitcoina, sigurnosti i obiteljskog kontinuiteta kroz program od 4–6 tjedana.",
-    price: "1.500 €",
-    href: "/osobni-bitcoin-standard/",
+    title: "Povezivanje cijelog sustava",
+    copy: "Povezivanje proračuna, duga, imovine, korištenja Bitcoina, sigurnosti i obiteljskog kontinuiteta u opsegu koji odgovara stvarnoj situaciji.",
+    price: "Value for Value",
+    href: "/razgovor/",
     dataLink: "conversation-personal-standard",
   },
   {
@@ -205,14 +205,14 @@ export const entrepreneurConversationOutcomes = [
   {
     title: "Bitcoin konzultacija",
     copy: "Jedno unaprijed definirano pitanje, pripremljeni razgovor od 60 minuta i pisani sažetak.",
-    price: "200 €",
-    href: "/bitcoin-konzultacija/",
+    price: "Value for Value",
+    href: "/razgovor/?tema=poduzetnik",
     dataLink: "conversation-entrepreneur-consultation",
   },
   {
-    title: "Osobni Bitcoin standard",
+    title: "Povezivanje osobnog sustava",
     copy: "Pitanje pripada vlasnikovu osobnom proračunu, dugu, imovini, skrbništvu ili obiteljskom kontinuitetu.",
-    href: "/osobni-bitcoin-standard/",
+    href: "/razgovor/?tema=poduzetnik",
     dataLink: "conversation-entrepreneur-personal-standard",
   },
   {

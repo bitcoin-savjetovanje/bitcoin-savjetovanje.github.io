@@ -8,8 +8,6 @@ import { resolveGuideCover } from "./guideVisuals"
 import {
   audiencePageSchema,
   breadcrumbSchema,
-  bitcoinConsultationPageSchema,
-  bitcoinAdvicePageSchema,
   businessBitcoinOnePagerPageSchema,
   businessBitcoinPageSchema,
   bitcoinStandardCheckPageSchema,
@@ -19,10 +17,10 @@ import {
   homeSchema,
   missedBitcoinPageSchema,
   pavaoPahljinaProfileSchema,
-  personalBitcoinStandardPageSchema,
   privacyPageSchema,
   samplePersonalBitcoinStandardPageSchema,
   securityPageSchema,
+  supportWorkPageSchema,
 } from "./schema"
 import {
   SITE_UPDATED_AT,
@@ -31,8 +29,6 @@ import {
   BUDGET_ZERO_PATH,
   budgetSeo,
   budgetZeroSeo,
-  bitcoinAdviceSeo,
-  bitcoinConsultationSeo,
   bitcoinMoneySeo,
   bitcoinStandardCheckSeo,
   bitcoinTodaySeo,
@@ -48,12 +44,13 @@ import {
   MISSED_BITCOIN_PATH,
   missedBitcoinSeo,
   PAVAO_PAHLJINA_PATH,
-  personalBitcoinStandardSeo,
   pavaoPahljinaSeo,
   privacySeo,
   SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
   samplePersonalBitcoinStandardSeo,
   securitySeo,
+  SUPPORT_WORK_PATH,
+  supportWorkSeo,
   timeVolatilitySeo,
   longTermTrendSeo,
 } from "./site"
@@ -72,13 +69,11 @@ export type RouteType =
   | "long-term-trend"
   | "bitcoin-today"
   | "custody-security"
-  | "bitcoin-advice"
   | "missed-bitcoin"
   | "business-bitcoin"
   | "business-bitcoin-one-pager"
   | "conversation"
-  | "bitcoin-consultation"
-  | "personal-bitcoin-standard"
+  | "support-work"
   | "sample-personal-bitcoin-standard"
   | "bitcoin-standard-check"
   | "audience"
@@ -553,18 +548,6 @@ export const custodySecurityRoute: RouteMeta = {
   ...socialImages.custodySecurity,
 }
 
-export const bitcoinAdviceRoute: RouteMeta = {
-  path: "/bitcoin-savjetovanje/",
-  title: bitcoinAdviceSeo.title,
-  description: bitcoinAdviceSeo.description,
-  canonical: bitcoinAdviceSeo.canonical,
-  schema: bitcoinAdvicePageSchema(),
-  type: "bitcoin-advice",
-  lastmod: SITE_UPDATED_AT,
-  ogType: "website",
-  ...socialImages.bitcoinAdvice,
-}
-
 export const missedBitcoinRoute: RouteMeta = {
   path: MISSED_BITCOIN_PATH,
   title: missedBitcoinSeo.title,
@@ -613,28 +596,16 @@ export const conversationRoute: RouteMeta = {
   ...socialImages.conversation,
 }
 
-export const bitcoinConsultationRoute: RouteMeta = {
-  path: "/bitcoin-konzultacija/",
-  title: bitcoinConsultationSeo.title,
-  description: bitcoinConsultationSeo.description,
-  canonical: bitcoinConsultationSeo.canonical,
-  schema: bitcoinConsultationPageSchema(),
-  type: "bitcoin-consultation",
+export const supportWorkRoute: RouteMeta = {
+  path: SUPPORT_WORK_PATH,
+  title: supportWorkSeo.title,
+  description: supportWorkSeo.description,
+  canonical: supportWorkSeo.canonical,
+  schema: supportWorkPageSchema(),
+  type: "support-work",
   lastmod: SITE_UPDATED_AT,
   ogType: "website",
-  ...socialImages.bitcoinConsultation,
-}
-
-export const personalBitcoinStandardRoute: RouteMeta = {
-  path: "/osobni-bitcoin-standard/",
-  title: personalBitcoinStandardSeo.title,
-  description: personalBitcoinStandardSeo.description,
-  canonical: personalBitcoinStandardSeo.canonical,
-  schema: personalBitcoinStandardPageSchema(),
-  type: "personal-bitcoin-standard",
-  lastmod: SITE_UPDATED_AT,
-  ogType: "website",
-  ...socialImages.personalBitcoinStandard,
+  ...socialImages.guidesIndex,
 }
 
 export const samplePersonalBitcoinStandardRoute: RouteMeta = {
@@ -758,13 +729,11 @@ export const prerenderRoutes: RouteMeta[] = [
   longTermTrendRoute,
   bitcoinTodayRoute,
   custodySecurityRoute,
-  bitcoinAdviceRoute,
   missedBitcoinRoute,
   businessBitcoinRoute,
   businessBitcoinOnePagerRoute,
   conversationRoute,
-  bitcoinConsultationRoute,
-  personalBitcoinStandardRoute,
+  supportWorkRoute,
   samplePersonalBitcoinStandardRoute,
   bitcoinStandardCheckRoute,
   ...audienceRouteMetas,

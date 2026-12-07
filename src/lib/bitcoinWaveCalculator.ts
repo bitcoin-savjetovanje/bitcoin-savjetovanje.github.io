@@ -24,6 +24,7 @@ export type BitcoinWaveObservation = [
   h: number,
   priceUsd: number,
   rootValue: number,
+  utcDate?: string,
 ]
 
 export type BitcoinWaveDataset = {

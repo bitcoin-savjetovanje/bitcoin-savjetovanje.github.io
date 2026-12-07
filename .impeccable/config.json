@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "public/dugorocni-trend/zlato/index.html"
+        ],
+        "createdAt": "2026-10-02T16:04:10.203Z",
+        "reason": "Agent: detected 3px borders are chart legend line swatches, not card accent borders; required to distinguish price, model and projection."
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "public/dugorocni-trend/zlato/index.html"
+        ],
+        "createdAt": "2026-10-02T16:04:10.324Z",
+        "reason": "Agent: preserve the original long-term Bitcoin chart typography, as requested for the gold chart; original graf/styles.css and chart.mjs use Arial."
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "public/dugorocni-trend/zlato/styles.css"
+        ],
+        "createdAt": "2026-10-02T16:04:10.438Z",
+        "reason": "Agent: intentional consistency with original long-term chart Arial typography; no typography redesign requested."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "public/dugorocni-trend/zlato/graf.html"
+        ],
+        "createdAt": "2026-10-04T13:05:35.371Z",
+        "reason": "Agent: the 3px colored borders are zero-height chart legend swatches identifying price and model lines, verified in the standalone chart screenshot; no card accent border."
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "public/dugorocni-trend/zlato/graf.html"
+        ],
+        "createdAt": "2026-10-04T13:05:35.460Z",
+        "reason": "Agent: standalone view intentionally reuses the existing Bitcoin/gold chart typography and shared styles.css; user requested the same graphs in separate full-window tabs, not a typography redesign."
+      }
+    ]
+  }
+}

@@ -3,8 +3,8 @@ import {
   ArrowUpRight,
   Check,
   ChevronDown,
-  Euro,
   FileCheck2,
+  HeartHandshake,
   ShieldCheck,
 } from "lucide-react"
 import type { SyntheticEvent } from "react"
@@ -28,7 +28,7 @@ import {
   personalStressScenarios,
   writtenStandardPages,
 } from "@/content/personal"
-import { SITE_URL } from "@/content/site"
+import { SITE_URL, SUPPORT_WORK_PATH } from "@/content/site"
 import { socialImages } from "@/content/socialImages"
 import { trackFirstPartyInteraction } from "@/lib/ctaEvents"
 
@@ -92,19 +92,19 @@ function PersonalHero() {
           <div className="personal-v2-hero__actions">
             <Button asChild size="lg" className="personal-v2-primary-button">
               <a
-                href={personalLinks.assessment}
-                data-cta="personal-hero-assessment"
+                href={personalLinks.conversation}
+                data-cta="personal-hero-conversation"
               >
-                Provjerite svoj osobni Bitcoin standard
+                Rezervirajte razgovor
                 <ArrowRight aria-hidden="true" />
               </a>
             </Button>
             <a
-              href={personalLinks.program}
+              href={SUPPORT_WORK_PATH}
               className="personal-v2-text-link"
-              data-link="personal-hero-program"
+              data-link="personal-hero-support"
             >
-              Pogledajte privatni program
+              Podržite rad
               <ArrowUpRight aria-hidden="true" />
             </a>
           </div>
@@ -611,7 +611,10 @@ function PersonalServicePaths() {
               </div>
               {service.kind === "primary" ? (
                 <Button asChild className="personal-v2-primary-button">
-                  <a href={service.href} data-cta="personal-service-assessment">
+                  <a
+                    href={service.href}
+                    data-cta="personal-service-conversation"
+                  >
                     {service.label}
                     <ArrowRight aria-hidden="true" />
                   </a>
@@ -620,11 +623,7 @@ function PersonalServicePaths() {
                 <a
                   href={service.href}
                   className="personal-v2-text-link"
-                  data-link={
-                    service.id === "consultation"
-                      ? "personal-service-consultation"
-                      : "personal-service-program"
-                  }
+                  data-link="personal-service-system"
                 >
                   {service.label}
                   <ArrowUpRight aria-hidden="true" />
@@ -635,8 +634,8 @@ function PersonalServicePaths() {
         </div>
 
         <p className="personal-v2-services__note">
-          Ne morate unaprijed znati koji vam oblik rada treba. Besplatna
-          provjera ili uvodni razgovor služe upravo tome.
+          Ne morate unaprijed znati koji vam opseg rada treba. Dovoljno je
+          rezervirati razgovor i opisati stvarnu situaciju.
         </p>
       </div>
     </section>
@@ -666,15 +665,15 @@ function PersonalFounder() {
               decoding="async"
             />
           </picture>
-          <figcaption>Bitcoin od srpnja 2014.</figcaption>
+          <figcaption>Bitcoin od 07.2014.</figcaption>
         </figure>
 
         <div>
           <p className="personal-v2-eyebrow">TKO VODI PROCES</p>
           <h2 id="personal-founder-title">Pavao Pahljina</h2>
           <p className="personal-v2-founder__lead">
-            Pavao je Bitcoin prvi put kupio u srpnju 2014., a na puni Bitcoin
-            standard prešao je u listopadu 2020. Više od 10.000 sati proveo je
+            Pavao je Bitcoin prvi put kupio u 07.2014., a na puni Bitcoin
+            standard prešao je u 10.2020. Više od 10.000 sati proveo je
             proučavajući Bitcoin, novac i njihovu primjenu u osobnom,
             obiteljskom i poslovnom životu.
           </p>
@@ -743,38 +742,37 @@ function PersonalFinalCta() {
       <div className="personal-v2-shell personal-v2-final__panel">
         <p className="personal-v2-eyebrow">PRVI KORAK</p>
         <h2 id="personal-final-title">
-          Ne morate odmah graditi cijeli standard. Najprije provjerite gdje nema
-          jasnog pravila.
+          Ne morate odmah graditi cijeli standard. Krenite od pitanja koje je
+          danas stvarno.
         </h2>
         <p>
-          Besplatna provjera pokazuje prvo područje koje traži pažnju. Kada već
-          znate koje pitanje trebate razjasniti, možete krenuti uvodnim
-          razgovorom.
+          Razgovor može završiti jednim odgovorom ili pokazati da povezana
+          pitanja traže širi rad. Nastavak dogovaramo samo ako ima smisla.
         </p>
         <div className="personal-v2-final__actions">
           <Button asChild size="lg" className="personal-v2-final__button">
             <a
-              href={personalLinks.assessment}
-              data-cta="personal-final-assessment"
+              href={personalLinks.conversation}
+              data-cta="personal-final-conversation"
             >
               <FileCheck2 aria-hidden="true" />
-              Napravite besplatnu provjeru
+              Rezervirajte razgovor
             </a>
           </Button>
           <a
-            href={personalLinks.conversation}
+            href={SUPPORT_WORK_PATH}
             className="personal-v2-final__link"
-            data-link="personal-final-conversation"
+            data-link="personal-final-support"
           >
-            <Euro aria-hidden="true" />
-            Dogovorite 15-minutni uvodni razgovor
+            <HeartHandshake aria-hidden="true" />
+            Podržite rad
             <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
         <p className="personal-v2-final__privacy">
           <ShieldCheck aria-hidden="true" />
-          Bez e-adrese za provjeru, bez obveze za razgovor i bez slanja
-          osjetljivih podataka.
+          Nema plaćanja unaprijed ni obveze nastavka. Ne šaljete osjetljive
+          podatke.
         </p>
       </div>
     </section>

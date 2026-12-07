@@ -1,3 +1,4 @@
+import { formatDate, formatDateTime } from "@/lib/formatDate"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   Activity,
@@ -88,33 +89,6 @@ const usdFormatter = new Intl.NumberFormat("hr-HR", {
   currency: "USD",
   maximumFractionDigits: 0,
 })
-const dateFormatter = new Intl.DateTimeFormat("hr-HR", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "Europe/Zagreb",
-})
-const dateTimeFormatter = new Intl.DateTimeFormat("hr-HR", {
-  day: "numeric",
-  month: "short",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-  timeZone: "Europe/Zagreb",
-})
-
-function formatDate(value: string | null | undefined) {
-  if (!value) return null
-  const date = new Date(value)
-  return Number.isFinite(date.getTime()) ? dateFormatter.format(date) : null
-}
-
-function formatDateTime(value: string | null | undefined) {
-  if (!value) return null
-  const date = new Date(value)
-  return Number.isFinite(date.getTime()) ? dateTimeFormatter.format(date) : null
-}
-
 function formatBlockAge(value: string, now: number | null) {
   if (now === null) return "Računam starost bloka…"
   const timestamp = new Date(value).getTime()
@@ -143,6 +117,14 @@ function formatVirtualMegabytes(value: number) {
 function formatAdjustment(value: number) {
   const sign = value > 0 ? "+" : value < 0 ? "−" : ""
   return `${sign}${percentageFormatter.format(Math.abs(value))} %`
+}
+
+function formatPl0Deviation(ratio: number) {
+  if (ratio === 1) return "0 % · na razini PL0"
+
+  const percent = Math.abs(ratio - 1) * 100
+  const amount = percent < 0.005 ? "< 0,01" : percentageFormatter.format(percent)
+  return `${amount} % ${ratio < 1 ? "ispod" : "iznad"} PL0`
 }
 
 function getErrorMessage(error: unknown) {
@@ -255,7 +237,10 @@ export function BitcoinTodayDashboard() {
   const fees = displaySnapshot?.fees.value ?? null
   const mining = displaySnapshot?.mining.value ?? null
   const trend = displaySnapshot?.trend.value ?? null
-  const generatedAt = formatDateTime(snapshot?.generatedAt)
+  const pl0Eur = trend && price && price.usd > 0 && price.eur > 0
+    ? trend.pl0Usd * (price.eur / price.usd)
+    : null
+  const generatedAt = formatDateTime(snapshot?.generatedAt, true)
   const availableGroups = displaySnapshot
     ? [
         displaySnapshot.price,
@@ -644,6 +629,126 @@ export function BitcoinTodayDashboard() {
       <section className="bitcoin-today-section bitcoin-today-section--muted">
         <div className="bitcoin-today-shell">
           <SectionIntro
+            eyebrow="DUGOROČNI KONTEKST"
+            title="Gdje je cijena prema PL0 modelu"
+            description="PL0 je središnja putanja dugoročnog power-law modela. Ona daje mjerilo za odnos cijene i vremena, ali nije cilj cijene niti predviđanje."
+          />
+
+          <div className="bitcoin-today-trend-panel">
+            <div className="bitcoin-today-trend-panel__summary">
+              <div>
+                <span>PL0 danas</span>
+                <strong className="tabular-nums">
+                  {pl0Eur !== null ? (
+                    eurFormatter.format(pl0Eur)
+                  ) : (
+                    <EmptyValue status={trend ? displaySnapshot?.price.status : displaySnapshot?.trend.status} />
+                  )}
+                </strong>
+                {trend && (
+                  <small className="bitcoin-today-trend-detail tabular-nums">
+                    {usdFormatter.format(trend.pl0Usd)}
+                  </small>
+                )}
+              </div>
+              <div>
+                <span>Tržišna cijena / PL0</span>
+                <strong className="tabular-nums">
+                  {trend ? (
+                    formatPl0Deviation(trend.ratioToPl0)
+                  ) : (
+                    <EmptyValue status={displaySnapshot?.trend.status} />
+                  )}
+                </strong>
+                {trend && (
+                  <small className="bitcoin-today-trend-detail tabular-nums">
+                    {percentageFormatter.format(trend.ratioToPl0)}×
+                  </small>
+                )}
+              </div>
+              <div>
+                <span>Zona modela</span>
+                <strong>
+                  {trend?.zoneLabel ?? (
+                    <EmptyValue status={displaySnapshot?.trend.status} />
+                  )}
+                </strong>
+              </div>
+            </div>
+
+            <div className="bitcoin-today-gauge-wrap">
+              <div className="bitcoin-today-gauge__labels" aria-hidden="true">
+                <span>PL−3</span>
+                <span>PL0</span>
+                <span>PL+5</span>
+              </div>
+              <div
+                className="bitcoin-today-gauge"
+                role={trend ? "meter" : undefined}
+                aria-label="Položaj tržišne cijene u rasponu power-law modela"
+                aria-valuemin={trend ? -3 : undefined}
+                aria-valuemax={trend ? 5 : undefined}
+                aria-valuenow={
+                  trend
+                    ? Math.min(5, Math.max(-3, trend.bandPosition))
+                    : undefined
+                }
+              >
+                <span
+                  className="bitcoin-today-gauge__center"
+                  aria-hidden="true"
+                />
+                {gaugePosition !== null ? (
+                  <span
+                    className="bitcoin-today-gauge__marker"
+                    style={{ left: `${gaugePosition}%` }}
+                    aria-hidden="true"
+                  />
+                ) : null}
+              </div>
+              <p className="bitcoin-today-gauge__position tabular-nums">
+                {trend
+                  ? `Položaj: PL${trend.bandPosition >= 0 ? "+" : ""}${decimalFormatter.format(trend.bandPosition)}`
+                  : "Položaj će se prikazati nakon učitavanja podataka."}
+              </p>
+            </div>
+          </div>
+
+          <SnapshotMeta
+            status={displaySnapshot?.trend.status}
+            asOf={displaySnapshot?.trend.asOf}
+            sources={displaySnapshot?.trend.sources}
+          />
+
+          <div className="bitcoin-today-explainer">
+            <div>
+              <p className="bitcoin-today-explainer__label">Što ovo znači?</p>
+              <p>
+                Omjer iznad 1× znači da je tržišna cijena iznad središnje PL0
+                putanje, a omjer ispod 1× da je ispod nje. Model pomaže
+                smjestiti današnju cijenu u širi vremenski kontekst, ne govori
+                što vi trebate napraviti.
+              </p>
+            </div>
+            <GuideLink href={LONG_TERM_TREND_PATH}>
+              Otvorite puni dugoročni graf
+            </GuideLink>
+          </div>
+
+          <MethodDetails
+            methodology="PL0 vrijednost računa se postojećom metodologijom Bitcoin Wave power-law modela iz trenutačne visine bloka. Iznos u eurima dobivamo iz odnosa cijena Bitcoina u eurima i dolarima u istoj tržišnoj snimci. Omjer uspoređuje tržišnu cijenu u dolarima sa središnjom putanjom."
+            limitation="Matematički model pojednostavljuje stvarno tržište. Ne predviđa buduću cijenu, nije financijski savjet i nije jamstvo budućih rezultata."
+            sources={[
+              ...(displaySnapshot?.trend.sources ?? []),
+              ...(displaySnapshot?.price.sources ?? []),
+            ]}
+          />
+        </div>
+      </section>
+
+      <section className="bitcoin-today-section">
+        <div className="bitcoin-today-shell">
+          <SectionIntro
             eyebrow="MONETARNA PRAVILA"
             title="Bitcoinov monetarni sat"
             description="Ponuda napreduje blok po blok prema unaprijed poznatom maksimumu. Ovdje se ne procjenjuje monetarna politika — ovdje se prati njezino izvršavanje."
@@ -770,7 +875,7 @@ export function BitcoinTodayDashboard() {
               <div className="bitcoin-today-countdown-panel__date">
                 <span>Procijenjeni datum</span>
                 <strong className="tabular-nums">
-                  {formatDate(chain?.estimatedHalvingAt) ?? "—"}
+                  {formatDate(chain?.estimatedHalvingAt, "Europe/Zagreb") ?? "—"}
                 </strong>
               </div>
               <p className="bitcoin-today-countdown-panel__note">
@@ -806,7 +911,7 @@ export function BitcoinTodayDashboard() {
         </div>
       </section>
 
-      <section className="bitcoin-today-section">
+      <section className="bitcoin-today-section bitcoin-today-section--muted">
         <div className="bitcoin-today-shell">
           <SectionIntro
             eyebrow="SIGURNOST MREŽE"
@@ -868,7 +973,7 @@ export function BitcoinTodayDashboard() {
               icon={Clock3}
               label="Procijenjena prilagodba"
               value={
-                formatDate(mining?.estimatedRetargetAt) ?? (
+                formatDate(mining?.estimatedRetargetAt, "Europe/Zagreb") ?? (
                   <EmptyValue status={displaySnapshot?.mining.status} />
                 )
               }
@@ -922,116 +1027,6 @@ export function BitcoinTodayDashboard() {
             methodology="Hash rate se procjenjuje iz pronađenih blokova i trenutačne težine; povijesni niz prikazuje približno posljednjih 90 dana. Prilagodba težine procjenjuje se iz dosadašnjeg ritma epohe."
             limitation="Hash rate nije moguće izravno prebrojiti i kratkoročno oscilira zbog statističke slučajnosti pronalaska blokova. Procjena prilagodbe može se promijeniti prije završetka epohe."
             sources={displaySnapshot?.mining.sources ?? []}
-          />
-        </div>
-      </section>
-
-      <section className="bitcoin-today-section bitcoin-today-section--muted">
-        <div className="bitcoin-today-shell">
-          <SectionIntro
-            eyebrow="DUGOROČNI KONTEKST"
-            title="Gdje je cijena prema PL0 modelu"
-            description="PL0 je središnja putanja dugoročnog power-law modela. Ona daje mjerilo za odnos cijene i vremena, ali nije cilj cijene niti predviđanje."
-          />
-
-          <div className="bitcoin-today-trend-panel">
-            <div className="bitcoin-today-trend-panel__summary">
-              <div>
-                <span>PL0 danas</span>
-                <strong className="tabular-nums">
-                  {trend ? (
-                    usdFormatter.format(trend.pl0Usd)
-                  ) : (
-                    <EmptyValue status={displaySnapshot?.trend.status} />
-                  )}
-                </strong>
-              </div>
-              <div>
-                <span>Tržišna cijena / PL0</span>
-                <strong className="tabular-nums">
-                  {trend ? (
-                    `${decimalFormatter.format(trend.ratioToPl0)}×`
-                  ) : (
-                    <EmptyValue status={displaySnapshot?.trend.status} />
-                  )}
-                </strong>
-              </div>
-              <div>
-                <span>Zona modela</span>
-                <strong>
-                  {trend?.zoneLabel ?? (
-                    <EmptyValue status={displaySnapshot?.trend.status} />
-                  )}
-                </strong>
-              </div>
-            </div>
-
-            <div className="bitcoin-today-gauge-wrap">
-              <div className="bitcoin-today-gauge__labels" aria-hidden="true">
-                <span>PL−3</span>
-                <span>PL0</span>
-                <span>PL+5</span>
-              </div>
-              <div
-                className="bitcoin-today-gauge"
-                role={trend ? "meter" : undefined}
-                aria-label="Položaj tržišne cijene u rasponu power-law modela"
-                aria-valuemin={trend ? -3 : undefined}
-                aria-valuemax={trend ? 5 : undefined}
-                aria-valuenow={
-                  trend
-                    ? Math.min(5, Math.max(-3, trend.bandPosition))
-                    : undefined
-                }
-              >
-                <span
-                  className="bitcoin-today-gauge__center"
-                  aria-hidden="true"
-                />
-                {gaugePosition !== null ? (
-                  <span
-                    className="bitcoin-today-gauge__marker"
-                    style={{ left: `${gaugePosition}%` }}
-                    aria-hidden="true"
-                  />
-                ) : null}
-              </div>
-              <p className="bitcoin-today-gauge__position tabular-nums">
-                {trend
-                  ? `Položaj: PL${trend.bandPosition >= 0 ? "+" : ""}${decimalFormatter.format(trend.bandPosition)}`
-                  : "Položaj će se prikazati nakon učitavanja podataka."}
-              </p>
-            </div>
-          </div>
-
-          <SnapshotMeta
-            status={displaySnapshot?.trend.status}
-            asOf={displaySnapshot?.trend.asOf}
-            sources={displaySnapshot?.trend.sources}
-          />
-
-          <div className="bitcoin-today-explainer">
-            <div>
-              <p className="bitcoin-today-explainer__label">Što ovo znači?</p>
-              <p>
-                Omjer iznad 1× znači da je tržišna cijena iznad središnje PL0
-                putanje, a omjer ispod 1× da je ispod nje. Model pomaže
-                smjestiti današnju cijenu u širi vremenski kontekst, ne govori
-                što vi trebate napraviti.
-              </p>
-            </div>
-            <GuideLink href={LONG_TERM_TREND_PATH}>
-              Otvorite puni dugoročni graf
-            </GuideLink>
-          </div>
-
-          <MethodDetails
-            methodology="PL0 vrijednost računa se postojećom metodologijom Bitcoin Wave power-law modela iz trenutačne visine bloka. Omjer uspoređuje USD tržišnu cijenu sa središnjom putanjom."
-            limitation="Matematički model pojednostavljuje stvarno tržište. Ne predviđa buduću cijenu, nije financijski savjet i nije jamstvo budućih rezultata."
-            sources={[
-              ...(displaySnapshot?.trend.sources ?? []),
-              ...(displaySnapshot?.price.sources ?? []),
-            ]}
           />
         </div>
       </section>

@@ -39,6 +39,16 @@ export const MEMPOOL_SOURCES = {
   miningHistory: "https://mempool.space/api/v1/mining/hashrate/6m",
 } as const
 
+export const KRAKEN_SOURCES = {
+  dailyOhlc:
+    "https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=1440&assetVersion=1",
+} as const
+
+export const COINBASE_SOURCES = {
+  dailyCandles:
+    "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400",
+} as const
+
 export const ALTERNATIVE_ME_SOURCES = {
   api: "https://api.alternative.me/fng/?limit=1&format=json",
   attribution: "https://alternative.me/crypto/fear-and-greed-index/",
@@ -58,6 +68,20 @@ export const SNAPSHOT_CACHE_POLICY = {
     maximumAgeSeconds: 24 * 60 * 60,
   },
 } as const
+
+export const PRICE_HISTORY_CACHE_POLICY = {
+  freshSeconds: 15 * 60,
+  maximumAgeSeconds: 24 * 60 * 60,
+} as const
+
+export type BitcoinPriceHistoryPoint = {
+  closedAt: string
+  usd: number
+}
+
+export type BitcoinPriceHistory = {
+  points: BitcoinPriceHistoryPoint[]
+}
 
 export type SnapshotResourceErrorCode =
   | "aborted"
@@ -279,6 +303,127 @@ export function normalizePricePayload(value: unknown): BitcoinPriceSnapshot {
     eur,
     usd,
     satsPer100Eur: satsForEuros(100, eur),
+  }
+}
+
+function positiveNumberLike(value: unknown, source: string, field: string) {
+  const parsed =
+    typeof value === "string" && value.trim() !== "" ? Number(value) : value
+  if (typeof parsed !== "number" || !Number.isFinite(parsed) || parsed <= 0) {
+    return invalidData(source, `Polje ${field} nije ispravan pozitivan broj.`)
+  }
+  return parsed
+}
+
+export function normalizeKrakenPriceHistoryPayload(
+  value: unknown
+): BitcoinPriceHistory {
+  const source = KRAKEN_SOURCES.dailyOhlc
+  const record = asRecord(value, source)
+  const errors = requiredArray(record, "error", source)
+  if (errors.length > 0) {
+    return invalidData(source, "Kraken je vratio pogrešku za dnevne cijene.")
+  }
+
+  const result = asRecord(record.result, source)
+  let rawCandles: unknown[] | null = null
+  for (const [key, candidate] of Object.entries(result)) {
+    if (key !== "last" && Array.isArray(candidate)) {
+      rawCandles = candidate
+      break
+    }
+  }
+  if (!rawCandles) {
+    return invalidData(source, "Krakenov odgovor nema dnevne svijeće.")
+  }
+
+  if (rawCandles.length < 2) {
+    return invalidData(source, "Krakenov odgovor nema dovršene dnevne svijeće.")
+  }
+
+  const candles = rawCandles.map((candidate, index) => {
+    if (!Array.isArray(candidate) || candidate.length < 5) {
+      return invalidData(source, `Dnevna svijeća ${index} nije ispravna.`)
+    }
+    const timestamp = candidate[0]
+    if (
+      typeof timestamp !== "number" ||
+      !Number.isSafeInteger(timestamp) ||
+      timestamp <= 0
+    ) {
+      return invalidData(
+        source,
+        `Vrijeme dnevne svijeće ${index} nije ispravno.`
+      )
+    }
+    return {
+      timestamp,
+      usd: positiveNumberLike(candidate[4], source, `close[${index}]`),
+    }
+  })
+
+  for (let index = 1; index < candles.length; index += 1) {
+    if (candles[index].timestamp <= candles[index - 1].timestamp) {
+      return invalidData(
+        source,
+        "Krakenove dnevne svijeće nisu pravilno poredane."
+      )
+    }
+  }
+
+  // Kraken uvijek vraća posljednju, još nedovršenu svijeću. Zadržavamo samo
+  // dovršene dane i pomičemo cijenu zatvaranja na kraj pripadajućeg intervala.
+  return {
+    points: candles.slice(0, -1).map((candle) => ({
+      closedAt: asUnixDate(candle.timestamp + SECONDS_PER_DAY, source),
+      usd: candle.usd,
+    })),
+  }
+}
+
+export function normalizeCoinbasePriceHistoryPayload(
+  value: unknown
+): BitcoinPriceHistory {
+  const source = COINBASE_SOURCES.dailyCandles
+  if (!Array.isArray(value) || value.length < 2) {
+    return invalidData(source, "Coinbaseov odgovor nema dnevne svijeće.")
+  }
+
+  const candles = value.map((candidate, index) => {
+    if (!Array.isArray(candidate) || candidate.length < 5) {
+      return invalidData(source, `Dnevna svijeća ${index} nije ispravna.`)
+    }
+    const timestamp = candidate[0]
+    if (
+      typeof timestamp !== "number" ||
+      !Number.isSafeInteger(timestamp) ||
+      timestamp <= 0
+    ) {
+      return invalidData(
+        source,
+        `Vrijeme dnevne svijeće ${index} nije ispravno.`
+      )
+    }
+    return {
+      timestamp,
+      usd: positiveNumberLike(candidate[4], source, `close[${index}]`),
+    }
+  })
+
+  candles.sort((left, right) => left.timestamp - right.timestamp)
+  for (let index = 1; index < candles.length; index += 1) {
+    if (candles[index].timestamp === candles[index - 1].timestamp) {
+      return invalidData(source, "Coinbaseove dnevne svijeće nisu jedinstvene.")
+    }
+  }
+
+  // Zadnja svijeća predstavlja današnji, još nedovršeni interval. Povijesnu
+  // liniju završavamo jučerašnjim zatvaranjem, a današnju cijenu dodaje snapshot.
+  return {
+    points: candles.slice(0, -1).map((candle) => ({
+      closedAt: asUnixDate(candle.timestamp + SECONDS_PER_DAY, source),
+      usd: candle.usd,
+    })),
   }
 }
 

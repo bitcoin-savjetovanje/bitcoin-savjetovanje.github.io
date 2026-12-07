@@ -26,7 +26,7 @@ export const bitcoinCoreStandardGuide: Guide = {
   freshness: "stabilno",
   theme: "security",
   safetyNote: bitcoinCoreStandardSafetyNote,
-  securityReviewDate: "4. kolovoza 2026.",
+  securityReviewDate: "04.08.2026.",
   order: 101,
   readingMinutes: 17,
   featured: true,

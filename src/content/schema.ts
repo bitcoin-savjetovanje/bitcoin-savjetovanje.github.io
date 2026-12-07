@@ -5,7 +5,6 @@ import {
   guidesIndexPrimaryItems,
   type Guide,
 } from "./guides"
-import { offerFacts, offers } from "./offers"
 import { audienceCanonical, type AudiencePage } from "./audiences"
 import {
   EMAIL,
@@ -16,24 +15,19 @@ import {
   PAVAO_PAHLJINA_PROFILE_URL,
   PAVAO_PAHLJINA_X_URL,
   SITE_URL,
-  bitcoinAdviceSeo,
-  bitcoinConsultationSeo,
   bitcoinStandardCheckSeo,
   businessBitcoinSeo,
   businessBitcoinOnePagerSeo,
   conversationSeo,
   guidesIndexSeo,
   missedBitcoinSeo,
-  personalBitcoinStandardSeo,
   pavaoPahljinaSeo,
   privacySeo,
   samplePersonalBitcoinStandardSeo,
   securitySeo,
+  supportWorkSeo,
 } from "./site"
-import { personalBitcoinStandardFaqs } from "./personalBitcoinStandard"
 import { businessBitcoinFaqs } from "./business"
-import { consultationFaqs } from "./bitcoinConsultation"
-import { homepageFaqs } from "./faq"
 import { missedBitcoinFaqs } from "./missedBitcoin"
 
 type BreadcrumbItem = {
@@ -88,9 +82,9 @@ export function homeSchema() {
         areaServed: ["Hrvatska", "Online"],
         founder: { "@id": `${SITE_URL}/#pavao-pahljina` },
         serviceType:
-          "Uvodni Bitcoin razgovor, Bitcoin konzultacija i osobni Bitcoin standard",
+          "Individualno Bitcoin savjetovanje po Value for Value principu",
         description:
-          "Privatno savjetovanje za pojedince, obitelji i poduzetnike koji žele Bitcoin koristiti kao primarni novac te povezati proračun, dug, imovinu, trošenje i sigurnost. Prvi korak može biti besplatna samoprovjera ili 15-minutni uvodni razgovor. Nije financijsko, porezno, pravno ili računovodstveno savjetovanje, upravljanje imovinom ili skrbništvo nad Bitcoinom.",
+          "Individualno savjetovanje za Bitcoin strategiju, samostalno skrbništvo, sigurnost, Bitcoin Core, proračun i kontinuitet, bez unaprijed određene cijene. Nije financijsko, porezno, pravno ili računovodstveno savjetovanje, upravljanje imovinom ili skrbništvo nad Bitcoinom.",
         audience: [
           { "@type": "Audience", audienceType: "individuals" },
           { "@type": "Audience", audienceType: "families" },
@@ -98,28 +92,32 @@ export function homeSchema() {
           { "@type": "Audience", audienceType: "business owners" },
         ],
       },
+    ],
+  }
+}
+
+export function supportWorkPageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
       {
-        "@type": "OfferCatalog",
-        name: "Bitcoin Savjetovanje programi",
-        itemListElement: offers.map((offer) => ({
-          "@type": "Offer",
-          name: offer.title,
-          price: offer.price.replace(" €", "").replace(".", ""),
-          priceCurrency: "EUR",
-          description: offer.purpose,
-        })),
+        "@type": "WebPage",
+        name: supportWorkSeo.title,
+        description: supportWorkSeo.description,
+        url: supportWorkSeo.canonical,
+        inLanguage: "hr-HR",
+        isAccessibleForFree: true,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: [
+          "Value for Value",
+          "otvoreni Bitcoin vodiči",
+          "javni edukativni rad",
+        ],
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: homepageFaqs.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
-        })),
-      },
+      breadcrumbSchema([
+        { name: "Početna", item: `${SITE_URL}/` },
+        { name: "Podržite rad", item: supportWorkSeo.canonical },
+      ]),
     ],
   }
 }
@@ -177,62 +175,6 @@ export function pavaoPahljinaProfileSchema() {
       breadcrumbSchema([
         { name: "Početna", item: `${SITE_URL}/` },
         { name: "Pavao Pahljina", item: PAVAO_PAHLJINA_PROFILE_URL },
-      ]),
-    ],
-  }
-}
-
-export function bitcoinAdvicePageSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        name: "Bitcoin savjetovanje u Hrvatskoj",
-        description: bitcoinAdviceSeo.description,
-        url: bitcoinAdviceSeo.canonical,
-        inLanguage: "hr-HR",
-        isPartOf: {
-          "@type": "WebSite",
-          "@id": `${SITE_URL}/#website`,
-          name: "Bitcoin Savjetovanje",
-        },
-        about: [
-          "Bitcoin savjetovanje",
-          "Bitcoin sigurnost",
-          "Bitcoin konzultacije",
-          "osobni Bitcoin standard",
-          "poslovna riznica",
-          "Bitcoin nasljeđivanje",
-        ],
-      },
-      {
-        "@type": "Service",
-        name: "Bitcoin savjetovanje",
-        serviceType:
-          "Bitcoin savjetovanje jedan-na-jedan, uvodni razgovor i Bitcoin konzultacija",
-        description:
-          "Savjetodavni rad za pojedince, obitelji i poduzetnike koji žele razjasniti Bitcoin, sigurnost, obitelj, dug, proračun, poslovnu riznicu i osobni okvir za odluke. Ne uključuje upravljanje sredstvima, prognoze cijene, porezni, pravni ili računovodstveni savjet.",
-        provider: {
-          "@type": "ProfessionalService",
-          "@id": `${SITE_URL}/#service`,
-          name: "Bitcoin Savjetovanje",
-        },
-        areaServed: ["Hrvatska", "Online"],
-        audience: [
-          { "@type": "Audience", audienceType: "individuals" },
-          { "@type": "Audience", audienceType: "families" },
-          { "@type": "Audience", audienceType: "entrepreneurs" },
-          { "@type": "Audience", audienceType: "business owners" },
-        ],
-        url: bitcoinAdviceSeo.canonical,
-      },
-      breadcrumbSchema([
-        { name: "Početna", item: `${SITE_URL}/` },
-        {
-          name: "Bitcoin savjetovanje",
-          item: bitcoinAdviceSeo.canonical,
-        },
       ]),
     ],
   }
@@ -407,144 +349,6 @@ export function conversationPageSchema() {
   }
 }
 
-export function bitcoinConsultationPageSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        name: "Bitcoin konzultacija | 60 minuta za jedno ozbiljno pitanje",
-        description: bitcoinConsultationSeo.description,
-        url: bitcoinConsultationSeo.canonical,
-        inLanguage: "hr-HR",
-        isPartOf: {
-          "@type": "WebSite",
-          "@id": `${SITE_URL}/#website`,
-          name: "Bitcoin Savjetovanje",
-        },
-      },
-      {
-        "@type": "Service",
-        name: "Bitcoin konzultacija",
-        serviceType: "Pripremljena Bitcoin konzultacija",
-        description:
-          "Jedno unaprijed definirano pitanje, pripremljen razgovor od 60 minuta i kratak Sažetak Bitcoin konzultacije s glavnim zaključcima, otvorenim pitanjima, preporučenim materijalima i prvim sljedećim korakom.",
-        provider: {
-          "@type": "ProfessionalService",
-          "@id": `${SITE_URL}/#service`,
-          name: "Bitcoin Savjetovanje",
-        },
-        offers: {
-          "@type": "Offer",
-          name: offerFacts.bitcoinConsultation.title,
-          description:
-            "Konzultacija se dogovara nakon besplatnog 15-minutnog uvodnog razgovora.",
-          price: String(offerFacts.bitcoinConsultation.priceAmount),
-          priceCurrency: "EUR",
-          url: `${SITE_URL}${offerFacts.bitcoinConsultation.detailsHref}`,
-        },
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: consultationFaqs.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
-        })),
-      },
-      breadcrumbSchema([
-        { name: "Početna", item: `${SITE_URL}/` },
-        {
-          name: "Bitcoin konzultacija",
-          item: bitcoinConsultationSeo.canonical,
-        },
-      ]),
-    ],
-  }
-}
-
-export function personalBitcoinStandardPageSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        name: "Osobni Bitcoin standard",
-        description: personalBitcoinStandardSeo.description,
-        url: personalBitcoinStandardSeo.canonical,
-        inLanguage: "hr-HR",
-        isPartOf: {
-          "@type": "WebSite",
-          "@id": `${SITE_URL}/#website`,
-          name: "Bitcoin Savjetovanje",
-        },
-        about: [
-          "osobni Bitcoin standard",
-          "Bitcoin kao novac",
-          "proračun",
-          "dug",
-          "davanje",
-          "neto imovina",
-          "Bitcoin sigurnost",
-          "obiteljski pristup Bitcoinu",
-        ],
-      },
-      {
-        "@type": "Service",
-        name: "Osobni Bitcoin standard",
-        serviceType:
-          "Privatni program za donošenje i provedbu odluka za život s Bitcoinom",
-        description:
-          "Privatni program od 4 do 6 tjedana koji povezuje proces donošenja odluka, pisani osobni Bitcoin standard te primjenu i reviziju pravila za proračun, dug, Bitcoin kao primarni novac, neto imovinu, sigurnost i obiteljski kontinuitet.",
-        provider: {
-          "@type": "ProfessionalService",
-          "@id": `${SITE_URL}/#service`,
-          name: "Bitcoin Savjetovanje",
-          founder: {
-            "@type": "Person",
-            "@id": `${SITE_URL}/#pavao-pahljina`,
-            name: "Pavao Pahljina",
-          },
-        },
-        areaServed: ["Hrvatska", "Online"],
-        audience: [
-          { "@type": "Audience", audienceType: "individuals" },
-          { "@type": "Audience", audienceType: "families" },
-        ],
-        url: personalBitcoinStandardSeo.canonical,
-        offers: {
-          "@type": "Offer",
-          name: offerFacts.personalStandard.title,
-          price: String(offerFacts.personalStandard.priceAmount),
-          priceCurrency: "EUR",
-          url: `${SITE_URL}${offerFacts.personalStandard.detailsHref}`,
-        },
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: personalBitcoinStandardFaqs.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
-        })),
-      },
-      breadcrumbSchema([
-        { name: "Početna", item: `${SITE_URL}/` },
-        {
-          name: "Osobni Bitcoin standard",
-          item: personalBitcoinStandardSeo.canonical,
-        },
-      ]),
-    ],
-  }
-}
-
 export function samplePersonalBitcoinStandardPageSchema() {
   return {
     "@context": "https://schema.org",
@@ -588,10 +392,6 @@ export function samplePersonalBitcoinStandardPageSchema() {
       },
       breadcrumbSchema([
         { name: "Početna", item: `${SITE_URL}/` },
-        {
-          name: "Osobni Bitcoin standard",
-          item: personalBitcoinStandardSeo.canonical,
-        },
         {
           name: "Primjer osobnog Bitcoin standarda",
           item: samplePersonalBitcoinStandardSeo.canonical,

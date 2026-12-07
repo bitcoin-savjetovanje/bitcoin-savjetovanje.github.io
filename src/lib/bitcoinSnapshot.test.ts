@@ -15,13 +15,17 @@ import {
   buildBitcoinSnapshot,
   buildChainSnapshot,
   buildTrendSnapshot,
+  COINBASE_SOURCES,
   fetchJsonWithTimeout,
+  KRAKEN_SOURCES,
   loadCachedResource,
   MEMPOOL_SOURCES,
   normalizeChainPayload,
+  normalizeCoinbasePriceHistoryPayload,
   normalizeDifficultyPayload,
   normalizeFeesPayload,
   normalizeMiningHistoryPayload,
+  normalizeKrakenPriceHistoryPayload,
   normalizePricePayload,
   normalizeSentimentPayload,
   satsForEuros,
@@ -70,6 +74,49 @@ function unavailable<T>(sources: string[]): CachedResourceResult<T> {
 }
 
 const validPricePayload = { EUR: 50_000, USD: 60_000, time: 1_753_000_000 }
+const validKrakenHistoryPayload = {
+  error: [],
+  result: {
+    "BTC/USD": [
+      [
+        1_784_764_800,
+        "66511.7",
+        "66698.4",
+        "65504.5",
+        "66072.5",
+        "65953.2",
+        "1211.24188866",
+        53_811,
+      ],
+      [
+        1_784_851_200,
+        "66072.4",
+        "66275.8",
+        "64603.4",
+        "65050.1",
+        "65173.0",
+        "1426.77012881",
+        51_540,
+      ],
+      [
+        1_784_937_600,
+        "65052.4",
+        "65766.9",
+        "63657.0",
+        "64087.8",
+        "64425.1",
+        "1403.74408857",
+        51_562,
+      ],
+    ],
+    last: 1_784_851_200,
+  },
+}
+const validCoinbaseHistoryPayload = [
+  [1_784_937_600, 63_657, 65_766, 65_052, 64_087.8, 1_403],
+  [1_784_851_200, 64_603, 66_276, 66_072, 65_050.1, 1_426],
+  [1_784_764_800, 65_504, 66_698, 66_512, 66_072.5, 1_211],
+]
 const validBlocksPayload = [
   { height: 950_000, timestamp: Math.floor(NOW / 1_000) - 120 },
 ]
@@ -167,6 +214,38 @@ test("normalizira valjane cijene, lanac, naknade, rudarske podatke i sentiment",
   })
 })
 
+test("normalizira samo dovršene Kraken dnevne cijene", () => {
+  equal(
+    KRAKEN_SOURCES.dailyOhlc,
+    "https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=1440&assetVersion=1"
+  )
+  deepStrictEqual(
+    normalizeKrakenPriceHistoryPayload(validKrakenHistoryPayload),
+    {
+      points: [
+        { closedAt: "2026-07-24T00:00:00.000Z", usd: 66_072.5 },
+        { closedAt: "2026-07-25T00:00:00.000Z", usd: 65_050.1 },
+      ],
+    }
+  )
+})
+
+test("normalizira obrnuto poredane Coinbase dnevne cijene", () => {
+  equal(
+    COINBASE_SOURCES.dailyCandles,
+    "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400"
+  )
+  deepStrictEqual(
+    normalizeCoinbasePriceHistoryPayload(validCoinbaseHistoryPayload),
+    {
+      points: [
+        { closedAt: "2026-07-24T00:00:00.000Z", usd: 66_072.5 },
+        { closedAt: "2026-07-25T00:00:00.000Z", usd: 65_050.1 },
+      ],
+    }
+  )
+})
+
 test("računa satoshije i monetarna pravila na prijelazu halvinga", () => {
   equal(satsForEuros(100, 50_000), 200_000)
   equal(satsForEuros(100, 0), 0)
@@ -200,6 +279,12 @@ test("računa PL0 omjer, poziciju i zonu iz zajedničkog modela", () => {
 test("odbija djelomične i neispravne upstream odgovore bez type assertiona", () => {
   for (const action of [
     () => normalizePricePayload({ EUR: 50_000 }),
+    () =>
+      normalizeKrakenPriceHistoryPayload({
+        error: ["EQuery:Unknown asset pair"],
+        result: {},
+      }),
+    () => normalizeCoinbasePriceHistoryPayload([[1_784_764_800]]),
     () => normalizeChainPayload([]),
     () =>
       normalizeFeesPayload({

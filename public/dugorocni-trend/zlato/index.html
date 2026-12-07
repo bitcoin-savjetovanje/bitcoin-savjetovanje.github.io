@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <title>Bitcoin i zlato · dugoročni trend</title>
+  <link rel="icon" href="/bitcoin-logo.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main class="charts-only">
+  <header><h1>Bitcoin i zlato</h1><a href="../">Dugoročni trend</a></header>
+  <section aria-labelledby="bitcoin-in-gold">
+    <div class="chart-heading">
+      <h2 id="bitcoin-in-gold">Bitcoin u zlatu</h2>
+      <a href="./graf.html" target="_blank" rel="noopener">Otvori graf preko cijelog prozora</a>
+    </div>
+    <div class="summary" id="summary" aria-live="polite">Učitavanje podataka…</div>
+    <figure>
+      <div class="chart-stage">
+        <div id="gold-chart" role="img" aria-label="Cijena Bitcoina u gramima zlata i model dugoročnog trenda"></div>
+        <div id="status" role="status">Učitavanje grafa…</div>
+      </div>
+      <figcaption class="legend" aria-label="Legenda">
+        <span><i class="price"></i>BTC / zlato</span>
+        <span><i class="model"></i>Zakon potencije</span>
+        <span>Logaritamska skala · H12</span>
+      </figcaption>
+    </figure>
+  </section>
+  <section aria-labelledby="inverse-perspective">
+    <div class="chart-heading">
+      <h2 id="inverse-perspective">Zlato u Bitcoinu</h2>
+      <a href="./graf.html?view=inverse" target="_blank" rel="noopener">Otvori graf preko cijelog prozora</a>
+    </div>
+    <div class="summary" id="inverse-summary" aria-live="polite">Učitavanje podataka…</div>
+    <figure>
+      <div id="inverse-gold-chart" role="img" aria-label="Vrijednost grama zlata u bitcoinima i obrnuti model dugoročnog trenda"></div>
+      <figcaption class="legend" aria-label="Legenda obrnutog grafa">
+        <span><i class="price"></i>Zlato / BTC</span>
+        <span><i class="model"></i>Obrnuti zakon potencije</span>
+        <span>Logaritamska skala · H12</span>
+      </figcaption>
+    </figure>
+  </section>
+  <footer>
+    <p id="sample">Učitavanje razdoblja…</p>
+    <p>Bitcoin se prikazuje dan za danom. Kad nema nove objave za zlato ili tečaj ESB-a, primjerice vikendom i blagdanima, koristi se posljednja dostupna vrijednost. Datumi izvora navedeni su pri prelasku preko grafa.</p>
+    <p id="refresh-status" role="status">Provjeravam nove dnevne podatke…</p>
+    <p><a href="/api/bitcoin-gold">Podaci grafa</a> · <a href="https://docs.coinmetrics.io/asset-metrics/market/priceusd">Coin Metrics</a> · <a href="https://www.gold.org/goldhub/data/gold-prices">World Gold Council</a> · <a href="./eur-usd.json">Povijesni tečajevi ESB-a</a></p>
+  </footer>
+  <noscript>Za interaktivne grafove omogućite JavaScript.</noscript>
+</main>
+<script src="../graf/plotly.min.js"></script>
+<script type="module" src="./chart.mjs"></script>
+</body>
+</html>

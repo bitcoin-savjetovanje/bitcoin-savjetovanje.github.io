@@ -41,10 +41,10 @@ export function Privacy() {
               <p className="hero-eyebrow">Privatnost</p>
               <h1 className="hero-title">Privatnost i podaci</h1>
               <p className="hero-subtitle">
-                Za uvodni razgovor treba podijeliti samo ono što je potrebno za
-                dogovor termina i osnovni kontekst pitanja. Privatni ključevi,
-                wallet backup datoteke, passphraseovi i početne riječi drugih
-                walleta nikada se ne dijele.
+                Za razgovor treba podijeliti samo ono što je potrebno za dogovor
+                termina i osnovni kontekst pitanja. Privatni ključevi, wallet
+                backup datoteke, passphraseovi i početne riječi drugih walleta
+                nikada se ne dijele.
               </p>
             </div>
             <picture className="hero-image-frame privacy-hero__media">
@@ -67,7 +67,7 @@ export function Privacy() {
           <div className="privacy-card-stack">
             <section className="case-panel">
               <h2 className="text-2xl font-semibold">
-                Što trebate podijeliti za uvodni razgovor
+                Što trebate podijeliti za razgovor
               </h2>
               <p className="mt-4 text-base leading-8 text-muted-foreground">
                 Za rezervaciju termina obično su dovoljni ime, email, termin i
@@ -141,9 +141,7 @@ export function Privacy() {
             </section>
 
             <section className="conversation-final-card">
-              <h2 className="text-2xl font-semibold">
-                Spremni za uvodni razgovor?
-              </h2>
+              <h2 className="text-2xl font-semibold">Spremni za razgovor?</h2>
               <p className="mt-4 max-w-3xl text-base leading-8 text-muted-foreground">
                 Dođite s jednim stvarnim pitanjem. Ne šaljite osjetljive podatke
                 prije razgovora.
@@ -159,7 +157,7 @@ export function Privacy() {
                   data-cta="privacy-intro-call"
                 >
                   <CalendarDays className="size-4" />
-                  Dogovorite uvodni razgovor
+                  Rezervirajte razgovor
                 </a>
               </Button>
             </section>

@@ -1,0 +1,483 @@
+/* Shared visual language aligned with btcpavao.com (August 2026). */
+
+:root {
+  --background: oklch(98.4% 0.008 90);
+  --foreground: oklch(24% 0.018 58);
+  --card: oklch(99.3% 0.006 90);
+  --card-foreground: oklch(24% 0.018 58);
+  --popover: oklch(99.3% 0.006 90);
+  --popover-foreground: oklch(24% 0.018 58);
+  --primary: oklch(69% 0.16 72);
+  --primary-foreground: oklch(98.5% 0.003 95);
+  --secondary: oklch(95.5% 0.012 85);
+  --secondary-foreground: oklch(24% 0.018 58);
+  --muted: oklch(95% 0.01 85);
+  --muted-foreground: oklch(38% 0.018 58);
+  --accent: oklch(96.5% 0.012 84);
+  --accent-foreground: oklch(24% 0.018 58);
+  --border: oklch(89% 0.01 85);
+  --input: oklch(89% 0.01 85);
+  --ring: oklch(69% 0.16 72);
+
+  --btcp-navy: oklch(31% 0.065 250);
+  --btcp-navy-soft: oklch(36% 0.06 250);
+  --btcp-gold-soft: oklch(95.5% 0.035 80);
+
+  --paper: oklch(99.3% 0.006 90);
+  --paper-soft: oklch(98.4% 0.008 90);
+  --paper-strong: oklch(95.5% 0.012 85);
+  --paper-warm: oklch(95.5% 0.02 80);
+  --paper-background: oklch(98.4% 0.008 90);
+  --linen: oklch(97% 0.014 85);
+  --stone: oklch(86% 0.018 82);
+  --stone-soft: oklch(94.5% 0.014 84);
+  --ink: oklch(24% 0.018 58);
+  --ink-soft: oklch(38% 0.018 58);
+  --ink-muted: oklch(49% 0.014 62);
+  --line-warm: oklch(89% 0.01 85);
+  --card-border: oklch(89% 0.01 85);
+  --book-border: oklch(83% 0.022 82);
+
+  --bitcoin-orange: oklch(69% 0.16 72);
+  --bitcoin-orange-accent: oklch(69% 0.16 72);
+  --bitcoin-orange-soft: oklch(85% 0.09 76);
+  --cta-orange: oklch(69% 0.16 72);
+  --cta-orange-foreground: oklch(98.5% 0.003 95);
+  --cta-orange-hover: oklch(63% 0.16 72);
+  --brass: oklch(69% 0.16 72);
+  --brass-soft: oklch(95.5% 0.035 80);
+  --clay: oklch(69% 0.16 72);
+  --clay-soft: oklch(95.5% 0.035 80);
+
+  --forest: var(--btcp-navy);
+  --forest-soft: oklch(94% 0.018 250);
+  --cypress: oklch(27% 0.06 250);
+  --olive: oklch(56% 0.04 244);
+  --olive-soft: oklch(95% 0.014 246);
+  --sage: oklch(62% 0.035 240);
+  --sage-soft: oklch(96% 0.012 242);
+  --sea: oklch(62% 0.06 238);
+  --sea-deep: oklch(45% 0.07 242);
+  --sea-soft: oklch(94% 0.022 235);
+  --sea-mist: oklch(97% 0.012 235);
+  --blue-quiet: oklch(56% 0.06 242);
+  --blue-quiet-soft: oklch(95% 0.018 240);
+  --plum-quiet: oklch(48% 0.035 252);
+  --plum-quiet-soft: oklch(95% 0.014 250);
+
+  --cta-blue: var(--primary);
+  --cta-blue-foreground: oklch(98.5% 0.003 95);
+  --cta-blue-hover: color-mix(in oklab, var(--primary), black 9%);
+  --business-accent: var(--btcp-navy);
+  --area-security: var(--btcp-navy);
+  --section-dark: var(--btcp-navy);
+  --section-dark-soft: var(--btcp-navy-soft);
+  --section-dark-foreground: oklch(98% 0.008 90);
+
+  --radius: 1rem;
+  --shadow-soft: 0 1px 2px rgb(24 25 26 / 4%);
+  --shadow-border:
+    0 0 0 1px rgb(0 0 0 / 6%), 0 1px 2px -1px rgb(0 0 0 / 6%),
+    0 2px 4px rgb(0 0 0 / 4%);
+  --shadow-border-hover:
+    0 0 0 1px rgb(0 0 0 / 8%), 0 1px 2px -1px rgb(0 0 0 / 8%),
+    0 2px 4px rgb(0 0 0 / 6%);
+  --image-outline: rgb(0 0 0 / 10%);
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: "Geist Variable", ui-sans-serif, sans-serif;
+}
+
+body :where(h1, h2, h3, h4) {
+  font-family: "Geist Variable", ui-sans-serif, sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.045em !important;
+}
+
+body :where(h1) {
+  letter-spacing: -0.065em !important;
+}
+
+.site-header {
+  min-height: 4.55rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--border), transparent 15%);
+  padding-top: 0;
+  background: color-mix(in oklab, var(--background), transparent 12%);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 3%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.site-header__shell {
+  width: min(1280px, calc(100% - clamp(1.5rem, 5vw, 4rem)));
+}
+
+.site-header__inner {
+  min-height: 4.5rem;
+  padding-inline: 0;
+}
+
+.site-header__brand,
+.site-header__brand span {
+  color: var(--foreground);
+  font-family: "Geist Variable", ui-sans-serif, sans-serif !important;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.site-header__brand {
+  gap: 0.65rem;
+  padding-left: 0;
+  font-size: 0.96rem;
+}
+
+.site-header__logo {
+  width: 2rem;
+  height: 2rem;
+}
+
+.site-header__nav ul {
+  gap: 0.2rem;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.site-nav-link {
+  min-height: 2.6rem;
+  padding-inline: 0.82rem;
+  color: var(--foreground);
+  font-family: "Geist Variable", ui-sans-serif, sans-serif;
+  font-size: 0.87rem;
+  font-weight: 520;
+}
+
+.site-nav-link:hover,
+.site-nav-link[data-active="true"] {
+  background: var(--btcp-gold-soft);
+  color: color-mix(in oklab, var(--primary), black 23%);
+  box-shadow: none;
+  transform: none;
+}
+
+.site-header__cta.site-header__cta,
+.cta-primary.cta-primary,
+.op-button--primary {
+  border-color: transparent !important;
+  border-radius: 999px !important;
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  font-family: "Geist Variable", ui-sans-serif, sans-serif !important;
+  font-weight: 600 !important;
+  box-shadow: var(--shadow-border) !important;
+}
+
+header.site-header a.site-header__cta.cta-primary {
+  background-color: var(--primary) !important;
+  background-image: none !important;
+}
+
+.site-header__cta.site-header__cta:hover,
+.cta-primary.cta-primary:hover,
+.op-button--primary:hover {
+  background: color-mix(in oklab, var(--primary), black 9%) !important;
+}
+
+header.site-header a.site-header__cta.cta-primary:hover {
+  background-color: color-mix(in oklab, var(--primary), black 9%) !important;
+  background-image: none !important;
+}
+
+.site-search__trigger,
+.site-header__menu-button {
+  border: 1px solid var(--border);
+  border-radius: 0.85rem !important;
+  background: color-mix(in oklab, var(--card), transparent 5%);
+  box-shadow: none;
+}
+
+.site-search__trigger:hover,
+.site-search__trigger[aria-expanded="true"],
+.site-header__menu-button:hover,
+.site-header__menu-button[aria-expanded="true"] {
+  border-color: color-mix(in oklab, var(--primary), var(--border) 55%);
+  background: var(--btcp-gold-soft);
+  box-shadow: none;
+}
+
+.site-search__panel {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: 0 24px 70px rgb(33 29 23 / 14%);
+}
+
+.mobile-nav-panel {
+  border-color: var(--border);
+  background: color-mix(in oklab, var(--background), transparent 5%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.mobile-nav-panel a {
+  font-family: "Geist Variable", ui-sans-serif, sans-serif !important;
+}
+
+.op-eyebrow,
+.bitcoin-money-eyebrow,
+.bitcoin-money-card-label {
+  color: var(--primary);
+}
+
+.op-value-section,
+.op-booking-after {
+  position: relative;
+  background-color: var(--btcp-navy);
+  background-image:
+    linear-gradient(rgb(255 255 255 / 3.5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 3.5%) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+}
+
+.op-support-methods {
+  background: var(--secondary);
+}
+
+.op-support-methods__grid {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--border);
+  box-shadow: none;
+}
+
+.op-support-methods__grid article {
+  background: var(--card);
+}
+
+.op-support-methods__grid a {
+  color: var(--btcp-navy);
+}
+
+.bitcoin-money-page,
+.open-practice {
+  background-color: var(--background);
+}
+
+.bitcoin-money-page .bitcoin-money-hero__flow-line {
+  display: none;
+}
+
+.bitcoin-money-hero,
+.op-support-hero,
+.op-hero {
+  background-color: var(--background);
+}
+
+.op-about img {
+  outline: 1px solid var(--image-outline);
+  outline-offset: -1px;
+}
+
+footer {
+  border-color: color-mix(in oklab, var(--btcp-navy), white 13%) !important;
+  color: oklch(92% 0.008 90);
+  background: var(--btcp-navy);
+}
+
+footer > div {
+  color: oklch(92% 0.008 90) !important;
+}
+
+footer :where(p, a, span, svg) {
+  color: inherit !important;
+}
+
+footer > div > div:first-child > p + p {
+  color: oklch(82% 0.012 90) !important;
+}
+
+footer a {
+  color: oklch(90% 0.01 90) !important;
+}
+
+footer a:hover {
+  color: var(--bitcoin-orange-soft) !important;
+}
+
+@media (max-width: 1100px) {
+  .site-header__brand span {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-header,
+  .site-header__inner {
+    min-height: 4.25rem;
+  }
+
+  .site-header__shell {
+    width: min(100% - 1.5rem, 1280px);
+  }
+
+  .op-value-section,
+  .op-booking-after {
+    background-size: 2.25rem 2.25rem;
+  }
+}
+
+
+/* Full-bleed hero photography: fade only from the copy into the image. */
+@media (min-width: 901px) {
+  .op-hero,
+  .op-support-hero {
+    min-height: calc(100svh - 4.55rem);
+    padding-block: 0;
+    isolation: isolate;
+  }
+
+  .op-hero__grid,
+  .op-support-hero__grid {
+    width: min(100% - 3rem, 90rem);
+    position: static;
+    min-height: inherit;
+    padding-block: clamp(4rem, 7vw, 7rem);
+  }
+
+  .op-hero__visual,
+  .op-support-hero__visual {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 20%, rgb(0 0 0 / 12%) 42%, #000 72%);
+    mask-image: linear-gradient(90deg, transparent 20%, rgb(0 0 0 / 12%) 42%, #000 72%);
+  }
+
+  .op-hero__visual img,
+  .op-support-hero__visual img {
+    display: block;
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+@media (min-width: 821px) {
+  .bitcoin-money-hero {
+    min-height: calc(100svh - 4.55rem);
+    isolation: isolate;
+  }
+
+  .bitcoin-money-hero__layout {
+    position: static;
+    min-height: inherit;
+  }
+
+  .bitcoin-money-hero__layout > .bitcoin-money-hero-visual {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent 20%, rgb(0 0 0 / 12%) 40%, #000 70%);
+    mask-image: linear-gradient(90deg, transparent 20%, rgb(0 0 0 / 12%) 40%, #000 70%);
+  }
+}
+
+@media (min-width: 1181px) {
+  :is(.topic-hero-v2, .guide-hero, .privacy-hero).hero-section {
+    position: relative;
+    isolation: isolate;
+    min-height: calc(100svh - 4.55rem);
+  }
+
+  :is(.topic-hero-v2, .guide-hero, .privacy-hero) > .hero-shell {
+    position: static;
+  }
+
+  :is(.topic-hero-v2, .guide-hero, .privacy-hero) .hero-image-frame {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 20%, rgb(0 0 0 / 12%) 38%, #000 65%);
+    mask-image: linear-gradient(90deg, transparent 20%, rgb(0 0 0 / 12%) 38%, #000 65%);
+  }
+
+  :is(.topic-hero-v2, .guide-hero, .privacy-hero) .hero-image-frame::before,
+  :is(.topic-hero-v2, .guide-hero, .privacy-hero) .hero-image-frame::after {
+    display: none;
+  }
+
+  :is(.topic-hero-v2, .guide-hero, .privacy-hero) .hero-image-frame picture,
+  :is(.topic-hero-v2, .guide-hero, .privacy-hero) .hero-image-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+    object-fit: cover;
+  }
+
+  .bitcoin-check[data-phase="intro"] {
+    min-height: calc(100svh - 4.55rem);
+  }
+
+  .bitcoin-check[data-phase="intro"] .bitcoin-check__shell,
+  .bitcoin-check[data-phase="intro"] .bitcoin-check__intro {
+    position: static;
+  }
+
+  .bitcoin-check[data-phase="intro"] .bitcoin-check__hero-visual {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .bitcoin-check[data-phase="intro"] .bitcoin-check__hero-visual picture {
+    -webkit-mask-image: linear-gradient(90deg, transparent 20%, rgb(0 0 0 / 12%) 38%, #000 65%);
+    mask-image: linear-gradient(90deg, transparent 20%, rgb(0 0 0 / 12%) 38%, #000 65%);
+  }
+
+  .bitcoin-check[data-phase="intro"] .bitcoin-check__hero-visual img {
+    min-height: 0;
+    outline: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .op-hero__visual {
+    width: 100vw;
+    max-width: none;
+    margin-inline: calc(50% - 50vw);
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

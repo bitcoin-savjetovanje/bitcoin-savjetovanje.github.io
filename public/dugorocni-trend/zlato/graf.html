@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Bitcoin i zlato · graf</title>
+  <link rel="icon" href="/bitcoin-logo.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-chart-view="standalone">
+<main class="standalone-chart">
+  <header><h1>Bitcoin i zlato</h1><a href="./">Oba grafa</a></header>
+  <div class="summary" id="summary" aria-live="polite">Učitavanje podataka…</div>
+  <figure>
+    <div class="chart-stage">
+      <div id="gold-chart" role="img" aria-label="Dugoročni odnos Bitcoina i zlata"></div>
+      <div id="status" role="status">Učitavanje grafa…</div>
+    </div>
+    <figcaption>
+      <div class="legend"><span><i class="price"></i><span id="chart-series-label">Cijena</span></span><span><i class="model"></i>Zakon potencije</span></div>
+      <p>Logaritamska skala · H12 · povucite za pomicanje, kotačićem približite, dvostrukim klikom vratite prikaz.</p>
+      <p>Bitcoin se prikazuje dan za danom. Kad nema nove objave za zlato ili tečaj ESB-a, koristi se posljednja dostupna vrijednost; datumi izvora navedeni su pri prelasku preko grafa.</p>
+      <p id="refresh-status" role="status">Provjeravam nove dnevne podatke…</p>
+    </figcaption>
+  </figure>
+  <div hidden><p id="sample"></p><p id="formula"></p><p id="inverse-summary"></p></div>
+  <noscript>Za interaktivni graf omogućite JavaScript.</noscript>
+</main>
+<script src="../graf/plotly.min.js"></script>
+<script type="module" src="./chart.mjs"></script>
+</body>
+</html>

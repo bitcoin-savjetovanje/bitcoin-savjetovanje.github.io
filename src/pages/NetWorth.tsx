@@ -129,7 +129,7 @@ export function NetWorth() {
           }}
           actions={[
             {
-              label: "Dogovorite uvodni razgovor",
+              label: "Rezervirajte razgovor",
               href: CONVERSATION_PATH,
               dataCta: "net-worth-intro-call",
               icon: <CalendarDays className="size-4" aria-hidden="true" />,
@@ -163,7 +163,7 @@ export function NetWorth() {
           <article>
             <h2>
               Neto imovina nije skup računa,
-              <br />
+              <br />{" "}
               nego jedan sustav
             </h2>
             <ul className="budget-check-list">

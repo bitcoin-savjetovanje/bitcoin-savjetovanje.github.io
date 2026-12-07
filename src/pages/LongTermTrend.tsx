@@ -1,60 +1,90 @@
-import { useState } from "react"
-import { ArrowDown, ExternalLink, LineChart, MousePointer2 } from "lucide-react"
+import { trendSectionWidth } from "@/components/long-term-trend/trendLayout"
+import { useRef, useState } from "react"
+import {
+  ArrowDown,
+  BookOpenText,
+  Expand,
+  ExternalLink,
+  LineChart,
+  LockKeyhole,
+  MousePointer2,
+  RefreshCw,
+} from "lucide-react"
 
 import { Seo } from "@/components/Seo"
-import { HTimeCalculator } from "@/components/long-term-trend/HTimeCalculator"
+import { LongTermTrendAnalysis } from "@/components/long-term-trend/HTimeCalculator"
+import { ReadingEssay } from "@/components/long-term-trend/ReadingEssay"
+import { TrendMark } from "@/components/long-term-trend/TrendMark"
 import { Button } from "@/components/ui/button"
 import { longTermTrendRoute } from "@/content/clientRoutes"
 
 const FULLSCREEN_CHART_PATH = "/dugorocni-trend/graf/"
-const EMBEDDED_CHART_PATH = `${FULLSCREEN_CHART_PATH}?v=20260724-autoscale-default-1`
+const EMBEDDED_CHART_PATH = `${FULLSCREEN_CHART_PATH}?v=20261129-quote`
 
 const chartKeys = [
   {
-    color: "bg-[#087f23]",
-    title: "PL0 · središnja putanja",
+    series: "model" as const,
+    label: "Model PL0",
+    title: "PL0 · dugoročni trend",
     description:
-      "Zelena linija pokazuje središnju power-law putanju modela kroz vrijeme.",
+      "Zelena linija pokazuje središnju cijenu modela za svaku visinu bloka. S njom možete usporediti tržišnu cijenu tog dana.",
   },
   {
-    color: "bg-[#0677f9]",
+    series: "price" as const,
+    label: "Cijena BTC-a",
     title: "Povijesna cijena Bitcoina",
     description:
       "Plava linija prikazuje kretanje tržišne cijene i njezino odstupanje od modela.",
   },
   {
-    color: "bg-[#8190a1]",
+    series: "halving" as const,
+    label: "Halving",
     title: "Halving ciklusi H1–H12",
     description:
       "Okomite oznake dijele povijest i projekciju na Bitcoinove protokolarne epohe.",
   },
 ]
 
+const readingKeys = [
+  chartKeys[0],
+  {
+    series: "wave" as const,
+    title: "W0 · središnja valna putanja",
+    description:
+      "W0 dodaje ciklički val dugoročnom trendu PL0. Zato se ružičasta linija naizmjence diže iznad PL0 i spušta ispod njega. U modelu se relativna veličina vala smanjuje sa svakim halvingom.",
+  },
+  {
+    series: "bands" as const,
+    title: "PL pojasevi · razine oko trenda",
+    description:
+      "PL1 je prva linija iznad PL0, PL2 druga, a PL−1 i PL−2 prve su dvije ispod njega. Što je broj dalje od nule, linija je udaljenija od PL0. Graf prikazuje razine od PL−3 do PL5.",
+  },
+  ...chartKeys.slice(1),
+]
+
 export function LongTermTrend() {
   const [chartInteractive, setChartInteractive] = useState(false)
+  const chartFrame = useRef<HTMLIFrameElement>(null)
 
   return (
     <>
       <Seo {...longTermTrendRoute} />
 
-      <div className="overflow-hidden">
+      <link
+        rel="stylesheet"
+        href="/dugorocni-trend/trend.css?v=20261125-colors-1"
+        precedence="trend"
+      />
+      <div className="trend-page group/trend">
         <section className="relative border-b border-border/70 bg-background">
           <div
-            className="pointer-events-none absolute inset-0 opacity-80"
-            aria-hidden="true"
-            style={{
-              background:
-                "radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--primary) 15%, transparent), transparent 33%), radial-gradient(circle at 12% 88%, color-mix(in srgb, var(--muted-foreground) 8%, transparent), transparent 30%)",
-            }}
-          />
-
-          <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24 xl:grid-cols-[minmax(0,1.08fr)_minmax(420px,0.92fr)] xl:gap-16">
+            className={
+              trendSectionWidth +
+              " relative grid items-center gap-8 py-10 sm:py-12 xl:grid-cols-[minmax(0,0.36fr)_minmax(0,0.64fr)] xl:gap-12"
+            }
+          >
             <div className="max-w-3xl min-w-0">
-              <div className="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-primary uppercase sm:text-sm">
-                <span className="h-px w-9 bg-primary" aria-hidden="true" />
-                Interaktivni Bitcoin model
-              </div>
-              <h1 className="max-w-4xl text-4xl leading-[1.04] font-semibold tracking-[-0.045em] text-balance text-foreground sm:text-5xl lg:text-6xl">
+              <h1 className="max-w-4xl text-4xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-foreground sm:text-5xl lg:text-6xl">
                 Dugoročni trend Bitcoina
               </h1>
               <p className="mt-6 max-w-3xl text-lg leading-8 text-pretty text-muted-foreground sm:text-xl sm:leading-9">
@@ -63,8 +93,12 @@ export function LongTermTrend() {
                 ranih godina u današnjim redovima veličine.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Button asChild size="lg" className="cta-primary min-h-11 px-4">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <Button
+                  asChild
+                  size="lg"
+                  className="trend-main-action min-h-11 px-5"
+                >
                   <a href="#interaktivni-graf">
                     Istražite graf
                     <ArrowDown className="size-4" aria-hidden="true" />
@@ -74,8 +108,7 @@ export function LongTermTrend() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="home-outline-button h-11 min-h-11 px-4"
-                  style={{ height: "44px", minHeight: "44px" }}
+                  className="trend-secondary-action h-11 min-h-11 px-5"
                 >
                   <a
                     href={FULLSCREEN_CHART_PATH}
@@ -84,13 +117,13 @@ export function LongTermTrend() {
                     data-link="long-term-trend-fullscreen-hero"
                   >
                     Otvori preko cijelog zaslona
-                    <ExternalLink className="size-4" aria-hidden="true" />
+                    <Expand className="size-4" aria-hidden="true" />
                   </a>
                 </Button>
               </div>
             </div>
 
-            <figure className="mx-auto w-full max-w-3xl min-w-0 overflow-hidden rounded-[28px] bg-card shadow-[var(--shadow-border),0_28px_80px_-42px_rgba(46,38,26,0.42)] xl:mx-0 xl:max-w-none">
+            <figure className="trend-hero-image w-full min-w-0">
               <img
                 className="aspect-[3/2] w-full object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                 src="/images/dugorocni-trend-hero-v1.webp"
@@ -109,7 +142,7 @@ export function LongTermTrend() {
           id="interaktivni-graf"
           className="scroll-mt-24 border-b border-border/70 bg-muted/25"
         >
-          <div className="mx-auto max-w-[1600px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <div className={trendSectionWidth + " py-12 sm:py-16"}>
             <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-3xl">
                 <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary">
@@ -123,11 +156,8 @@ export function LongTermTrend() {
                   Zumirajte, pomičite prikaz i kliknite stavke legende za
                   uključivanje dodatnih linija modela.
                 </p>
-                <div className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full bg-background px-3.5 py-2 text-sm font-medium text-foreground shadow-[var(--shadow-border),0_8px_22px_-18px_rgba(46,38,26,0.5)]">
-                  <span
-                    className="size-2 rounded-full bg-emerald-600"
-                    aria-hidden="true"
-                  />
+                <div className="mt-4 inline-flex items-center gap-2 text-sm leading-6 text-muted-foreground">
+                  <RefreshCw className="size-4" aria-hidden="true" />
                   Aktualna cijena osvježava se svake minute
                 </div>
               </div>
@@ -136,7 +166,7 @@ export function LongTermTrend() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="min-h-11 px-4"
+                className="trend-secondary-action min-h-11 px-5"
               >
                 <a
                   href={FULLSCREEN_CHART_PATH}
@@ -150,100 +180,174 @@ export function LongTermTrend() {
               </Button>
             </div>
 
-            <figure className="rounded-[28px] bg-white p-1 shadow-[var(--shadow-border),0_26px_74px_-38px_rgba(15,35,57,0.42)]">
-              <div className="overflow-hidden rounded-[24px] bg-white">
-                <div className="relative">
-                  <iframe
-                    className={`block h-[760px] w-full border-0 md:h-[820px] lg:h-[min(78vh,900px)] lg:min-h-[720px] ${
-                      chartInteractive ? "" : "pointer-events-none select-none"
-                    }`}
-                    src={EMBEDDED_CHART_PATH}
-                    title="Interaktivni graf dugoročnog trenda Bitcoina"
-                    loading="eager"
-                    tabIndex={chartInteractive ? 0 : -1}
-                    allowFullScreen
-                  />
+            <figure className="trend-frame">
+              <div className="relative flex flex-col">
+                <iframe
+                  id="trend-chart-frame"
+                  ref={chartFrame}
+                  className={`block h-[clamp(620px,90svh,760px)] w-full border-0 md:h-[820px] lg:h-[min(78vh,900px)] lg:min-h-[720px] ${
+                    chartInteractive ? "" : "pointer-events-none select-none"
+                  }`}
+                  src={EMBEDDED_CHART_PATH}
+                  title="Interaktivni graf dugoročnog trenda Bitcoina"
+                  loading="eager"
+                  tabIndex={chartInteractive ? 0 : -1}
+                  allowFullScreen
+                />
 
-                  {!chartInteractive ? (
-                    <button
-                      type="button"
-                      className="absolute inset-0 z-10 flex cursor-pointer items-center justify-center rounded-t-[24px] bg-white/5 p-4 text-center transition-[background-color] duration-150 ease-out outline-none hover:bg-white/10 focus-visible:bg-white/10 focus-visible:ring-3 focus-visible:ring-primary/45 focus-visible:ring-inset"
-                      onClick={() => setChartInteractive(true)}
-                      aria-label="Aktivirajte interaktivni graf"
-                    >
-                      <span className="flex max-w-[310px] items-start gap-3 rounded-2xl bg-background/95 px-4 py-3 text-left shadow-[var(--shadow-border),0_16px_40px_-24px_rgba(15,35,57,0.5)] backdrop-blur-md">
+                <div
+                  className={
+                    chartInteractive
+                      ? "pointer-events-none z-10 order-first self-start px-4 pt-4 pb-1 min-[900px]:absolute min-[900px]:inset-0 min-[900px]:self-auto min-[900px]:p-6"
+                      : "absolute inset-0 z-10"
+                  }
+                >
+                  <button
+                    type="button"
+                    className={
+                      chartInteractive
+                        ? "trend-activation pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-foreground shadow-md min-[900px]:sticky min-[900px]:top-24"
+                        : "absolute inset-0 flex cursor-pointer items-center justify-center p-4 text-center focus-visible:ring-3 focus-visible:ring-primary focus-visible:ring-inset"
+                    }
+                    aria-controls="trend-chart-frame"
+                    aria-pressed={chartInteractive}
+                    aria-label={
+                      chartInteractive
+                        ? "Završi interakciju"
+                        : "Aktivirajte interaktivni graf"
+                    }
+                    onClick={(event) => {
+                      if (!chartInteractive && event.detail === 0) {
+                        requestAnimationFrame(() => chartFrame.current?.focus())
+                      }
+                      setChartInteractive(!chartInteractive)
+                    }}
+                  >
+                    {chartInteractive ? (
+                      <>
+                        <LockKeyhole className="size-4" aria-hidden="true" />
+                        Završi interakciju
+                      </>
+                    ) : (
+                      <span className="trend-activation flex max-w-[310px] items-start gap-3 rounded-xl px-5 py-4 text-left shadow-md">
                         <MousePointer2
                           className="mt-0.5 size-5 shrink-0 text-primary"
                           aria-hidden="true"
                         />
                         <span>
                           <strong className="block text-sm font-semibold text-foreground">
-                            Kliknite za interakciju s grafom
+                            Aktivirajte graf
                           </strong>
                           <span className="mt-1 block text-xs leading-5 text-pretty text-muted-foreground">
-                            Dok graf nije aktivan, kotačić nastavlja pomicati
-                            stranicu.
+                            Aktivirajte graf za zumiranje i odabir linija.
                           </span>
                         </span>
                       </span>
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      className="fixed top-24 left-4 z-50 min-h-11 rounded-xl bg-background/95 px-4 py-2 text-sm font-semibold text-foreground shadow-[var(--shadow-border),0_12px_30px_-22px_rgba(15,35,57,0.55)] backdrop-blur-md transition-[background-color,box-shadow,scale] duration-150 ease-out hover:bg-background focus-visible:ring-3 focus-visible:ring-primary/45 focus-visible:outline-none active:scale-[0.96] lg:left-8"
-                      onClick={() => setChartInteractive(false)}
-                    >
-                      Završi interakciju
-                    </button>
-                  )}
+                    )}
+                  </button>
                 </div>
-
-                <figcaption className="border-t border-border/70 bg-background px-5 py-4 text-sm leading-6 text-pretty text-muted-foreground sm:px-6">
-                  Kliknite graf kako biste ga aktivirali. Dok nije aktivan,
-                  kotačić nastavlja pomicati stranicu. Gumbom “Završi
-                  interakciju” ponovno ga zaključavate. Graf automatski dopisuje
-                  aktualnu cijenu svake minute.
-                </figcaption>
               </div>
+
+              <figcaption className="trend-caption border-t border-border px-5 py-4 text-sm leading-6 text-pretty text-muted-foreground sm:px-6 sm:py-5">
+                <p className="hidden items-center gap-2 group-has-[#oznacena-razdoblja]/trend:flex">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-5 shrink-0 rounded-sm bg-[#ba7821]"
+                  />
+                  <a
+                    href="#oznacena-razdoblja"
+                    className="font-medium underline underline-offset-4"
+                  >
+                    Označena razdoblja · povratak na datume
+                  </a>
+                </p>
+                <ul className="trend-keys" aria-label="Oznake na grafu">
+                  {chartKeys.map(({ series, label }) => (
+                    <li key={series}>
+                      <TrendMark series={series} />
+                      {label}
+                    </li>
+                  ))}
+                </ul>
+                <p>
+                  Odaberite stavku u legendi za prikaz ili skrivanje linije.
+                  Gumb „Završi interakciju” vraća vas na pomicanje stranice.
+                </p>
+              </figcaption>
             </figure>
           </div>
         </section>
 
-        <HTimeCalculator />
+        <LongTermTrendAnalysis onOpenChart={() => setChartInteractive(true)} />
 
-        <section className="bg-background">
-          <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[0.88fr_1.12fr] lg:gap-20 lg:px-8 lg:py-24">
+        <section id="kako-citati-prikaz" className="scroll-mt-24 bg-background">
+          <div
+            className={
+              trendSectionWidth +
+              " grid gap-12 py-16 sm:py-20 lg:grid-cols-[0.88fr_1.12fr] lg:gap-20 lg:py-24"
+            }
+          >
             <div>
               <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-primary">
-                <MousePointer2 className="size-4" aria-hidden="true" />
+                <BookOpenText className="size-4" aria-hidden="true" />
                 Kako čitati prikaz
               </div>
               <h2 className="text-3xl font-semibold tracking-[-0.03em] text-balance text-foreground sm:text-4xl">
-                Ciklusi su kontekst, ne prognoza
+                Koju skalu odabrati?
               </h2>
               <p className="mt-5 text-base leading-8 text-pretty text-muted-foreground sm:text-lg">
-                Cijena Bitcoina prošla je kroz više redova veličine, pa obična
-                linearna skala snažno sabija početne godine. Korijenska skala —
-                cijena podignuta na potenciju 1/5,4 — ublažava tu razliku i čini
-                različite tržišne cikluse usporedivijima.
+                <strong className="text-foreground">Korijenska skala</strong>{" "}
+                zadani je prikaz. Na njoj je PL0 gotovo ravan pravac pa je lako
+                pratiti kako se cijena i valna putanja W0 udaljavaju od trenda i
+                ponovno mu se približavaju kroz cikluse.
               </p>
               <p className="mt-4 text-base leading-8 text-pretty text-muted-foreground sm:text-lg">
-                Power-law linije predstavljaju matematičke putanje dugoročnog
-                modela. One pomažu vidjeti odnos cijene, vremena i protokolarnih
-                epoha, ali ne predviđaju buduću tržišnu cijenu.
+                <strong className="text-foreground">Logaritamsku skalu</strong>{" "}
+                odaberite kad uspoređujete postotne promjene iz različitih
+                razdoblja. Rast s 1 na 10 USD na njoj zauzima isti okomiti
+                razmak kao rast sa 100 na 1.000 USD. U oba se slučaja cijena
+                povećala deset puta.
               </p>
+              <figure
+                className="mt-4 max-w-md"
+                aria-label="Logaritamska skala u dolarima. Svaki korak množi cijenu s deset."
+              >
+                <div
+                  aria-hidden="true"
+                  className="relative grid grid-cols-4 text-center text-xs font-medium text-muted-foreground tabular-nums"
+                >
+                  <div className="absolute inset-x-[12.5%] top-1 h-px bg-[var(--trend-guide)]" />
+                  {["1 USD", "10 USD", "100 USD", "1.000 USD"].map((amount) => (
+                    <span
+                      key={amount}
+                      className="relative flex flex-col items-center gap-2"
+                    >
+                      <span className="h-2 w-0.5 bg-[var(--trend-guide)]" />
+                      {amount}
+                    </span>
+                  ))}
+                </div>
+              </figure>
+              <p className="mt-4 text-sm leading-6 text-muted-foreground">
+                U izborniku „Skala cijene” možete odabrati i „1 USD u bitcoinima”. Pad linije tada znači da jedan dolar kupuje manje bitcoina.
+              </p>
+              <a
+                className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4"
+                href="#kako-tumaciti-trend"
+              >
+                Zašto se pojasevi sužavaju i što mjeri R²?
+              </a>
             </div>
 
             <div className="divide-y divide-border/70 border-y border-border/70">
-              {chartKeys.map((item) => (
+              {readingKeys.map((item) => (
                 <article
                   key={item.title}
                   className="grid grid-cols-[auto_1fr] gap-4 py-6 sm:gap-5 sm:py-7"
                 >
-                  <span
-                    className={`mt-2.5 h-1.5 w-10 rounded-full ${item.color}`}
-                    aria-hidden="true"
-                  />
+                  <span className="trend-guide-mark">
+                    <TrendMark series={item.series} />
+                  </span>
                   <div>
                     <h3 className="text-lg font-semibold text-foreground">
                       {item.title}
@@ -258,8 +362,10 @@ export function LongTermTrend() {
           </div>
         </section>
 
+        <ReadingEssay />
+
         <section className="border-t border-border/70 bg-muted/30">
-          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+          <div className={trendSectionWidth + " py-10"}>
             <p className="max-w-5xl text-sm leading-7 text-pretty text-muted-foreground">
               <strong className="font-semibold text-foreground">
                 Napomena:

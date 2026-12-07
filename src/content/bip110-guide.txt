@@ -1,7 +1,7 @@
 Zašto ne podržavam BIP-110: prostor u bloku i budućnost Bitcoina kao novca
 Napredni vodič Bitcoin savjetovanja
 
-Stanje rasprave: 23. srpnja 2026.
+Stanje rasprave: 23.07.2026.
 
 Ovaj vodič nije potreban da biste počeli koristiti Bitcoin kao novac.
 
@@ -32,7 +32,7 @@ Prijedlog koristi prag od 55 posto rudarske signalizacije. Ako se taj prag ne po
 
 Status prijedloga je Complete, što znači da autor specifikaciju smatra dovršenom. To ne znači da je BIP prihvaćen ili da oko njega postoji konsenzus.
 
-Na dan 24. srpnja 2026., u aktualnom razdoblju signalizacije 1,1 posto blokova signalizira BIP-110, u usporedbi s potrebnih 55 posto. Rudari ne odlučuju konačno o pravilima Bitcoina, ali tako niska signalizacija pokazuje da bi pokušaj aktivacije, bez bitne promjene u koordinaciji, uključivao ozbiljan rizik od manjinskog lanca.
+Na dan 24.07.2026., u aktualnom razdoblju signalizacije 1,1 posto blokova signalizira BIP-110, u usporedbi s potrebnih 55 posto. Rudari ne odlučuju konačno o pravilima Bitcoina, ali tako niska signalizacija pokazuje da bi pokušaj aktivacije, bez bitne promjene u koordinaciji, uključivao ozbiljan rizik od manjinskog lanca.
 
 Zašto je BIP-110 uopće nastao?
 
@@ -187,7 +187,7 @@ Prompt za ImageGen: Jasna infografika na hrvatskom. Lijevo jedan Bitcoin blok s 
 
 Lekcija 2017. nije da se osnovni sloj ne smije koristiti, nego da se ne smije beskonačno povećavati
 
-Bitcoin Cash nastao je 1. kolovoza 2017. kao nekompatibilan hard fork koji je zahtijevao blok veći od jednog megabajta i podržavao najmanje osam megabajta kapaciteta.
+Bitcoin Cash nastao je 01.08.2017. kao nekompatibilan hard fork koji je zahtijevao blok veći od jednog megabajta i podržavao najmanje osam megabajta kapaciteta.
 
 U mojem čitanju, njegova temeljna pogreška nije bila želja za jeftinim plaćanjima. Pogreška je bila procjena da će gospodarska većina prihvatiti skaliranje osnovnog sloja prvenstveno povećavanjem blokova, čak i kada to povećava trošak neovisne provjere.
 
@@ -638,7 +638,7 @@ Ne možemo ih savršeno prebrojiti.
 
 Ali trenutno imamo:
 
-1,1 posto rudarske signalizacije u aktualnom razdoblju na dan 24. srpnja 2026.;
+1,1 posto rudarske signalizacije u aktualnom razdoblju na dan 24.07.2026.;
 bez javno vidljive široke koordinacije velikih gospodarskih čvorova;
 prijedlog koji namjerava prijeći u obvezno signaliziranje;
 mogućnost da se mala skupina odvoji na spor manjinski lanac.

@@ -2,18 +2,18 @@ import { Copyright } from "lucide-react"
 
 import {
   BITCOIN_ADVICE_PATH,
-  BITCOIN_CONSULTATION_PATH,
   BITCOIN_STANDARD_CHECK_PATH,
   BITCOIN_TODAY_PATH,
   BUSINESS_BITCOIN_PATH,
   BUSINESS_AUDIENCE_PATH,
   CONVERSATION_PATH,
   FAMILY_AUDIENCE_PATH,
-  PERSONAL_BITCOIN_STANDARD_PATH,
+  LONG_TERM_TREND_PATH,
   PERSONAL_AUDIENCE_PATH,
   PAVAO_PAHLJINA_PATH,
   PRACTICAL_BITCOIN_STANDARD_URL,
   PRIVACY_PATH,
+  SUPPORT_WORK_PATH,
 } from "@/content/site"
 
 export function Footer() {
@@ -34,21 +34,9 @@ export function Footer() {
             Odgovornost za odluke ostaje na vama.
           </p>
         </div>
-        <div className="flex flex-wrap gap-4">
+        <div className="flex flex-wrap gap-x-4 gap-y-1 [&_a]:inline-flex [&_a]:min-h-10 [&_a]:items-center">
           <a href={BITCOIN_ADVICE_PATH} data-link="footer-bitcoin-advice">
             Savjetovanje
-          </a>{" "}
-          <a
-            href={PERSONAL_BITCOIN_STANDARD_PATH}
-            data-link="footer-personal-bitcoin-standard"
-          >
-            Program
-          </a>{" "}
-          <a
-            href={BITCOIN_CONSULTATION_PATH}
-            data-link="footer-bitcoin-consultation"
-          >
-            Konzultacija
           </a>{" "}
           <a
             href={BITCOIN_STANDARD_CHECK_PATH}
@@ -74,11 +62,17 @@ export function Footer() {
           <a href={PRACTICAL_BITCOIN_STANDARD_URL} data-link="footer-guides">
             Vodiči
           </a>{" "}
+          <a href={LONG_TERM_TREND_PATH} data-link="footer-long-term-trend">
+            Bitcoin dugoročni trend
+          </a>{" "}
           <a href={BITCOIN_TODAY_PATH} data-link="footer-bitcoin-today">
             Bitcoin danas
           </a>{" "}
           <a href={CONVERSATION_PATH} data-cta="footer-intro-call">
-            Razgovor
+            Rezervirajte razgovor
+          </a>{" "}
+          <a href={SUPPORT_WORK_PATH} data-link="footer-support-work">
+            Podržite rad
           </a>{" "}
           <a href="/sigurnost/" data-link="footer-security">
             Sigurnost

@@ -125,7 +125,7 @@ export function Debt() {
           }}
           actions={[
             {
-              label: "Dogovorite uvodni razgovor",
+              label: "Rezervirajte razgovor",
               href: CONVERSATION_PATH,
               dataCta: "debt-intro-call",
               icon: <CalendarDays className="size-4" aria-hidden="true" />,
@@ -159,7 +159,7 @@ export function Debt() {
           <article>
             <h2>
               Razduživanje nije kazna,
-              <br />
+              <br />{" "}
               nego povratak slobode
             </h2>
             <p className="budget-split-intro">

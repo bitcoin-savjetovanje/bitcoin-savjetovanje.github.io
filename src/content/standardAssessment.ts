@@ -181,7 +181,7 @@ export const standardAssessmentAreas = [
     statements: [
       {
         id: "vrijeme-volatilnost-1",
-        text: "Znam što radim ako kupovna moć Bitcoina padne 30%, bez panike i bez novog duga.",
+        text: "Znam što radim ako kupovna moć Bitcoina padne 30 %, bez panike i bez novog duga.",
       },
       {
         id: "vrijeme-volatilnost-2",

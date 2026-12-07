@@ -17,6 +17,37 @@ export const GIGAWATT_INTUITION_ASSUMPTIONS = {
   krskoNetMegawatts: 696,
 } as const
 
+export const NETWORK_SECOND_ASSUMPTIONS = {
+  householdKwhPerDay: 10,
+  truckKwhPerKm: 1.1,
+  tripKm: 100,
+  smeltingKwhPerKg: 14,
+} as const
+
+export type NetworkSecondComparisons = {
+  energyKwh: number
+  householdDays: number
+  truckTrips: number
+  aluminiumKg: number
+}
+
+export function estimateNetworkSecondComparisons(
+  powerGw: number
+): NetworkSecondComparisons | null {
+  const energyKwh = (powerGw / 3_600) * 1_000_000
+  if (!Number.isFinite(energyKwh) || energyKwh <= 0) return null
+
+  const { householdKwhPerDay, truckKwhPerKm, tripKm, smeltingKwhPerKg } =
+    NETWORK_SECOND_ASSUMPTIONS
+
+  return {
+    energyKwh,
+    householdDays: energyKwh / householdKwhPerDay,
+    truckTrips: energyKwh / (truckKwhPerKm * tripKm),
+    aluminiumKg: energyKwh / smeltingKwhPerKg,
+  }
+}
+
 export type GigawattIntuition = {
   powerGw: number
   waterTonnesPerSecond: number

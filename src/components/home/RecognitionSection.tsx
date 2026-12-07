@@ -58,8 +58,8 @@ export function RecognitionSection() {
           </a>
         </Button>
         <p>
-          Ne morate znati koji paket trebate. Uvodni razgovor služi tome da
-          vidimo ima li nastavak smisla.
+          Ne morate unaprijed znati koji vam oblik rada treba. Uvodni razgovor
+          služi tome da vidimo ima li nastavak smisla.
         </p>
       </div>
     </section>

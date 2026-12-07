@@ -285,7 +285,7 @@ export const familyStressTests = [
 export const familyServicePaths = [
   {
     eyebrow: "Jedno obiteljsko pitanje",
-    title: "Bitcoin konzultacija",
+    title: "Individualni Bitcoin razgovor",
     copy: "Za jedno jasno pitanje o partnerovu razumijevanju, sigurnosti, prvom koraku, dugu ili velikom obiteljskom trošku.",
     itemsLabel: "Za pitanja poput:",
     items: [
@@ -295,14 +295,14 @@ export const familyServicePaths = [
       "Kako dug mijenja obiteljski Bitcoin okvir?",
       "Kako razgovarati o velikom obiteljskom trošku iz Bitcoin standarda?",
     ],
-    facts: "60 minuta · 200 € · priprema · pisani sažetak",
-    label: "Pogledajte Bitcoin konzultaciju",
+    facts: "Value for Value · bez cijene unaprijed",
+    label: "Rezervirajte razgovor",
     href: BITCOIN_CONSULTATION_PATH,
     dataLink: "family-service-consultation",
   },
   {
     eyebrow: "Povezan obiteljski sustav",
-    title: "Osobni Bitcoin standard",
+    title: "Povezivanje obiteljskog sustava",
     copy: "Kada treba povezati prihod, proračun, dug, Bitcoin, trošenje, imovinu, sigurnost, partnera i kontinuitet.",
     itemsLabel: "Rad može povezati:",
     items: [
@@ -316,8 +316,8 @@ export const familyServicePaths = [
       "reviziju i stres-test",
       "pisani osobni Bitcoin standard",
     ],
-    facts: "4–6 tjedana · 1.500 € · pisani standard i revizija",
-    label: "Pogledajte Osobni Bitcoin standard",
+    facts: "Opseg prema situaciji · Value for Value",
+    label: "Razgovarajmo o vašoj situaciji",
     href: PERSONAL_BITCOIN_STANDARD_PATH,
     dataLink: "family-service-personal-standard",
   },
@@ -373,8 +373,8 @@ export const familyFounder = {
   name: "Pavao Pahljina",
   copy: "Pavao pomaže povezati Bitcoin, osobne financije, obiteljsku odgovornost i sigurnost u sustav koji ne ovisi samo o jednoj osobi.",
   facts: [
-    "Bitcoin od srpnja 2014.; sustavno proučavanje od približno 2018.",
-    "Rad u Bitcoin industriji od 2020.; puni Bitcoin standard od listopada 2020.",
+    "Bitcoin od 07.2014.; sustavno proučavanje od približno 2018.",
+    "Rad u Bitcoin industriji od 2020.; puni Bitcoin standard od 10.2020.",
     "Više od 10.000 sati rada i učenja te bliski rad sa Saifedeanom Ammousom.",
     "Suosnivač i bivši direktor STEMI-ja.",
     "Javni edukativni rad kroz DvadesetJedan od 2022.",

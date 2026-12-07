@@ -67,12 +67,12 @@ export const audiencePages = [
     subtitle:
       "Za osobu koja želi prijeći s povremenog kupovanja i držanja na sustav u kojem su prihod, proračun, dug, davanje, trošenje, imovina i sigurnost uređeni iz Bitcoin pozicije.",
     primaryCta: {
-      label: "Provjerite svoj osobni Bitcoin standard",
-      href: "/provjera-bitcoin-standarda/",
+      label: "Rezervirajte razgovor",
+      href: `${CONVERSATION_PATH}?tema=osobno`,
     },
     secondaryCta: {
-      label: "Pogledajte privatni program",
-      href: "/osobni-bitcoin-standard/",
+      label: "Podržite rad",
+      href: "/podrzite-rad/",
     },
     heroVisual: "personal",
     problemTitle: "Tri stanja osobnog Bitcoin sustava",
@@ -239,8 +239,8 @@ export const audiencePages = [
         href: guideHref("bitcoin-core-standard"),
       },
       {
-        label: "Osobni Bitcoin standard",
-        href: "/osobni-bitcoin-standard/",
+        label: "Primjer osobnog Bitcoin standarda",
+        href: "/primjer-osobnog-bitcoin-standarda/",
       },
     ],
     trustNote:
@@ -334,10 +334,10 @@ export const audiencePages = [
         href: guideHref("poslovni-bitcoin-nije-privatni-bitcoin"),
       },
       { label: "Vodiči", href: "/vodici/" },
-      { label: "Bitcoin konzultacija", href: "/bitcoin-konzultacija/" },
+      { label: "Rezervirajte razgovor", href: "/razgovor/?tema=poduzetnik" },
       {
-        label: "Osobni Bitcoin standard",
-        href: "/osobni-bitcoin-standard/",
+        label: "Primjer osobnog Bitcoin standarda",
+        href: "/primjer-osobnog-bitcoin-standarda/",
       },
     ],
     trustNote:

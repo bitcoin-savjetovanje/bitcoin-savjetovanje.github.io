@@ -36,7 +36,7 @@ const recognitionStatements = [
 
 const founderTimeline = [
   {
-    label: "Srpanj 2014.",
+    label: "07.2014.",
     copy: "Bitcoin je vrijedio približno 600 američkih dolara.",
   },
   {
@@ -48,7 +48,7 @@ const founderTimeline = [
     copy: "Razumijevanje je raslo kroz rad i stvarne odluke.",
   },
   {
-    label: "Od listopada 2020.",
+    label: "Od 10.2020.",
     copy: "Puni Bitcoin standard postao je osnova mojih financija.",
   },
 ] as const
@@ -122,7 +122,7 @@ const nextSteps = [
     title: "Bitcoin je već važan dio moje imovine",
     copy: "Imate značajnu količinu Bitcoina ili složeniju financijsku situaciju i želite urediti cjelovit osobni i obiteljski sustav.",
     href: CONVERSATION_PATH,
-    cta: "Dogovorite uvodni razgovor",
+    cta: "Rezervirajte razgovor",
     eventAttribute: "data-cta",
     eventId: "missed-bitcoin-conversation",
     icon: CalendarDays,
@@ -235,7 +235,7 @@ export function MissedBitcoin() {
                   Kupio sam Bitcoin 2014. I svejedno sam ga gotovo propustio.
                 </h2>
                 <p>
-                  Prvi put kupio sam Bitcoin u srpnju 2014., kada je vrijedio
+                  Prvi put kupio sam Bitcoin u 07.2014., kada je vrijedio
                   približno 600 američkih dolara. Kupio sam ga samo za približno
                   20 dolara. Niža cijena nije automatski proizvela razumijevanje
                   ni važnu odluku.
@@ -243,7 +243,7 @@ export function MissedBitcoin() {
                 <p>
                   Trebale su godine učenja i odlučivanja da Bitcoin postane moj
                   primarni novac. Na puni Bitcoin standard prešao sam u
-                  listopadu 2020.
+                  10.2020.
                 </p>
                 <strong className="missed-story__thesis">
                   Pristup nižoj cijeni nije bio isto što i razumijevanje
@@ -467,7 +467,7 @@ export function MissedBitcoin() {
                   href={CONVERSATION_PATH}
                   data-cta="missed-bitcoin-conversation"
                 >
-                  Već imate jasno pitanje? Dogovorite 15-minutni razgovor.
+                  Već imate jasno pitanje? Rezervirajte razgovor.
                 </a>
               </div>
               <small>

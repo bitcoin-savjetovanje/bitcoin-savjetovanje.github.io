@@ -441,8 +441,8 @@ function EntrepreneurServicePaths() {
       </div>
 
       <p className="entrepreneurs-services__assurance">
-        Ne morate unaprijed znati koji vam oblik rada treba. Uvodni razgovor
-        služi upravo tome.
+        Ne morate unaprijed znati koji vam oblik rada treba. Individualni
+        razgovor služi upravo tome.
       </p>
     </section>
   )
@@ -621,10 +621,9 @@ function EntrepreneurFinalCta() {
           <ArrowUpRight aria-hidden="true" />
         </a>
         <p className="entrepreneurs-final-cta__note">
-          Razgovor je bez naknade i bez obveze. Ne šaljete iznose, poslovne
-          dokumente, privatne ključeve, wallet backup datoteke, wallet
-          passphraseove, početne riječi drugih walleta ni pristup računima ili
-          sustavima.
+          Nema plaćanja unaprijed. Ne šaljete iznose, poslovne dokumente,
+          privatne ključeve, wallet backup datoteke, wallet passphraseove,
+          početne riječi drugih walleta ni pristup računima ili sustavima.
         </p>
       </div>
     </section>

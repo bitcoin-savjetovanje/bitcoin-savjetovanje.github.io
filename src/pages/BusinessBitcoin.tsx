@@ -201,7 +201,7 @@ export function BusinessBitcoin() {
                     data-cta="business-hero-conversation"
                   >
                     <CalendarDays aria-hidden="true" />
-                    Dogovorite poslovni uvodni razgovor
+                    Rezervirajte poslovni razgovor
                   </a>
                 </Button>
                 <span
@@ -522,7 +522,7 @@ export function BusinessBitcoin() {
                 <p>
                   Status pružatelja i opseg dopuštenih usluga provjeravaju se u
                   aktualnim službenim registrima. Regulatorni izvori provjereni:
-                  srpanj 2026.
+                  07.2026.
                 </p>
               </div>
               <ul>
@@ -592,7 +592,7 @@ export function BusinessBitcoin() {
                 </li>
                 <li>
                   Više od 10.000 sati rada i učenja, puni Bitcoin standard od
-                  listopada 2020. i javni edukativni rad kroz DvadesetJedan od
+                  10.2020. i javni edukativni rad kroz DvadesetJedan od
                   2022.
                 </li>
               </ul>
@@ -632,7 +632,7 @@ export function BusinessBitcoin() {
                     data-cta="business-pricing-conversation"
                   >
                     <CalendarDays aria-hidden="true" />
-                    Dogovorite poslovni uvodni razgovor
+                    Rezervirajte poslovni razgovor
                   </a>
                 </Button>
                 <a
@@ -650,7 +650,7 @@ export function BusinessBitcoin() {
             <aside className="business-pricing__included">
               <p>Standardno uključeno</p>
               <ul>
-                <li>kratki poslovni uvodni razgovor</li>
+                <li>početni poslovni razgovor</li>
                 <li>priprema dnevnog reda</li>
                 <li>
                   Standardno 90 minuta; do 120 minuta kada sudjeluje veći
@@ -686,7 +686,7 @@ export function BusinessBitcoin() {
                     data-cta="business-final-conversation"
                   >
                     <CalendarDays aria-hidden="true" />
-                    Dogovorite poslovni uvodni razgovor
+                    Rezervirajte poslovni razgovor
                   </a>
                 </Button>
                 <a

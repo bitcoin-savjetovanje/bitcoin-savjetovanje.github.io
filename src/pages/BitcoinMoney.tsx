@@ -22,12 +22,10 @@ import { Button } from "@/components/ui/button"
 import { bitcoinMoneyRoute } from "@/content/clientRoutes"
 import { findGuide, guideHref, type Guide } from "@/content/guides"
 import {
-  BITCOIN_CONSULTATION_PATH,
   BITCOIN_STANDARD_CHECK_PATH,
   CONVERSATION_PATH,
   NET_WORTH_PATH,
   OPEN_MANUSCRIPT_URL,
-  PERSONAL_BITCOIN_STANDARD_PATH,
   SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
 } from "@/content/site"
 import { trackFirstPartyInteraction } from "@/lib/ctaEvents"
@@ -294,32 +292,27 @@ const bitcoinMoneyGuides = guideSlugs
 
 const nextSteps = [
   {
-    eyebrow: "Još ne znate gdje nema jasnog pravila",
-    title: "Besplatna provjera Bitcoin standarda",
-    copy: "Deset pitanja pokazuje prvo područje koje treba urediti. Provjera traje oko tri minute, ne traži e-adresu i odgovore drži samo u radnoj memoriji otvorene stranice.",
-    facts: ["10 pitanja", "oko 3 minute", "bez e-adrese"],
-    label: "Napravite besplatnu provjeru",
-    href: BITCOIN_STANDARD_CHECK_PATH,
-    dataCta: "bitcoin-money-final-standard-check",
+    eyebrow: "Imate jedno konkretno pitanje",
+    title: "Individualno Bitcoin savjetovanje",
+    copy: "Za operativne eure, veliki trošak, dug u prijelazu, razgovor s partnerom ili početak prijelaza bez neodređenog DCA plana.",
+    facts: [
+      "Value for Value",
+      "bez cijene unaprijed",
+      "jedno pitanje je dovoljno",
+    ],
+    label: "Rezervirajte razgovor",
+    href: CONVERSATION_PATH,
+    dataCta: "bitcoin-money-consultation",
     featured: true,
   },
   {
-    eyebrow: "Imate jedno konkretno pitanje",
-    title: "Bitcoin konzultacija",
-    copy: "Za operativne eure, veliki trošak, dug u prijelazu, razgovor s partnerom ili početak prijelaza bez neodređenog DCA plana.",
-    facts: ["60 minuta", "200 €", "priprema", "pisani sažetak"],
-    label: "Pogledajte Bitcoin konzultaciju",
-    href: BITCOIN_CONSULTATION_PATH,
-    dataLink: "bitcoin-money-consultation",
-  },
-  {
     eyebrow: "Trebate povezati cijeli sustav",
-    title: "Osobni Bitcoin standard",
+    title: "Povezivanje cijelog sustava",
     copy: "Za situacije koje povezuju prihod, proračun, dug, davanje, Bitcoin kao novac, neto imovinu, vrijeme, sigurnost i obitelj.",
-    facts: ["4–6 tjedana", "1.500 €", "pisani standard", "provedba i revizija"],
-    label: "Pogledajte Osobni Bitcoin standard",
-    href: PERSONAL_BITCOIN_STANDARD_PATH,
-    dataLink: "bitcoin-money-personal-standard",
+    facts: ["opseg prema situaciji", "Value for Value", "povezane odluke"],
+    label: "Razgovarajmo o vašoj situaciji",
+    href: CONVERSATION_PATH,
+    dataLink: "bitcoin-money-connected-system",
   },
 ] as const
 
@@ -391,93 +384,74 @@ export function BitcoinMoney() {
 
       <article className="bitcoin-money-page">
         <header className="bitcoin-money-hero">
-          <div className="bitcoin-money-shell bitcoin-money-hero__copy">
-            <p className="bitcoin-money-eyebrow">DIO IV · PRIMARNI NOVAC</p>
-            <h1>Bitcoin kao primarni novac mijenja odakle donosite odluke.</h1>
-            <p className="bitcoin-money-hero__lead">
-              U punom Bitcoin standardu osobni prihod po primitku prelazi u
-              Bitcoin. Euri ostaju samo kao operativni saldo za bliska plaćanja,
-              a proračun, potrošnja i neto imovina polaze iz primarnog Bitcoin
-              salda.
-            </p>
+          <div className="bitcoin-money-shell bitcoin-money-hero__layout">
+            <div className="bitcoin-money-hero__copy">
+              <p className="bitcoin-money-eyebrow">DIO IV · PRIMARNI NOVAC</p>
+              <h1>
+                Bitcoin kao primarni novac mijenja odakle donosite odluke.
+              </h1>
+              <p className="bitcoin-money-hero__lead">
+                U punom Bitcoin standardu osobni prihod po primitku prelazi u
+                Bitcoin. Euri ostaju samo kao operativni saldo za bliska
+                plaćanja, a proračun, potrošnja i neto imovina polaze iz
+                primarnog Bitcoin salda.
+              </p>
 
-            <p className="bitcoin-money-hero__flow-line">
-              <span>prihod</span>
-              <ArrowRight aria-hidden="true" />
-              <span>Bitcoin saldo</span>
-              <ArrowRight aria-hidden="true" />
-              <span>proračun</span>
-              <ArrowRight aria-hidden="true" />
-              <span>operativni euri</span>
-              <ArrowRight aria-hidden="true" />
-              <span>stvarni život</span>
-            </p>
+              <p className="bitcoin-money-hero__flow-line">
+                <span>prihod</span>
+                <ArrowRight aria-hidden="true" />
+                <span>Bitcoin saldo</span>
+                <ArrowRight aria-hidden="true" />
+                <span>proračun</span>
+                <ArrowRight aria-hidden="true" />
+                <span>operativni euri</span>
+                <ArrowRight aria-hidden="true" />
+                <span>stvarni život</span>
+              </p>
 
-            <div className="bitcoin-money-hero__actions">
-              <Button
-                asChild
-                size="lg"
-                className="bitcoin-money-primary-button"
-              >
-                <a
-                  href="#mjesecni-tok"
-                  data-cta="bitcoin-money-monthly-flow-anchor"
+              <div className="bitcoin-money-hero__actions">
+                <Button
+                  asChild
+                  size="lg"
+                  className="bitcoin-money-primary-button"
                 >
-                  Pogledajte kako to izgleda u praksi
-                  <ArrowRight aria-hidden="true" />
+                  <a
+                    href="#mjesecni-tok"
+                    data-cta="bitcoin-money-monthly-flow-anchor"
+                  >
+                    Pogledajte kako to izgleda u praksi
+                    <ArrowRight aria-hidden="true" />
+                  </a>
+                </Button>
+                <a
+                  className="bitcoin-money-text-link"
+                  href={BITCOIN_STANDARD_CHECK_PATH}
+                  data-link="bitcoin-money-hero-standard-check"
+                >
+                  Provjerite svoj Bitcoin standard
+                  <ArrowUpRight aria-hidden="true" />
                 </a>
-              </Button>
-              <a
-                className="bitcoin-money-text-link"
-                href={BITCOIN_STANDARD_CHECK_PATH}
-                data-link="bitcoin-money-hero-standard-check"
-              >
-                Provjerite svoj Bitcoin standard
-                <ArrowUpRight aria-hidden="true" />
-              </a>
+              </div>
+
+              <p className="bitcoin-money-hero__clarification">
+                To ne znači da svaki račun mora biti plaćen izravno Bitcoinom.
+                Znači da Bitcoin predstavlja glavni novčani saldo iz kojeg se
+                euri pribavljaju kada su potrebni za plaćanje.
+              </p>
             </div>
 
-            <p className="bitcoin-money-hero__clarification">
-              To ne znači da svaki račun mora biti plaćen izravno Bitcoinom.
-              Znači da Bitcoin predstavlja glavni novčani saldo iz kojeg se euri
-              pribavljaju kada su potrebni za plaćanje.
-            </p>
+            <figure className="bitcoin-money-hero-visual">
+              <img
+                src="/images/bitcoin-as-money-hero-20260820.webp"
+                alt="Mediteranski stol s velikim zlatnim spremnikom za primarni Bitcoin saldo, manjim plavim spremnikom za operativne eure i predmetima iz svakodnevnog života."
+                width="1773"
+                height="887"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </figure>
           </div>
-
-          <figure className="bitcoin-money-shell bitcoin-money-hero-visual">
-            <img
-              src="/images/bitcoin-primary-money-flow-hero-20260724.webp"
-              alt="Mediteranski urednički prikaz toka od prihoda, preko primarnog Bitcoin salda i proračunskih namjena, do malog operativnog salda i svakodnevnih troškova."
-              width="1731"
-              height="909"
-              loading="eager"
-              decoding="async"
-            />
-            <figcaption>
-              <ol aria-label="Tok primarnog novca">
-                <li>
-                  <span>01</span>
-                  <strong>Prihod</strong>
-                </li>
-                <li>
-                  <span>02</span>
-                  <strong>Primarni Bitcoin saldo</strong>
-                </li>
-                <li>
-                  <span>03</span>
-                  <strong>Proračunske namjene</strong>
-                </li>
-                <li>
-                  <span>04</span>
-                  <strong>Operativni euri</strong>
-                </li>
-                <li>
-                  <span>05</span>
-                  <strong>Stvarni život</strong>
-                </li>
-              </ol>
-            </figcaption>
-          </figure>
         </header>
 
         <section
@@ -1030,7 +1004,7 @@ export function BitcoinMoney() {
                 href={`${CONVERSATION_PATH}?tema=bitcoin-kao-novac`}
                 data-link="bitcoin-money-intro-conversation"
               >
-                uvodni razgovor
+                individualni razgovor
               </a>{" "}
               služe upravo tome.
             </p>

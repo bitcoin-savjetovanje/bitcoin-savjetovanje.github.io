@@ -33,6 +33,6 @@ export const missedBitcoinFaqs = [
     id: "prvi-razgovor",
     question: "Kako izgleda prvi razgovor?",
     answer:
-      "Traje 15 minuta, bez naknade i obveze. Dolazite s jednim stvarnim pitanjem, a cilj je prepoznati što trebate riješiti i ima li smisla nastaviti razgovor.",
+      "Dolazite s jednim stvarnim pitanjem. Savjetovanje nema cijenu unaprijed i radi po Value for Value principu.",
   },
 ] as const

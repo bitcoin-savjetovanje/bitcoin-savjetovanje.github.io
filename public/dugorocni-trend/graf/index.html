@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hr">
+<html lang="hr" class="trend-chart">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -46,7 +46,29 @@
       rel="canonical"
       href="https://bitcoin-savjetovanje.com/dugorocni-trend/"
     />
-    <link rel="stylesheet" href="./styles.css?v=20260724-interface-pass-1" />
+    <script>
+      (() => {
+        let host
+        try {
+          if (window.parent !== window) host = window.parent.document.documentElement
+        } catch { /* An external frame uses the standalone theme. */ }
+        const system = matchMedia("(prefers-color-scheme: dark)")
+        function syncTheme() {
+          let saved
+          try { saved = localStorage.getItem("theme") } catch { /* Storage is optional. */ }
+          const dark = host && (host.classList.contains("light") || host.classList.contains("dark"))
+            ? host.classList.contains("dark")
+            : saved === "dark" || (saved === "system" && system.matches)
+          document.documentElement.classList.toggle("dark", dark)
+        }
+        syncTheme()
+        if (host) new MutationObserver(syncTheme).observe(host, { attributes: true, attributeFilter: ["class"] })
+        system.addEventListener("change", syncTheme)
+        window.addEventListener("storage", syncTheme)
+      })()
+    </script>
+    <link rel="stylesheet" href="../trend.css?v=20261125-colors-1" />
+    <link rel="stylesheet" href="./styles.css?v=20261127-price-colors" />
     <title>
       Dugoročni trend Bitcoina — graf preko cijelog zaslona | Bitcoin
       Savjetovanje
@@ -54,11 +76,29 @@
   </head>
   <body>
     <main class="chart-page">
+      <details class="scale-picker" hidden>
+        <summary id="price-scale" class="modebar-btn" aria-label="Skala cijene" aria-controls="scale-options">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3,3 3,20 21,20" />
+            <polyline class="scale-root-icon" points="6,14 9,14 11,17 15,6 21,6" />
+            <polyline class="scale-log-icon" points="7,16 8,12 10,9 13,7 17,5.5 21,4.5" />
+          </svg>
+        </summary>
+        <div id="scale-options" role="group" aria-label="Skala cijene">
+          <button type="button" value="root" aria-pressed="true">Korijenska</button>
+          <button type="button" value="log" aria-pressed="false">Logaritamska</button>
+        </div>
+      </details>
       <section
         class="chart-stage"
-        aria-label="Interaktivni graf Bitcoin ciklusa na korijenskoj skali"
+        aria-label="Interaktivni graf Bitcoin ciklusa"
       >
         <div id="bitcoin-root-scale-chart"></div>
+        <div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden>
+          <div class="chart-tooltip-date"><span>Datum</span><time></time></div>
+          <div class="chart-tooltip-rows"></div>
+          <div class="chart-tooltip-deviations"></div>
+        </div>
         <div
           id="chart-status"
           class="chart-status"
@@ -68,11 +108,12 @@
           Učitavanje interaktivnog grafa…
         </div>
       </section>
+      <details class="mobile-legend" open>
+        <summary>Legenda <span class="legend-count"></span></summary>
+        <div class="legend-options" role="group" aria-label="Linije i ispune grafa"></div>
+      </details>
     </main>
     <script src="./plotly.min.js?v=3.3.0"></script>
-    <script
-      type="module"
-      src="./chart.mjs?v=20260724-autoscale-default-1"
-    ></script>
+    <script type="module" src="./chart.mjs?v=20261127-legend-colors"></script>
   </body>
 </html>

@@ -353,6 +353,7 @@
       rgba(0, 0, 0, 0.62) 25%,
       #000 34%
     );
+
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
     -webkit-mask-size: 100% 100%;

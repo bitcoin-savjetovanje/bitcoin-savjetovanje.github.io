@@ -24,9 +24,9 @@
 .bitcoin-money-page :where(h1, h2, h3) {
   margin: 0;
   color: var(--ink);
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  letter-spacing: -0.035em;
+  font-family: "Geist Variable", ui-sans-serif, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.055em;
   text-wrap: balance;
 }
 
@@ -84,12 +84,29 @@
 }
 
 .bitcoin-money-hero {
-  padding-block: clamp(3.5rem, 7vw, 6.5rem) clamp(3rem, 6vw, 5.5rem);
+  position: relative;
+  overflow: hidden;
+  padding-block: 0;
+}
+
+.bitcoin-money-hero__layout {
+  display: grid;
+  width: min(100% - 3rem, 90rem);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0;
+  align-items: stretch;
 }
 
 .bitcoin-money-hero__copy {
+  position: relative;
+  z-index: 1;
   display: grid;
+  grid-column: 1 / 7;
+  grid-row: 1;
+  align-content: center;
   justify-items: start;
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
+  padding-right: clamp(1.5rem, 3vw, 3rem);
 }
 
 .bitcoin-money-hero__copy .bitcoin-money-eyebrow {
@@ -97,22 +114,23 @@
 }
 
 .bitcoin-money-hero h1 {
-  max-width: 18ch;
-  font-size: clamp(3rem, 7vw, 6.4rem);
-  line-height: 0.97;
+  max-width: 13ch;
+  font-size: clamp(2.75rem, 5vw, 4.5rem);
+  letter-spacing: -0.065em;
+  line-height: 0.94;
 }
 
 .bitcoin-money-hero__lead {
-  max-width: 55rem;
+  max-width: 40rem;
   margin: 1.6rem 0 0;
   color: var(--ink-soft);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.2rem, 2.15vw, 1.7rem);
-  line-height: 1.5;
+  font-family: "Geist Variable", ui-sans-serif, sans-serif;
+  font-size: clamp(1.05rem, 1.35vw, 1.15rem);
+  line-height: 1.62;
 }
 
 .bitcoin-money-hero__flow-line {
-  display: flex;
+  display: none;
   flex-wrap: wrap;
   gap: 0.55rem 0.7rem;
   align-items: center;
@@ -121,6 +139,66 @@
   font-family: "Geist Variable", ui-sans-serif, sans-serif;
   font-size: 0.85rem;
   font-weight: 680;
+}
+
+.bitcoin-money-hero__model {
+  margin: 0;
+  border-radius: 1.15rem;
+  padding: 1.5rem;
+  background:
+    radial-gradient(
+      circle at 85% 8%,
+      color-mix(in oklab, var(--bitcoin-orange), transparent 86%),
+      transparent 11rem
+    ),
+    color-mix(in oklab, var(--paper), var(--stone-soft) 12%);
+  box-shadow: var(--shadow-border);
+}
+
+.bitcoin-money-hero__model figcaption {
+  margin-bottom: 1rem;
+  color: var(--forest);
+  font-size: 0.72rem;
+  font-weight: 780;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.bitcoin-money-hero__model ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bitcoin-money-hero__model li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+  gap: 0.65rem;
+  align-items: center;
+  min-height: 4.2rem;
+  border-top: 1px solid color-mix(in oklab, var(--line-warm), transparent 15%);
+}
+
+.bitcoin-money-hero__model li > span {
+  color: var(--clay);
+  font-size: 0.7rem;
+  font-weight: 780;
+  letter-spacing: 0.08em;
+}
+
+.bitcoin-money-hero__model li > strong {
+  font-family: "Geist Variable", ui-sans-serif, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.bitcoin-money-hero__model li > svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  rotate: 90deg;
+  color: var(--clay);
 }
 
 .bitcoin-money-hero__flow-line span {
@@ -147,7 +225,7 @@
 .bitcoin-money-primary-button,
 .bitcoin-money-outline-button {
   min-height: 2.9rem;
-  border-radius: 0.75rem;
+  border-radius: 999px;
   padding-left: 1rem;
   padding-right: 0.875rem;
   font-weight: 760;
@@ -155,16 +233,14 @@
 
 .bitcoin-money-primary-button {
   border-color: transparent !important;
-  background: var(--forest) !important;
-  color: white !important;
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.05),
-    0 0.8rem 1.6rem rgba(24, 56, 42, 0.16);
+  background: var(--bitcoin-orange) !important;
+  color: var(--primary-foreground) !important;
+  box-shadow: var(--shadow-border);
 }
 
 .bitcoin-money-primary-button:hover {
-  background: color-mix(in oklab, var(--forest), black 10%) !important;
-  color: white !important;
+  background: color-mix(in oklab, var(--bitcoin-orange), black 10%) !important;
+  color: var(--primary-foreground) !important;
 }
 
 .bitcoin-money-outline-button {
@@ -207,7 +283,7 @@
 }
 
 .bitcoin-money-hero__clarification {
-  max-width: 52rem;
+  max-width: 40rem;
   margin: 1.35rem 0 0;
   padding-left: 1rem;
   border-left: 2px solid var(--bitcoin-orange);
@@ -227,14 +303,46 @@
     0 1.75rem 4rem rgba(61, 43, 24, 0.14);
 }
 
+.bitcoin-money-hero__layout > .bitcoin-money-hero-visual {
+  height: 100%;
+  min-height: clamp(36rem, 46vw, 42rem);
+  grid-column: 5 / -1;
+  grid-row: 1;
+  margin: 0 -4rem 0 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 8%,
+    rgba(0, 0, 0, 0.12) 18%,
+    rgba(0, 0, 0, 0.65) 34%,
+    #000 48%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 8%,
+    rgba(0, 0, 0, 0.12) 18%,
+    rgba(0, 0, 0, 0.65) 34%,
+    #000 48%
+  );
+
+}
+
 .bitcoin-money-hero-visual > img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1731 / 909;
   object-fit: cover;
-  outline: 1px solid rgba(0, 0, 0, 0.1);
-  outline-offset: -1px;
+}
+
+.bitcoin-money-hero__layout > .bitcoin-money-hero-visual > img {
+  height: 100%;
+  aspect-ratio: auto;
+  object-position: 64% center;
 }
 
 .bitcoin-money-hero-visual figcaption {
@@ -249,6 +357,15 @@
     0 0 0 1px rgba(0, 0, 0, 0.07),
     0 1rem 2.5rem rgba(42, 29, 17, 0.14);
   backdrop-filter: blur(15px);
+}
+
+.bitcoin-money-hero__layout > .bitcoin-money-hero-visual figcaption {
+  border-radius: 999px;
+  padding: 0.72rem 1rem;
+  color: var(--ink);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: center;
 }
 
 .bitcoin-money-hero-visual ol {
@@ -1176,12 +1293,46 @@
 }
 
 @media (max-width: 820px) {
+  .bitcoin-money-hero__layout {
+    width: min(100% - 2rem, 90rem);
+    grid-template-columns: 1fr;
+  }
+
+  .bitcoin-money-hero__model {
+    display: none;
+  }
+
   .bitcoin-money-hero-visual figcaption {
     position: static;
     border-radius: 0;
     background: var(--paper);
     box-shadow: none;
     backdrop-filter: none;
+  }
+
+  .bitcoin-money-hero__layout > .bitcoin-money-hero-visual {
+    min-height: 0;
+    grid-column: 1;
+    grid-row: auto;
+    margin: 2.5rem -1rem -2rem;
+    aspect-ratio: 3 / 2;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .bitcoin-money-hero__copy {
+    grid-column: 1;
+    grid-row: auto;
+    padding-right: 0;
+  }
+
+  .bitcoin-money-hero__layout > .bitcoin-money-hero-visual figcaption {
+    position: absolute;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--paper), transparent 9%);
+    box-shadow: var(--shadow-border);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
   }
 
   .bitcoin-money-hero-visual ol {
@@ -1332,8 +1483,8 @@
   }
 
   .bitcoin-money-hero-visual {
-    width: calc(100% - 1rem);
-    border-radius: 1.2rem;
+    width: calc(100% + 2rem);
+    border-radius: 0;
   }
 
   .bitcoin-money-hero-visual > img {

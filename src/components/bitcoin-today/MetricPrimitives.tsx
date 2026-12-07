@@ -1,3 +1,4 @@
+import { formatDateTime } from "@/lib/formatDate"
 import type { ReactNode } from "react"
 import type { LucideIcon } from "lucide-react"
 
@@ -7,21 +8,6 @@ const statusLabels: Record<SnapshotStatus, string> = {
   live: "Ažurno",
   stale: "Zastarjelo",
   unavailable: "Nedostupno",
-}
-
-const measuredAtFormatter = new Intl.DateTimeFormat("hr-HR", {
-  day: "numeric",
-  month: "short",
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone: "Europe/Zagreb",
-})
-
-function formatMeasuredAt(value: string | null | undefined) {
-  if (!value) return null
-  const date = new Date(value)
-  if (!Number.isFinite(date.getTime())) return null
-  return measuredAtFormatter.format(date)
 }
 
 function sourceLabel(source: string) {
@@ -93,7 +79,7 @@ export function SnapshotMeta({
   asOf?: string | null
   sources?: string[]
 }) {
-  const measuredAt = formatMeasuredAt(asOf)
+  const measuredAt = formatDateTime(asOf)
 
   if (!status) {
     return (

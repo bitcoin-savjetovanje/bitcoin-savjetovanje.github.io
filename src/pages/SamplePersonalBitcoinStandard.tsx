@@ -1,11 +1,11 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  CalendarDays,
   Check,
   Download,
   ExternalLink,
   FileCheck2,
+  HeartHandshake,
   ShieldCheck,
 } from "lucide-react"
 
@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button"
 import { samplePersonalBitcoinStandardRoute } from "@/content/clientRoutes"
 import {
   CONVERSATION_PATH,
-  PERSONAL_BITCOIN_STANDARD_PATH,
+  SUPPORT_WORK_PATH,
 } from "@/content/site"
 
 const SAMPLE_PDF_PATH = "/downloads/sample-osobni-bitcoin-standard.pdf"
@@ -99,7 +99,7 @@ const systemPrinciples = [
   },
   {
     title: "Davanje je dio sustava",
-    copy: "Davanje se ne odgađa dok sve drugo ne bude savršeno. U konačnom okviru cilja prema 10–20% ukupnog novca, uz stvarni prijelaz prilagođen situaciji.",
+    copy: "Davanje se ne odgađa dok sve drugo ne bude savršeno. U konačnom okviru cilja prema 10–20 % ukupnog novca, uz stvarni prijelaz prilagođen situaciji.",
   },
 ] as const
 
@@ -153,7 +153,7 @@ function SampleStandardHero() {
       <div className="sample-proof-shell sample-proof-hero__layout">
         <div className="sample-proof-hero__copy">
           <p className="sample-proof-eyebrow">
-            Ogledni rezultat privatnog programa
+            Ogledni rezultat individualnog rada
           </p>
           <h1>Pogledajte kako izgleda pisani osobni Bitcoin standard</h1>
           <p className="sample-proof-hero__lead">
@@ -185,11 +185,11 @@ function SampleStandardHero() {
               </a>
             </Button>
             <a
-              href={PERSONAL_BITCOIN_STANDARD_PATH}
+              href={CONVERSATION_PATH}
               className="sample-proof-text-link"
-              data-link="sample-standard-hero-program"
+              data-link="sample-standard-hero-conversation"
             >
-              Pogledajte program iz kojeg takav dokument nastaje
+              Razgovarajmo o vašoj situaciji
               <ArrowUpRight aria-hidden="true" />
             </a>
           </div>
@@ -207,7 +207,7 @@ function SampleStandardHero() {
             />
           </div>
           <figcaption>
-            Stvarna naslovnica · verzija 2.0 · srpanj 2026.
+            Stvarna naslovnica · verzija 2.0 · 07.2026.
           </figcaption>
         </figure>
       </div>
@@ -319,9 +319,9 @@ function PersonalizedVersionSection() {
           </h2>
         </div>
         <p>
-          Ogledni dokument pokazuje strukturu i vrstu odluka. Privatni dokument
-          nastaje iz vaše stvarne situacije i ne koristi univerzalni predložak
-          odluka.
+          Ogledni dokument pokazuje strukturu i vrstu odluka. Vaš pisani okvir
+          može nastati kroz individualni rad koji polazi od stvarne situacije,
+          bez univerzalnog predloška odluka.
         </p>
       </div>
 
@@ -344,8 +344,8 @@ function PersonalizedVersionSection() {
       </div>
 
       <p className="sample-proof-personalized__note">
-        Privatna verzija ne kopira zaključke iz ovog primjera. Ona koristi istu
-        metodu kako bi došla do vaših odluka.
+        Vaša verzija ne bi kopirala zaključke iz ovog primjera. Koristila bi
+        istu metodu kako bi došla do vaših odluka.
       </p>
     </section>
   )
@@ -424,11 +424,11 @@ function DocumentProcessSection() {
       </div>
 
       <a
-        href={PERSONAL_BITCOIN_STANDARD_PATH}
+        href={CONVERSATION_PATH}
         className="sample-proof-text-link"
-        data-link="sample-standard-process-program"
+        data-link="sample-standard-process-conversation"
       >
-        Pogledajte cijeli program Osobni Bitcoin standard
+        Rezervirajte razgovor o vlastitoj situaciji
         <ArrowUpRight aria-hidden="true" />
       </a>
     </section>
@@ -470,11 +470,11 @@ function SampleDownloadSection() {
           </a>
         </Button>
         <a
-          href={PERSONAL_BITCOIN_STANDARD_PATH}
+          href={SUPPORT_WORK_PATH}
           className="sample-proof-text-link"
-          data-link="sample-standard-download-program"
+          data-link="sample-standard-download-support"
         >
-          Pogledajte program iz kojeg dokument nastaje
+          Podržite nastanak novih otvorenih materijala
           <ArrowUpRight aria-hidden="true" />
         </a>
       </div>
@@ -482,7 +482,7 @@ function SampleDownloadSection() {
   )
 }
 
-function SampleProgramCta() {
+function SampleIndividualWorkCta() {
   return (
     <section
       className="sample-proof-section sample-proof-final"
@@ -491,37 +491,37 @@ function SampleProgramCta() {
       <div>
         <p className="sample-proof-eyebrow">Vaša stvarna situacija</p>
         <h2 id="sample-final-title">
-          Ogledni dokument pokazuje oblik. Program uređuje vašu stvarnu
-          situaciju.
+          Ogledni dokument pokazuje oblik. Individualni rad uređuje vašu
+          stvarnu situaciju.
         </h2>
         <p>
-          Privatni osobni Bitcoin standard nastaje kroz program od 4–6 tjedana u
-          kojem se proračun, dug, imovina, korištenje Bitcoina, sigurnost i
-          obiteljski kontinuitet povezuju u jedan pisani sustav odluka.
+          Opseg rada određujemo prema vašim povezanim pitanjima. Nekome je
+          dovoljan jedan razgovor; složenija situacija može tražiti više
+          susreta, analizu, pisana pravila ili pomoć pri provedbi i reviziji.
         </p>
       </div>
       <div className="sample-proof-final__actions">
         <Button asChild className="cta-primary home-primary-button">
           <a
-            href={PERSONAL_BITCOIN_STANDARD_PATH}
-            data-cta="sample-standard-final-program"
+            href={CONVERSATION_PATH}
+            data-cta="sample-standard-final-conversation"
           >
-            Pogledajte program Osobni Bitcoin standard
+            Rezervirajte razgovor
             <ArrowUpRight aria-hidden="true" />
           </a>
         </Button>
         <a
-          href={CONVERSATION_PATH}
+          href={SUPPORT_WORK_PATH}
           className="sample-proof-text-link"
-          data-link="sample-standard-final-conversation"
+          data-link="sample-standard-final-support"
         >
-          <CalendarDays aria-hidden="true" />
-          Već znate da vam treba osobni rad? Dogovorite uvodni razgovor.
+          <HeartHandshake aria-hidden="true" />
+          Podržite otvoreni rad
         </a>
         <p className="sample-proof-final__safety">
-          Uvodni razgovor je bez naknade i bez obveze. Ne šaljete privatne
-          ključeve, wallet backup datoteke, passphraseove, početne riječi drugih
-          walleta ni pristup novčaniku.
+          Nema plaćanja unaprijed ni obvezne daljnje suradnje. Ne šaljete
+          privatne ključeve, wallet backup datoteke, passphraseove, početne
+          riječi drugih walleta ni pristup novčaniku.
         </p>
       </div>
     </section>
@@ -541,7 +541,7 @@ export function SamplePersonalBitcoinStandard() {
           <DocumentSecuritySection />
           <DocumentProcessSection />
           <SampleDownloadSection />
-          <SampleProgramCta />
+          <SampleIndividualWorkCta />
         </div>
       </article>
     </>

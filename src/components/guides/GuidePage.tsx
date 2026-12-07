@@ -19,6 +19,7 @@ import { GuideVisual } from "@/components/guides/GuideVisual"
 import { GuideMetaBadges } from "@/components/guides/GuideMetaBadges"
 import { GuideSectionVisual } from "@/components/guides/GuideSectionVisual"
 import { GuideStickyCta } from "@/components/guides/GuideStickyCta"
+import { GuideTableScrollArea } from "@/components/guides/GuideTableScrollArea"
 import { GuideVideoEmbed } from "@/components/guides/GuideVideoEmbed"
 import { Button } from "@/components/ui/button"
 import { BIP110_GUIDE_SLUG } from "@/content/bip110Guide"
@@ -31,7 +32,7 @@ import {
   type GuideSection,
   type GuideSectionVisual as GuideSectionVisualContent,
 } from "@/content/guides"
-import { CONVERSATION_PATH } from "@/content/site"
+import { CONVERSATION_PATH, SUPPORT_WORK_PATH } from "@/content/site"
 import {
   estimateGuideReadingMinutes,
   slugifyHeading,
@@ -343,7 +344,9 @@ export function GuidePage({ guide }: { guide: Guide }) {
         <div className="hero-shell guide-hero__shell">
           <div className="hero-copy guide-hero__copy">
             <p className="hero-eyebrow">{guide.eyebrow ?? guide.category}</p>
-            <h1 className="hero-title">
+            <h1
+              className={`hero-title ${guide.title.length >= 70 ? "hero-title--long" : ""}`}
+            >
               {guide.slug === BIP110_GUIDE_SLUG
                 ? renderNonBreakingTerm(guide.title, "BIP-110")
                 : guide.title}
@@ -539,7 +542,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
                         </div>
                       ) : null}
                       {section.table ? (
-                        <div className="guide-table-wrap">
+                        <GuideTableScrollArea>
                           <table className="guide-table">
                             <thead>
                               <tr>
@@ -562,7 +565,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
                               ))}
                             </tbody>
                           </table>
-                        </div>
+                        </GuideTableScrollArea>
                       ) : null}
                       {section.cards ? (
                         <div className="guide-card-grid">
@@ -662,7 +665,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
                                 </blockquote>
                               ) : null}
                               {subsection.table ? (
-                                <div className="guide-table-wrap">
+                                <GuideTableScrollArea>
                                   <table className="guide-table">
                                     <thead>
                                       <tr>
@@ -691,7 +694,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
                                       )}
                                     </tbody>
                                   </table>
-                                </div>
+                                </GuideTableScrollArea>
                               ) : null}
                               {subsection.cards ? (
                                 <div className="guide-card-grid">
@@ -894,13 +897,17 @@ export function GuidePage({ guide }: { guide: Guide }) {
                 <p>
                   {guide.finalCtaPromptStandalone && guide.finalCtaPrompt
                     ? guide.finalCtaPrompt
-                    : `${guide.finalCtaPrompt ? `${guide.finalCtaPrompt} ` : ""}Vodič objašnjava okvir. Uvodni razgovor pomaže vidjeti koji dio se odnosi na vas.`}
+                    : `${guide.finalCtaPrompt ? `${guide.finalCtaPrompt} ` : ""}Vodič objašnjava okvir. Individualni razgovor pomaže ga primijeniti na vašu situaciju.`}
                 </p>
                 {guide.finalCtaNote ? (
                   <p className="guide-final-cta-card__note">
                     {guide.finalCtaNote}
                   </p>
                 ) : null}
+                <p className="guide-final-cta-card__support-copy">
+                  Ako vam je ovaj vodič već pružio vrijednost, možete podržati
+                  nastanak novih otvorenih materijala.
+                </p>
                 <div className="guide-final-cta-card__actions">
                   <Button
                     asChild
@@ -912,24 +919,22 @@ export function GuidePage({ guide }: { guide: Guide }) {
                       data-cta="guide-final-intro-call"
                     >
                       <CalendarDays className="size-4" />
-                      {guide.finalCta}
+                      Rezervirajte razgovor
                     </a>
                   </Button>
-                  {guide.finalSecondaryCta ? (
-                    <Button
-                      asChild
-                      variant="outline"
-                      className="guide-final-cta-card__secondary w-full rounded-full sm:w-auto"
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="guide-final-cta-card__secondary w-full rounded-full sm:w-auto"
+                  >
+                    <a
+                      href={SUPPORT_WORK_PATH}
+                      className="justify-center text-center"
+                      data-cta="guide-final-support-work"
                     >
-                      <a
-                        href={guide.finalSecondaryCta.href}
-                        className="justify-center text-center"
-                        data-cta={guide.finalSecondaryCta.dataCta}
-                      >
-                        {guide.finalSecondaryCta.label}
-                      </a>
-                    </Button>
-                  ) : null}
+                      Podržite rad
+                    </a>
+                  </Button>
                 </div>
               </div>
             )}

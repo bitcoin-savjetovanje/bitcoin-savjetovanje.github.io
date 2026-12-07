@@ -131,7 +131,7 @@ export function TimeVolatility() {
           }}
           actions={[
             {
-              label: "Dogovorite uvodni razgovor",
+              label: "Rezervirajte razgovor",
               href: CONVERSATION_PATH,
               dataCta: "time-volatility-intro-call",
               icon: <CalendarDays className="size-4" aria-hidden="true" />,
@@ -165,7 +165,7 @@ export function TimeVolatility() {
           <article>
             <h2>
               Volatilnost nije greška,
-              <br />
+              <br />{" "}
               nego cijena rasta
             </h2>
             <ul className="budget-check-list">

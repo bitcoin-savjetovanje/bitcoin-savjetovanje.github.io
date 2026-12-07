@@ -1,19 +1,9 @@
+import { formatDate } from "@/lib/formatDate"
 import { useId } from "react"
 
 type ChartPoint = {
   at: string
   value: number
-}
-
-const dateFormatter = new Intl.DateTimeFormat("hr-HR", {
-  day: "numeric",
-  month: "short",
-  timeZone: "UTC",
-})
-
-function formatDate(value: string) {
-  const date = new Date(value)
-  return Number.isFinite(date.getTime()) ? dateFormatter.format(date) : value
 }
 
 export function MiniLineChart({

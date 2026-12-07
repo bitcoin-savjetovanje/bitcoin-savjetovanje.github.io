@@ -916,14 +916,14 @@ function CustodyNextSteps() {
         <div className="custody-v3-next__footer">
           <p>
             Ne morate unaprijed znati koji vam oblik rada treba. Besplatna
-            provjera ili uvodni razgovor služe upravo tome.
+            provjera ili individualni razgovor služe upravo tome.
           </p>
           <a
             href="/razgovor/?tema=sigurnost"
             className="custody-v3-text-link"
             data-link="custody-final-security-conversation"
           >
-            Dogovorite 15-minutni sigurnosni razgovor
+            Rezervirajte sigurnosni razgovor
             <ArrowUpRight aria-hidden="true" />
           </a>
         </div>

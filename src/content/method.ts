@@ -190,7 +190,7 @@ export const programDocumentItems = [
 export const bookingSteps = [
   {
     title: "Odaberete termin",
-    copy: "Uvodni razgovor traje 15 minuta i bez naknade je.",
+    copy: "Rezervirate slobodan termin bez plaćanja unaprijed.",
   },
   {
     title: "Odgovorite na nekoliko pitanja",
@@ -238,7 +238,7 @@ export const qualificationQuestions = [
   "Što želite razjasniti?",
   "Imate li dug ili veće buduće troškove?",
   "Što vas najviše brine: proračun nulte osnove, dug, Bitcoin kao novac, sigurnost ili obitelj?",
-  "Želite li jedan razgovor ili cijeli program?",
+  "Želite li otvoriti jedno pitanje ili povezati cijeli sustav?",
 ]
 
 export const aboutCards = [

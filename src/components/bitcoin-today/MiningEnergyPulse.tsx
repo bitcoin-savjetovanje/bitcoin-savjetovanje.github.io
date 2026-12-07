@@ -1,18 +1,23 @@
-import { useId, type CSSProperties } from "react"
+import { useId, type CSSProperties, type ReactNode } from "react"
 import {
   ArrowUp,
   Factory,
   Gauge,
+  Home,
   Lightbulb,
   Timer,
+  Truck,
   Waves,
   Zap,
+  type LucideIcon,
 } from "lucide-react"
 
 import {
   estimateGigawattIntuition,
   estimateMiningEnergy,
+  estimateNetworkSecondComparisons,
   MINING_ENERGY_ASSUMPTIONS,
+  NETWORK_SECOND_ASSUMPTIONS,
 } from "@/lib/miningEnergy"
 import type { SnapshotStatus } from "@/lib/bitcoinSnapshot"
 
@@ -31,6 +36,208 @@ const twoDecimalFormatter = new Intl.NumberFormat("hr-HR", {
 })
 
 const billionPluralRules = new Intl.PluralRules("hr-HR")
+
+const comparisonFormatter = new Intl.NumberFormat("hr-HR", {
+  maximumSignificantDigits: 3,
+})
+
+const comparisonPluralRules = new Intl.PluralRules("hr-HR", {
+  maximumSignificantDigits: 3,
+})
+
+const {
+  householdKwhPerDay,
+  truckKwhPerKm,
+  tripKm,
+  smeltingKwhPerKg,
+} = NETWORK_SECOND_ASSUMPTIONS
+
+function formatComparisonCount(
+  value: number,
+  one: string,
+  few: string,
+  other: string
+): string {
+  const rounded = value >= 10 ? Math.round(value) : value
+  const category = comparisonPluralRules.select(rounded)
+  const word = category === "one" ? one : category === "few" ? few : other
+  return `${comparisonFormatter.format(rounded)} ${word}`
+}
+
+function NetworkSecondStory({
+  scene,
+  alt,
+  icon: Icon,
+  category,
+  title,
+  unit,
+  unitEnergy,
+  children,
+  estimateLabel,
+  equivalent,
+  live,
+  source,
+  href,
+}: {
+  scene: "naselje" | "kamion" | "aluminij"
+  alt: string
+  icon: LucideIcon
+  category: string
+  title: string
+  unit: string
+  unitEnergy: string
+  children: ReactNode
+  estimateLabel: string
+  equivalent: string
+  live: boolean
+  source: string
+  href: string
+}) {
+  return (
+    <article className="bitcoin-energy-story bitcoin-energy-story--comparison">
+      <div
+        className={`bitcoin-energy-story__image bitcoin-energy-scene bitcoin-energy-scene--${scene}`}
+      >
+        <div className="bitcoin-energy-scene__crop">
+          <div className="bitcoin-energy-scene__frame">
+            <img
+              src={`/images/bitcoin-today/sekunda-${scene}.webp`}
+              alt={alt}
+              width="1200"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+        <span className="bitcoin-energy-story__media-icon" aria-hidden="true">
+          <Icon />
+        </span>
+      </div>
+      <div className="bitcoin-energy-story__copy">
+        <p className="bitcoin-energy-story__kicker">{category}</p>
+        <h5>{title}</h5>
+        <p className="bitcoin-energy-story__equation tabular-nums">
+          <span>{unit}</span>
+          <b>≈ {unitEnergy}</b>
+        </p>
+        <p className="bitcoin-energy-story__description">{children}</p>
+        <div className="bitcoin-energy-story__live">
+          <span>
+            {live ? <i aria-hidden="true" /> : null} {estimateLabel}
+          </span>
+          <strong className="tabular-nums">≈ {equivalent}</strong>
+        </div>
+        <small>
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            {source}
+          </a>
+        </small>
+      </div>
+    </article>
+  )
+}
+
+function NetworkSecondComparisons({
+  powerGw,
+  status,
+}: {
+  powerGw: number | undefined
+  status?: SnapshotStatus
+}) {
+  const headingId = useId()
+  const hasPower = status !== "unavailable" && powerGw !== undefined
+  const activePowerGw = hasPower ? powerGw : 1
+  const comparisons = estimateNetworkSecondComparisons(activePowerGw)
+
+  if (!comparisons) return null
+
+  const sharedStoryProps = {
+    estimateLabel: hasPower
+      ? status === "stale"
+        ? "Posljednja procjena · 1 s"
+        : "Jedna sekunda mreže"
+      : "Primjer pri 1 GW · 1 s",
+    live: hasPower && status === "live",
+  }
+
+  return (
+    <section
+      id="jedna-sekunda-rada-mreze"
+      className="bitcoin-energy-pulse__intuition scroll-mt-24"
+      aria-labelledby={headingId}
+    >
+      <header className="bitcoin-energy-pulse__intuition-header">
+        <h4 id={headingId}>Jedna sekunda rada mreže</h4>
+        <span>
+          {hasPower
+            ? `Prema ${status === "stale" ? "posljednjem dostupnom" : "trenutačnom"} hash rateu, procijenjena snaga mreže iznosi ${comparisonFormatter.format(activePowerGw)} GW.`
+            : "Dok procjena mreže nije dostupna, prikazan je primjer pri snazi od 1 GW."}{" "}
+          U jednoj sekundi to je oko{" "}
+          <strong>{comparisonFormatter.format(comparisons.energyKwh)} kWh</strong>
+          . Svaki prizor pokazuje koliko bi se moglo učiniti istom količinom
+          struje.
+        </span>
+      </header>
+
+      <div className="bitcoin-energy-pulse__stories">
+        <NetworkSecondStory
+          {...sharedStoryProps}
+          scene="naselje"
+          icon={Home}
+          category="Kućanstva"
+          title="Dan struje za cijelo naselje"
+          alt="Obiteljske kuće u sumrak, s toplim svjetlom iza prozora."
+          unit="1 dom"
+          unitEnergy={`${householdKwhPerDay} kWh dnevno`}
+          equivalent={`${formatComparisonCount(comparisons.householdDays, "kućanstvo", "kućanstva", "kućanstava")} za cijeli dan`}
+          source="HEP ODS · potrošnja kućanstava 2025."
+          href="https://www.hep.hr/ods/UserDocsImages/dokumenti/Zakoni_i_propisi/Izvjesce_o_provedbi_djelatnosti_2025.pdf"
+        >
+          Od hladnjaka do svjetla u prozoru, računamo svu dnevnu potrošnju
+          doma. Mjerilo je zaokruženi prosjek hrvatskih kućanstava koja
+          godišnje troše 2.501–5.000 kWh.
+        </NetworkSecondStory>
+
+        <NetworkSecondStory
+          {...sharedStoryProps}
+          scene="kamion"
+          icon={Truck}
+          category="Cestovni prijevoz"
+          title="Kamion na autocesti"
+          alt="Električni tegljač s poluprikolicom na autocesti pri izlasku sunca."
+          unit={`${tripKm} km`}
+          unitEnergy={`${comparisonFormatter.format(tripKm * truckKwhPerKm)} kWh`}
+          equivalent={`${formatComparisonCount(comparisons.truckTrips, "vožnja", "vožnje", "vožnji")} od ${tripKm} km`}
+          source="Volvo Trucks · cestovni test FH Electric"
+          href="https://www.volvotrucks.com/en-en/news-stories/press-releases/2022/jan/volvos-heavy-duty-electric-truck-is-put-to-the-test-excels-in-both-range-and-energy-efficiency.html"
+        >
+          Električni tegljač s prikolicom i teretom ukupne mase 40 t na testu
+          je trošio {comparisonFormatter.format(truckKwhPerKm)} kWh/km.
+          Usporedba obuhvaća vožnju, bez gubitaka pri punjenju.
+        </NetworkSecondStory>
+
+        <NetworkSecondStory
+          {...sharedStoryProps}
+          scene="aluminij"
+          icon={Factory}
+          category="Industrija"
+          title="Od glinice do aluminija"
+          alt="Iz industrijskog lonca u kalup teče srebrnast mlaz tekućeg aluminija."
+          unit="1 kg"
+          unitEnergy={`${smeltingKwhPerKg} kWh`}
+          equivalent={`${comparisonFormatter.format(comparisons.aluminiumKg)} kg aluminija`}
+          source="International Aluminium Institute · energija u talionici"
+          href="https://international-aluminium.org/wp-content/uploads/2022/09/Making-1.5-Aligned-Aluminium-possible.pdf"
+        >
+          Prije lijevanja u kalup, talionica elektrolizom izdvaja aluminij iz
+          glinice. Usporedba obuhvaća struju za taj korak. Iskop rude i prerada
+          u glinicu zasebni su procesi.
+        </NetworkSecondStory>
+      </div>
+    </section>
+  )
+}
 
 function formatBulbScale(value: number): string {
   if (value >= 1_000_000_000) {
@@ -413,6 +620,11 @@ export function MiningEnergyPulse({
           </article>
         </div>
       </section>
+
+      <NetworkSecondComparisons
+        powerGw={estimate?.referencePowerGw}
+        status={status}
+      />
 
       <div className="bitcoin-energy-pulse__formula">
         <span>Hash rate</span>

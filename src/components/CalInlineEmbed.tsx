@@ -24,9 +24,8 @@ type CalInlineEmbedProps = {
 
 const calInlineStyle = {
   width: "100%",
-  height: "100%",
   maxWidth: "100%",
-  overflow: "hidden",
+  minHeight: "43rem",
 } as const
 
 function CalendarPlaceholder() {

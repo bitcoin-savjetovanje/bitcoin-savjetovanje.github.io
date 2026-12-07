@@ -10,8 +10,9 @@ export const BOOKING_URL = "https://cal.com/btcpavao/uvodni-bitcoin-razgovor"
 export const CAL_BOOKING_LINK = "btcpavao/uvodni-bitcoin-razgovor"
 export const CAL_BOOKING_NAMESPACE = "uvodni-bitcoin-razgovor"
 export const EMAIL = "pavao@hey.com"
-export const PRIMARY_CTA = "Dogovorite 15-minutni uvodni razgovor"
-export const SECONDARY_CTA = "Pogledajte okvir"
+export const PRIMARY_CTA = "Rezervirajte razgovor"
+export const SECONDARY_CTA = "Podržite rad"
+export const HOME_PATH = "/"
 export const BUDGET_PATH = "/proracun/"
 export const BUDGET_ZERO_PATH = "/proracun/nulta-razina/"
 export const DEBT_PATH = "/dug/"
@@ -22,13 +23,18 @@ export const TIME_VOLATILITY_PATH = "/bitcoin-vrijeme-i-volatilnost/"
 export const LONG_TERM_TREND_PATH = "/dugorocni-trend/"
 export const BITCOIN_TODAY_PATH = "/bitcoin-danas/"
 export const CUSTODY_SECURITY_PATH = "/skrbnistvo-i-sigurnost/"
-export const BITCOIN_ADVICE_PATH = "/bitcoin-savjetovanje/"
+export const BITCOIN_ADVICE_PATH = HOME_PATH
 export const MISSED_BITCOIN_PATH = "/mogao-sam-kupiti-bitcoin-ranije/"
 export const BUSINESS_BITCOIN_PATH = "/za-tvrtke/"
 export const BUSINESS_BITCOIN_ONE_PAGER_PATH = "/za-tvrtke/one-pager/"
 export const CONVERSATION_PATH = "/razgovor/"
-export const BITCOIN_CONSULTATION_PATH = "/bitcoin-konzultacija/"
-export const PERSONAL_BITCOIN_STANDARD_PATH = "/osobni-bitcoin-standard/"
+export const SUPPORT_WORK_PATH = "/podrzite-rad/"
+export const BITCOIN_CONSULTATION_PATH = CONVERSATION_PATH
+export const PERSONAL_BITCOIN_STANDARD_PATH = CONVERSATION_PATH
+export const RETIRED_BITCOIN_ADVICE_PATH = "/bitcoin-savjetovanje/"
+export const RETIRED_BITCOIN_CONSULTATION_PATH = "/bitcoin-konzultacija/"
+export const RETIRED_PERSONAL_BITCOIN_STANDARD_PATH =
+  "/osobni-bitcoin-standard/"
 export const SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH =
   "/primjer-osobnog-bitcoin-standarda/"
 export const SAMPLE_PERSONAL_BITCOIN_STANDARD_COVER_PATH =
@@ -44,7 +50,7 @@ export const PERSONAL_AUDIENCE_PATH = "/osobno/"
 export const FAMILY_AUDIENCE_PATH = "/obitelj/"
 export const BUSINESS_AUDIENCE_PATH = "/poduzetnici/"
 export const PRIVACY_PATH = "/privatnost/"
-export const SITE_UPDATED_AT = "2026-08-04"
+export const SITE_UPDATED_AT = "2026-08-19"
 export const OG_IMAGE_PATH = "/images/home-hero-20260521.jpg"
 export const OG_IMAGE_URL = `${SITE_URL}${OG_IMAGE_PATH}`
 export const PRACTICAL_BITCOIN_STANDARD_URL = "/vodici/"
@@ -64,10 +70,17 @@ export const BITCOIN_STANDARD_BOOK_URL = "https://saifedean.com/tbs"
 export const TWENTYONE_URL = "https://twentyone.world"
 
 export const homeSeo = {
-  title: "Bitcoin Savjetovanje | Sustav za život s Bitcoinom",
+  title: "Bitcoin savjetovanje po Value for Value principu",
   description:
-    "Povežite prihod, proračun, dug, imovinu, trošenje i sigurnost u uređen osobni Bitcoin standard. Privatno savjetovanje za pojedince i obitelji.",
+    "Individualno Bitcoin savjetovanje o strategiji, samostalnom skrbništvu, sigurnosti, Bitcoin Coreu, proračunu i nasljeđivanju — bez unaprijed određene cijene.",
   canonical: `${SITE_URL}/`,
+}
+
+export const supportWorkSeo = {
+  title: "Podržite otvoreni Bitcoin rad | Value for Value",
+  description:
+    "Ako su vam javni Bitcoin vodiči, alati ili drugi otvoreni materijali donijeli vrijednost, tu vrijednost možete dobrovoljno vratiti i podržati nastavak rada.",
+  canonical: `${SITE_URL}${SUPPORT_WORK_PATH}`,
 }
 
 export const pavaoPahljinaSeo = {
@@ -148,13 +161,6 @@ export const custodySecuritySeo = {
   canonical: `${SITE_URL}${CUSTODY_SECURITY_PATH}`,
 }
 
-export const bitcoinAdviceSeo = {
-  title: "Bitcoin savjetovanje u Hrvatskoj | Bitcoin Savjetovanje",
-  description:
-    "Bitcoin savjetovanje jedan-na-jedan za ljude u Hrvatskoj koji žele razjasniti Bitcoin, sigurnost, dug, obitelj i osobni okvir za odluke.",
-  canonical: `${SITE_URL}${BITCOIN_ADVICE_PATH}`,
-}
-
 export const missedBitcoinSeo = {
   title:
     "Jesam li zakasnio u Bitcoin? Što napraviti danas | Bitcoin Savjetovanje",
@@ -178,24 +184,10 @@ export const businessBitcoinOnePagerSeo = {
 }
 
 export const conversationSeo = {
-  title: "Besplatni uvodni Bitcoin razgovor | Bitcoin Savjetovanje",
+  title: "Rezervirajte Bitcoin razgovor | Value for Value",
   description:
-    "Dogovorite besplatni 15-minutni razgovor i utvrdite je li za vaše pitanje dovoljan vodič, Bitcoin konzultacija ili osobni Bitcoin standard.",
+    "Rezervirajte individualni Bitcoin razgovor bez plaćanja unaprijed. Nakon rada sami odlučujete koliko vam je donio vrijednosti.",
   canonical: `${SITE_URL}${CONVERSATION_PATH}`,
-}
-
-export const bitcoinConsultationSeo = {
-  title: "Bitcoin konzultacija | 60 minuta za jedno ozbiljno pitanje",
-  description:
-    "Pripremljena Bitcoin konzultacija od 60 minuta za jedno osobno, obiteljsko ili poslovno pitanje. Uključuje pisani sažetak i jasan sljedeći korak.",
-  canonical: `${SITE_URL}${BITCOIN_CONSULTATION_PATH}`,
-}
-
-export const personalBitcoinStandardSeo = {
-  title: "Osobni Bitcoin standard | Privatni program Bitcoin Savjetovanja",
-  description:
-    "Privatni program od 4–6 tjedana za povezivanje proračuna, duga, imovine, korištenja Bitcoina, sigurnosti i obiteljskog plana u pisani osobni Bitcoin standard.",
-  canonical: `${SITE_URL}${PERSONAL_BITCOIN_STANDARD_PATH}`,
 }
 
 export const samplePersonalBitcoinStandardSeo = {

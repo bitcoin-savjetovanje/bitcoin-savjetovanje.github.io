@@ -104,7 +104,7 @@
 .entrepreneurs-hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(27rem, 0.96fr);
-  min-height: clamp(43rem, 79svh, 55rem);
+  min-height: clamp(37rem, 67svh, 47rem);
 }
 
 .entrepreneurs-hero__copy {

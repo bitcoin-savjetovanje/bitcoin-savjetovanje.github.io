@@ -20,6 +20,8 @@ export const bip110Guide: Guide = {
     "Moj odgovor je da Bitcoin prije svega jest novac, ali upravo zato mislim da je dobro da njegov ograničeni prostor u blokovima mogu koristiti i protokoli koji omogućuju sigurnije, decentraliziranije i raznovrsnije korištenje tog novca.",
   category: "Bitcoin kao novac",
   difficulty: "Napredno",
+  freshness: "često se mijenja",
+  editorialReview: { status: "review-needed" },
   theme: "bitcoin",
   cover: {
     src: "/images/guide-bip110/01-naslovna-slika-mediteranski.webp",
@@ -38,5 +40,4 @@ export const bip110Guide: Guide = {
   sections: [],
   finalCta:
     "Za objašnjenje ove teme, procjenu vlastitog Bitcoin standarda ili postavljanje sigurnog dugoročnog okvira uvijek mi se možete javiti kroz Bitcoin savjetovanje.",
-  hideDefaultFinalCta: true,
 }

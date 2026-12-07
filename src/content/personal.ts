@@ -9,7 +9,6 @@ import {
   GIVING_PATH,
   NET_WORTH_PATH,
   PAVAO_PAHLJINA_PATH,
-  PERSONAL_BITCOIN_STANDARD_PATH,
   SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
   TIME_VOLATILITY_PATH,
 } from "./site"
@@ -406,48 +405,36 @@ export const personalStressScenarios = [
 
 export const personalServicePaths = [
   {
-    id: "assessment",
-    eyebrow: "Još ne znate gdje je problem",
-    title: "Besplatna provjera Bitcoin standarda",
-    facts: ["oko 3 minute", "10 pitanja", "bez e-adrese"],
-    copy: "Odgovori ostaju samo u otvorenoj stranici, a rezultat pokazuje prvo područje bez jasnog pravila.",
-    label: "Napravite besplatnu provjeru",
-    href: BITCOIN_STANDARD_CHECK_PATH,
+    id: "consultation",
+    eyebrow: "Imate jedno konkretno pitanje",
+    title: "Individualno Bitcoin savjetovanje",
+    facts: [
+      "Value for Value",
+      "bez cijene unaprijed",
+      "jedno konkretno pitanje",
+    ],
+    copy: "Za operativni saldo u eurima, dug, Bitcoin u neto imovini, veliki trošak ili sigurnosni smjer koji se mogu ozbiljno obraditi u jednom pripremljenom razgovoru.",
+    label: "Rezervirajte razgovor",
+    href: BITCOIN_CONSULTATION_PATH,
     kind: "primary",
   },
   {
-    id: "consultation",
-    eyebrow: "Imate jedno konkretno pitanje",
-    title: "Bitcoin konzultacija",
-    facts: ["60 minuta", "200 €", "priprema", "pisani sažetak"],
-    copy: "Za operativni saldo u eurima, dug, Bitcoin u neto imovini, veliki trošak ili sigurnosni smjer koji se mogu ozbiljno obraditi u jednom pripremljenom razgovoru.",
-    label: "Pogledajte Bitcoin konzultaciju",
-    href: BITCOIN_CONSULTATION_PATH,
-    kind: "secondary",
-  },
-  {
-    id: "program",
+    id: "system",
     eyebrow: "Trebate povezati cijeli sustav",
-    title: "Osobni Bitcoin standard",
-    facts: [
-      "4–6 tjedana",
-      "1.500 €",
-      "pisani standard",
-      "provedba",
-      "revizija nakon 30 dana",
-    ],
+    title: "Povezivanje cijelog sustava",
+    facts: ["opseg prema situaciji", "Value for Value", "povezane odluke"],
     copy: "Za situacije u kojima su prihod, proračun, dug, davanje, Bitcoin kao novac, neto imovina, vrijeme, sigurnost i obitelj međusobno povezani.",
-    label: "Pogledajte Osobni Bitcoin standard",
-    href: PERSONAL_BITCOIN_STANDARD_PATH,
+    label: "Razgovarajmo o vašoj situaciji",
+    href: `${CONVERSATION_PATH}?tema=osobno`,
     kind: "secondary",
   },
 ] as const
 
 export const personalFounderFacts = [
-  "Bitcoin od srpnja 2014.",
+  "Bitcoin od 07.2014.",
   "sustavno proučavanje od približno 2018.",
   "rad u Bitcoin industriji od 2020.",
-  "puni Bitcoin standard od listopada 2020.",
+  "puni Bitcoin standard od 10.2020.",
   "više od 10.000 sati rada i učenja",
   "suosnivač i bivši direktor STEMI-ja",
   "bliski rad sa Saifedeanom Ammousom",
@@ -469,7 +456,6 @@ export const personalBoundaries = [
 
 export const personalLinks = {
   assessment: BITCOIN_STANDARD_CHECK_PATH,
-  program: PERSONAL_BITCOIN_STANDARD_PATH,
   consultation: BITCOIN_CONSULTATION_PATH,
   sample: SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
   samplePdf: "/downloads/sample-osobni-bitcoin-standard.pdf",

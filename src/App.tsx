@@ -20,14 +20,12 @@ export type RouteComponents = {
   LongTermTrend: ComponentType
   BitcoinToday: ComponentType
   CustodySecurity: ComponentType
-  BitcoinAdvice: ComponentType
   MissedBitcoin: ComponentType
   BusinessBitcoin: ComponentType
   BusinessBitcoinOnePager: ComponentType
   GuidesIndex: ComponentType
   Conversation: ComponentType
-  BitcoinConsultation: ComponentType
-  PersonalBitcoinStandard: ComponentType
+  SupportWork: ComponentType
   SamplePersonalBitcoinStandard: ComponentType
   BitcoinStandardCheck: ComponentType
   PersonalPage: ComponentType
@@ -92,11 +90,6 @@ const lazyRouteComponents = {
       default: module.CustodySecurity,
     }))
   ),
-  BitcoinAdvice: lazy(() =>
-    import("@/pages/BitcoinAdvice").then((module) => ({
-      default: module.BitcoinAdvice,
-    }))
-  ),
   MissedBitcoin: lazy(() =>
     import("@/pages/MissedBitcoin").then((module) => ({
       default: module.MissedBitcoin,
@@ -122,14 +115,9 @@ const lazyRouteComponents = {
       default: module.Conversation,
     }))
   ),
-  BitcoinConsultation: lazy(() =>
-    import("@/pages/BitcoinConsultation").then((module) => ({
-      default: module.BitcoinConsultation,
-    }))
-  ),
-  PersonalBitcoinStandard: lazy(() =>
-    import("@/pages/PersonalBitcoinStandard").then((module) => ({
-      default: module.PersonalBitcoinStandard,
+  SupportWork: lazy(() =>
+    import("@/pages/SupportWork").then((module) => ({
+      default: module.SupportWork,
     }))
   ),
   SamplePersonalBitcoinStandard: lazy(() =>
@@ -225,10 +213,6 @@ export async function loadHydrationRouteComponents(pathname: string) {
     routeComponents.CustodySecurity = (
       await import("@/pages/CustodySecurity")
     ).CustodySecurity
-  } else if (path === "/bitcoin-savjetovanje") {
-    routeComponents.BitcoinAdvice = (
-      await import("@/pages/BitcoinAdvice")
-    ).BitcoinAdvice
   } else if (path === "/mogao-sam-kupiti-bitcoin-ranije") {
     routeComponents.MissedBitcoin = (
       await import("@/pages/MissedBitcoin")
@@ -245,14 +229,10 @@ export async function loadHydrationRouteComponents(pathname: string) {
     routeComponents.Conversation = (
       await import("@/pages/Conversation")
     ).Conversation
-  } else if (path === "/bitcoin-konzultacija") {
-    routeComponents.BitcoinConsultation = (
-      await import("@/pages/BitcoinConsultation")
-    ).BitcoinConsultation
-  } else if (path === "/osobni-bitcoin-standard") {
-    routeComponents.PersonalBitcoinStandard = (
-      await import("@/pages/PersonalBitcoinStandard")
-    ).PersonalBitcoinStandard
+  } else if (path === "/podrzite-rad") {
+    routeComponents.SupportWork = (
+      await import("@/pages/SupportWork")
+    ).SupportWork
   } else if (
     path === "/primjer-osobnog-bitcoin-standarda" ||
     path === "/osobni-bitcoin-standard/primjer"
@@ -319,14 +299,12 @@ function Route({
     LongTermTrend,
     BitcoinToday,
     CustodySecurity,
-    BitcoinAdvice,
     MissedBitcoin,
     BusinessBitcoin,
     BusinessBitcoinOnePager,
     GuidesIndex,
     Conversation,
-    BitcoinConsultation,
-    PersonalBitcoinStandard,
+    SupportWork,
     SamplePersonalBitcoinStandard,
     BitcoinStandardCheck,
     PersonalPage,
@@ -390,10 +368,6 @@ function Route({
     return <CustodySecurity />
   }
 
-  if (path === "/bitcoin-savjetovanje") {
-    return <BitcoinAdvice />
-  }
-
   if (path === "/mogao-sam-kupiti-bitcoin-ranije") {
     return <MissedBitcoin />
   }
@@ -410,12 +384,8 @@ function Route({
     return <Conversation />
   }
 
-  if (path === "/bitcoin-konzultacija") {
-    return <BitcoinConsultation />
-  }
-
-  if (path === "/osobni-bitcoin-standard") {
-    return <PersonalBitcoinStandard />
+  if (path === "/podrzite-rad") {
+    return <SupportWork />
   }
 
   if (
@@ -476,6 +446,7 @@ export function App({
   const currentPath = getInitialPath(path)
   const hasStickyMobileCta =
     currentPath !== "/razgovor" &&
+    currentPath !== "/podrzite-rad" &&
     currentPath !== "/provjera-bitcoin-standarda" &&
     currentPath !== "/dugorocni-trend" &&
     currentPath !== "/bitcoin-danas" &&
@@ -640,26 +611,7 @@ export function App({
       </main>
       <Footer />
       {hasStickyMobileCta ? (
-        <StickyMobileCta
-          visible={stickyMobileCtaVisible}
-          variant={
-            currentPath === "/"
-              ? homeStickyConversation
-                ? "conversation"
-                : "assessment"
-              : currentPath === "/osobno"
-                ? "personal"
-                : currentPath === "/bitcoin-kao-novac"
-                  ? "bitcoin-money"
-                  : currentPath === "/skrbnistvo-i-sigurnost"
-                    ? "custody"
-                    : currentPath === "/obitelj"
-                      ? "family"
-                      : currentPath === "/sigurnost"
-                        ? "security"
-                        : "conversation"
-          }
-        />
+        <StickyMobileCta visible={stickyMobileCtaVisible} />
       ) : null}
 
       {showBackToTop && hasBackToTop ? (

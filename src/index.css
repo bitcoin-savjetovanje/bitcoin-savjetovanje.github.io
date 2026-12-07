@@ -4151,6 +4151,7 @@
 }
 
 .guide-hero h1 {
+  overflow-wrap: anywhere;
   max-width: 13ch;
 }
 
@@ -4723,12 +4724,39 @@
   line-height: 1.5;
 }
 
+.guide-table-shell {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.guide-table-scroll-hint {
+  display: none;
+  margin: 0 0 0.55rem;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
 .guide-table-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
   border: 1px solid
     color-mix(in oklab, var(--guide-theme), var(--card-border) 72%);
   border-radius: 0.65rem;
   background: color-mix(in oklab, var(--paper), var(--stone-soft) 7%);
+  outline: none;
+  scrollbar-gutter: stable;
+}
+
+.guide-table-wrap:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--guide-theme), transparent 62%);
 }
 
 .guide-table {
@@ -4762,6 +4790,29 @@
 
 .guide-table tr:last-child td {
   border-bottom: 0;
+}
+
+@media (max-width: 720px) {
+  .guide-table-scroll-hint {
+    display: block;
+  }
+
+  .guide-table-shell::after {
+    position: absolute;
+    top: 1.9rem;
+    right: 0;
+    bottom: 0;
+    width: 2.4rem;
+    border-radius: 0 0.65rem 0.65rem 0;
+    background: linear-gradient(90deg, transparent, rgba(247, 242, 233, 0.92));
+    content: "";
+    pointer-events: none;
+  }
+
+  .guide-hero .hero-title--long {
+    font-size: clamp(2.15rem, 10.5vw, 3rem);
+    line-height: 0.99;
+  }
 }
 
 .guide-question-card,
@@ -4824,6 +4875,12 @@
 .guide-final-cta-card__note {
   color: var(--muted-foreground);
   font-size: 0.95rem;
+}
+
+.guide-final-cta-card__support-copy {
+  max-width: 44rem;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
 }
 
 .guide-related-section {
@@ -5215,6 +5272,7 @@
     rgba(0, 0, 0, 0.72) 16rem,
     #000 25rem
   );
+
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-size: 100% 100%;
@@ -6032,8 +6090,7 @@
       #000 88%,
       transparent 100%
     );
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+
 }
 
 .framework-sculpture-title {
@@ -10932,10 +10989,6 @@
   filter: none;
 }
 
-.hero-image-frame img,
-.topic-hero-v2 .topic-hero-v2__media img,
-.guide-hero .guide-cover-figure img,
-.guides-index-hero .guides-index-hero__book img,
 .book-cover-card,
 .book-cover-visual img,
 .about-editorial-card img,

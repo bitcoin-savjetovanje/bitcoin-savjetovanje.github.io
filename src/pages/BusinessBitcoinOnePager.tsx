@@ -61,7 +61,7 @@ export function BusinessBitcoinOnePager() {
                     data-cta="business-one-pager-conversation"
                   >
                     <CalendarDays aria-hidden="true" />
-                    Dogovorite poslovni uvodni razgovor
+                    Rezervirajte poslovni razgovor
                   </a>
                 </Button>
                 <a
@@ -209,7 +209,7 @@ export function BusinessBitcoinOnePager() {
                 data-cta="business-one-pager-final-conversation"
               >
                 <CalendarDays aria-hidden="true" />
-                Dogovorite poslovni uvodni razgovor
+                Rezervirajte poslovni razgovor
               </a>
             </Button>
           </section>

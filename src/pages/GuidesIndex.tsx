@@ -1,4 +1,4 @@
-import { CalendarDays } from "lucide-react"
+import { CalendarDays, HeartHandshake } from "lucide-react"
 import { preload } from "react-dom"
 
 import { Seo } from "@/components/Seo"
@@ -12,7 +12,11 @@ import {
   type Guide,
 } from "@/content/guides"
 import { guidesIndexRoute } from "@/content/clientRoutes"
-import { CONVERSATION_PATH, PRIMARY_CTA } from "@/content/site"
+import {
+  CONVERSATION_PATH,
+  PRIMARY_CTA,
+  SUPPORT_WORK_PATH,
+} from "@/content/site"
 
 const guidesIndexCover = {
   src: "/images/bitcoin-kao-novac-cover.jpg",
@@ -187,7 +191,7 @@ export function GuidesIndex() {
                   </a>
                 </Button>
                 <p>
-                  Razgovor je bez naknade i obveze, a kontrola nad sredstvima
+                  Savjetovanje nema cijenu unaprijed, a kontrola nad sredstvima
                   ostaje kod vas.
                 </p>
               </div>
@@ -403,21 +407,31 @@ export function GuidesIndex() {
               Ako ne želite sami povezivati proračun, obveze, imovinu, obitelj i
               sigurnosne rizike, razgovor je sljedeći korak.
             </p>
-            <Button
-              asChild
-              className="cta-primary mt-6 w-full rounded-full sm:w-auto"
-            >
-              <a
-                href={CONVERSATION_PATH}
-                className="justify-center text-center"
-                data-cta="guides-index-intro-call"
-              >
-                <CalendarDays className="size-4" />
-                {PRIMARY_CTA}
-              </a>
-            </Button>
+            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+              <Button asChild className="cta-primary w-full rounded-full sm:w-auto">
+                <a
+                  href={CONVERSATION_PATH}
+                  className="justify-center text-center"
+                  data-cta="guides-index-intro-call"
+                >
+                  <CalendarDays className="size-4" />
+                  {PRIMARY_CTA}
+                </a>
+              </Button>
+              <Button asChild variant="outline" className="w-full rounded-full sm:w-auto">
+                <a
+                  href={SUPPORT_WORK_PATH}
+                  className="justify-center text-center"
+                  data-cta="guides-index-support-work"
+                >
+                  <HeartHandshake className="size-4" />
+                  Podržite rad
+                </a>
+              </Button>
+            </div>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              Uvodni razgovor je bez naknade i traje 15 minuta.
+              Savjetovanje radi po Value for Value principu, bez plaćanja
+              unaprijed.
             </p>
           </div>
         </div>

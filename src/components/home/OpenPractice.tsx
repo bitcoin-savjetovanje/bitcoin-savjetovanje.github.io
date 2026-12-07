@@ -161,7 +161,7 @@ const faqs = [
 
 export function OpenPractice() {
   return (
-    <main className="open-practice">
+    <div className="open-practice">
       <header className="op-hero">
         <div className="op-shell op-hero__grid">
           <div className="op-hero__copy">
@@ -500,6 +500,6 @@ export function OpenPractice() {
           <small>Vrijednost procjenjujete nakon rada. Value for Value.</small>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

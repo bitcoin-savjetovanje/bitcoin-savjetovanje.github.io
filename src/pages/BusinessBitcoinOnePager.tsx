@@ -94,7 +94,7 @@ export function BusinessBitcoinOnePager() {
           </div>
         </header>
 
-        <main className="business-shell business-one-pager-main">
+        <div className="business-shell business-one-pager-main">
           <section>
             <p className="business-eyebrow">Svrha</p>
             <h2>Uvesti red prije odluke</h2>
@@ -213,7 +213,7 @@ export function BusinessBitcoinOnePager() {
               </a>
             </Button>
           </section>
-        </main>
+        </div>
       </article>
     </>
   )

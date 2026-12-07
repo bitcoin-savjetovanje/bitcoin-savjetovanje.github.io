@@ -50,7 +50,7 @@ const officialSources = [
   {
     label: "Registar ovlaštenih pružatelja usluga",
     source: "Hanfa",
-    href: "https://www.hanfa.hr/registri/trziste-kriptoimovine/registar-drustava-ovlastenih-pruzati-usluge-povezane-s-kriptoimovinom-mica/",
+    href: "https://www.hanfa.hr/registri/trziste-kriptoimovine/",
   },
   {
     label: "Uredba o tržištima kriptoimovine (MiCA)",
@@ -256,7 +256,7 @@ export function BusinessBitcoin() {
           tim ili je potrebno razdvojiti više poslovnih tokova.
         </p>
 
-        <main className="business-shell">
+        <div className="business-shell">
           <section
             className="business-section business-triggers"
             aria-labelledby="business-triggers-title"
@@ -705,7 +705,7 @@ export function BusinessBitcoin() {
               </p>
             </div>
           </section>
-        </main>
+        </div>
       </article>
     </>
   )

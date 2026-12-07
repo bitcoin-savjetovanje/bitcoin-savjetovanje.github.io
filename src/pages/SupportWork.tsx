@@ -29,7 +29,7 @@ const publicWork = [
 
 export function SupportWork() {
   return (
-    <main className="open-practice op-support-page">
+    <div className="open-practice op-support-page">
       <Seo {...supportWorkRoute} />
 
       <header className="op-support-hero">
@@ -184,6 +184,6 @@ export function SupportWork() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

@@ -149,7 +149,7 @@ test("fresh cache avoids the network; failed refresh retains last good observati
 })
 
 test("cold source failure returns the validated static fallback, but never a fabricated series", async () => {
-  const options = { loadBase: async () => base, fetcher: async () => { throw new Error("down") }, nowMs: now, cache: null, cacheKey: new Request("https://test.example/cache"), schedule: (_p: Promise<void>) => {} }
+  const options = { loadBase: async () => base, fetcher: async () => { throw new Error("down") }, nowMs: now, cache: null, cacheKey: new Request("https://test.example/cache"), schedule: () => {} }
   const result = await loadGoldDataset(options)
   assert.equal(result.update?.status, "fallback")
   assert.equal(result.update?.lastSuccessAt, null)

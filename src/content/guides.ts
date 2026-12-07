@@ -428,7 +428,7 @@ const guideEntries: Guide[] = [
         "Screenshot službene Zaba stranice za certifikat sa 100 % zaštitom glavnice povezan s Bitcoin ETF-om.",
       src: "/images/zaba-bitcoin-etf-certifikat-product-page-20260618.jpg",
       alt: "Screenshot službene stranice Zagrebačke banke s naslovom Certifikat sa 100 % zaštitom glavnice – Bitcoin ETF",
-      href: "https://www.zaba.hr/home/certifikat-sa-100-zastitom-glavnice-kripto",
+      href: "https://web.archive.org/web/20260719125755/https://www.zaba.hr/home/certifikat-sa-100-zastitom-glavnice-kripto",
       credit: "Izvor: zaba.hr",
     },
     statusNotes: [
@@ -913,17 +913,17 @@ const guideEntries: Guide[] = [
           {
             label:
               "Službena stranica proizvoda Zagrebačke banke: Certifikat sa 100 % zaštitom glavnice – Bitcoin ETF",
-            href: "https://www.zaba.hr/home/certifikat-sa-100-zastitom-glavnice-kripto",
+            href: "https://web.archive.org/web/20260719125755/https://www.zaba.hr/home/certifikat-sa-100-zastitom-glavnice-kripto",
           },
           {
             label:
               "Dokument s ključnim informacijama, ažuriran 08.06.2026. — dostupan u kartici Dokumenti službene stranice proizvoda",
-            href: "https://www.zaba.hr/home/certifikat-sa-100-zastitom-glavnice-kripto",
+            href: "https://web.archive.org/web/20260719125755/https://www.zaba.hr/home/certifikat-sa-100-zastitom-glavnice-kripto",
           },
           {
             label:
               "Informacije o troškovima, naknadama i negativnom ciljanom tržištu, 12.06.2026. — dostupno u kartici Dokumenti službene stranice proizvoda",
-            href: "https://www.zaba.hr/home/certifikat-sa-100-zastitom-glavnice-kripto",
+            href: "https://web.archive.org/web/20260719125755/https://www.zaba.hr/home/certifikat-sa-100-zastitom-glavnice-kripto",
           },
           {
             label: "Službena stranica iShares Bitcoin Trust ETF-a",

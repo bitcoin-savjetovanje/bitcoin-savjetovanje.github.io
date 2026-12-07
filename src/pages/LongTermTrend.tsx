@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button"
 import { longTermTrendRoute } from "@/content/clientRoutes"
 
 const FULLSCREEN_CHART_PATH = "/dugorocni-trend/graf/"
-const EMBEDDED_CHART_PATH = `${FULLSCREEN_CHART_PATH}?v=20261129-quote`
+const EMBEDDED_CHART_PATH = `${FULLSCREEN_CHART_PATH}?v=20261127-price-colors`
 
 const chartKeys = [
   {
@@ -329,7 +329,7 @@ export function LongTermTrend() {
                 </div>
               </figure>
               <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                U izborniku „Skala cijene” možete odabrati i „1 USD u bitcoinima”. Pad linije tada znači da jedan dolar kupuje manje bitcoina.
+                Skalu promijenite gumbom „Skala cijene” u alatnoj traci grafa.
               </p>
               <a
                 className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4"

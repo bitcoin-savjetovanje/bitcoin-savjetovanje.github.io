@@ -6,7 +6,7 @@ import { conversationRoute } from "@/content/clientRoutes"
 
 export function Conversation() {
   return (
-    <main className="open-practice op-booking-page">
+    <div className="open-practice op-booking-page">
       <Seo {...conversationRoute} />
       <header className="op-booking-hero">
         <div className="op-shell op-booking-hero__grid">
@@ -109,6 +109,6 @@ export function Conversation() {
           </ol>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

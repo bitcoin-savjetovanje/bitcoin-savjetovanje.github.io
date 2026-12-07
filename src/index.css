@@ -8733,7 +8733,7 @@
 
   .guide-content-shell {
     width: 100%;
-    padding: 1.65rem 0.625rem 2.5rem;
+    padding: 1.65rem 1rem 2.5rem;
   }
 
   .guide-layout {
@@ -11489,7 +11489,7 @@
 
   .guide-content-shell {
     width: 100%;
-    padding-inline: 0.625rem;
+    padding-inline: 1rem;
   }
 }
 

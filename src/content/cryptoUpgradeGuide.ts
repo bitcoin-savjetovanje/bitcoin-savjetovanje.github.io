@@ -35,14 +35,14 @@ export const cryptoUpgradeGuide: Guide = {
     "Je li Bitcoin danas ugrožen i kako se rasprava o novoj kriptografiji odražava na tržište i cijenu?",
   relatedSlugs: ["bitcoin-kao-novac", "bitcoin-core-standard"],
   statusNotes: [
-    "Zadnje ažuriranje: 8. prosinca 2026. u 16:20 CET · Status: 🟡 Aktivni pomaci u raspravi (prvi znak kompromisa oko stare brave; bez dokaza hitnog napada).",
+    "Zadnje ažuriranje: 8. prosinca 2026. u 18:27 CET · Status: 🟡 Pojačan pritisak na kompromis (novi val kritika na obvezni prekidač za gašenje i zamjensku krivulju; cijena BTC-a stabilizirala se oko 47.000–47.800 USD).",
   ],
   summary: {
     title: "U 60 sekundi",
     items: [
       "Je li Bitcoin danas u opasnosti? Ne — nijedan bitcoin nije ukraden, nijedna brava nije probijena i nikakav hitni napad nije dokazan; cijela se rasprava vodi o preventivnoj pripremi za budućnost.",
-      "Što se upravo promijenilo? Desetero vodećih Bitcoin programera predložilo je novi tip adrese s dvoja vrata, ali je izbacilo staru 15-godišnju bravu. Nakon snažnog otpora, jedan od autora (Matt Corallo) danas je otvorio vrata kompromisu da stara i nova brava rade zajedno.",
-      "Što to znači za cijenu? Kratkoročno naslovi stvaraju nervozu jer tržište mrzi neizvjesnost, no činjenica da velike institucije (BlackRock, Fidelity, Coinbase, Strategy) već financiraju pripremu nadogradnje dugoročno skida „kvantni bauk“ s leđa Bitcoina.",
+      "Što se upravo promijenilo? Poslijepodnevni val rasprave (11 novih objava vodećih inženjera) donio je oštru poruku autorima: ovakav nacrt neće dobiti podršku ako ne izbaci obvezni „prekidač za gašenje“ i ne omogući zadržavanje stare provjerene brave u paru s novom zaštitom. Prateći kod na GitHubu istovremeno se aktivno dorađuje.",
+      "Što to znači za cijenu? Nakon prošlotjednog paničnog pada prema 41.000 USD zbog tajnovitih AI upozorenja, Bitcoin se do danas oporavio oko 17 % (u raspon 47.000–47.800 USD). Tržište prepoznaje da programeri ne srljaju, dok velike institucije već financiraju mirnu pripremu nadogradnje.",
     ],
   },
   sections: [
@@ -98,7 +98,9 @@ export const cryptoUpgradeGuide: Guide = {
         "Gotovo nitko ne spori da je pametno pripremiti kvantno-otporna vrata i sakriti javne ključeve. Ono oko čega je buknula prava rasprava — i što je na društvenim mrežama odmah stvorilo buku — jest odluka autora da iz novog sefa u potpunosti izbace staru, 15 godina provjerenu Bitcoinovu bravu.",
         "Kritičari, među kojima su i vrlo ugledni programeri poput Jamesa O'Beirnea, Sjorsa Provoosta i Huntera Beasta, odmah su upozorili na zdrav razum: u sigurnosti se nova, neisprobana brava ne stavlja umjesto stare, nego pokraj nje. Ako se u potpuno novom softveru potkrade skrivena greška — a upravo je ovog tjedna u nacrtu koda za novi sef u zadnji čas otkriven i zakrpan težak propust koji bi jednostavne sefove ostavljao otključanima — stara brava ostaje kao zadnja linija obrane. Bez te sigurnosne mreže, mnogi veliki i oprezni vlasnici jednostavno se ne bi usudili preseliti svoj novac.",
         "Dodatni nemir na društvenim mrežama stvorila je riječ „prekidač za gašenje“, koju dio publike pogrešno tumači kao mogućnost da netko ljudima zamrzne postojeći Bitcoin, te činjenica da je zamjenska klasična brava izvorno dio američkog državnog standarda — što u Bitcoin kulturi uvijek budi refleksnu sumnju, unatoč nedavnim dokazima da u njoj nema skrivenih zamki.",
-        "Ipak, u posljednjih nekoliko sati dogodio se najvažniji pozitivni pomak. Matt Corallo, jedan od ključnih autora prijedloga, odgovorio je kritičarima i pojasnio da autori i dalje ne žele da ljudi troše isključivo starom bravom (jer bi je u slučaju pravog napada morali hitno gasiti), ali je prvi put javno ostavio otvorena vrata kompromisu: dvostrukoj bravi koja istovremeno traži i staru provjerenu bravu i novi kvantno-otporni ključ. Upravo je to rješenje koje traži većina kritičara — i najbrži put da se cijela zajednica okupi oko istog stola.",
+        "Ipak, u poslijepodnevnim satima dogodio se dvostruki pomak. Prvo je Matt Corallo, jedan od ključnih autora prijedloga, odgovorio kritičarima i prvi put javno ostavio otvorena vrata kompromisu: dvostrukoj bravi koja istovremeno traži i staru provjerenu bravu i novi kvantno-otporni ključ.",
+        "Nedugo zatim uslijedio je novi snažan val argumenata iskusnih programera (među njima Brandona Blacka, Adama Gibsona, Abubakara Sadiqa Ismaila i autorice poznate pod nadimkom niftynei) koji su upozorili da nacrt u sadašnjem obliku vjerojatno neće zaživjeti ako autori ne popuste oko dviju stvari. Prvo, obvezni „prekidač za gašenje“ nosi novi rizik: ako netko jednog dana na silu ugasi lakša vrata, a korisnik je ranije napravio grešku na rezervnim kvantno-otpornim vratima, novac bi mogao ostati trajno zarobljen — dok bi običnim ulagačima naknade preko noći naglo poskupjele bez prava izbora. Drugo, sve više sudionika pita zašto uopće uvoditi novu, sporiju državnu krivulju kad bi se ista razina opreza mogla postići jednostavnije: kombinacijom stare provjerene brave i kvantno-otpornog ključa, uz pametnije rukovanje adresama bez otkrivanja zajedničkih „glavnih“ ključeva.",
+        "Paralelno s tom raspravom nastavlja se i tehničko brušenje prvih nacrta na GitHubu — uključujući današnje dopune prijedloga za novu strukturu adresa (BIP-360) i pravila za nove kvantno-otporne potpise — što pokazuje da se prijedlog još aktivno oblikuje prije nego što dođe pred širu zajednicu.",
       ],
     },
     {
@@ -112,7 +114,7 @@ export const cryptoUpgradeGuide: Guide = {
       },
       body: [
         "Za nekoga tko prati tržište, ključna je razlika između buke u naslovima i stvarnog stanja na mreži. Nitko danas ne može ukrasti nijedan jedini bitcoin, nikakva promjena pravila nije ni blizu aktivacije (prvi nacrti očekuju se u siječnju 2027., a eventualna primjena tek puno kasnije nakon dugog testiranja), i nijedna postojeća adresa nije ugrožena preko noći.",
-        "Kratkoročno gledano (dani i tjedni pred nama), cijena ostaje osjetljiva na strah i naslove. Tržište kriptovaluta reagira refleksno kad god se pojave priče o „tajnim vladinim upozorenjima“, „AI razbijanju šifri“ ili svađama među developerima. Ako se na društvenim mrežama nastave širiti teorije zavjere o gašenju starih kovanica ili o „insajderskim informacijama“, to može stvarati povremene padove i kratkoročnu nervozu — slično paničnoj prodaji koja se već vidjela prošlog tjedna.",
+        "Kratkoročno gledano (dani i tjedni pred nama), cijena ostaje osjetljiva na strah i naslove. Tržište kriptovaluta reagira refleksno kad god se pojave priče o „tajnim vladinim upozorenjima“, „AI razbijanju šifri“ ili svađama među developerima. Upravo je takva kombinacija straha i prisilnog zatvaranja zaduženih pozicija početkom prosinca srušila Bitcoin s oko 59.500 USD sve do privremenog dna oko 40.700–41.300 USD. Ipak, do 8. prosinca prvi se panični val već djelomično ispuhao i cijena se oporavila za oko 17 %, stabiliziravši se u rasponu od 47.000 do 47.800 USD dok ulagači čekaju i ovotjednu odluku američke središnje banke o kamatama.",
         "No ispod te površinske nervoze stoji snažna institucionalna podloga. Veliki igrači koji drže goleme količine Bitcoina za svoje klijente — uključujući BlackRock, Fidelity, Coinbase, Strategy, Blockstream i druge — već su javno stali iza inicijative za kvantno-otpornu nadogradnju i najavili njezino financiranje i testiranje. Za veliki kapital ovo nije znak slabosti Bitcoina, nego upravo suprotno: dokaz da mreža ima vrhunske inženjere koji problem rješavaju godinama prije nego što postane stvaran rizik.",
         "Gledajući nekoliko mjeseci unaprijed, smjer tržišta ovisit će o dva jasna scenarija:",
       ],
@@ -130,6 +132,7 @@ export const cryptoUpgradeGuide: Guide = {
         "Ovaj se vodič automatski osvježava kad se u raspravi na Delving Bitcoinu, GitHubu, mailing listi ili u javnim objavama pojave stvarne novosti.",
       ],
       items: [
+        "8. prosinca 2026. (18:27 CET): Novi val od 11 objava na Delving Bitcoinu i tehničke dopune na GitHubu (BIP-360 PR #2388 i SHRINCS PR #142) — istaknuti programeri upozorili su da nacrt s obveznim prekidačem za gašenje i novom državnom krivuljom neće lako dobiti podršku te sve glasnije traže kombinaciju stare brave i kvantno-otpornog ključa. Na tržištu se Bitcoin nakon prosinačkog pada prema 41.000 USD oporavio na oko 47.000–47.800 USD.",
         "8. prosinca 2026. (16:20 CET): Objavljeno prvo izdanje živog članka — nakon tajnovitog upozorenja Anthropica i OpenAI-ja te nacrta 10 developera, Matt Corallo je otvorio vrata kompromisu za zadržavanje stare brave u paru s novom zaštitom, dok podaci s mreže pokazuju da 92 % aktivno potrošenog BTC-a na starijim adresama još uvijek koristi već izložene ključeve.",
       ],
     },
@@ -153,6 +156,11 @@ export const cryptoUpgradeGuide: Guide = {
           label:
             "GitHub — Bitcoin BIPs (BIP-360 / P2MR i otvoreni PR-ovi)",
           href: "https://github.com/bitcoin/bips/pulls",
+        },
+        {
+          label:
+            "GitHub — BIP-360 PR #2388 (ažurirani prijedlog za P2MR skripte)",
+          href: "https://github.com/bitcoin/bips/pull/2388",
         },
         {
           label: "GitHub — SHRINCS specifikacija i priprema BIP-a",

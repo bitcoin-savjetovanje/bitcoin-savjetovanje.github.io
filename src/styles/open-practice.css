@@ -1,11 +1,11 @@
 .open-practice {
-  --op-paper: oklch(98.4% 0.008 90);
-  --op-paper-deep: oklch(95% 0.01 85);
-  --op-ink: oklch(24% 0.018 58);
-  --op-muted: oklch(38% 0.018 58);
-  --op-line: oklch(89% 0.01 85);
-  --op-green: oklch(31% 0.065 250);
-  --op-orange: oklch(69% 0.16 72);
+  --op-paper: var(--background);
+  --op-paper-deep: var(--muted);
+  --op-ink: var(--foreground);
+  --op-muted: var(--muted-foreground);
+  --op-line: var(--border);
+  --op-green: var(--btcp-navy);
+  --op-orange: var(--accent-eyebrow);
   color: var(--op-ink);
   background: var(--op-paper);
 }
@@ -46,7 +46,7 @@
       rgba(217, 120, 36, 0.09),
       transparent 25rem
     ),
-    linear-gradient(180deg, #fbf9f4, var(--op-paper));
+    linear-gradient(180deg, var(--paper), var(--op-paper));
 }
 
 .op-hero__grid {
@@ -75,7 +75,7 @@
 .op-hero__lead {
   max-width: 42rem;
   margin: 0;
-  color: #474940;
+  color: var(--op-muted);
   font-size: clamp(1.08rem, 1.5vw, 1.3rem);
   line-height: 1.7;
 }
@@ -103,11 +103,11 @@
   background: color-mix(in oklab, var(--op-orange), black 10%);
 }
 .op-button--light {
-  background: #f7f1e8;
-  color: #16251c;
+  background: var(--paper);
+  color: var(--btcp-navy);
 }
 .op-button--light:hover {
-  background: white;
+  background: var(--card);
 }
 
 .op-text-link,
@@ -121,6 +121,13 @@
   font-weight: 650;
   text-decoration: none;
   text-underline-offset: 0.25rem;
+  transition-property: color, transform, scale;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+.op-text-link:active,
+.op-about__links a:active {
+  scale: 0.96;
 }
 .op-text-link:hover,
 .op-about__links a:hover {
@@ -243,6 +250,7 @@
   color: var(--op-orange);
   font-size: 0.74rem;
   font-weight: 720;
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.08em;
 }
 .op-situation-list p {

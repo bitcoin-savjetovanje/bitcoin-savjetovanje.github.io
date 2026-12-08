@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react"
-import { Menu, X } from "lucide-react"
+import { Menu, Moon, Sun, X } from "lucide-react"
 
 import { SiteSearch } from "@/components/layout/SiteSearch"
+import { useTheme } from "@/components/theme-provider"
 import { Button } from "@/components/ui/button"
 import { navLinks } from "@/content/navigation"
 import { CONVERSATION_PATH } from "@/content/site"
@@ -92,6 +93,8 @@ export function Header({ currentPath }: HeaderProps) {
   const [activeHref, setActiveHref] = useState(() =>
     routeActiveHref(currentPath)
   )
+  const { resolvedTheme, toggleTheme } = useTheme()
+  const isDark = resolvedTheme === "dark"
   const onConversationPage = currentPath === "/razgovor"
   const onHomePage = currentPath === "/"
 
@@ -189,6 +192,35 @@ export function Header({ currentPath }: HeaderProps) {
 
           <div className="site-header__actions">
             <SiteSearch onOpen={() => setMobileMenuOpen(false)} />
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              className="site-theme-toggle"
+              onClick={toggleTheme}
+              aria-pressed={isDark}
+              aria-label={
+                isDark
+                  ? "Prebacite na svijetli prikaz"
+                  : "Prebacite na tamni prikaz"
+              }
+              title={
+                isDark
+                  ? "Prebacite na svijetli prikaz"
+                  : "Prebacite na tamni prikaz"
+              }
+            >
+              <span className="site-header__menu-icon-stack" aria-hidden="true">
+                <Moon
+                  className="site-header__menu-icon size-4"
+                  data-visible={!isDark ? "true" : undefined}
+                />
+                <Sun
+                  className="site-header__menu-icon size-4"
+                  data-visible={isDark ? "true" : undefined}
+                />
+              </span>
+            </Button>
             {!onConversationPage ? (
               <Button
                 asChild
@@ -208,7 +240,7 @@ export function Header({ currentPath }: HeaderProps) {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav"
               aria-label={
-                mobileMenuOpen ? "Zatvori navigaciju" : "Otvori navigaciju"
+                mobileMenuOpen ? "Zatvorite navigaciju" : "Otvorite navigaciju"
               }
             >
               <span className="site-header__menu-icon-stack" aria-hidden="true">

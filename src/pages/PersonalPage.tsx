@@ -342,7 +342,7 @@ function MonthlyMoneyFlow() {
         <SectionHeading
           eyebrow="U PRAKSI"
           title="Kako novac prolazi kroz osobni Bitcoin standard?"
-          copy="Otvorite svaki korak za kratku provjeru njegova značenja. Redoslijed ostaje isti na računalu, mobitelu i čitaču zaslona."
+          copy="Otvorite svaki korak za kratku provjeru njegove uloge u svakodnevnom novčanom toku."
           id="personal-monthly-flow-title"
         />
 
@@ -465,7 +465,7 @@ function WrittenStandardPreview() {
         <SectionHeading
           eyebrow="PISANI STANDARD"
           title="Odluke postaju pravila koja se mogu otvoriti i ponovno provjeriti"
-          copy="Tri prikaza dolaze iz stvarnog, ispravljenog oglednog PDF-a. Svaki se može otvoriti na odgovarajućoj stranici dokumenta."
+          copy="Tri prikaza dolaze iz oglednog pisanog dokumenta. Svaki se može otvoriti izravno na odgovarajućoj stranici PDF-a."
           id="personal-written-title"
         />
 

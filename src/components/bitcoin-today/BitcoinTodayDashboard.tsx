@@ -317,7 +317,7 @@ export function BitcoinTodayDashboard() {
           <div className="bitcoin-today-refresh-panel" aria-live="polite">
             <div>
               <span
-                className={`bitcoin-today-refresh-panel__indicator${isRefreshing ? "is-refreshing" : ""}`}
+                className={`bitcoin-today-refresh-panel__indicator${isRefreshing ? " is-refreshing" : ""}`}
                 aria-hidden="true"
               />
               <span>{headerStatus}</span>
@@ -333,7 +333,7 @@ export function BitcoinTodayDashboard() {
                 className={isRefreshing ? "is-spinning" : undefined}
                 aria-hidden="true"
               />
-              {isRefreshing ? "Osvježavam" : "Osvježi"}
+              {isRefreshing ? "Osvježavam" : "Osvježite"}
             </Button>
           </div>
 

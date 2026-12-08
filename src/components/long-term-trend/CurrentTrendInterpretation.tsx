@@ -398,7 +398,7 @@ export function CurrentTrendInterpretation({
             <p role="status" className="text-sm text-muted-foreground">
               {historyFailed
                 ? "Povijesna usporedba trenutačno nije dostupna."
-                : "Za usporedbu su potrebni dnevna očitanja i aktualna cijena."}
+                : "Za usporedbu su potrebna dnevna očitanja i aktualna cijena."}
             </p>
           )}
         </div>

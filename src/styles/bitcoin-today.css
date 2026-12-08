@@ -129,7 +129,7 @@
   min-height: 44px;
   flex: 0 0 auto;
   padding-inline: 0.95rem;
-  border-radius: 12px;
+  border-radius: 9px;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--border) 70%, transparent);
 }
 
@@ -227,6 +227,7 @@
   color: var(--foreground);
   font-size: clamp(1.6rem, 2.5vw, 2.05rem);
   font-weight: 650;
+  font-variant-numeric: tabular-nums;
   letter-spacing: -0.04em;
   line-height: 1.08;
 }
@@ -235,6 +236,7 @@
   margin-top: 0.65rem;
   color: var(--muted-foreground);
   font-size: 0.83rem;
+  font-variant-numeric: tabular-nums;
   line-height: 1.55;
 }
 
@@ -248,6 +250,7 @@
   color: var(--foreground);
   font-size: 0.88rem;
   font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 
 .bitcoin-today-price-equivalence small {
@@ -807,6 +810,7 @@
   overflow: hidden;
   font-size: clamp(1.15rem, 2.4vw, 1.6rem);
   font-weight: 660;
+  font-variant-numeric: tabular-nums;
   letter-spacing: -0.04em;
   line-height: 1;
   text-overflow: ellipsis;
@@ -829,6 +833,7 @@
 .bitcoin-today-countdown-panel__blocks strong {
   color: var(--foreground);
   font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 
 .bitcoin-today-countdown-panel__number {
@@ -836,6 +841,7 @@
   overflow-wrap: anywhere;
   font-size: clamp(2.65rem, 6vw, 4.5rem);
   font-weight: 660;
+  font-variant-numeric: tabular-nums;
   letter-spacing: -0.06em;
   line-height: 0.96;
 }
@@ -861,6 +867,7 @@
 
 .bitcoin-today-countdown-panel__date strong {
   font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .bitcoin-today-countdown-panel__note {

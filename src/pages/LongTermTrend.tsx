@@ -116,7 +116,7 @@ export function LongTermTrend() {
                     rel="noopener noreferrer"
                     data-link="long-term-trend-fullscreen-hero"
                   >
-                    Otvori preko cijelog zaslona
+                    Otvorite preko cijelog zaslona
                     <Expand className="size-4" aria-hidden="true" />
                   </a>
                 </Button>
@@ -174,7 +174,7 @@ export function LongTermTrend() {
                   rel="noopener noreferrer"
                   data-link="long-term-trend-fullscreen-chart"
                 >
-                  Otvori graf u novom tabu
+                  Otvorite graf u novoj kartici
                   <ExternalLink className="size-4" aria-hidden="true" />
                 </a>
               </Button>
@@ -213,7 +213,7 @@ export function LongTermTrend() {
                     aria-pressed={chartInteractive}
                     aria-label={
                       chartInteractive
-                        ? "Završi interakciju"
+                        ? "Završite interakciju"
                         : "Aktivirajte interaktivni graf"
                     }
                     onClick={(event) => {
@@ -226,7 +226,7 @@ export function LongTermTrend() {
                     {chartInteractive ? (
                       <>
                         <LockKeyhole className="size-4" aria-hidden="true" />
-                        Završi interakciju
+                        Završite interakciju
                       </>
                     ) : (
                       <span className="trend-activation flex max-w-[310px] items-start gap-3 rounded-xl px-5 py-4 text-left shadow-md">
@@ -271,7 +271,7 @@ export function LongTermTrend() {
                 </ul>
                 <p>
                   Odaberite stavku u legendi za prikaz ili skrivanje linije.
-                  Gumb „Završi interakciju” vraća vas na pomicanje stranice.
+                  Gumb „Završite interakciju” vraća vas na pomicanje stranice.
                 </p>
               </figcaption>
             </figure>

@@ -227,9 +227,9 @@ function SamplePagesShowcase() {
           Od početne situacije do standarda koji se može primijeniti
         </h2>
         <p>
-          Ovo nisu zamjenske kartice ni simulacija dokumenta. Svaki prikaz
-          dolazi iz ispravljenog PDF-a i otvara odgovarajuću stranicu u cijelom
-          oglednom primjeru.
+          Ovo nisu zamjenske kartice ni simulacija. Svaki prikaz dolazi iz
+          cjelovitog oglednog dokumenta i otvara odgovarajuću stranicu u PDF
+          izdanju.
         </p>
       </div>
 

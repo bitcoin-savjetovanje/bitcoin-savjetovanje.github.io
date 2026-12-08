@@ -109,7 +109,7 @@ export const bitcoinMoneyTransition = {
       "troškovi se ne promatraju u Bitcoinu",
       "Bitcoin se pokušava nikada ne dirati",
       "cijena određuje osjećaj sigurnosti",
-      "osobna bilanca ostaje europska s dodanom Bitcoin pozicijom",
+      "osobna bilanca ostaje eurska s dodanom Bitcoin pozicijom",
     ],
   },
   money: {
@@ -280,7 +280,7 @@ export const monthlyMoneyFlow = [
     number: "04",
     title: "Euri ostaju samo operativno",
     summary:
-      "Drži se iznos potreban za najbliža europska plaćanja, a ne zaseban dugoročni europski novčani saldo.",
+      "Drži se iznos potreban za najbliža plaćanja u eurima, a ne zaseban dugoročni eurski novčani saldo.",
     details: ["saldo ima svrhu", "iznos prati bliska plaćanja"],
   },
   {
@@ -443,15 +443,11 @@ export const personalFounderFacts = [
 ] as const
 
 export const personalBoundaries = [
-  "ne upravljam sredstvima",
-  "ne preuzimam skrbništvo",
-  "ne tražim privatne ključeve, wallet backup datoteke, passphraseove ni početne riječi drugih walleta",
-  "ne tražim pristup uređajima ili računima",
-  "ne dajem naloge za kupnju ili prodaju",
-  "ne obećavam prinos",
-  "ne pružam porezni, pravni ili računovodstveni savjet",
-  "odluke ostaju vaše",
-  "kada je potreban drugi stručnjak, to se jasno odvaja",
+  "sredstva i skrbništvo ostaju u potpunosti pod vašom kontrolom",
+  "privatni ključevi, sigurnosne kopije i lozinke nikada se ne dijele",
+  "savjetovanje je edukativno — bez investicijskih naloga i obećanja prinosa",
+  "porezna, pravna i računovodstvena pitanja jasno odvajamo za odgovarajuće stručnjake",
+  "svaka konačna odluka ostaje isključivo vaša",
 ] as const
 
 export const personalLinks = {

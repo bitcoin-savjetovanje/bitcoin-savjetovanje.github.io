@@ -24,6 +24,7 @@ export type RouteComponents = {
   BusinessBitcoin: ComponentType
   BusinessBitcoinOnePager: ComponentType
   GuidesIndex: ComponentType
+  SelfCustodySeries: ComponentType
   Conversation: ComponentType
   SupportWork: ComponentType
   SamplePersonalBitcoinStandard: ComponentType
@@ -110,6 +111,11 @@ const lazyRouteComponents = {
       default: module.GuidesIndex,
     }))
   ),
+  SelfCustodySeries: lazy(() =>
+    import("@/pages/SelfCustodySeries").then((module) => ({
+      default: module.SelfCustodySeries,
+    }))
+  ),
   Conversation: lazy(() =>
     import("@/pages/Conversation").then((module) => ({
       default: module.Conversation,
@@ -183,6 +189,10 @@ export async function loadHydrationRouteComponents(pathname: string) {
     routeComponents.GuidesIndex = (
       await import("@/pages/GuidesIndex")
     ).GuidesIndex
+  } else if (path === "/vodici/bitcoin-core-samostalna-pohrana") {
+    routeComponents.SelfCustodySeries = (
+      await import("@/pages/SelfCustodySeries")
+    ).SelfCustodySeries
   } else if (path === "/proracun") {
     routeComponents.Budget = (await import("@/pages/Budget")).Budget
   } else if (path === "/proracun/nulta-razina") {
@@ -303,6 +313,7 @@ function Route({
     BusinessBitcoin,
     BusinessBitcoinOnePager,
     GuidesIndex,
+    SelfCustodySeries,
     Conversation,
     SupportWork,
     SamplePersonalBitcoinStandard,
@@ -326,6 +337,10 @@ function Route({
 
   if (path === "/vodici") {
     return <GuidesIndex />
+  }
+
+  if (path === "/vodici/bitcoin-core-samostalna-pohrana") {
+    return <SelfCustodySeries />
   }
 
   if (path === "/proracun") {

@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from "lucide-react"
+import { ArrowRight, Check, LockKeyhole, ShieldCheck } from "lucide-react"
 import type { ReactNode } from "react"
 
 import type { GuideVisual as GuideVisualContent } from "@/content/guides"
@@ -277,6 +277,122 @@ function SafetyVisual({
   )
 }
 
+function LayersVisual({
+  layers,
+  separateSecrets,
+}: Extract<GuideVisualContent, { type: "layers" }>) {
+  return (
+    <div className="guide-visual-layers">
+      <div className="guide-visual-layers__stack">
+        {layers.map((layer) => (
+          <div key={`${layer.badge}-${layer.label}`} className={`${tileClass} guide-visual-layers__layer`}>
+            <span className="guide-visual-layers__badge">{layer.badge}</span>
+            <div>
+              <h3 className="text-base font-semibold">{layer.label}</h3>
+              <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                {layer.description}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+      {separateSecrets?.length ? (
+        <div className="guide-visual-layers__secrets" aria-label="Odvojene tajne">
+          {separateSecrets.map((secret) => (
+            <div key={secret.label} className={`${tileClass} guide-visual-layers__secret`}>
+              <span className="guide-visual-layers__secret-head">
+                <LockKeyhole className="size-4 shrink-0" aria-hidden="true" />
+                <strong>{secret.label}</strong>
+              </span>
+              <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                {secret.role}
+              </p>
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
+function BoundaryVisual({
+  leftTitle,
+  leftItems,
+  bridgeLabel,
+  bridgeItems,
+  rightTitle,
+  rightItems,
+  excludedNote,
+}: Extract<GuideVisualContent, { type: "boundary" }>) {
+  return (
+    <div className="guide-visual-boundary">
+      <div className="guide-visual-boundary__grid">
+        <div className={`${tileClass} guide-visual-boundary__zone`}>
+          <h3 className="text-base font-semibold">{leftTitle}</h3>
+          <ul className="mt-3 grid gap-2 text-sm leading-6 text-muted-foreground">
+            {leftItems.map((item) => (
+              <li key={item} className="flex gap-2">
+                <Check className="positive-icon mt-1 size-3.5 shrink-0" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="guide-visual-boundary__bridge">
+          <span className="guide-visual-boundary__bridge-label">
+            <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
+            {bridgeLabel}
+          </span>
+          <ul>
+            {bridgeItems.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div className={`${tileClass} guide-visual-boundary__zone`}>
+          <h3 className="text-base font-semibold">{rightTitle}</h3>
+          <ul className="mt-3 grid gap-2 text-sm leading-6 text-muted-foreground">
+            {rightItems.map((item) => (
+              <li key={item} className="flex gap-2">
+                <Check className="positive-icon mt-1 size-3.5 shrink-0" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      {excludedNote ? (
+        <p className="guide-visual-boundary__note">{excludedNote}</p>
+      ) : null}
+    </div>
+  )
+}
+
+function MatrixVisual({
+  cells,
+}: Extract<GuideVisualContent, { type: "matrix" }>) {
+  return (
+    <div className="guide-visual-matrix">
+      {cells.map((cell) => (
+        <div
+          key={`${cell.badge}-${cell.title}`}
+          className={`${tileClass} guide-visual-matrix__cell`}
+          data-tone={cell.tone ?? "default"}
+        >
+          <span className="guide-visual-matrix__badge">{cell.badge}</span>
+          <h3 className="mt-2 text-base font-semibold">{cell.title}</h3>
+          {cell.metric ? (
+            <strong className="guide-visual-matrix__metric">{cell.metric}</strong>
+          ) : null}
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            {cell.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export function GuideVisual({ visual }: GuideVisualProps) {
   return (
     <VisualShell visual={visual}>
@@ -292,6 +408,9 @@ export function GuideVisual({ visual }: GuideVisualProps) {
       {visual.type === "thirds" ? <ThirdsVisual {...visual} /> : null}
       {visual.type === "network" ? <NetworkVisual {...visual} /> : null}
       {visual.type === "safety" ? <SafetyVisual {...visual} /> : null}
+      {visual.type === "layers" ? <LayersVisual {...visual} /> : null}
+      {visual.type === "boundary" ? <BoundaryVisual {...visual} /> : null}
+      {visual.type === "matrix" ? <MatrixVisual {...visual} /> : null}
     </VisualShell>
   )
 }

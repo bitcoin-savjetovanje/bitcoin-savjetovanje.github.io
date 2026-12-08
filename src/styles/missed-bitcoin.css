@@ -906,6 +906,8 @@
 
   .missed-story__intro > img {
     width: 7.25rem;
+    outline: 1px solid var(--image-outline);
+    outline-offset: -1px;
   }
 
   .missed-story__timeline {

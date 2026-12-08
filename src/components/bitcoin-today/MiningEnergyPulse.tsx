@@ -338,7 +338,7 @@ export function MiningEnergyPulse({
           <div className="bitcoin-energy-pulse__reading">
             <span>Referentna procjena pri 25 J/TH</span>
             <strong
-              className={`tabular-nums${estimate ? "" : "bitcoin-energy-pulse__reading--empty"}`}
+              className={`tabular-nums${estimate ? "" : " bitcoin-energy-pulse__reading--empty"}`}
             >
               {estimate
                 ? `≈ ${decimalFormatter.format(estimate.referencePowerGw)} GW`

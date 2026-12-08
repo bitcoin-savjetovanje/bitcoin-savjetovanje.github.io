@@ -1,4 +1,4 @@
-import { CalendarDays, HeartHandshake } from "lucide-react"
+import { ArrowRight, CalendarDays, Compass, HeartHandshake } from "lucide-react"
 import { preload } from "react-dom"
 
 import { Seo } from "@/components/Seo"
@@ -11,6 +11,11 @@ import {
   researchGuideSlugs,
   type Guide,
 } from "@/content/guides"
+import {
+  SELF_CUSTODY_SERIES_PATH,
+  selfCustodyPhases,
+  selfCustodySeriesManifest,
+} from "@/content/self-custody/meta"
 import { guidesIndexRoute } from "@/content/clientRoutes"
 import {
   CONVERSATION_PATH,
@@ -113,6 +118,7 @@ const guideChips = [
 const guideSectionNav = [
   { label: "Počnite ovdje", href: "#pocetak" },
   { label: "Temeljni vodiči", href: "#temeljni" },
+  { label: "Bitcoin Core serijal", href: "#bitcoin-core-serijal" },
   { label: "Istraživačke bilješke", href: "#istrazivacke-biljeske" },
 ] as const
 
@@ -353,6 +359,104 @@ export function GuidesIndex() {
                   </ol>
                 </section>
               ))}
+            </div>
+          </section>
+
+          <section
+            id="bitcoin-core-serijal"
+            className="guides-series-showcase"
+            aria-labelledby="guides-series-heading"
+          >
+            <div className="guides-series-showcase__head">
+              <div>
+                <p className="guides-series-showcase__eyebrow">
+                  <Compass className="size-3.5" aria-hidden="true" />
+                  Serijal u četiri faze · Bitcoin Core v32.1
+                </p>
+                <h2
+                  id="guides-series-heading"
+                  className="mt-2 text-2xl font-semibold tracking-[-0.015em] sm:text-3xl"
+                >
+                  Serijal: Bitcoin Core samostalna pohrana
+                </h2>
+                <p className="mt-3 max-w-3xl text-base leading-8 text-muted-foreground">
+                  Dvanaest samostalnih članaka koji prate cijeli put: od modela
+                  prijetnji, ekonomije hardverskih novčanika i entropije preko
+                  čistog Debiana i GPG backupa do offline PSBT potpisivanja,
+                  Vault i Node sustava, migracije s BIP39 i dokazanog oporavka.
+                </p>
+              </div>
+              <Button asChild variant="outline" className="rounded-full shrink-0">
+                <a
+                  href={SELF_CUSTODY_SERIES_PATH}
+                  data-link="guides-index-series-hub"
+                >
+                  Otvorite mapu čitanja serijala
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </a>
+              </Button>
+            </div>
+
+            <div className="guides-series-showcase__phases">
+              {selfCustodyPhases.map((phase) => {
+                const items = selfCustodySeriesManifest.filter(
+                  (item) => item.phase === phase.phase
+                )
+                const publishedItems = items.flatMap((item) => {
+                  const guide = findGuide(item.slug)
+                  return guide ? [{ item, guide }] : []
+                })
+
+                return (
+                  <section
+                    key={phase.phase}
+                    className="guides-series-showcase__phase"
+                  >
+                    <header className="guides-series-showcase__phase-header">
+                      <span>Faza {phase.roman}</span>
+                      <h3>{phase.title}</h3>
+                      <p>{phase.summary}</p>
+                    </header>
+
+                    {publishedItems.length > 0 ? (
+                      <ol className="guides-series-showcase__grid">
+                        {publishedItems.map(({ item, guide }) => (
+                          <li key={guide.slug}>
+                            <article
+                              className="guide-roadmap-card"
+                              data-guide-theme={resolveGuideTheme(guide)}
+                            >
+                              <GuideCardImage
+                                guide={guide}
+                                className="guide-roadmap-card__image"
+                              />
+                              <span className="guides-series-showcase__part">
+                                Dio {String(item.part).padStart(2, "0")}
+                              </span>
+                              <h4>
+                                <a
+                                  href={guideHref(guide.slug)}
+                                  className="text-foreground hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:outline-none"
+                                  data-link={`guides-series-card-${item.slug}`}
+                                >
+                                  {guide.title}
+                                </a>
+                              </h4>
+                              <p>{guide.excerpt}</p>
+                              <GuideMetaBadges guide={guide} />
+                            </article>
+                          </li>
+                        ))}
+                      </ol>
+                    ) : (
+                      <p className="guides-series-showcase__pending">
+                        Članci ove faze ({items.length} dijela) u pripremi su i
+                        bit će objavljeni u mapi serijala.
+                      </p>
+                    )}
+                  </section>
+                )
+              })}
             </div>
           </section>
 

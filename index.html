@@ -14,7 +14,32 @@
       content="upgrade-insecure-requests; block-all-mixed-content"
     />
     <link rel="canonical" href="https://bitcoin-savjetovanje.com/" />
-    <meta name="theme-color" content="#f7931a" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Bitcoin Savjetovanje — Vodiči"
+      href="https://bitcoin-savjetovanje.com/rss.xml"
+    />
+    <meta name="theme-color" content="#b85600" />
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem("theme");
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const resolved =
+            stored === "dark" || (stored === "system" && prefersDark)
+              ? "dark"
+              : "light";
+          document.documentElement.classList.remove("light", "dark");
+          document.documentElement.classList.add(resolved);
+          document.documentElement.style.colorScheme = resolved;
+        } catch {
+          document.documentElement.classList.add("light");
+        }
+      })();
+    </script>
     <meta
       name="description"
       content="Javni vodiči pokazuju okvir za život s Bitcoinom kao novcem. Privatno Bitcoin savjetovanje pretvara taj okvir u odluke za vašu stvarnu situaciju."

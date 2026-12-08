@@ -20,6 +20,7 @@ import {
   privacyPageSchema,
   samplePersonalBitcoinStandardPageSchema,
   securityPageSchema,
+  selfCustodySeriesPageSchema,
   supportWorkPageSchema,
 } from "./schema"
 import {
@@ -27,6 +28,7 @@ import {
   SITE_URL,
   BITCOIN_TODAY_PATH,
   BUDGET_ZERO_PATH,
+  SELF_CUSTODY_SERIES_PATH,
   budgetSeo,
   budgetZeroSeo,
   bitcoinMoneySeo,
@@ -49,6 +51,7 @@ import {
   SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
   samplePersonalBitcoinStandardSeo,
   securitySeo,
+  selfCustodySeriesSeo,
   SUPPORT_WORK_PATH,
   supportWorkSeo,
   timeVolatilitySeo,
@@ -78,6 +81,7 @@ export type RouteType =
   | "bitcoin-standard-check"
   | "audience"
   | "guides-index"
+  | "self-custody-series"
   | "guide"
   | "security"
   | "privacy"
@@ -674,6 +678,18 @@ export const guideAliasRouteMetas: RouteMeta[] = guides.flatMap((guide) =>
   }))
 )
 
+export const selfCustodySeriesRoute: RouteMeta = {
+  path: SELF_CUSTODY_SERIES_PATH,
+  title: selfCustodySeriesSeo.title,
+  description: selfCustodySeriesSeo.description,
+  canonical: selfCustodySeriesSeo.canonical,
+  schema: selfCustodySeriesPageSchema(),
+  type: "self-custody-series",
+  lastmod: "2026-12-08",
+  ogType: "website",
+  ...socialImages.custodySecurity,
+}
+
 export const securityRoute: RouteMeta = {
   path: "/sigurnost/",
   title: securitySeo.title,
@@ -738,6 +754,7 @@ export const prerenderRoutes: RouteMeta[] = [
   bitcoinStandardCheckRoute,
   ...audienceRouteMetas,
   guidesIndexRoute,
+  selfCustodySeriesRoute,
   ...guideRouteMetas,
   ...guideAliasRouteMetas,
   securityRoute,

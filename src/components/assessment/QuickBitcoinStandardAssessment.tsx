@@ -627,7 +627,7 @@ export function QuickBitcoinStandardAssessment({
     <section
       id={embedded ? "provjera-na-naslovnici" : "provjera"}
       ref={sectionRef}
-      className={`bitcoin-check${embedded ? "bitcoin-check--embedded editorial-section" : ""}`}
+      className={`bitcoin-check${embedded ? " bitcoin-check--embedded editorial-section" : ""}`}
       data-phase={phase}
       data-embedded={embedded ? "true" : undefined}
     >

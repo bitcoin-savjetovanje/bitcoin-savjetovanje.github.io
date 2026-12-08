@@ -22,11 +22,10 @@ const summaryIncludes = [
 ] as const
 
 const boundaries = [
-  "bez upravljanja imovinom i skrbništva",
-  "bez kupnje, prodaje, razmjene i izvršenja transakcija",
-  "bez naloga o alokaciji poslovne imovine",
-  "bez pravnog, poreznog i računovodstvenog mišljenja",
-  "bez reguliranog savjetovanja o kriptoimovini",
+  "imovina i skrbništvo ostaju isključivo pod kontrolom tvrtke",
+  "odluke o alokaciji, transakcijama i likvidnosti donosi uprava",
+  "pravna, porezna i računovodstvena mišljenja ostaju u nadležnosti licenciranih stručnjaka",
+  "briefing pruža okvir za odluku i pripremu pitanja, bez reguliranog investicijskog savjetovanja",
 ] as const
 
 function CompactList({ items }: { items: readonly string[] }) {

@@ -809,7 +809,7 @@ function CustodyGuidePath() {
         <SectionHeading
           eyebrow="Daljnje čitanje"
           title="Učite redoslijedom kojim se donosi odluka"
-          copy="Naslovi i naslovnice preuzimaju se iz aktualnih vodiča, a ne iz starijih prikaznih naziva."
+          copy="Svaki vodič obrađuje jednu ključnu odluku — od odabira modela do obiteljskog plana oporavka."
         />
 
         <ol className="custody-v3-guides__grid">
@@ -843,6 +843,26 @@ function CustodyGuidePath() {
             )
           })}
         </ol>
+
+        <aside className="custody-v3-security-bridge">
+          <div>
+            <p className="custody-v3-eyebrow">Potpuni serijal · 12 članaka</p>
+            <h3>Serijal: Bitcoin Core samostalna pohrana</h3>
+            <p>
+              Prođite cijeli praktični i arhitektonski put za Bitcoin Core
+              v32.1 u četiri faze — od prvih principa i kritike BIP39 do GPG
+              backupa, offline PSBT potpisivanja i dokazanog oporavka.
+            </p>
+          </div>
+          <a
+            href="/vodici/bitcoin-core-samostalna-pohrana/"
+            className="custody-v3-text-link"
+            data-link="custody-self-custody-series"
+          >
+            Otvorite mapu čitanja serijala
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+        </aside>
 
         <aside className="custody-v3-security-bridge">
           <div>

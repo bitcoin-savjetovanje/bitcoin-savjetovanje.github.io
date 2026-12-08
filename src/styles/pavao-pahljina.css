@@ -377,6 +377,7 @@
   color: var(--founder-orange);
   font-size: 0.75rem;
   font-weight: 760;
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.1em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -529,6 +530,7 @@
   color: var(--founder-orange);
   font-size: 1.2rem;
   font-weight: 720;
+  font-variant-numeric: tabular-nums;
   letter-spacing: -0.025em;
   line-height: 1.2;
 }
@@ -698,6 +700,8 @@
   max-width: 64%;
   height: 100%;
   object-fit: contain;
+  outline: 1px solid var(--image-outline);
+  outline-offset: -1px;
   box-shadow: 0 0.65rem 1.5rem rgba(51, 37, 25, 0.14);
 }
 

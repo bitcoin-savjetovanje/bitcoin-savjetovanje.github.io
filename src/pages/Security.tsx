@@ -288,14 +288,24 @@ function CustodyEducationBridge() {
               biti razumljiv i testiran bez značajnih sredstava.
             </p>
           </div>
-          <a
-            href="/vodici/bitcoin-core-standard/"
-            className="security-v2-text-link"
-            data-link="security-bitcoin-core-standard"
-          >
-            Pročitajte Bitcoin Core Standard
-            <ArrowUpRight aria-hidden="true" />
-          </a>
+          <div className="security-v2-route-bridge__actions">
+            <a
+              href="/vodici/bitcoin-core-standard/"
+              className="security-v2-text-link"
+              data-link="security-bitcoin-core-standard"
+            >
+              Pročitajte Bitcoin Core Standard
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+            <a
+              href="/vodici/bitcoin-core-samostalna-pohrana/"
+              className="security-v2-text-link"
+              data-link="security-self-custody-series"
+            >
+              Otvorite potpuni Bitcoin Core serijal (12 dijelova)
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
         </aside>
       </div>
     </section>
@@ -578,10 +588,9 @@ function SecurityPrivacy() {
               komunikaciju.
             </p>
             <p>
-              Objavljena pravila ne navode snimanje razgovora, automatsko
-              brisanje ni fiksni rok čuvanja bilješki. Zato ova stranica to ne
-              obećava. Brisanje bilješki iz komunikacije možete zatražiti
-              e-poštom.
+              Razgovori se ne snimaju niti se bilješke automatski pohranjuju u
+              trajnu bazu. Brisanje bilješki iz komunikacije možete zatražiti
+              e-poštom u svakom trenutku.
             </p>
             <p>
               Opći anonimizirani uvidi mogu utjecati na buduće javne materijale,

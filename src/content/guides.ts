@@ -5,9 +5,17 @@ import {
 } from "./bitcoinCoreStandard"
 import { cryptoUpgradeGuide } from "./cryptoUpgradeGuide"
 import { guideHref } from "./guideLinks"
+import { selfCustodySeriesGuides } from "./self-custody"
 import { PRIMARY_CTA } from "./site"
 
 export { guideHref } from "./guideLinks"
+
+export type GuideCodeBlock = {
+  title?: string
+  language?: string
+  code: string
+  warning?: string
+}
 
 export type GuideSection = {
   heading: string
@@ -21,6 +29,7 @@ export type GuideSection = {
   cards?: GuideCard[]
   dataCards?: GuideDataCard[]
   table?: GuideTable
+  codeBlocks?: GuideCodeBlock[]
   items?: string[]
   orderedItems?: string[]
   links?: Array<{
@@ -43,6 +52,7 @@ export type GuideSectionSubsection = {
   calloutTitle?: string
   callout?: string
   table?: GuideTable
+  codeBlocks?: GuideCodeBlock[]
   items?: string[]
   orderedItems?: string[]
   cards?: GuideCard[]
@@ -78,6 +88,7 @@ export type GuideSectionVisual =
       title?: string
       caption?: string
       src: string
+      webpSrc?: string
       alt: string
       href?: string
       credit?: string
@@ -165,6 +176,37 @@ export type GuideVisual =
       title: string
       zones: Array<{ label: string; description: string }>
       caption?: string
+    }
+  | {
+      type: "layers"
+      title: string
+      caption?: string
+      layers: Array<{ badge: string; label: string; description: string }>
+      separateSecrets?: Array<{ label: string; role: string }>
+    }
+  | {
+      type: "boundary"
+      title: string
+      caption?: string
+      leftTitle: string
+      leftItems: string[]
+      bridgeLabel: string
+      bridgeItems: string[]
+      rightTitle: string
+      rightItems: string[]
+      excludedNote?: string
+    }
+  | {
+      type: "matrix"
+      title: string
+      caption?: string
+      cells: Array<{
+        badge: string
+        title: string
+        metric?: string
+        description: string
+        tone?: "default" | "accent" | "caution"
+      }>
     }
 
 export const guideCategories = [
@@ -261,6 +303,23 @@ export const guideCategoryDescriptions: Record<GuideCategory, string> = {
     "Poslovni Bitcoin okvir počinje poslovnim modelom, likvidnošću, evidencijom, sigurnošću i jasnom odgovornošću.",
 }
 
+export type GuideSeriesMeta = {
+  id: "bitcoin-core-self-custody"
+  phase: 1 | 2 | 3 | 4
+  phaseTitle: string
+  part: number
+  totalParts: number
+  hubHref: string
+  prevSlug?: string
+  nextSlug?: string
+}
+
+export type GuideChecklist = {
+  title: string
+  intro?: string
+  items: string[]
+}
+
 export type Guide = {
   slug: string
   previousSlugs?: string[]
@@ -276,6 +335,8 @@ export type Guide = {
   freshness?: GuideFreshness
   editorialReview?: GuideEditorialReview
   theme?: GuideTheme
+  series?: GuideSeriesMeta
+  checklist?: GuideChecklist
   cover?: GuideCover
   safetyNote?: string
   securityReviewDate?: string
@@ -5510,6 +5571,7 @@ export const guides = [
   ...guideEntries,
   bitcoinCoreStandardGuide,
   selfCustodyOrCustodianGuide,
+  ...selfCustodySeriesGuides,
   bip110Guide,
   cryptoUpgradeGuide,
 ].sort((first, second) => {

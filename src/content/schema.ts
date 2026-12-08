@@ -7,6 +7,9 @@ import {
 } from "./guides"
 import { audienceCanonical, type AudiencePage } from "./audiences"
 import {
+  selfCustodySeriesManifest,
+} from "./self-custody/meta"
+import {
   EMAIL,
   OG_IMAGE_URL,
   PAVAO_PAHLJINA_GITHUB_URL,
@@ -25,6 +28,7 @@ import {
   privacySeo,
   samplePersonalBitcoinStandardSeo,
   securitySeo,
+  selfCustodySeriesSeo,
   supportWorkSeo,
 } from "./site"
 import { businessBitcoinFaqs } from "./business"
@@ -665,6 +669,56 @@ export function privacyPageSchema() {
       breadcrumbSchema([
         { name: "Početna", item: `${SITE_URL}/` },
         { name: "Privatnost i podaci", item: privacySeo.canonical },
+      ]),
+    ],
+  }
+}
+
+export function selfCustodySeriesPageSchema() {
+  const publishedItems = selfCustodySeriesManifest.flatMap((item, index) => {
+    const guide = findGuide(item.slug)
+
+    if (!guide) {
+      return []
+    }
+
+    return [
+      {
+        "@type": "ListItem",
+        position: index + 1,
+        name: guide.title,
+        url: `${SITE_URL}${guideHref(guide.slug)}`,
+      },
+    ]
+  })
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: "Potpuni vodič za Bitcoin Core samostalnu pohranu",
+        description: selfCustodySeriesSeo.description,
+        url: selfCustodySeriesSeo.canonical,
+        inLanguage: "hr-HR",
+        isAccessibleForFree: true,
+        isPartOf: {
+          "@type": "WebSite",
+          "@id": `${SITE_URL}/#website`,
+          name: "Bitcoin Savjetovanje",
+        },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: publishedItems,
+        },
+      },
+      breadcrumbSchema([
+        { name: "Početna", item: `${SITE_URL}/` },
+        { name: "Vodiči", item: guidesIndexSeo.canonical },
+        {
+          name: "Bitcoin Core samostalna pohrana",
+          item: selfCustodySeriesSeo.canonical,
+        },
       ]),
     ],
   }

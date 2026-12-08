@@ -3,7 +3,10 @@ import {
   ArrowRight,
   BookOpen,
   CalendarDays,
+  Check,
   CheckCircle2,
+  Compass,
+  Copy,
   FileText,
   ListChecks,
   ShieldAlert,
@@ -29,6 +32,7 @@ import {
   guideHref,
   guides,
   type Guide,
+  type GuideCodeBlock,
   type GuideSection,
   type GuideSectionVisual as GuideSectionVisualContent,
 } from "@/content/guides"
@@ -259,6 +263,114 @@ function resolveInlineSectionVisual(
   }
 }
 
+function GuideCodeBlockCard({ block }: { block: GuideCodeBlock }) {
+  const [copied, setCopied] = useState(false)
+
+  async function handleCopy() {
+    if (typeof navigator === "undefined" || !navigator.clipboard) {
+      return
+    }
+
+    try {
+      await navigator.clipboard.writeText(block.code)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    } catch {
+      setCopied(false)
+    }
+  }
+
+  return (
+    <div className="guide-code-block">
+      <div className="guide-code-block__header">
+        <div className="guide-code-block__meta">
+          {block.title ? (
+            <span className="guide-code-block__title">{block.title}</span>
+          ) : null}
+          {block.language ? (
+            <span className="guide-code-block__lang">{block.language}</span>
+          ) : null}
+        </div>
+        <button
+          type="button"
+          className="guide-code-block__copy"
+          onClick={handleCopy}
+          aria-label={`Kopiraj: ${block.title ?? "naredba"}`}
+        >
+          {copied ? (
+            <>
+              <Check className="size-3.5" aria-hidden="true" />
+              <span>Kopirano</span>
+            </>
+          ) : (
+            <>
+              <Copy className="size-3.5" aria-hidden="true" />
+              <span>Kopiraj</span>
+            </>
+          )}
+        </button>
+      </div>
+      {block.warning ? (
+        <p className="guide-code-block__warning">{block.warning}</p>
+      ) : null}
+      <pre className="guide-code-block__pre">
+        <code>{block.code}</code>
+      </pre>
+    </div>
+  )
+}
+
+function GuideCodeBlocks({ blocks }: { blocks?: GuideCodeBlock[] }) {
+  if (!blocks?.length) {
+    return null
+  }
+
+  return (
+    <div className="guide-code-block-list">
+      {blocks.map((block, index) => (
+        <GuideCodeBlockCard
+          key={`${block.title ?? "code"}-${index}`}
+          block={block}
+        />
+      ))}
+    </div>
+  )
+}
+
+function GuideSeriesBanner({ guide }: { guide: Guide }) {
+  if (!guide.series) {
+    return null
+  }
+
+  const { phaseTitle, part, totalParts, hubHref } = guide.series
+
+  return (
+    <aside
+      className="guide-series-banner"
+      aria-label="Navigacija serijala Bitcoin Core samostalna pohrana"
+    >
+      <div className="guide-series-banner__meta">
+        <span className="guide-series-banner__eyebrow">
+          <Compass className="size-3.5" aria-hidden="true" />
+          Serijal · Bitcoin Core samostalna pohrana
+        </span>
+        <p className="guide-series-banner__title">
+          {phaseTitle} · Dio {String(part).padStart(2, "0")} od{" "}
+          {String(totalParts).padStart(2, "0")}
+        </p>
+      </div>
+      <a
+        href={hubHref}
+        className="guide-series-banner__link"
+        data-link="guide-series-hub"
+      >
+        Mapa cijelog serijala
+        <ArrowRight className="size-4" aria-hidden="true" />
+      </a>
+    </aside>
+  )
+}
+
 function GuideSectionVisualSlot({
   guide,
   section,
@@ -294,10 +406,18 @@ export function GuidePage({ guide }: { guide: Guide }) {
     ...(guide.tocExtraLinks ?? []),
   ]
   const currentGuideIndex = guides.findIndex((item) => item.slug === guide.slug)
-  const previousGuide =
-    currentGuideIndex > 0 ? guides[currentGuideIndex - 1] : undefined
-  const nextGuide =
-    currentGuideIndex >= 0 && currentGuideIndex < guides.length - 1
+  const previousGuide = guide.series
+    ? guide.series.prevSlug
+      ? findGuide(guide.series.prevSlug)
+      : undefined
+    : currentGuideIndex > 0
+      ? guides[currentGuideIndex - 1]
+      : undefined
+  const nextGuide = guide.series
+    ? guide.series.nextSlug
+      ? findGuide(guide.series.nextSlug)
+      : undefined
+    : currentGuideIndex >= 0 && currentGuideIndex < guides.length - 1
       ? guides[currentGuideIndex + 1]
       : undefined
 
@@ -417,6 +537,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
         <a href="/vodici/" className="guide-back-link">
           Natrag na vodiče
         </a>
+        <GuideSeriesBanner guide={guide} />
         {guide.statusNotes?.length ? (
           <section className="guide-status-note">
             {guide.statusNotes.map((note) => (
@@ -605,6 +726,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
                           ))}
                         </ol>
                       ) : null}
+                      <GuideCodeBlocks blocks={section.codeBlocks} />
                       {section.callout && section.calloutAfterItems ? (
                         <blockquote className="guide-callout">
                           {section.calloutTitle ? (
@@ -739,6 +861,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
                                   ))}
                                 </ol>
                               ) : null}
+                              <GuideCodeBlocks blocks={subsection.codeBlocks} />
                               {subsection.link ? (
                                 <p>
                                   {subsection.link.before}{" "}
@@ -782,6 +905,31 @@ export function GuidePage({ guide }: { guide: Guide }) {
                 ))
               )}
             </div>
+            {guide.checklist ? (
+              <section
+                id="provjera-prije-nastavka"
+                className="guide-checklist-card scroll-mt-24"
+                aria-labelledby="guide-checklist-heading"
+              >
+                <h2 id="guide-checklist-heading" className="guide-heading-with-icon">
+                  <GuidePictogram icon={ListChecks} />
+                  <span>{guide.checklist.title}</span>
+                </h2>
+                {guide.checklist.intro ? (
+                  <p className="guide-checklist-card__intro">
+                    {renderWithGlossary(guide.checklist.intro)}
+                  </p>
+                ) : null}
+                <ul className="guide-checklist-card__items">
+                  {guide.checklist.items.map((item) => (
+                    <li key={item}>
+                      <Check className="size-4 shrink-0" aria-hidden="true" />
+                      <span>{renderWithGlossary(item)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
             {guide.practicalQuestion ? (
               <section id="prakticno-pitanje" className="guide-question-card">
                 <h2>Praktično pitanje</h2>
@@ -795,7 +943,11 @@ export function GuidePage({ guide }: { guide: Guide }) {
               >
                 {previousGuide ? (
                   <section className="guide-next-card guide-previous-card">
-                    <p>Prethodni vodič u redoslijedu</p>
+                    <p>
+                      {guide.series
+                        ? "Prethodni dio serijala"
+                        : "Prethodni vodič u redoslijedu"}
+                    </p>
                     <h2>
                       <ArrowLeft
                         className="mt-1 size-5 shrink-0 text-muted-foreground"
@@ -813,7 +965,11 @@ export function GuidePage({ guide }: { guide: Guide }) {
                 ) : null}
                 {nextGuide ? (
                   <section className="guide-next-card">
-                    <p>Sljedeći vodič u redoslijedu</p>
+                    <p>
+                      {guide.series
+                        ? "Sljedeći dio serijala"
+                        : "Sljedeći vodič u redoslijedu"}
+                    </p>
                     <h2>
                       <a
                         href={guideHref(nextGuide.slug)}
@@ -831,6 +987,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
                 ) : null}
               </nav>
             ) : null}
+            <GuideSeriesBanner guide={guide} />
             {relatedGuides.length > 0 ? (
               <section className="guide-related-section">
                 <h2>Povezani vodiči</h2>

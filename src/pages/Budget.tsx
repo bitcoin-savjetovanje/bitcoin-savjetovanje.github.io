@@ -77,14 +77,14 @@ const audienceItems = [
 
 const guideCards = [
   {
-    slug: "svaki-euro-ima-namjenu",
-    title: "Proračun nije kazna, nego jasnoća",
-    copy: "Zašto proračun donosi slobodu umjesto ograničenja i kako promijeniti način na koji gledate na novac.",
+    slug: "prihod-nije-slobodan-novac",
+    title: "Prihod nije slobodan novac",
+    copy: "Zašto iznos koji stigne na račun nije slobodan za trošenje dok ne dobije jasnu namjenu i pokrije obveze.",
   },
   {
     slug: "svaki-euro-ima-namjenu",
-    title: "Svakoj jedinici novca dati namjenu",
-    copy: "Praktičan postupak kako rasporediti prihod i svakom euru dati svrhu.",
+    title: "Svaki euro ima namjenu",
+    copy: "Praktičan postupak kako rasporediti raspoloživi novac i svakom euru dati svrhu.",
   },
   {
     slug: "stvarni-visak",
@@ -111,7 +111,7 @@ export function Budget() {
           eyebrow="DIO I · BEZVREMENSKI RED U NOVCU"
           title="Proračun"
           lead="Novac ne nestaje. Samo odlazi na mjesta kojima nismo dali prioritet."
-          body="Proračun nije odricanje. To je alat jasnoće koji vam pokazuje gdje vaš novac trenutno ide, što vam je stvarno važno i kako odluke uskladiti s vašim ciljevima — danas i kroz vrijeme. Proračun nije ograničenje. Proračun je pogled."
+          body="Proračun nije odricanje. To je alat jasnoće koji vam pokazuje kamo vaš novac trenutačno odlazi, što vam je stvarno važno i kako odluke uskladiti s vašim ciljevima — danas i kroz vrijeme. Proračun nije ograničenje. Proračun je pogled."
           image={{
             webpSrc: "/images/proracun-hero-20260521.webp",
             src: "/images/proracun-hero-20260521.jpg",
@@ -207,7 +207,7 @@ export function Budget() {
                         href={guideHref(guide.slug)}
                         data-link="budget-guide-card"
                       >
-                        Pročitaj vodič
+                        Pročitajte vodič
                       </a>
                     </Button>
                   </div>
@@ -246,7 +246,7 @@ export function Budget() {
             />
             <img
               src="/images/bitcoin-kao-novac-cover.jpg"
-              alt="Cover knjige Bitcoin kao novac"
+              alt="Naslovnica knjige Bitcoin kao novac"
               width="1024"
               height="1535"
               loading="lazy"
@@ -263,8 +263,11 @@ export function Budget() {
             </p>
             <div className="budget-book-panel__actions">
               <Button asChild className="cta-primary home-primary-button">
-                <a href="/#knjiga" data-link="budget-book-section">
-                  Saznajte više o knjizi
+                <a
+                  href={PRACTICAL_BITCOIN_STANDARD_URL}
+                  data-link="budget-book-section"
+                >
+                  Pogledajte sve vodiče
                 </a>
               </Button>
               <Button asChild variant="outline" className="home-outline-button">

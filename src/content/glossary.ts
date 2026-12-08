@@ -1842,4 +1842,116 @@ export const glossaryTerms: GlossaryTerm[] = [
     description:
       "Državni novac koji nije vezan uz zlato ili drugu robu, nego se temelji na zakonskoj prisili i povjerenju u izdavatelja.",
   },
+  {
+    id: "entropija",
+    priority: 65,
+    terms: ["entropija", "entropije", "entropiji", "entropiju", "entropijom"],
+    title: "Entropija",
+    description:
+      "Mjera nepredvidivosti izvora slučajnosti iz kojeg nastaju privatni ključevi ili snažne lozinke. Valjani kontrolni zbroj ne znači da je entropija bila dobra.",
+  },
+  {
+    id: "bip39-standard",
+    priority: 75,
+    terms: ["BIP39", "BIP-39"],
+    title: "BIP39",
+    description:
+      "Standard koji pretvara binarnu entropiju u niz od 12 ili 24 prepoznatljive riječi. Olakšava prijenos i čitanje čovjeku, ali stvara prepoznatljivu metu i bez dodatnih podataka ne čuva oznake ni kontekst novčanika.",
+  },
+  {
+    id: "bip32-standard",
+    priority: 65,
+    terms: ["BIP32", "BIP-32"],
+    title: "BIP32",
+    description:
+      "Hijerarhijsko determinističko izvođenje ključeva iz jednog glavnog korijena. Bitcoin Core koristi BIP32 u descriptor novčanicima bez oslanjanja na BIP39 riječi.",
+  },
+  {
+    id: "gnupg-gpg",
+    priority: 70,
+    terms: ["GnuPG", "GPG", "OpenPGP"],
+    title: "GnuPG (GPG)",
+    description:
+      "Slobodni alat otvorenog koda za simetričnu i asimetričnu kriptografiju. U Bitcoin Core serijalu koristi se za AES-256 šifriranje cijele wallet backup datoteke kako bi adrese, stanja i oznake ostali skriveni.",
+  },
+  {
+    id: "signet-mreza",
+    priority: 70,
+    terms: ["Signet", "Signetu", "Signeta"],
+    title: "Signet",
+    description:
+      "Službena Bitcoinova testna mreža s potpisanim blokovima i bezvrijednim testnim novčićima. Idealna za vježbanje stvaranja novčanika, transakcija i obnove bez ikakvog financijskog rizika.",
+  },
+  {
+    id: "regtest-mreza",
+    priority: 70,
+    terms: ["Regtest", "Regtestu", "Regtesta"],
+    title: "Regtest",
+    description:
+      "Lokalna privatna testna mreža u Bitcoin Coreu na kojoj sami generirate blokove u sekundi. Koristi se za brze laboratorijske pokuse s PSBT-om, multisigom i politikama potrošnje.",
+  },
+  {
+    id: "coin-control",
+    priority: 65,
+    terms: ["Coin Control", "Coin Controla"],
+    title: "Coin Control",
+    description:
+      "Ručni odabir točno određenih UTXO-a pri slanju transakcije kako biste izbjegli nepotrebno spajanje različitih izvora sredstava i curenje privatnosti.",
+  },
+  {
+    id: "ciljanost-targetedness",
+    priority: 65,
+    terms: ["ciljanost", "ciljanosti", "targetedness"],
+    title: "Ciljanost (targetedness)",
+    description:
+      "Svojstvo predmeta, kupnje ili zapisa koje napadaču unaprijed odaje da je posrijedi Bitcoin imovina — za razliku od općeg računala ili neutralne šifrirane datoteke.",
+  },
+  {
+    id: "lanac-opskrbe",
+    priority: 60,
+    terms: ["lanac opskrbe", "lanca opskrbe", "lancu opskrbe", "supply-chain"],
+    title: "Lanac opskrbe",
+    description:
+      "Cijeli put proizvoda od proizvođača čipova, sklapanja, dostave i distributera do vaših ruku, uključujući i nadogradnje firmwarea i pratećeg softvera.",
+  },
+  {
+    id: "sha256-checksum",
+    priority: 65,
+    terms: ["SHA-256", "checksum", "kontrolni zbroj"],
+    title: "SHA-256 kontrolni zbroj",
+    description:
+      "Kriptografski otisak datoteke od 64 heksadecimalna znaka. Potvrđuje da se datoteka koju ste preuzeli u bajt podudara s popisom koji je autor potpisao.",
+  },
+  {
+    id: "pgp-potpis",
+    priority: 65,
+    terms: ["PGP potpis", "PGP potpisa", "PGP otisak"],
+    title: "PGP potpis",
+    description:
+      "Kriptografski potpis kojim izdavatelj (primjerice tim graditelja Bitcoin Corea) potvrđuje autentičnost popisa kontrolnih zbrojeva za određeno izdanje.",
+  },
+  {
+    id: "keepassxc",
+    priority: 70,
+    terms: ["KeePassXC", "KeePassXC-a", "KeePassXC-u"],
+    title: "KeePassXC",
+    description:
+      "Provjereni otvoreni upravitelj lozinki s ugrađenim generatorom nasumičnih fraza iz EFF popisa riječi, prikladan za stvaranje jakih passphrase lozinki za Bitcoin Core i GPG.",
+  },
+  {
+    id: "change-izlaz",
+    priority: 60,
+    terms: ["change izlaz", "change izlaza", "povrat vlastitom novčaniku"],
+    title: "Change izlaz (kusur)",
+    description:
+      "Izlaz transakcije kojim se ostatak potrošenog UTXO-a vraća na vašu novu unutarnju adresu u istom novčaniku. Uvijek ga treba provjeriti prije potpisivanja PSBT-a.",
+  },
+  {
+    id: "timelock-oporavak",
+    priority: 60,
+    terms: ["timelock", "vremenski odgođeni oporavak", "vremenski uvjet"],
+    title: "Timelock (vremenski uvjet)",
+    description:
+      "Bitcoin skriptno pravilo koje dopušta alternativni put trošenja tek nakon određene visine bloka ili proteka vremena, korisno za napredne politike nasljeđivanja ili oporavka.",
+  },
 ]

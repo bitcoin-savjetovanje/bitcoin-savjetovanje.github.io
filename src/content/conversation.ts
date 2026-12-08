@@ -116,7 +116,7 @@ export const conversationPurpose = {
 export const conversationOutcomes = [
   {
     title: "Vodič ili materijal",
-    copy: "Za pitanje nije potrebna plaćena suradnja. Dobit ćete smjer prema odgovarajućem sadržaju ili području za daljnje proučavanje.",
+    copy: "Ako je pitanje moguće riješiti samostalno, dobit ćete izravnu preporuku za odgovarajući javni vodič ili alat.",
   },
   {
     title: "Bitcoin konzultacija",
@@ -165,7 +165,7 @@ export const conversationQuestionGroups = [
 export const conversationAlternativePaths = [
   {
     title: "Napravite besplatnu samoprovjeru",
-    copy: "U sedam područja provjerite gdje vam nedostaje jasno pravilo.",
+    copy: "Kroz 10 brzih pitanja provjerite gdje vam u osobnom Bitcoin standardu nedostaje jasno pravilo.",
     href: "/provjera-bitcoin-standarda/",
     dataLink: "conversation-standard-check",
   },

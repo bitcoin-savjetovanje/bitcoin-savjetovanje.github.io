@@ -75,7 +75,7 @@ export function ModelLineDetails({
             {history ? (
               <>
                 R² je izračunat za {history.count.toLocaleString("hr-HR")} dana,
-                od {formatDate(history.first)} do {formatDate(history.last)}.
+                od {formatDate(history.first)} do {formatDate(history.last)}{" "}
                 Sve se linije uspoređuju s istim cijenama na logaritamskoj
                 skali. Za tekući dan uzima se posljednja dostupna cijena.
               </>

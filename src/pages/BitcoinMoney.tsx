@@ -59,7 +59,7 @@ const assetView = [
   "uspjeh se mjeri uglavnom u eurima",
   "trošenje Bitcoina doživljava se kao neuspjeh",
   "svaka promjena cijene otvara pitanje kupnje ili prodaje",
-  "svakodnevni život ostaje potpuno europski",
+  "svakodnevni život ostaje potpuno eurski",
   "Bitcoin je dodatak postojećem sustavu",
 ] as const
 
@@ -86,7 +86,7 @@ const fullStandardItems = [
 const transitionItems = [
   "uvođenje proračuna nulte osnove",
   "popis i redoslijed duga",
-  "smanjenje dugoročnog europskog salda",
+  "smanjenje dugoročnog eurskog salda",
   "postupno povećavanje udjela prihoda koji prelazi u Bitcoin",
   "uređivanje sigurnosti",
   "uključivanje partnera ili obitelji",
@@ -108,7 +108,7 @@ const monthlyFlow = [
   },
   {
     title: "Održavaju se operativni euri",
-    copy: "U eurima se drži iznos potreban za plaćanja koja dospijevaju uskoro, a ne zaseban dugoročni europski novčani fond.",
+    copy: "U eurima se drži iznos potreban za plaćanja koja dospijevaju uskoro, a ne zaseban dugoročni eurski novčani fond.",
   },
   {
     title: "Život se financira iz salda",
@@ -146,7 +146,7 @@ const roles = [
 ] as const
 
 const exampleFlow = [
-  "Osobni prihod stigne na europski račun.",
+  "Osobni prihod stigne na eurski račun.",
   "Prihod prema njezinu unaprijed zapisanom pravilu prelazi u Bitcoin.",
   "Proračun nulte osnove određuje namjene za troškove, dug, davanje i buduća plaćanja.",
   "Iznos za račune koji dospijevaju uskoro prelazi u operativne eure.",
@@ -509,7 +509,7 @@ export function BitcoinMoney() {
             <div className="bitcoin-money-comparison__grid">
               <article>
                 <p className="bitcoin-money-card-label">Izdvojena imovina</p>
-                <h3>Bitcoin stoji uz europski novčani sustav</h3>
+                <h3>Bitcoin stoji uz eurski novčani sustav</h3>
                 <CheckList items={assetView} />
               </article>
               <article className="bitcoin-money-comparison__primary">
@@ -520,7 +520,7 @@ export function BitcoinMoney() {
             </div>
 
             <blockquote className="bitcoin-money-callout">
-              Bitcoin kao primarni novac nije dodatak europskom sustavu. To je
+              Bitcoin kao primarni novac nije dodatak eurskom sustavu. To je
               promjena početne novčane pozicije.
             </blockquote>
           </div>

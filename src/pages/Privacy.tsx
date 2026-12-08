@@ -11,7 +11,7 @@ const doNotSendItems = [
   "wallet passphraseove",
   "početne riječi drugih walleta",
   "lozinke",
-  "screenshotove novčanika",
+  "snimke zaslona novčanika",
   "iznose",
   "dokumente",
   "pristup burzi, novčaniku ili uređaju",
@@ -70,8 +70,8 @@ export function Privacy() {
                 Što trebate podijeliti za razgovor
               </h2>
               <p className="mt-4 text-base leading-8 text-muted-foreground">
-                Za rezervaciju termina obično su dovoljni ime, email, termin i
-                kratka bilješka o pitanju koje želite razjasniti.
+                Za rezervaciju termina obično su dovoljni ime, adresa e-pošte,
+                termin i kratka bilješka o pitanju koje želite razjasniti.
               </p>
               <p className="mt-5 text-base leading-7 font-medium text-foreground">
                 Ne trebate slati:
@@ -97,11 +97,11 @@ export function Privacy() {
             </section>
 
             <section className="case-panel">
-              <h2 className="text-2xl font-semibold">Alati koje koristimo</h2>
+              <h2 className="text-2xl font-semibold">Alati u komunikaciji</h2>
               <p className="mt-4 text-base leading-8 text-muted-foreground">
-                Za dogovor termina koristi se Cal.com. Za komunikaciju se može
-                koristiti email. Ti alati mogu obrađivati osnovne podatke
-                potrebne za zakazivanje i komunikaciju.
+                Za dogovor termina koristi se Cal.com, a za pisanu komunikaciju
+                e-pošta. Ti alati obrađuju isključivo osnovne podatke potrebne
+                za zakazivanje i dogovor.
               </p>
             </section>
 
@@ -111,7 +111,8 @@ export function Privacy() {
               </h2>
               <p className="mt-4 text-base leading-8 text-muted-foreground">
                 Ako želite da obrišem bilješke iz komunikacije ili da prestanemo
-                komunicirati, možete mi se javiti na email naveden na stranici:{" "}
+                komunicirati, možete mi se javiti na adresu e-pošte navedenu na
+                stranici:{" "}
                 <a
                   href={`mailto:${EMAIL}`}
                   className="font-semibold text-foreground underline-offset-4 hover:text-primary hover:underline"
@@ -126,8 +127,8 @@ export function Privacy() {
               <h2 className="text-2xl font-semibold">Sigurnosno pravilo</h2>
               <p className="mt-4 max-w-4xl text-base leading-8 text-muted-foreground">
                 Privatni ključevi, wallet backup datoteke, passphraseovi i
-                početne riječi drugih walleta nikada se ne šalju, ne kopiraju u
-                kalendar, ne šalju emailom i ne dijele sa savjetnikom.
+                početne riječi drugih walleta nikada se ne šalju, ne upisuju u
+                kalendar, ne šalju e-poštom i ne dijele sa savjetnikom.
               </p>
               <ul className="mt-5 grid gap-3 text-base leading-7 text-muted-foreground">
                 <li className="flex gap-3">

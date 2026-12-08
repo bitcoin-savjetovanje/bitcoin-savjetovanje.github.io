@@ -216,7 +216,7 @@ export function TimeVolatility() {
                         href={guideHref(guide.slug)}
                         data-link="time-volatility-guide-card"
                       >
-                        Pročitaj vodič
+                        Pročitajte vodič
                       </a>
                     </Button>
                   </div>
@@ -255,7 +255,7 @@ export function TimeVolatility() {
             />
             <img
               src="/images/bitcoin-kao-novac-cover.jpg"
-              alt="Cover knjige Bitcoin kao novac"
+              alt="Naslovnica knjige Bitcoin kao novac"
               width="1024"
               height="1535"
               loading="lazy"
@@ -272,8 +272,11 @@ export function TimeVolatility() {
             </p>
             <div className="budget-book-panel__actions">
               <Button asChild className="cta-primary home-primary-button">
-                <a href="/#knjiga" data-link="time-volatility-book-section">
-                  Saznajte više o knjizi
+                <a
+                  href={PRACTICAL_BITCOIN_STANDARD_URL}
+                  data-link="time-volatility-book-section"
+                >
+                  Pogledajte sve vodiče
                 </a>
               </Button>
               <Button asChild variant="outline" className="home-outline-button">

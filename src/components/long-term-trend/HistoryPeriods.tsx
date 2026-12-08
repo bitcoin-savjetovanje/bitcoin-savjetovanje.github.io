@@ -83,7 +83,7 @@ export function HistoryPeriods({
                   {formatDate(p.first)}
                   {p.last !== p.first && " – " + formatDate(p.last)}
                 </span>
-                <span>
+                <span className="tabular-nums">
                   {p.days.toLocaleString("hr-HR")}{" "}
                   {p.days % 10 === 1 && p.days % 100 !== 11 ? "dan" : "dana"}
                 </span>
@@ -99,14 +99,14 @@ export function HistoryPeriods({
             show(periods[0].firstH, periods[periods.length - 1].lastH)
           }
         >
-          Pogledaj sva razdoblja na grafu
+          Pogledajte sva razdoblja na grafu
         </button>
         <button
           type="button"
           className="min-h-11 text-sm font-medium underline underline-offset-4"
           onClick={onClose}
         >
-          Ukloni oznake
+          Uklonite oznake
         </button>
       </div>
     </section>

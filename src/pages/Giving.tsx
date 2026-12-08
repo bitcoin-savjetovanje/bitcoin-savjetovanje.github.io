@@ -86,13 +86,13 @@ const guideCards = [
   },
   {
     slug: "davanje-bez-duga",
-    title: "Što se smatra davanjem",
-    copy: "Kako razlikovati spontanu pomoć od namjernog, uređenog davanja.",
+    title: "Davanje bez duga",
+    copy: "Zašto velikodušnost traži red u vlastitim obvezama i kako dati iz stvarnog viška bez stvaranja novog tereta.",
   },
   {
     slug: "novac-dolazi-od-ljudi",
-    title: "Kako uvesti kategoriju Davanje",
-    copy: "Praktičan korak kako davanje postaje dio proračuna i sustava.",
+    title: "Novac dolazi od ljudi",
+    copy: "Kako davanje podsjeća da novac nije apstraktan broj, nego odnos odgovornosti i povjerenja među ljudima.",
   },
 ]
 
@@ -210,7 +210,7 @@ export function Giving() {
                         href={guideHref(guide.slug)}
                         data-link="giving-guide-card"
                       >
-                        Pročitaj vodič
+                        Pročitajte vodič
                       </a>
                     </Button>
                   </div>
@@ -249,7 +249,7 @@ export function Giving() {
             />
             <img
               src="/images/bitcoin-kao-novac-cover.jpg"
-              alt="Cover knjige Bitcoin kao novac"
+              alt="Naslovnica knjige Bitcoin kao novac"
               width="1024"
               height="1535"
               loading="lazy"
@@ -266,8 +266,11 @@ export function Giving() {
             </p>
             <div className="budget-book-panel__actions">
               <Button asChild className="cta-primary home-primary-button">
-                <a href="/#knjiga" data-link="giving-book-section">
-                  Saznajte više o knjizi
+                <a
+                  href={PRACTICAL_BITCOIN_STANDARD_URL}
+                  data-link="giving-book-section"
+                >
+                  Pogledajte sve vodiče
                 </a>
               </Button>
               <Button asChild variant="outline" className="home-outline-button">

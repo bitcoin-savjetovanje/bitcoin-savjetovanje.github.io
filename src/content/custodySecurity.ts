@@ -572,7 +572,7 @@ export const custodyNextSteps = [
       "jedno konkretno pitanje",
     ],
     label: "Rezervirajte razgovor",
-    href: "/razgovor/?tema=skrbnistvo",
+    href: "/razgovor/?tema=sigurnost",
   },
   {
     id: "standard",
@@ -581,6 +581,6 @@ export const custodyNextSteps = [
     copy: "Kada su skrbništvo i kontinuitet povezani s prihodom, dugom, partnerom, imovinom, nekretninama ili poslovanjem.",
     facts: ["opseg prema situaciji", "Value for Value", "povezane odluke"],
     label: "Razgovarajmo o vašoj situaciji",
-    href: "/razgovor/?tema=skrbnistvo",
+    href: "/razgovor/?tema=sigurnost",
   },
 ] as const

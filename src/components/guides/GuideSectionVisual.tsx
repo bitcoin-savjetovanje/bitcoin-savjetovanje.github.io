@@ -44,12 +44,17 @@ export function GuideSectionVisual({ visual }: GuideSectionVisualProps) {
         }`}
       >
         <ExternalLink href={visual.href} className="guide-section-image-link">
-          <img
-            src={visual.src}
-            alt={visual.alt}
-            loading="lazy"
-            decoding="async"
-          />
+          <picture>
+            {visual.webpSrc ? (
+              <source srcSet={visual.webpSrc} type="image/webp" />
+            ) : null}
+            <img
+              src={visual.src}
+              alt={visual.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
         </ExternalLink>
         {visual.title || visual.caption || visual.credit ? (
           <figcaption>

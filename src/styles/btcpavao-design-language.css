@@ -7,17 +7,19 @@
   --card-foreground: oklch(24% 0.018 58);
   --popover: oklch(99.3% 0.006 90);
   --popover-foreground: oklch(24% 0.018 58);
-  --primary: oklch(69% 0.16 72);
-  --primary-foreground: oklch(98.5% 0.003 95);
+  /* Option A: deep burnt-copper primary (>= 4.65:1 with white text & >= 4.6:1 on paper) */
+  --primary: oklch(53.5% 0.155 56);
+  --primary-foreground: oklch(99% 0.002 95);
   --secondary: oklch(95.5% 0.012 85);
   --secondary-foreground: oklch(24% 0.018 58);
   --muted: oklch(95% 0.01 85);
   --muted-foreground: oklch(38% 0.018 58);
   --accent: oklch(96.5% 0.012 84);
   --accent-foreground: oklch(24% 0.018 58);
+  --accent-eyebrow: oklch(50% 0.15 54);
   --border: oklch(89% 0.01 85);
   --input: oklch(89% 0.01 85);
-  --ring: oklch(69% 0.16 72);
+  --ring: oklch(53.5% 0.155 56);
 
   --btcp-navy: oklch(31% 0.065 250);
   --btcp-navy-soft: oklch(36% 0.06 250);
@@ -33,20 +35,20 @@
   --stone-soft: oklch(94.5% 0.014 84);
   --ink: oklch(24% 0.018 58);
   --ink-soft: oklch(38% 0.018 58);
-  --ink-muted: oklch(49% 0.014 62);
+  --ink-muted: oklch(46% 0.014 62);
   --line-warm: oklch(89% 0.01 85);
   --card-border: oklch(89% 0.01 85);
   --book-border: oklch(83% 0.022 82);
 
-  --bitcoin-orange: oklch(69% 0.16 72);
-  --bitcoin-orange-accent: oklch(69% 0.16 72);
-  --bitcoin-orange-soft: oklch(85% 0.09 76);
-  --cta-orange: oklch(69% 0.16 72);
-  --cta-orange-foreground: oklch(98.5% 0.003 95);
-  --cta-orange-hover: oklch(63% 0.16 72);
-  --brass: oklch(69% 0.16 72);
+  --bitcoin-orange: oklch(53.5% 0.155 56);
+  --bitcoin-orange-accent: oklch(53.5% 0.155 56);
+  --bitcoin-orange-soft: oklch(86% 0.09 76);
+  --cta-orange: oklch(53.5% 0.155 56);
+  --cta-orange-foreground: oklch(99% 0.002 95);
+  --cta-orange-hover: oklch(47% 0.15 54);
+  --brass: oklch(53.5% 0.155 56);
   --brass-soft: oklch(95.5% 0.035 80);
-  --clay: oklch(69% 0.16 72);
+  --clay: oklch(53.5% 0.155 56);
   --clay-soft: oklch(95.5% 0.035 80);
 
   --forest: var(--btcp-navy);
@@ -66,8 +68,8 @@
   --plum-quiet-soft: oklch(95% 0.014 250);
 
   --cta-blue: var(--primary);
-  --cta-blue-foreground: oklch(98.5% 0.003 95);
-  --cta-blue-hover: color-mix(in oklab, var(--primary), black 9%);
+  --cta-blue-foreground: oklch(99% 0.002 95);
+  --cta-blue-hover: var(--cta-orange-hover);
   --business-accent: var(--btcp-navy);
   --area-security: var(--btcp-navy);
   --section-dark: var(--btcp-navy);
@@ -83,6 +85,91 @@
     0 0 0 1px rgb(0 0 0 / 8%), 0 1px 2px -1px rgb(0 0 0 / 8%),
     0 2px 4px rgb(0 0 0 / 6%);
   --image-outline: rgb(0 0 0 / 10%);
+}
+
+html.dark {
+  --background: oklch(15.5% 0.014 250);
+  --foreground: oklch(95% 0.008 90);
+  --card: oklch(19.5% 0.016 250);
+  --card-foreground: oklch(95% 0.008 90);
+  --popover: oklch(21% 0.016 250);
+  --popover-foreground: oklch(95% 0.008 90);
+  /* High-contrast burnt copper for dark mode CTA fills with white text */
+  --primary: oklch(56% 0.16 56);
+  --primary-foreground: oklch(99% 0.002 95);
+  --secondary: oklch(23% 0.016 250);
+  --secondary-foreground: oklch(94% 0.008 90);
+  --muted: oklch(22.5% 0.015 250);
+  --muted-foreground: oklch(76% 0.012 90);
+  --accent: oklch(24% 0.018 250);
+  --accent-foreground: oklch(95% 0.008 90);
+  --accent-eyebrow: oklch(78% 0.14 72);
+  --border: oklch(100% 0 0 / 13%);
+  --input: oklch(100% 0 0 / 15%);
+  --ring: oklch(74% 0.15 70);
+
+  --btcp-navy: oklch(22% 0.045 250);
+  --btcp-navy-soft: oklch(27% 0.045 250);
+  --btcp-gold-soft: oklch(28% 0.045 66);
+
+  --paper: oklch(19.5% 0.016 250);
+  --paper-soft: oklch(17% 0.015 250);
+  --paper-strong: oklch(23.5% 0.016 250);
+  --paper-warm: oklch(24% 0.022 72);
+  --paper-background: oklch(15.5% 0.014 250);
+  --linen: oklch(21% 0.016 250);
+  --stone: oklch(34% 0.018 250);
+  --stone-soft: oklch(22% 0.015 250);
+  --ink: oklch(95% 0.008 90);
+  --ink-soft: oklch(84% 0.01 90);
+  --ink-muted: oklch(72% 0.012 90);
+  --line-warm: oklch(100% 0 0 / 13%);
+  --card-border: oklch(100% 0 0 / 13%);
+  --book-border: oklch(40% 0.024 72);
+
+  --bitcoin-orange: oklch(74% 0.15 70);
+  --bitcoin-orange-accent: oklch(74% 0.15 70);
+  --bitcoin-orange-soft: oklch(82% 0.1 76);
+  --cta-orange: oklch(56% 0.16 56);
+  --cta-orange-foreground: oklch(99% 0.002 95);
+  --cta-orange-hover: oklch(50% 0.16 54);
+  --brass: oklch(74% 0.14 74);
+  --brass-soft: oklch(25% 0.032 72);
+  --clay: oklch(74% 0.12 56);
+  --clay-soft: oklch(25% 0.032 56);
+
+  --forest: oklch(72% 0.065 240);
+  --forest-soft: oklch(23% 0.025 250);
+  --cypress: oklch(18% 0.035 250);
+  --olive: oklch(70% 0.05 244);
+  --olive-soft: oklch(23% 0.022 246);
+  --sage: oklch(68% 0.045 240);
+  --sage-soft: oklch(22% 0.02 242);
+  --sea: oklch(70% 0.065 238);
+  --sea-deep: oklch(74% 0.07 240);
+  --sea-soft: oklch(22% 0.025 242);
+  --sea-mist: oklch(20% 0.02 242);
+  --blue-quiet: oklch(72% 0.065 242);
+  --blue-quiet-soft: oklch(22% 0.025 242);
+  --plum-quiet: oklch(70% 0.045 252);
+  --plum-quiet-soft: oklch(22% 0.022 250);
+
+  --cta-blue: var(--primary);
+  --cta-blue-foreground: oklch(99% 0.002 95);
+  --cta-blue-hover: var(--cta-orange-hover);
+  --business-accent: oklch(74% 0.07 240);
+  --area-security: oklch(70% 0.07 240);
+  --section-dark: oklch(13% 0.015 250);
+  --section-dark-soft: oklch(18% 0.018 250);
+  --section-dark-foreground: oklch(96% 0.008 90);
+
+  --shadow-soft: 0 2px 10px rgb(0 0 0 / 32%);
+  --shadow-border:
+    0 0 0 1px rgb(255 255 255 / 9%), 0 1px 2px -1px rgb(0 0 0 / 35%),
+    0 4px 12px rgb(0 0 0 / 28%);
+  --shadow-border-hover:
+    0 0 0 1px rgb(255 255 255 / 16%), 0 4px 14px rgb(0 0 0 / 42%);
+  --image-outline: rgb(255 255 255 / 10%);
 }
 
 html {
@@ -164,7 +251,7 @@ body :where(h1) {
 .site-nav-link:hover,
 .site-nav-link[data-active="true"] {
   background: var(--btcp-gold-soft);
-  color: color-mix(in oklab, var(--primary), black 23%);
+  color: color-mix(in oklab, var(--accent-eyebrow), var(--foreground) 15%);
   box-shadow: none;
   transform: none;
 }
@@ -189,28 +276,32 @@ header.site-header a.site-header__cta.cta-primary {
 .site-header__cta.site-header__cta:hover,
 .cta-primary.cta-primary:hover,
 .op-button--primary:hover {
-  background: color-mix(in oklab, var(--primary), black 9%) !important;
+  background: var(--cta-orange-hover) !important;
 }
 
 header.site-header a.site-header__cta.cta-primary:hover {
-  background-color: color-mix(in oklab, var(--primary), black 9%) !important;
+  background-color: var(--cta-orange-hover) !important;
   background-image: none !important;
 }
 
 .site-search__trigger,
+.site-theme-toggle,
 .site-header__menu-button {
   border: 1px solid var(--border);
   border-radius: 0.85rem !important;
   background: color-mix(in oklab, var(--card), transparent 5%);
+  color: var(--foreground);
   box-shadow: none;
 }
 
 .site-search__trigger:hover,
 .site-search__trigger[aria-expanded="true"],
+.site-theme-toggle:hover,
 .site-header__menu-button:hover,
 .site-header__menu-button[aria-expanded="true"] {
-  border-color: color-mix(in oklab, var(--primary), var(--border) 55%);
+  border-color: color-mix(in oklab, var(--accent-eyebrow), var(--border) 55%);
   background: var(--btcp-gold-soft);
+  color: var(--foreground);
   box-shadow: none;
 }
 
@@ -235,13 +326,13 @@ header.site-header a.site-header__cta.cta-primary:hover {
 .op-eyebrow,
 .bitcoin-money-eyebrow,
 .bitcoin-money-card-label {
-  color: var(--primary);
+  color: var(--accent-eyebrow);
 }
 
 .op-value-section,
 .op-booking-after {
   position: relative;
-  background-color: var(--btcp-navy);
+  background-color: oklch(22% 0.055 250);
   background-image:
     linear-gradient(rgb(255 255 255 / 3.5%) 1px, transparent 1px),
     linear-gradient(90deg, rgb(255 255 255 / 3.5%) 1px, transparent 1px);
@@ -265,6 +356,72 @@ header.site-header a.site-header__cta.cta-primary:hover {
 
 .op-support-methods__grid a {
   color: var(--btcp-navy);
+}
+
+html.dark .op-support-methods__grid a {
+  color: var(--accent-eyebrow);
+}
+
+html.dark .op-value-section .op-eyebrow,
+html.dark .op-booking-after .op-eyebrow {
+  color: var(--bitcoin-orange-soft);
+}
+
+html.dark footer {
+  border-color: oklch(29% 0.04 250) !important;
+  background: oklch(12.5% 0.018 250);
+}
+
+html.dark .site-header {
+  background: color-mix(in oklab, var(--background), transparent 14%);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 28%);
+}
+
+html.dark .hero-section,
+html.dark .op-hero,
+html.dark .op-support-hero,
+html.dark .bitcoin-money-hero {
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgb(217 120 36 / 12%),
+      transparent 28rem
+    ),
+    var(--background);
+}
+
+html.dark .op-button--light {
+  background: oklch(94% 0.01 90);
+  color: oklch(18% 0.03 250);
+}
+
+html.dark .op-button--light:hover {
+  background: oklch(98% 0.005 90);
+}
+
+html.dark .back-to-top-button {
+  background: color-mix(in oklab, var(--card), transparent 4%);
+  color: var(--foreground);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 14%),
+    0 0.75rem 1.8rem rgb(0 0 0 / 48%);
+}
+
+html.dark .guide-table-shell::after {
+  background: linear-gradient(90deg, transparent, rgb(24 30 39 / 92%));
+}
+
+html.dark :where(.guide-callout, .guide-summary-callout, .guide-toc-card) {
+  background: color-mix(in oklab, var(--card), var(--paper-warm) 14%);
+}
+
+html.dark .guide-hero__secondary-button {
+  background: var(--card);
+  color: var(--foreground);
+}
+
+html.dark a:hover {
+  color: var(--accent-eyebrow);
 }
 
 .bitcoin-money-page,
@@ -479,5 +636,10 @@ footer a:hover {
     margin-inline: calc(50% - 50vw);
     border-radius: 0;
     box-shadow: none;
+  }
+
+  .op-hero__visual img {
+    outline: 1px solid var(--image-outline);
+    outline-offset: -1px;
   }
 }

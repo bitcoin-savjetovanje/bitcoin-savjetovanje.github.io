@@ -209,7 +209,7 @@ export function EmptyValue({
 
   return (
     <span
-      className={`bitcoin-today-empty-value${isUnavailable ? "bitcoin-today-empty-value--unavailable" : ""}`}
+      className={`bitcoin-today-empty-value${isUnavailable ? " bitcoin-today-empty-value--unavailable" : ""}`}
       aria-label={resolvedLabel}
     >
       {isUnavailable ? resolvedLabel : "—"}

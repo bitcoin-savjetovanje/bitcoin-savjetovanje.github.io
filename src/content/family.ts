@@ -359,14 +359,10 @@ export const familyLegalScope = [
 ] as const
 
 export const familyWorkBoundaries = [
-  "Ne upravljam sredstvima.",
-  "Ne preuzimam skrbništvo.",
-  "Ne tražim privatne ključeve, wallet backup datoteke, wallet passphrase, početne riječi ni pristup novčaniku.",
-  "Ne izrađujem oporuku.",
-  "Ne dajem pravni ni porezni savjet.",
-  "Ne donosim odluke umjesto obitelji.",
-  "Ne postavljam tehnički sustav bez odgovarajućeg stručnog opsega.",
-  "Konačne odluke ostaju obitelji.",
+  "Sva sredstva, uređaji, ključevi i sigurnosne kopije ostaju isključivo u rukama obitelji.",
+  "Savjetovanje je edukativno i praktično — ne uključuje izradu oporuke, pravni ni porezni savjet.",
+  "Uloge i odgovornosti oblikujemo zajednički, a svaku konačnu odluku donosi obitelj.",
+  "Tehnički opseg postavljamo samo onoliko složeno koliko ga svi uključeni mogu stvarno provesti.",
 ] as const
 
 export const familyFounder = {

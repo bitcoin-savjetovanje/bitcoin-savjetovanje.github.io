@@ -24,6 +24,7 @@ function loadRouteComponents() {
     import("@/pages/BusinessBitcoin"),
     import("@/pages/BusinessBitcoinOnePager"),
     import("@/pages/GuidesIndex"),
+    import("@/pages/SelfCustodySeries"),
     import("@/pages/Conversation"),
     import("@/pages/SupportWork"),
     import("@/pages/SamplePersonalBitcoinStandard"),
@@ -53,6 +54,7 @@ function loadRouteComponents() {
       businessBitcoin,
       businessBitcoinOnePager,
       guidesIndex,
+      selfCustodySeries,
       conversation,
       supportWork,
       samplePersonalBitcoinStandard,
@@ -81,6 +83,7 @@ function loadRouteComponents() {
       BusinessBitcoin: businessBitcoin.BusinessBitcoin,
       BusinessBitcoinOnePager: businessBitcoinOnePager.BusinessBitcoinOnePager,
       GuidesIndex: guidesIndex.GuidesIndex,
+      SelfCustodySeries: selfCustodySeries.SelfCustodySeries,
       Conversation: conversation.Conversation,
       SupportWork: supportWork.SupportWork,
       SamplePersonalBitcoinStandard:

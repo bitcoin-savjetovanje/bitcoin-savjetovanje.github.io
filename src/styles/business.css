@@ -160,7 +160,7 @@
   padding-left: 1.5rem;
   white-space: normal;
   box-shadow: var(--shadow-border);
-  transition-property: background-color, border-color, box-shadow, transform;
+  transition-property: background-color, border-color, box-shadow, transform, scale;
   transition-duration: 160ms;
   transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
@@ -534,6 +534,7 @@
   color: var(--ink);
   font-size: 0.94rem;
   font-weight: 740;
+  font-variant-numeric: tabular-nums;
 }
 
 .business-summary__contents dd {
@@ -1367,6 +1368,7 @@
   color: var(--clay);
   font-size: 0.7rem;
   font-weight: 760;
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.12em;
 }
 
@@ -1447,6 +1449,8 @@
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
+  outline: 1px solid var(--image-outline);
+  outline-offset: -1px;
 }
 
 .business-one-pager-founder .business-text-link {

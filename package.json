@@ -13,6 +13,7 @@
     "verify:navigation-css": "node scripts/verify-navigation-css.mjs",
     "verify:live": "node scripts/verify-live.mjs",
     "verify:core-standard": "node scripts/verify-bitcoin-core-standard.mjs",
+    "verify:self-custody-series": "node scripts/verify-self-custody-series.mjs",
     "cloudflare:login": "wrangler login",
     "cloudflare:whoami": "wrangler whoami",
     "deploy:cloudflare": "node scripts/deploy-cloudflare.mjs",

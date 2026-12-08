@@ -17,6 +17,7 @@ import {
   PAVAO_PAHLJINA_PATH,
   PRIVACY_PATH,
   SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
+  SELF_CUSTODY_SERIES_PATH,
   TIME_VOLATILITY_PATH,
   LONG_TERM_TREND_PATH,
   bitcoinMoneySeo,
@@ -38,6 +39,7 @@ import {
   privacySeo,
   samplePersonalBitcoinStandardSeo,
   securitySeo,
+  selfCustodySeriesSeo,
   timeVolatilitySeo,
   longTermTrendSeo,
 } from "./site"
@@ -80,6 +82,9 @@ function sectionText(section: GuideSection): string {
           section.table.rows.flat().join(" "),
         ])
       : undefined,
+    section.codeBlocks
+      ?.map((block) => compact([block.title, block.warning]))
+      .join(" "),
     section.links?.map((link) => link.label).join(" "),
     section.link ? compact([section.link.before, section.link.label]) : "",
     section.visual
@@ -306,6 +311,15 @@ const pageEntries: SearchEntry[] = [
     kind: "Stranica",
     category: "Vodiči",
     keywords: "vodiči knjiga bitcoin kao novac mapa",
+  },
+  {
+    title: plainTitle(selfCustodySeriesSeo.title),
+    description: selfCustodySeriesSeo.description,
+    href: SELF_CUSTODY_SERIES_PATH,
+    kind: "Stranica",
+    category: "Sigurnost i obitelj",
+    keywords:
+      "bitcoin core v32.1 samostalna pohrana serijal vodiča debian gpg psbt vault node bip39 entropija multisig oporavak",
   },
   {
     title: plainTitle(securitySeo.title),

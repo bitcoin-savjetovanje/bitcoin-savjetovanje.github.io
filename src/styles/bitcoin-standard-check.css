@@ -418,6 +418,7 @@
   gap: 1rem;
   color: var(--ink-muted);
   font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
   line-height: 1.4;
 }
 
@@ -848,7 +849,7 @@
 .bitcoin-check__result-sections section {
   min-width: 0;
   padding: clamp(1rem, 2.5vw, 1.5rem);
-  border-radius: 1.2rem;
+  border-radius: 0.85rem;
   background: color-mix(in oklab, var(--linen), var(--paper) 34%);
   box-shadow: var(--shadow-border);
 }
@@ -917,7 +918,7 @@
   padding: clamp(1.1rem, 3vw, 1.7rem);
   align-items: center;
   gap: 1.25rem;
-  border-radius: 1.3rem;
+  border-radius: 0.85rem;
   background: color-mix(in oklab, var(--forest-soft), var(--paper) 44%);
   box-shadow: var(--shadow-border);
   grid-template-columns: minmax(0, 1fr) auto;
@@ -1434,6 +1435,7 @@
   .bitcoin-check__result-date {
     margin-top: 2mm;
     font-size: 8pt;
+    font-variant-numeric: tabular-nums;
   }
 
   .bitcoin-check__dimension-summary {

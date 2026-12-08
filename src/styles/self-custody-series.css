@@ -1,0 +1,915 @@
+/* Bitcoin Core samostalna pohrana — serijal, dijagrami, kodni blokovi i mapa čitanja */
+
+.guide-series-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.4rem;
+  margin: 1.35rem 0 1.75rem;
+  border: 1px solid
+    color-mix(in oklab, var(--guide-theme, var(--forest)), var(--border) 68%);
+  border-radius: 0.75rem;
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--guide-theme, var(--forest)), var(--paper) 92%),
+    color-mix(in oklab, var(--paper), var(--stone-soft) 14%)
+  );
+  padding: 1rem 1.25rem;
+}
+
+.guide-series-banner__meta {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.guide-series-banner__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: color-mix(in oklab, var(--guide-theme, var(--forest)), var(--ink) 28%);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.guide-series-banner__title {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, ui-serif, serif;
+  font-size: clamp(1rem, 1.45vw, 1.16rem);
+  line-height: 1.35;
+}
+
+.guide-series-banner__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: color-mix(
+    in oklab,
+    var(--guide-theme, var(--forest)),
+    transparent 45%
+  );
+  text-underline-offset: 0.25rem;
+  white-space: nowrap;
+}
+
+.guide-series-banner__link:hover {
+  color: var(--primary);
+}
+
+/* Copyable practice code blocks */
+.guide-code-block-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+
+.guide-code-block {
+  overflow: hidden;
+  border: 1px solid
+    color-mix(in oklab, var(--guide-theme, var(--forest)), var(--border) 68%);
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--paper), var(--stone-soft) 14%);
+}
+
+.guide-code-block__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--paper), var(--stone-soft) 28%);
+  padding: 0.65rem 1rem;
+}
+
+.guide-code-block__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.7rem;
+  min-width: 0;
+}
+
+.guide-code-block__title {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.guide-code-block__lang {
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  padding: 0.1rem 0.5rem;
+  color: var(--ink-muted);
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
+  font-size: 0.72rem;
+}
+
+.guide-code-block__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--paper);
+  padding: 0.3rem 0.7rem;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.guide-code-block__copy:hover {
+  background: var(--muted);
+}
+
+.guide-code-block__warning {
+  margin: 0 !important;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--clay), var(--paper) 90%);
+  padding: 0.55rem 1rem;
+  color: var(--ink) !important;
+  font-size: 0.84rem !important;
+  font-weight: 600;
+  line-height: 1.45 !important;
+}
+
+.guide-code-block__pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: 1rem 1.15rem;
+  color: var(--ink);
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
+  font-size: 0.86rem;
+  line-height: 1.62;
+  tab-size: 2;
+}
+
+/* Checklist before continuing */
+.guide-checklist-card {
+  margin-top: 2.5rem;
+  border: 1px solid
+    color-mix(in oklab, var(--guide-theme, var(--forest)), var(--border) 66%);
+  border-radius: 0.85rem;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--guide-theme, var(--forest)), var(--paper) 94%),
+    var(--paper)
+  );
+  padding: clamp(1.25rem, 2.8vw, 1.85rem);
+}
+
+.guide-checklist-card h2 {
+  color: var(--ink);
+  font-family: Georgia, ui-serif, serif;
+  font-size: clamp(1.3rem, 2vw, 1.68rem);
+  font-weight: 400;
+}
+
+.guide-checklist-card__intro {
+  margin-top: 0.7rem;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  line-height: 1.62;
+}
+
+.guide-checklist-card__items {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-checklist-card__items li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--paper);
+  padding: 0.8rem 1rem;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.guide-checklist-card__items li svg {
+  margin-top: 0.2rem;
+  color: color-mix(in oklab, var(--guide-theme, var(--forest)), var(--ink) 20%);
+}
+
+/* New GuideVisual types: layers, boundary, matrix */
+.guide-visual-layers {
+  display: grid;
+  gap: 1rem;
+}
+
+.guide-visual-layers__stack {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.guide-visual-layers__layer {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.guide-visual-layers__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 4.5rem;
+  border-radius: 999px;
+  border: 1px solid
+    color-mix(in oklab, var(--guide-theme, var(--forest)), var(--border) 62%);
+  background: var(--paper);
+  padding: 0.25rem 0.65rem;
+  color: color-mix(in oklab, var(--guide-theme, var(--forest)), var(--ink) 26%);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.guide-visual-layers__secrets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+}
+
+.guide-visual-layers__secret-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+}
+
+.guide-visual-boundary {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.guide-visual-boundary__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: stretch;
+}
+
+.guide-visual-boundary__bridge {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 1px dashed
+    color-mix(in oklab, var(--guide-theme, var(--forest)), var(--border) 50%);
+  border-radius: 0.65rem;
+  background: color-mix(
+    in oklab,
+    var(--guide-theme, var(--forest)),
+    var(--paper) 93%
+  );
+  padding: 1rem;
+  min-width: 12.5rem;
+}
+
+.guide-visual-boundary__bridge-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.guide-visual-boundary__bridge ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding-left: 1rem;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.guide-visual-boundary__note {
+  margin: 0 !important;
+  border-radius: 0.55rem;
+  background: color-mix(in oklab, var(--clay), var(--paper) 91%);
+  padding: 0.7rem 0.95rem;
+  color: var(--ink) !important;
+  font-size: 0.88rem !important;
+  font-weight: 600;
+}
+
+.guide-visual-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.8rem;
+}
+
+.guide-visual-matrix__cell[data-tone="accent"] {
+  border-color: color-mix(in oklab, var(--forest), var(--border) 48%);
+  background: color-mix(in oklab, var(--forest), var(--paper) 93%);
+}
+
+.guide-visual-matrix__cell[data-tone="caution"] {
+  border-color: color-mix(in oklab, var(--clay), var(--border) 48%);
+  background: color-mix(in oklab, var(--clay), var(--paper) 93%);
+}
+
+.guide-visual-matrix__badge {
+  display: inline-block;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.guide-visual-matrix__metric {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--ink);
+  font-family: Georgia, ui-serif, serif;
+  font-size: 1.32rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* GuidesIndex series showcase */
+.guides-series-showcase {
+  margin-top: clamp(3.5rem, 6vw, 5rem);
+  border-top: 1px solid var(--border);
+  padding-top: clamp(2.5rem, 4.5vw, 3.6rem);
+}
+
+.guides-series-showcase__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.guides-series-showcase__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.guides-series-showcase__phases {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: 2rem;
+}
+
+.guides-series-showcase__phase-header {
+  margin-bottom: 1rem;
+}
+
+.guides-series-showcase__phase-header span {
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.guides-series-showcase__phase-header h3 {
+  margin-top: 0.2rem;
+  color: var(--ink);
+  font-family: Georgia, ui-serif, serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+
+.guides-series-showcase__phase-header p {
+  margin-top: 0.35rem;
+  max-width: 48rem;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  line-height: 1.62;
+}
+
+.guides-series-showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guides-series-showcase__part {
+  display: inline-block;
+  margin-bottom: 0.4rem;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.guides-series-showcase__pending {
+  border: 1px dashed var(--border);
+  border-radius: 0.65rem;
+  padding: 1rem 1.2rem;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+/* Dedicated Reading Map Landing Page (/vodici/bitcoin-core-samostalna-pohrana/) */
+.self-custody-hub {
+  color: var(--ink);
+}
+
+.self-custody-hub__shell {
+  width: min(72rem, calc(100% - 2.5rem));
+  margin: 0 auto;
+}
+
+.self-custody-hub__hero {
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--paper-warm), var(--paper) 48%),
+    var(--background)
+  );
+  padding: clamp(2.8rem, 6vw, 5rem) 0 clamp(2.4rem, 5vw, 3.8rem);
+}
+
+.self-custody-hub__hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.self-custody-hub__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--forest);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.self-custody-hub__hero h1 {
+  margin-top: 0.8rem;
+  color: var(--ink);
+  font-family: Georgia, ui-serif, serif;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.self-custody-hub__lead {
+  margin-top: 1.1rem;
+  max-width: 40rem;
+  color: var(--ink-soft);
+  font-size: clamp(1.02rem, 1.45vw, 1.16rem);
+  line-height: 1.68;
+}
+
+.self-custody-hub__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.3rem;
+}
+
+.self-custody-hub__facts span {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--paper);
+  padding: 0.3rem 0.78rem;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.self-custody-hub__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.4rem;
+  margin-top: 1.6rem;
+}
+
+.self-custody-hub__secondary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--forest), transparent 45%);
+  text-underline-offset: 0.25rem;
+}
+
+.self-custody-hub__foundation-box {
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--card);
+  padding: clamp(1.25rem, 2.8vw, 1.75rem);
+  box-shadow: 0 1px 2px rgb(23 22 18 / 4%);
+}
+
+.self-custody-hub__box-kicker {
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.self-custody-hub__foundation-box h2 {
+  margin-top: 0.5rem;
+  font-family: Georgia, ui-serif, serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.self-custody-hub__foundation-box > p {
+  margin-top: 0.7rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.62;
+}
+
+.self-custody-hub__anchor-cards {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.15rem;
+}
+
+.self-custody-hub__anchor-card {
+  display: grid;
+  gap: 0.2rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--paper-soft);
+  padding: 0.85rem 1rem;
+  transition: border-color 140ms ease;
+}
+
+.self-custody-hub__anchor-card:hover {
+  border-color: var(--forest);
+}
+
+.self-custody-hub__anchor-card span {
+  color: var(--forest);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.self-custody-hub__anchor-card strong {
+  color: var(--ink);
+  font-family: Georgia, ui-serif, serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+.self-custody-hub__section {
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+}
+
+.self-custody-hub__section--phases {
+  border-top: 1px solid var(--border);
+  background: color-mix(in oklab, var(--paper), var(--stone-soft) 18%);
+}
+
+.self-custody-hub__section-head {
+  max-width: 44rem;
+}
+
+.self-custody-hub__section-head h2 {
+  margin-top: 0.5rem;
+  font-family: Georgia, ui-serif, serif;
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.self-custody-hub__section-head p {
+  margin-top: 0.65rem;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+.self-custody-hub__tracks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: 1.8rem;
+}
+
+.self-custody-hub__track-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--card);
+  padding: 1.35rem;
+}
+
+.self-custody-hub__badge {
+  display: inline-block;
+  align-self: flex-start;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--forest), var(--border) 62%);
+  background: var(--forest-soft);
+  padding: 0.2rem 0.65rem;
+  color: var(--forest);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.self-custody-hub__track-card h3 {
+  margin-top: 0.85rem;
+  font-family: Georgia, ui-serif, serif;
+  font-size: 1.24rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.self-custody-hub__track-card > p {
+  margin-top: 0.55rem;
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+  line-height: 1.58;
+}
+
+.self-custody-hub__track-links {
+  display: grid;
+  gap: 0.45rem;
+  margin: 1.1rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.self-custody-hub__track-links a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--forest), transparent 55%);
+  text-underline-offset: 0.2rem;
+}
+
+.self-custody-hub__track-links a:hover {
+  color: var(--forest);
+}
+
+.self-custody-hub__pending-link {
+  color: var(--ink-muted);
+}
+
+.self-custody-hub__phases {
+  display: grid;
+  gap: 2.75rem;
+  margin-top: 2rem;
+}
+
+.self-custody-hub__phase-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem 1.4rem;
+  align-items: start;
+  margin-bottom: 1.25rem;
+}
+
+.self-custody-hub__phase-roman {
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--paper);
+  padding: 0.45rem 0.85rem;
+  color: var(--forest);
+  font-family: Georgia, ui-serif, serif;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.self-custody-hub__phase-eyebrow {
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.self-custody-hub__phase-header h3 {
+  margin-top: 0.25rem;
+  font-family: Georgia, ui-serif, serif;
+  font-size: 1.55rem;
+  font-weight: 400;
+}
+
+.self-custody-hub__phase-header p {
+  margin-top: 0.35rem;
+  max-width: 46rem;
+  color: var(--ink-soft);
+  line-height: 1.62;
+}
+
+.self-custody-hub__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1.1rem;
+}
+
+.self-custody-hub__card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--card);
+}
+
+.self-custody-hub__card--pending {
+  border-style: dashed;
+  background: var(--paper-soft);
+}
+
+.self-custody-hub__card-cover {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--stone-soft);
+}
+
+.self-custody-hub__cover-picture,
+.self-custody-hub__cover-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.self-custody-hub__card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.2rem;
+}
+
+.self-custody-hub__card-body h4 {
+  font-family: Georgia, ui-serif, serif;
+  font-size: 1.18rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.self-custody-hub__card-body h4 a {
+  color: var(--ink);
+}
+
+.self-custody-hub__card-body h4 a:hover {
+  color: var(--forest);
+}
+
+.self-custody-hub__card-body > p {
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+  line-height: 1.58;
+}
+
+.self-custody-hub__cta-band {
+  border-top: 1px solid var(--border);
+}
+
+.self-custody-hub__cta-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  padding: clamp(1.5rem, 3.2vw, 2.3rem);
+}
+
+.self-custody-hub__cta-panel h2 {
+  margin-top: 0.45rem;
+  max-width: 34rem;
+  font-family: Georgia, ui-serif, serif;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.self-custody-hub__cta-panel p {
+  margin-top: 0.65rem;
+  max-width: 38rem;
+  color: var(--ink-soft);
+  line-height: 1.62;
+}
+
+.self-custody-hub__cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.4rem;
+}
+
+.security-v2-route-bridge__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  align-items: flex-start;
+}
+
+/* Dark theme adjustments */
+.dark .self-custody-hub__badge {
+  background: color-mix(in oklab, var(--forest), var(--card) 75%);
+  color: var(--ink);
+}
+
+.dark .guide-code-block__warning,
+.dark .guide-visual-boundary__note {
+  background: color-mix(in oklab, var(--clay), var(--card) 82%);
+}
+
+@media (max-width: 960px) {
+  .self-custody-hub__hero-grid,
+  .self-custody-hub__tracks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-visual-boundary__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .self-custody-hub__shell {
+    width: calc(100% - 2rem);
+  }
+
+  .self-custody-hub__phase-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-series-banner {
+    padding: 0.9rem 1rem;
+  }
+
+  .guide-code-block__pre {
+    padding: 0.85rem 0.9rem;
+    font-size: 0.8rem;
+  }
+}

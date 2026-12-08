@@ -545,10 +545,6 @@ export function BusinessBitcoin() {
                   </li>
                 ))}
               </ul>
-              <p className="business-regulatory-sources__review">
-                Ovaj regulatorni tekst i stvarni opseg usluge trebaju ručni
-                pregled hrvatskog pravnika koji poznaje MiCA-u.
-              </p>
             </aside>
           </section>
 

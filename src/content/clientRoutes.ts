@@ -15,6 +15,7 @@ import {
   PAVAO_PAHLJINA_PATH,
   PRIVACY_PATH,
   SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
+  SELF_CUSTODY_SERIES_PATH,
   SITE_UPDATED_AT,
   SITE_URL,
   SUPPORT_WORK_PATH,
@@ -39,6 +40,7 @@ import {
   privacySeo,
   samplePersonalBitcoinStandardSeo,
   securitySeo,
+  selfCustodySeriesSeo,
   supportWorkSeo,
   timeVolatilitySeo,
   longTermTrendSeo,
@@ -66,6 +68,7 @@ export type ClientRouteType =
   | "sample-personal-bitcoin-standard"
   | "bitcoin-standard-check"
   | "guides-index"
+  | "self-custody-series"
   | "security"
   | "privacy"
   | "not-found"
@@ -292,6 +295,15 @@ export const bitcoinStandardCheckRoute = clientRoute({
   canonical: bitcoinStandardCheckSeo.canonical,
   type: "bitcoin-standard-check",
   ...socialImages.bitcoinStandardCheck,
+})
+
+export const selfCustodySeriesRoute = clientRoute({
+  path: SELF_CUSTODY_SERIES_PATH,
+  title: selfCustodySeriesSeo.title,
+  description: selfCustodySeriesSeo.description,
+  canonical: selfCustodySeriesSeo.canonical,
+  type: "self-custody-series",
+  ...socialImages.custodySecurity,
 })
 
 export const securityRoute = clientRoute({

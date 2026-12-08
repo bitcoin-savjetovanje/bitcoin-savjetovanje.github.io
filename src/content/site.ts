@@ -50,6 +50,8 @@ export const PERSONAL_AUDIENCE_PATH = "/osobno/"
 export const FAMILY_AUDIENCE_PATH = "/obitelj/"
 export const BUSINESS_AUDIENCE_PATH = "/poduzetnici/"
 export const PRIVACY_PATH = "/privatnost/"
+export const SELF_CUSTODY_SERIES_PATH =
+  "/vodici/bitcoin-core-samostalna-pohrana/"
 export const SITE_UPDATED_AT = "2026-08-19"
 export const OG_IMAGE_PATH = "/images/home-hero-20260521.jpg"
 export const OG_IMAGE_URL = `${SITE_URL}${OG_IMAGE_PATH}`
@@ -209,6 +211,14 @@ export const guidesIndexSeo = {
   description:
     "Temeljni vodiči za razumijevanje okvira i istraživačke bilješke o naprednim ili promjenjivim Bitcoin temama.",
   canonical: `${SITE_URL}/vodici/`,
+}
+
+export const selfCustodySeriesSeo = {
+  title:
+    "Potpuni vodič za Bitcoin Core samostalnu pohranu | Bitcoin Savjetovanje",
+  description:
+    "Serijal od dvanaest članaka za Bitcoin Core v32.1 na čistom Debian Linuxu: model prijetnji, ekonomija hardverskih novčanika, GPG backup, PSBT, Vault/Node i multisig.",
+  canonical: `${SITE_URL}${SELF_CUSTODY_SERIES_PATH}`,
 }
 
 export const securitySeo = {

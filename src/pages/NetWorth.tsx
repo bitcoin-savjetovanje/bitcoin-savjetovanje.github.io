@@ -27,30 +27,30 @@ type NetWorthOutcome = {
 
 const netWorthOutcomes: NetWorthOutcome[] = [
   {
-    iconSrc: "/images/stone-symbols/graditi-produktivnu-imovinu.webp",
+    iconSrc:
+      "/images/stone-symbols/promatrati-neto-imovinu-kao-jednu-cjelinu.webp",
     title: "Promatrati neto imovinu kao jednu cjelinu",
   },
   {
-    iconSrc: "/images/stone-symbols/odrzavati-likvidnost-i-sigurnost.webp",
+    iconSrc: "/images/stone-symbols/primijeniti-pravilo-trecina.webp",
     title: "Primijeniti Pravilo trećina",
+  },
+  {
+    iconSrc: "/images/stone-symbols/graditi-produktivnu-imovinu.webp",
+    title: "Graditi produktivnu imovinu",
+  },
+  {
+    iconSrc: "/images/stone-symbols/odrzavati-likvidnost-i-sigurnost.webp",
+    title: "Održavati likvidnost i sigurnost",
   },
   {
     iconSrc:
       "/images/stone-symbols/rebalansirati-prema-vrijednostima-i-ciljevima.webp",
-    title: "Graditi produktivnu imovinu",
-  },
-  {
-    iconSrc:
-      "/images/stone-symbols/donositi-odluke-s-jasnocom-i-smirenoscu.webp",
-    title: "Održavati likvidnost i sigurnost",
-  },
-  {
-    iconSrc: "/images/stone-symbols/primijeniti-pravilo-trecina.webp",
     title: "Rebalansirati prema vrijednostima i ciljevima",
   },
   {
     iconSrc:
-      "/images/stone-symbols/promatrati-neto-imovinu-kao-jednu-cjelinu.webp",
+      "/images/stone-symbols/donositi-odluke-s-jasnocom-i-smirenoscu.webp",
     title: "Donositi odluke s jasnoćom i smirenošću",
   },
 ]
@@ -221,7 +221,7 @@ export function NetWorth() {
                         href={guideHref(guide.slug)}
                         data-link="net-worth-guide-card"
                       >
-                        Pročitaj vodič
+                        Pročitajte vodič
                       </a>
                     </Button>
                   </div>
@@ -260,7 +260,7 @@ export function NetWorth() {
             />
             <img
               src="/images/bitcoin-kao-novac-cover.jpg"
-              alt="Cover knjige Bitcoin kao novac"
+              alt="Naslovnica knjige Bitcoin kao novac"
               width="1024"
               height="1535"
               loading="lazy"
@@ -277,8 +277,11 @@ export function NetWorth() {
             </p>
             <div className="budget-book-panel__actions">
               <Button asChild className="cta-primary home-primary-button">
-                <a href="/#knjiga" data-link="net-worth-book-section">
-                  Saznajte više o knjizi
+                <a
+                  href={PRACTICAL_BITCOIN_STANDARD_URL}
+                  data-link="net-worth-book-section"
+                >
+                  Pogledajte sve vodiče
                 </a>
               </Button>
               <Button asChild variant="outline" className="home-outline-button">

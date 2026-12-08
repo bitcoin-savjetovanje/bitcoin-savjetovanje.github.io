@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="btc-gpg-title btc-gpg-desc">
+  <title id="btc-gpg-title">Koncentrični GPG omotači oko wallet.dat datoteke i tri neovisna dijela oporavka</title>
+  <desc id="btc-gpg-desc">Dijagram prikazuje vanjski simetrični AES-256 GPG omotač backup.gpg koji skriva sadržaj i neutralizira naziv, unutarnju šifriranu Bitcoin Core datoteku wallet.dat koja štiti privatne ključeve za trošenje ali ne skriva adrese ni oznake, te model tri neovisna dijela oporavka na zasebnim lokacijama: konačna .gpg datoteka, GPG lozinka i Core wallet passphrase.</desc>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="540" fill="#fbfaf5" rx="12" />
+  <rect x="12" y="12" width="936" height="516" fill="#fffdf8" stroke="#ddd2c2" stroke-width="1" rx="8" />
+
+  <!-- Editorial Header -->
+  <text x="36" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#213f31">BITCOIN CORE V32.1 · SLOJEVITI BACKUP I ODVOJENE TAJNE</text>
+  <text x="36" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#171612">Koncentrični GPG omotač i tri neovisna dijela oporavka</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#ddd2c2" stroke-width="1" />
+
+  <!-- Column Headers -->
+  <text x="36" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#213f31">1. KONCENTRIČNI OMOTAČI DATOTEKE</text>
+  <text x="584" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#a96b45">2. TRI NEOVISNA DIJELA OPORAVKA</text>
+
+  <!-- Left Column: Concentric Envelopes -->
+  <!-- Outer Envelope: GPG -->
+  <rect x="36" y="118" width="520" height="280" rx="8" fill="#213f31" stroke="#213f31" stroke-width="1.5" />
+  <text x="56" y="142" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#b98d4b">VANJSKI OMOTAČ · SIMETRIČNI GPG (AES-256)</text>
+  <text x="56" y="168" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#fffdf8">backup.gpg (neutralan naziv datoteke)</text>
+  <text x="56" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#f3eee6">Skriva cijeli sadržaj novčanika, adrese, stanja i oznake od pogleda.</text>
+  <text x="56" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#e5c896">Otvara ga isključivo neovisna GPG lozinka.</text>
+
+  <!-- Inner Envelope: Core wallet.dat -->
+  <rect x="56" y="224" width="480" height="156" rx="6" fill="#fffdf8" stroke="#b98d4b" stroke-width="1.5" />
+  <text x="74" y="247" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#a96b45">UNUTARNJA DATOTEKA · BITCOIN CORE BACKUP</text>
+  <text x="74" y="272" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" fill="#171612">Šifrirani wallet.dat (encryptwallet)</text>
+  <line x1="74" y1="284" x2="518" y2="284" stroke="#ddd2c2" stroke-width="1" />
+  <text x="74" y="304" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Štiti trošenje: privatni ključevi ostaju zaključani za potpisivanje</text>
+  <text x="74" y="324" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• NE skriva javne podatke: adrese, povijest i oznake su čitljive</text>
+  <text x="74" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Otključava ga Core wallet passphrase tek nakon obnove</text>
+  <text x="74" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#a96b45">Napomena: neutralan naziv pomaže diskreciji, ali sam nije enkripcija.</text>
+
+  <!-- Recovery Flow Strip -->
+  <rect x="36" y="412" width="520" height="62" rx="6" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1" />
+  <text x="52" y="433" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#213f31">REDOSLIJED OBNOVE U SVJEŽEM OFFLINE OKRUŽENJU</text>
+  <text x="52" y="456" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#171612">backup.gpg → gpg --decrypt → wallet.dat → Restore Wallet → Potpis</text>
+
+  <!-- Right Column: 3 Independent Components -->
+  <!-- Part 1 -->
+  <rect x="584" y="118" width="340" height="106" rx="6" fill="#fffdf8" stroke="#213f31" stroke-width="1.5" />
+  <text x="602" y="141" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#213f31">DIO 1 · ŠIFRIRANI KONTEJNER</text>
+  <text x="602" y="165" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700" fill="#171612">Konačna .gpg datoteka</text>
+  <text x="602" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">USB, optički CD-R ili udaljena arhiva.</text>
+  <text x="602" y="205" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">Više kopija — sama ne otkriva Bitcoin.</text>
+
+  <!-- Part 2 -->
+  <rect x="584" y="238" width="340" height="106" rx="6" fill="#f3eee6" stroke="#a96b45" stroke-width="1.5" />
+  <text x="602" y="261" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#a96b45">DIO 2 · PRISTUP OMOTAČU</text>
+  <text x="602" y="285" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700" fill="#171612">GPG lozinka (neovisna)</text>
+  <text x="602" y="307" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">Nasumične riječi na papiru na drugoj lokaciji.</text>
+  <text x="602" y="325" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">Otvara samo omotač, nikada izravno trošenje.</text>
+
+  <!-- Part 3 -->
+  <rect x="584" y="358" width="340" height="116" rx="6" fill="#f3eee6" stroke="#b98d4b" stroke-width="1.5" />
+  <text x="602" y="381" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#8a6429">DIO 3 · OVLAST POTPISIVANJA</text>
+  <text x="602" y="405" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700" fill="#171612">Core wallet passphrase</text>
+  <text x="602" y="427" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">Čuva se odvojeno od .gpg kopija i GPG lozinke.</text>
+  <text x="602" y="445" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">Otključava ključeve za potpis tek nakon obnove.</text>
+  <text x="602" y="463" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#213f31">Jedna krađa ili gubitak ne ruši cijeli sustav.</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="490" x2="924" y2="490" stroke="#ddd2c2" stroke-width="1" />
+  <text x="36" y="512" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">Više kopija svakog dijela na odvojenim lokacijama: ni jedna točka ne otvara sredstva, a gubitak jedne lokacije ne blokira obnovu.</text>
+</svg>

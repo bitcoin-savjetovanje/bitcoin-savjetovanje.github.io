@@ -253,7 +253,7 @@ tar -cf watchonly-labels.tar watch-only-practice.dat
 gpg --no-symkey-cache --symmetric --cipher-algo AES256 --output pregled-arhiva.gpg watchonly-labels.tar
 gpg --no-symkey-cache --output provjera.tar --decrypt pregled-arhiva.gpg`,
           warning:
-            "Vježbajte isključivo na vježbenim datotekama bez stvarnih podataka. Watch-only novčanik ne sadrži privatne ključeve za trošenje, ali sadrži adrese, povijest i vaše privatne oznake — stoga ne pripada nešifriranom mediju ni oblaku bez GPG zaštite.",
+            "Vježbajte isključivo na vježbenim datotekama bez stvarnih podataka. Neomotani watch-only novčanik sadrži adrese, povijest i vaše privatne oznake, stoga ga takvog ne ostavljate nezaštićenog na mreži; tek jednom kad ga zatvorite u .gpg omotač, ta šifrirana datoteka postaje bezopasna i može ići bilo gdje.",
         },
       ],
       calloutTitle: "Zašto javni web-istraživač blokova ruši smisao vašeg Nodea",
@@ -432,7 +432,7 @@ gpg --no-symkey-cache --output provjera.tar --decrypt pregled-arhiva.gpg`,
   finalCtaTitle:
     "Planirate prelazak sa starog hardverskog novčanika i želite provjeriti redoslijed valova?",
   finalCtaPrompt:
-    "U kratkom uvodnom razgovoru možemo proći kroz vaš plan podjele UTXO valova, provjeru prazne obnove, zaštitu lokalnih oznaka i pravila za sigurno umirovljenje starog uređaja. Nikada ne šaljete niti pokazujete 24 riječi, wallet.dat ili .gpg datoteke, lozinke, adrese ni iznose.",
+    "U kratkom uvodnom razgovoru možemo proći kroz vaš plan podjele UTXO valova, provjeru prazne obnove, zaštitu lokalnih oznaka i pravila za sigurno umirovljenje starog uređaja. Nikada ne šaljete niti pokazujete 24 riječi, neomotane wallet.dat datoteke, lozinke, adrese ni iznose.",
   finalCtaNote:
     "Savjetovanje nikada ne traži pristup vašim tajnama, starim uređajima ni novčaniku.",
 }

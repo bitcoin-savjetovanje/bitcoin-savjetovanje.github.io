@@ -2,7 +2,7 @@ import type { Guide } from "../guides"
 import { PRIMARY_CTA } from "../site"
 
 const backupGpgSafetyNote =
-  "Ovaj vodič objašnjava arhitekturu šifriranih sigurnosnih kopija, simetričnog GPG omotača i provjere oporavka u Bitcoin Coreu v32.1. Nije gotova konfiguracija za slijepo kopiranje nad stvarnim novcem. Sve naredbe za vježbu izvodite isključivo nad praznim vježbenim novčanikom ili na Signet mreži, nikada nad novčanikom sa stvarnim sredstvima. Savjetovanje nikada ne traži vaš privatni ključ, backup datoteku novčanika, GPG datoteku, wallet passphrase, GPG lozinku ni pristup uređajima."
+  "Ovaj vodič objašnjava arhitekturu šifriranih sigurnosnih kopija, simetričnog GPG omotača i provjere oporavka u Bitcoin Coreu v32.1. Nije gotova konfiguracija za slijepo kopiranje nad stvarnim novcem. Sve naredbe za vježbu izvodite isključivo nad praznim vježbenim novčanikom ili na Signet mreži, nikada nad novčanikom sa stvarnim sredstvima. Savjetovanje nikada ne traži vaš privatni ključ, neomotanu backup datoteku novčanika, wallet passphrase, GPG lozinku ni pristup uređajima."
 
 export const bitcoinCoreBackupGpgIOporavakGuide: Guide = {
   slug: "bitcoin-core-backup-gpg-i-oporavak",
@@ -103,7 +103,7 @@ export const bitcoinCoreBackupGpgIOporavakGuide: Guide = {
     items: [
       "Bitcoin Coreovo šifriranje (Encrypt Wallet) štiti isključivo privatne ključeve od neovlaštenog trošenja — svatko tko dođe do datoteke wallet.dat i dalje može otvoriti novčanik bez lozinke i vidjeti vaše adrese, stanja, povijest i oznake.",
       "Simetrična AES-256 GnuPG enkripcija oko cijele backup datoteke skriva sve metapodatke novčanika i omogućuje neutralan naziv (poput backup.gpg), ali sam naziv datoteke nije šifriranje nego samo smanjenje ciljanosti.",
-      "Uz jedan GPG sloj čuvate tri neovisna dijela u više primjeraka na odvojenim lokacijama: konačnu .gpg datoteku, GPG lozinku i Core wallet passphrase.",
+      "Uz jedan GPG sloj čuvate tri neovisna dijela: bezopasnu .gpg datoteku (koju možete spremiti bilo gdje, uključujući oblak ili e-poštu), odvojenu GPG lozinku i Core wallet passphrase.",
       "Model '3-od-30' s po deset kopija svakoga od ta tri dijela pruža ogromnu redundantnost protiv gubitka bez pretvaranja prijatelja u odbor za trošenje i bez kupovanja triju Bitcoin-brendiranih uređaja.",
       "Kopija koju niste obnovili kroz File → Restore Wallet u svježem okruženju, usporedili cijelu adresu i oznaku te potpisali testnu poruku ili transakciju nije dokazana sigurnosna kopija.",
     ],
@@ -166,7 +166,7 @@ export const bitcoinCoreBackupGpgIOporavakGuide: Guide = {
         "Rješenje za ovu rupu u privatnosti nije egzotičan specijalizirani uređaj, nego jedan od najprovjerenijih alata u povijesti slobodnog softvera: GnuPG (GPG) i simetrična enkripcija algoritmom AES-256 oko cijele sigurnosne kopije nastale funkcijom backupwallet.",
         "U ovom modelu uopće ne morate generirati ni objavljivati osobni par PGP ključeva. Koristimo čistu enkripciju lozinkom — kao da cijeli šifrirani novčanik stavljamo u čeličnu omotnicu s neovisnom kombinacijom. Kada dobijete izlaznu datoteku, nazovite je neutralno, primjerice backup.gpg ili arhiva-2026.gpg. Nastavak .gpg vrijedi zadržati kako biste za pet godina bez nagađanja znali kojim alatom se omotač otvara.",
         "Ovdje treba povući vrlo preciznu crtu. Neutralan naziv datoteke nije šifriranje. Promjena imena datoteke iz moj-bitcoin.dat u fotografije.gpg ne dodaje nijedan bit kriptografske sigurnosti. Ali to što prikrivanje nije enkripcija ne znači da nema nikakvu sigurnosnu vrijednost: datoteka neutralnog imena zaštićena AES-256 šifrom ne vrišti na prvi pogled da sadrži Bitcoin i drastično smanjuje ciljanost ako netko letimično pregleda medij ili poslužitelj.",
-        "S jednim vanjskim GPG slojem vaš cijeli plan oporavka počiva na točno tri odvojena dijela. Prvi je konačna .gpg datoteka. Drugi je neovisna GPG lozinka iz KeePassXC-a koja otvara taj omotač. Treći je vaša Core wallet passphrase koja otključava privatne ključeve tek nakon što ste novčanik već obnovili u Bitcoin Coreu. Svaki dio čuvate u više kopija i na odvojenim lokacijama, tako da jedna provala ili jedan požar nikada ne okupe sve tri komponente na istom mjestu niti unište jedini put do povrata.",
+        "S jednim vanjskim GPG slojem vaš cijeli plan oporavka počiva na točno tri odvojena dijela. Prvi je konačna .gpg datoteka — bezopasni šifrirani zapis koji nije osjetljiv podatak i možete ga slobodno držati bilo gdje (na USB-u, optičkom disku, NAS-u, u oblaku ili privitku e-pošte) u više kopija radi sigurnosti od kvara. Drugi je neovisna GPG lozinka iz KeePassXC-a koja otvara taj omotač. Treći je vaša Core wallet passphrase koja otključava privatne ključeve tek nakon što ste novčanik već obnovili u Bitcoin Coreu. Dok god su obje lozinke strogo odvojene od svake .gpg datoteke i međusobno razdvojene, jedna provala, izgubljen medij ili kompromitirani račun u oblaku ne otkrivaju ništa.",
       ],
       visual: {
         type: "image-card",
@@ -217,7 +217,7 @@ gpg --no-symkey-cache --output recovered-wallet-2.dat --decrypt recovered-inner.
         "U jednom trenutku samostalna pohrana pretvorila se u hobi kupovanja specijaliziranog hardvera. Kupi jedan potpisni uređaj. Zapiši 24 riječi. Bojiš se da će se uređaj pokvariti ili da proizvođač laže? Kupi još dva od različitih proizvođača, postavi 2-od-3 multisig, čuvaj tri pločice riječi i sve deskriptore te prati ažuriranja triju firmwarea. Tako završiš s tri mala elektronička oglasa koji doslovno viču da vjerojatno posjeduješ Bitcoin.",
         "Multisig postoji s dobrim razlogom: za podjelu ovlasti trošenja kada više neovisnih ljudi — poput direktora u tvrtki ili članova odbora — mora odobriti transakciju. Ali kada ga pojedinac koristi samo zato da bi dobio otpornost na gubitak jedne kopije, u sustav unosi problem koji multisig u svom temelju nosi: da bi sudionici znali što potpisuju, tipični multisig dijeli javni deskriptor politike trošenja. Svatko tko drži potpisnik i deskriptor može rekonstruirati adrese i vidjeti stanje računa.",
         "Pogledajte razliku na jednostavnom primjeru trojice pouzdanih prijatelja. Ako trojici prijatelja predate tri potpisnika 2-od-3 multisiga, upravo ste svoje čuvare kopija pretvorili u odbor za trošenje. Bilo koja dvojica koja se dogovore mogu bez vas poslati vaš bitcoin. Sada najednom morate razmišljati poznaju li se međusobno i kako se mijenjaju njihovi odnosi kroz godine.",
-        "U modelu šifrirane Bitcoin Core datoteke s vanjskim GPG omotačem možete napraviti deset kopija konačne .gpg datoteke, deset kopija iste GPG lozinke na papiru i deset kopija svoje Core wallet passphrase na odvojenim mjestima — ukupno trideset dijelova. Za potpuni oporavak i otključavanje trošenja trebate po jednu kopiju od svake od triju komponenti: bilo koju jednu .gpg datoteku, bilo koju jednu GPG lozinku i bilo koju jednu Core wallet passphrase. A prijatelji i dalje ne postaju odbor za trošenje. Ako trojici prijatelja date po jednu omotnicu s istom GPG lozinkom, a oni se sastanu i otvore ih, nisu dobili tri različita ključa. Otkrili su da svi imaju istu lozinku za datoteku koju nemaju — a bez vaše Core wallet passphrase ne bi mogli otključati trošenje ni da dođu do datoteke. Prijatelji vam čuvaju pristup, bez ikakve ovlasti nad novcem i bez znanja što uopće čuvaju.",
+        "U modelu šifrirane Bitcoin Core datoteke s vanjskim GPG omotačem možete napraviti deset kopija bezopasne .gpg datoteke gdje god želite, deset kopija iste GPG lozinke na papiru i deset kopija svoje Core wallet passphrase na odvojenim mjestima — ukupno trideset dijelova. Za potpuni oporavak i otključavanje trošenja trebate po jednu kopiju od svake od triju komponenti: bilo koju jednu .gpg datoteku, bilo koju jednu GPG lozinku i bilo koju jednu Core wallet passphrase. A prijatelji i dalje ne postaju odbor za trošenje. Ako trojici prijatelja date po jednu omotnicu s istom GPG lozinkom, a oni se sastanu i otvore ih, nisu dobili tri različita ključa. Otkrili su da svi imaju istu lozinku za datoteku koju nemaju — a bez vaše Core wallet passphrase ne bi mogli otključati trošenje ni da dođu do datoteke. Prijatelji vam čuvaju pristup, bez ikakve ovlasti nad novcem i bez znanja što uopće čuvaju.",
       ],
       table: {
         columns: [
@@ -273,13 +273,13 @@ gpg --no-symkey-cache --output recovered-wallet-2.dat --decrypt recovered-inner.
       ],
     },
     {
-      heading: "Odabir medija po načinu kvara — i stroga pravila za oblak",
+      heading: "Odabir medija po načinu kvara: zašto je .gpg datoteka bezopasna svugdje",
       body: [
         "Digitalna datoteka može propasti na sasvim drukčiji način od komada papira, pa medije nikada ne birate iz navike nego prema tome kako koji medij umire. Svaki nosač podataka ima svoju slabost, a vaš je posao posložiti ih tako da se njihove slabosti ne preklapaju.",
         "USB memorije (flash stickovi) brze su, jeftine i praktične za svakodnevne provjere i držanje kopija u različitim prostorima. Njihova tiha mana jest što flash ćelije godinama bez napajanja gube električni naboj, a jeftini kontroleri znaju otkazati bez najave. Zato nikada ne držite jedinu kopiju na jednom USB-u i zato svaku kopiju provjeravate u godišnjoj vježbi.",
         "Optički mediji poput kvalitetnog CD-R ili DVD-R diska imaju rijetko cijenjenu osobinu u sigurnosti: jednom zapečaćeni, ne mogu se tiho prepisati niti ih zlonamjerni kod na tuđem računalu može izmijeniti kad ih ubacite u čitač. Ne izgledaju kao kriptografski hardver, ne spajaju vas s bazom kupaca i jeftino se umnožavaju. Za čitanje vam treba običan vanjski optički čitač koji možete kupiti u prvoj trgovini elektronikom bez ikakva Bitcoin traga.",
         "Za GPG lozinku i Core wallet passphrase papir ostaje najčistiji medij. Nema elektronike, nema firmwarea, nema kontrolera koji može otkazati i čitljiv je za pedeset godina. Dobar papir u običnoj omotnici na zasebnom mjestu ne otkriva na što se riječi odnose — pogotovo kada u istoj omotnici ne pišete upute s imenima datoteka i adresama.",
-        "Što je s pohranom u oblaku? Nakon što ste oporavak već dokazali izvan mreže, konačna, snažno GPG šifrirana .gpg datoteka može kao dodatna, sporedna kopija stajati i u udaljenom oblaku. Pod jednim tvrdim uvjetom: obje lozinke (i GPG lozinka i Core wallet passphrase) moraju biti strogo izvan tog računa, u potpuno odvojenim fizičkim domenama, i taj oblak nikada ne smije biti vaša jedina ni primarna kopija. Kad provjeravate kopiju iz oblaka, skidate samo šifriranu .gpg datoteku na prijenosni medij i dešifrirate je isključivo na offline računalu.",
+        "Što je s pohranom u oblaku, e-poštom ili kućnim NAS-om? Snažno GPG šifrirana .gpg datoteka je bezopasna — nije osjetljiv podatak jer bez lozinki ne otkriva ni adrese, ni saldo, ni da uopće posjedujete Bitcoin. Možete je slobodno držati gdje god želite: na Google Driveu, iCloudu, Dropboxu, u vlastitoj e-pošti, na USB-u, optičkom disku ili kod pouzdane osobe. Jedina prava osjetljiva tajna su vaše dvije lozinke (GPG lozinka i Core wallet passphrase), koje uvijek ostaju fizički izvan oblaka i odvojene jedna od druge. Uz pohranu u oblaku ipak čuvajte i lokalne fizičke kopije — ne zato što bi .gpg datoteka u oblaku bila nesigurna, nego isključivo zbog dostupnosti, kako vas zaključan račun ili prekid usluge nikada ne bi ostavio bez kopije. A samo dešifriranje .gpg datoteke lozinkom i dalje uvijek radite na čistom offline računalu.",
       ],
       cards: [
         {
@@ -295,8 +295,8 @@ gpg --no-symkey-cache --output recovered-wallet-2.dat --decrypt recovered-inner.
           text: "Najpouzdaniji nosač za nasumične KeePassXC lozinke. Čuva se fizički odvojeno od svake .gpg datoteke i od druge lozinke.",
         },
         {
-          title: "Oblak — tek kao dodatna kopija",
-          text: "Prihvatljiv isključivo za konačnu .gpg datoteku nakon dokazane obnove, uz obje lozinke strogo izvan tog računa i uz fizičke kopije drugdje.",
+          title: "Oblak, e-pošta i udaljene arhive",
+          text: "Bezopasna .gpg datoteka slobodno može stajati u oblaku ili e-pošti; samo obje lozinke ostaju izvan njega, uz fizičke kopije drugdje zbog dostupnosti.",
         },
       ],
     },
@@ -404,7 +404,7 @@ listdescriptors`,
     items: [
       "Razumijete da Encrypt Wallet štiti privatne ključeve za potpisivanje, dok vanjski AES-256 GPG omotač skriva adrese, stanja i oznake.",
       "Izradili ste backup putem File → Backup Wallet (ne kopiranjem aktivne baze) i omotali ga neovisnom GPG lozinkom pod neutralnim nazivom backup.gpg.",
-      "Konačnu .gpg datoteku, GPG lozinku i Core wallet passphrase čuvate odvojeno u više kopija na zasebnim lokacijama.",
+      "Konačnu, bezopasnu .gpg datoteku imate na više dostupnih mjesta (USB, optički disk, oblak), dok GPG lozinku i Core wallet passphrase čuvate fizički odvojeno na zasebnim lokacijama.",
       "U svježem okruženju dešifrirali ste .gpg datoteku, obnovili .dat kopiju kroz File → Restore Wallet i znak po znak usporedili punu adresu te oznaku Recovery check.",
       "Provjerili ste da obnovljeni novčanik traži Core wallet passphrase pri potpisivanju i da testni potpis uredno prolazi.",
     ],
@@ -423,7 +423,7 @@ listdescriptors`,
     {
       question: "Mogu li svoju backup.gpg datoteku držati na Google Driveu ili iCloudu?",
       answer:
-        "Samo kao dodatnu, sporednu kopiju nakon što ste obnovu već dokazali izvan mreže — i pod strogim uvjetom da su i GPG lozinka i Core wallet passphrase fizički i digitalno izvan tog računa u oblaku. Oblak nikada ne smije biti jedino mjesto čuvanja jer pružatelj može zaključati račun ili izgubiti pristup upravo kada vam zatreba.",
+        "Da, bez ikakve zadrške. Konačna, snažno GPG šifrirana .gpg datoteka je bezopasna i ne spada u osjetljive podatke — možete je bez brige staviti na Google Drive, iCloud, Dropbox, poslati sebi e-poštom ili držati na bilo kojem poslužitelju. Samo pazite da GPG lozinka i Core wallet passphrase nikada ne budu u istom računu ni na istom mjestu, te zadržite barem jednu fizičku kopiju kod kuće zbog dostupnosti ako vam pružatelj usluge zaključa račun.",
     },
     {
       question: "Što ako prijateljima dam po jednu kopiju svoje GPG lozinke na papiru?",
@@ -441,7 +441,7 @@ listdescriptors`,
   finalCta: PRIMARY_CTA,
   finalCtaTitle: "Želite provjeriti drži li vaš plan oporavka vodu prije pravog salda?",
   finalCtaPrompt:
-    "U uvodnom razgovoru možemo zajedno proći kroz podjelu vaših .gpg datoteka, lokacija lozinki, odabir medija i korake koje trebate dokazati u vježbi obnove. Nikada ne šaljete i ne pokazujete .dat ili .gpg datoteke, lozinke, početne riječi ni iznose.",
+    "U uvodnom razgovoru možemo zajedno proći kroz podjelu vaših .gpg datoteka, lokacija lozinki, odabir medija i korake koje trebate dokazati u vježbi obnove. Nikada ne šaljete i ne pokazujete neomotane .dat datoteke, lozinke, početne riječi ni iznose.",
   finalCtaNote:
     "Savjetovanje ne prima, ne pohranjuje i ne rekonstruira vaše tajne niti ikada preuzima kontrolu nad vašim bitcoinom.",
 }

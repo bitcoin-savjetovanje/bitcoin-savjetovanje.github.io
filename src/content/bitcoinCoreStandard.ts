@@ -26,12 +26,12 @@ export const bitcoinCoreStandardGuide: Guide = {
   freshness: "stabilno",
   theme: "security",
   safetyNote: bitcoinCoreStandardSafetyNote,
-  securityReviewDate: "04.08.2026.",
+  securityReviewDate: "08.12.2026.",
   order: 101,
   readingMinutes: 17,
   featured: true,
   publishedAt: "2026-08-04",
-  updatedAt: "2026-08-04",
+  updatedAt: "2026-12-08",
   practicalQuestion:
     "Možete li objasniti gdje nastaju privatni ključevi, što se sigurnosno kopira i kako se sustav obnavlja kada jedan dio zakaže?",
   relatedSlugs: [
@@ -64,10 +64,10 @@ export const bitcoinCoreStandardGuide: Guide = {
   summary: {
     title: "Standard u jednoj minuti",
     items: [
-      "Privatni ključevi nastaju i ostaju na namjenskom offline Linux potpisniku s provjerenom instalacijom Bitcoin Corea.",
+      "Privatni ključevi nastaju i ostaju na namjenskom offline Linux potpisniku (čisti Debian ili provjereni namjenski sustav Vault) s provjerenom instalacijom Bitcoin Corea v32.1.",
       "Odvojeni online uređaj koristi watch-only wallet, priprema PSBT, prati stanje i emitira završenu transakciju bez privatnih ključeva.",
-      "Za glavni koordinator i budući oporavak prednost ima vlastiti potpuno sinkronizirani archival full node.",
-      "Primarni korisnički backup nije BIP39 popis riječi, nego provjerena Bitcoin Core wallet backup datoteka uz odvojeno čuvanu wallet passphrase.",
+      "Za glavni koordinator i budući oporavak prednost ima vlastiti potpuno sinkronizirani archival full node (na čistom Debianu ili namjenskom sustavu Node).",
+      "Primarni korisnički backup nije BIP39 popis riječi, nego provjerena Bitcoin Core wallet backup datoteka zaštićena vanjskim slojem GPG enkripcije, uz odvojeno čuvanu wallet passphrase i GPG lozinku.",
       "Prije značajnog iznosa moraju biti dokazani normalni rad, kvar uređaja i potpuna obnova na odvojenom sustavu.",
     ],
   },
@@ -120,7 +120,8 @@ export const bitcoinCoreStandardGuide: Guide = {
     {
       heading: "Offline Linux laptop",
       body: [
-        "Potpisnik je namjenski laptop s čistom instalacijom Linuxa i provjerenom instalacijom Bitcoin Corea. Tijekom generiranja ključeva i potpisivanja nema izravnu vezu s internetom. Njegova zadaća nije pregled weba, e-pošta ni svakodnevni rad.",
+        "Potpisnik je namjenski laptop s čistom instalacijom Debian Linuxa i provjerenom instalacijom Bitcoin Corea v32.1. Tijekom generiranja ključeva i potpisivanja nema izravnu vezu s internetom. Njegova zadaća nije pregled weba, e-pošta ni svakodnevni rad.",
+        "Uz čisti Debian Stable kao temeljnu preporuku, za odvojene uloge postoje i namjenski Debian sustavi Vault (za offline potpisivanje u radnoj memoriji) i Node (za online čvor i koordinaciju). Bez obzira na odabranu varijantu, integritet i kriptografski potpisi svakog paketa i slike sustava moraju se neovisno provjeriti prije uporabe.",
         "Blockchain na offline potpisniku ne mora biti sinkroniziran. Potpisniku je potreban vlastiti wallet i dovoljno podataka o transakciji da može provjeriti i potpisati ono za što ima ključ. Praćenje blockchaina pripada online koordinatoru i nodeu.",
         "Stariji laptop može biti dovoljan jer potpisivanje nije računalno zahtjevno. Ipak, disk, radna memorija, tipkovnica, zaslon, baterija, napajanje i mogućnost pouzdanog pokretanja moraju se provjeriti. Jeftin ne znači neprovjeren, nestabilan ili pred kvarom.",
         "Instalacijski medij i Bitcoin Core paket trebaju doći iz službenog izvora, uz provjeru potpisa i integriteta prema aktualnim službenim uputama. Taj korak treba dokumentirati, ali ovaj vodič namjerno ne objavljuje slijed klikova za stvarni wallet.",
@@ -137,7 +138,7 @@ export const bitcoinCoreStandardGuide: Guide = {
       heading: "Online koordinator i vlastiti node",
       body: [
         "Online koordinator ne mora imati privatne ključeve. Njegov watch-only wallet prati adrese, transakcije i stanje, priprema nepotpisanu transakciju u PSBT formatu, prima potpise te nakon provjere finalizira i emitira transakciju.",
-        "Koordinator treba koristiti vlastiti sinkronizirani Bitcoin Core node. Za glavni sustav i budući oporavak prednost dajem archival full nodeu, odnosno nodeu koji čuva sve validirane blokove. To pojednostavnjuje ponovno skeniranje povijesti walleta kada se obnavlja stara sigurnosna kopija.",
+        "Koordinator treba koristiti vlastiti sinkronizirani Bitcoin Core node (na čistoj instalaciji Debiana ili na provjerenom namjenskom Debian sustavu Node). Za glavni sustav i budući oporavak prednost dajem archival full nodeu, odnosno nodeu koji čuva sve validirane blokove. To pojednostavnjuje ponovno skeniranje povijesti walleta kada se obnavlja stara sigurnosna kopija.",
         "Pruned node također potpuno validira blockchain. Razlika je u tome što nakon validacije briše stare blokove kako bi smanjio potreban prostor. Ako potrebni blokovi više nisu lokalno dostupni, Bitcoin Core odbija rescan ispod pruneheighta. Tada su potrebni ponovno preuzimanje odnosno reindex na nodeu koji čuva povijesne blokove ili wallet backup koji već sadrži relevantnu evidentiranu povijest.",
       ],
       table: {
@@ -204,7 +205,7 @@ export const bitcoinCoreStandardGuide: Guide = {
       heading: "Kako Bitcoin Core generira ključeve",
       body: [
         "Bitcoin Core za kriptografski osjetljive operacije koristi vlastiti generator jakih slučajnih vrijednosti. Kod stvaranja privatnog ključa koristi se strong-random put, a stanje generatora miješa entropiju iz više izvora, uključujući operacijski sustav i dodatne podatke koje program prikuplja tijekom rada.",
-        "To nije model u kojem kvaliteta privatnog ključa ovisi samo o jednom čipu, jednom pozivu ili jednom izvoru entropije. Ipak, iz toga ne slijedi da je entropija garantirano savršena ili da kompromitiran operacijski sustav i hardver postaju nevažni.",
+        "To nije model u kojem kvaliteta privatnog ključa ovisi samo o jednom čipu, jednom pozivu ili jednom izvoru entropije. Ipak, iz toga ne slijedi da je entropija zajamčeno savršena ili da kompromitiran operacijski sustav i hardver postaju nevažni.",
         "U ovom workflowu korisnik ne mora ručno proizvoditi BIP39 riječi. Bitcoin Core može interno koristiti hijerarhijski izvedene ključeve i descriptore, ali korisnički plan oporavka temelji se na wallet backup datoteci, a ne na ručno sastavljenom popisu riječi.",
       ],
       calloutTitle: "Tehnička skromnost",
@@ -244,15 +245,17 @@ export const bitcoinCoreStandardGuide: Guide = {
       heading: "Strategija sigurnosnih kopija",
       body: [
         "Backup se izrađuje Bitcoin Coreovom podržanom wallet funkcijom, a ne nasumičnim kopiranjem aktivne baze podataka dok program radi. Kopija se zatim označava, provjerava i čuva tako da se zna kojem walletu i kojoj ulozi pripada.",
-        "Potrebno je više provjerenih kopija u različitim domenama kvara: požar, poplava, krađa, kvar medija i nedostupnost jedne lokacije ne smiju uništiti sve primjerke. Wallet passphrase čuva se odvojeno od wallet backup datoteka.",
-        "Cloud može biti samo opcionalna lokacija za snažno enkriptiranu kopiju unutar pažljivo procijenjenog modela prijetnji. Nije zadana preporuka i ne smije postati jedino mjesto čuvanja.",
-        "Obnova se testira na zasebnom uređaju i s testnim sredstvima. Nakon encryptwallet postupka, promjene wallet passphrasea, uvoza descriptora, migracije walleta ili druge operacije za koju službena dokumentacija izričito traži novi backup, odmah se izrađuje novi backup i ponovno provjerava plan.",
+        "Sama wallet passphrase štiti privatne ključeve unutar enkriptirane baze, ali ne skriva strukturu novčanika, metapodatke ni činjenicu da se radi o Bitcoin backupu. Zato je preporučeno oko same wallet backup datoteke dodati vanjski sloj simetrične GPG enkripcije s neovisnom snažnom lozinkom te kopije na medijima spremati pod neutralnim nazivom. Takav dvostruki omotač sprječava da izgubljeni ili ukradeni medij uopće otkriva što čuva.",
+        "Potrebno je više provjerenih kopija u različitim domenama kvara: požar, poplava, krađa, kvar medija i nedostupnost jedne lokacije ne smiju uništiti sve primjerke. I wallet passphrase i GPG lozinka čuvaju se odvojeno od wallet backup datoteka.",
+        "Cloud može biti samo opcionalna lokacija za snažno GPG enkriptiranu kopiju unutar pažljivo procijenjenog modela prijetnji. Nije zadana preporuka i ne smije postati jedino mjesto čuvanja.",
+        "Obnova se testira na zasebnom uređaju i s testnim sredstvima. Nakon encryptwallet postupka, promjene wallet passphrasea, uvoza descriptora, migracije walleta ili druge operacije za koju službena dokumentacija izričito traži novi backup, odmah se izrađuje novi backup, ponovno omotava GPG slojem i provjerava plan.",
         "Za moderni deterministički wallet nije potrebno ponavljati zastarjelo pravilo da se novi backup nužno radi nakon svake transakcije. I dalje se radi nakon promjene koja nije obuhvaćena postojećom kopijom ili kada to zahtijeva dokumentirani postupak walleta.",
       ],
       items: [
         "najmanje dvije odvojene i provjerene fizičke kopije",
+        "vanjski sloj simetrične GPG enkripcije i neutralan naziv datoteke",
         "različite lokacije i različite domene kvara",
-        "wallet passphrase odvojena od backup datoteka",
+        "wallet passphrase i GPG lozinka odvojene od backup datoteka",
         "jasna oznaka kojem signer walletu kopija pripada",
         "zapis datuma izrade i posljednje uspješne obnove",
         "novi backup nakon relevantnih migracija i promjena",
@@ -332,83 +335,113 @@ export const bitcoinCoreStandardGuide: Guide = {
       ],
     },
     {
+      heading: "Detaljni serijal: Bitcoin Core samostalna pohrana",
+      body: [
+        "Ovaj krovni vodič sažima cjelovitu arhitekturu Bitcoin Core Standarda bez naredbi i bez recepta za kopiranje. Svaki dio sustava detaljno je razrađen u pripadajućem 12-dijelnom serijalu, počevši od prve faze koja postavlja model prijetnji, ekonomiju napada, usporedbu BIP39 i wallet backup datoteke te ulogu vlastitog čvora.",
+      ],
+      link: {
+        before: "Sve faze i staze čitanja okupljene su na središnjoj stranici serijala",
+        label: "Bitcoin Core samostalna pohrana",
+        href: "/vodici/bitcoin-core-samostalna-pohrana/",
+        after: ".",
+      },
+      links: [
+        {
+          label: "01. Model prijetnji prije alata: kako razmišljati o Bitcoin sigurnosti iz prvih principa",
+          href: "/vodici/model-prijetnji-prije-alata/",
+        },
+        {
+          label: "02. Zašto hardverski novčanici nisu kraj priče: ekonomija napada, ciljanost i lanac opskrbe",
+          href: "/vodici/hardverski-novcanici-ekonomija-sigurnosti/",
+        },
+        {
+          label: "03. Zašto 24 riječi (BIP39) nisu najbolja sigurnosna kopija — i kako Bitcoin Core stvara ključeve",
+          href: "/vodici/bip39-ili-bitcoin-core-wallet-datoteka/",
+        },
+        {
+          label: "04. Vlastiti Bitcoin Core node: zašto provjera pripada u sustav skrbništva",
+          href: "/vodici/vlastiti-bitcoin-core-node-provjera/",
+        },
+      ],
+    },
+    {
       heading: "Službeni izvori za tehničku provjeru",
       body: [
-        "Tehničke tvrdnje u ovom vodiču provjerene su prema aktualnoj službenoj Bitcoin Core RPC dokumentaciji i izvornom kodu. Poveznice služe za provjeru koncepata, ne kao poziv da se naredbe kopiraju nad stvarnim sredstvima.",
+        "Tehničke tvrdnje u ovom vodiču provjerene su prema aktualnoj službenoj Bitcoin Core v32.1 RPC dokumentaciji i izvornom kodu. Poveznice služe za provjeru koncepata, ne kao poziv da se naredbe kopiraju nad stvarnim sredstvima.",
       ],
       showSecurityReviewDate: true,
       links: [
         {
-          label: "Bitcoin Core 31.1 — službena objava",
-          href: "https://bitcoincore.org/en/releases/31.1/",
+          label: "Bitcoin Core 32.1 — službena objava",
+          href: "https://bitcoincore.org/en/releases/32.1/",
         },
         {
           label: "createwallet — descriptor i watch-only walleti",
-          href: "https://bitcoincore.org/en/doc/31.0.0/rpc/wallet/createwallet/",
+          href: "https://bitcoincore.org/en/doc/32.0.0/rpc/wallet/createwallet/",
         },
         {
           label: "backupwallet — podržana izrada wallet backupa",
-          href: "https://bitcoincore.org/en/doc/31.0.0/rpc/wallet/backupwallet/",
+          href: "https://bitcoincore.org/en/doc/32.0.0/rpc/wallet/backupwallet/",
         },
         {
           label: "restorewallet — obnova walleta iz backupa",
-          href: "https://bitcoincore.org/en/doc/31.0.0/rpc/wallet/restorewallet/",
+          href: "https://bitcoincore.org/en/doc/32.0.0/rpc/wallet/restorewallet/",
         },
         {
           label: "encryptwallet — zaštita privatnog ključnog materijala",
-          href: "https://bitcoincore.org/en/doc/31.0.0/rpc/wallet/encryptwallet/",
+          href: "https://bitcoincore.org/en/doc/32.0.0/rpc/wallet/encryptwallet/",
         },
         {
           label: "importdescriptors — uvoz i rescan descriptora",
-          href: "https://bitcoincore.org/en/doc/31.0.0/rpc/wallet/importdescriptors/",
+          href: "https://bitcoincore.org/en/doc/32.0.0/rpc/wallet/importdescriptors/",
         },
         {
           label: "walletcreatefundedpsbt — priprema i financiranje PSBT-a",
-          href: "https://bitcoincore.org/en/doc/31.0.0/rpc/wallet/walletcreatefundedpsbt/",
+          href: "https://bitcoincore.org/en/doc/32.0.0/rpc/wallet/walletcreatefundedpsbt/",
         },
         {
           label: "walletprocesspsbt — dopuna i potpisivanje PSBT-a",
-          href: "https://bitcoincore.org/en/doc/31.0.0/rpc/wallet/walletprocesspsbt/",
+          href: "https://bitcoincore.org/en/doc/32.0.0/rpc/wallet/walletprocesspsbt/",
         },
         {
           label: "finalizepsbt — finalizacija bez emitiranja",
-          href: "https://bitcoincore.org/en/doc/31.0.0/rpc/rawtransactions/finalizepsbt/",
+          href: "https://bitcoincore.org/en/doc/32.0.0/rpc/rawtransactions/finalizepsbt/",
         },
         {
           label: "rescanblockchain — granice dostupnih blokova",
-          href: "https://bitcoincore.org/en/doc/31.0.0/rpc/wallet/rescanblockchain/",
+          href: "https://bitcoincore.org/en/doc/32.0.0/rpc/wallet/rescanblockchain/",
         },
         {
           label: "Managing Wallets — backup i enkripcijski detalji",
-          href: "https://github.com/bitcoin/bitcoin/blob/v31.1/doc/managing-wallets.md",
+          href: "https://github.com/bitcoin/bitcoin/blob/v32.1/doc/managing-wallets.md",
         },
         {
           label: "PSBT — službeni Bitcoin Core pregled uloga",
-          href: "https://github.com/bitcoin/bitcoin/blob/v31.1/doc/psbt.md",
+          href: "https://github.com/bitcoin/bitcoin/blob/v32.1/doc/psbt.md",
         },
         {
           label: "Descriptor multisig — primjer i backup obveze",
-          href: "https://github.com/bitcoin/bitcoin/blob/v31.1/doc/descriptors.md#basic-multisig-example",
+          href: "https://github.com/bitcoin/bitcoin/blob/v32.1/doc/descriptors.md#basic-multisig-example",
         },
         {
           label: "Stvaranje descriptor wallet ključa — wallet.cpp",
-          href: "https://github.com/bitcoin/bitcoin/blob/v31.1/src/wallet/wallet.cpp#L3311-L3324",
+          href: "https://github.com/bitcoin/bitcoin/blob/v32.1/src/wallet/wallet.cpp#L3650-L3674",
         },
         {
           label: "Strong-random put privatnog ključa — key.cpp",
-          href: "https://github.com/bitcoin/bitcoin/blob/v31.1/src/key.cpp#L157-L163",
+          href: "https://github.com/bitcoin/bitcoin/blob/v32.1/src/key.cpp#L163-L169",
         },
         {
           label: "OS slučajnost, događaji i vrijeme — random.cpp",
-          href: "https://github.com/bitcoin/bitcoin/blob/v31.1/src/random.cpp#L455-L472",
+          href: "https://github.com/bitcoin/bitcoin/blob/v32.1/src/random.cpp#L484-L554",
         },
         {
           label: "Strong-random završni put — random.cpp",
-          href: "https://github.com/bitcoin/bitcoin/blob/v31.1/src/random.cpp#L568-L570",
+          href: "https://github.com/bitcoin/bitcoin/blob/v32.1/src/random.cpp#L607-L610",
         },
         {
           label: "Pruned rescan ograničenje — transactions.cpp",
-          href: "https://github.com/bitcoin/bitcoin/blob/v31.1/src/wallet/rpc/transactions.cpp#L885-L889",
+          href: "https://github.com/bitcoin/bitcoin/blob/v32.1/src/wallet/rpc/transactions.cpp#L915-L918",
         },
       ],
     },

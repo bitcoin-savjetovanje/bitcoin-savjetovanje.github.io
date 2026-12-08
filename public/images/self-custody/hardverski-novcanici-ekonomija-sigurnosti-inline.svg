@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Ekonomija napada: 1.000 kupaca hardverskog novčanika naspram 1.000 običnih prijenosnika</title>
+  <desc id="diagram-desc">Usporedba očekivanog plijena napadača: 1.000 kupaca jednog specijaliziranog hardverskog novčanika po 0,1 BTC čini 100 BTC koncentrirane mete, dok 1.000 običnih prijenosnika s 10 Bitcoin potpisnika po 0,1 BTC čini 1 BTC — 100 puta niži očekivani plijen po uređaju.</desc>
+
+  <defs>
+    <style>
+      .serif { font-family: Georgia, "Times New Roman", serif; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Vanjska pozadina i urednički okvir -->
+  <rect width="960" height="540" fill="#fbfaf5" />
+  <rect x="16" y="16" width="928" height="508" rx="16" fill="#fffdf8" stroke="#ddd2c2" stroke-width="1.5" />
+
+  <!-- Zaglavlje -->
+  <text x="48" y="50" class="sans" font-size="11" font-weight="700" letter-spacing="1.6" fill="#a96b45">EKONOMIJA NAPADA · MATEMATIKA HONEYPOTA</text>
+  <text x="48" y="80" class="serif" font-size="22" font-weight="700" fill="#171612">Zašto ista ranjivost ne vrijedi jednako u dvije populacije</text>
+  <text x="48" y="104" class="sans" font-size="13" fill="#474034">Usporedba koncentracije plijena uz pretpostavljeni prosjek od 0,1 BTC po financiranom uređaju</text>
+  <line x1="48" y1="122" x2="912" y2="122" stroke="#ddd2c2" stroke-width="1" />
+
+  <!-- LIJEVI PANEL: Specijalizirani HW novčanik -->
+  <rect x="48" y="142" width="404" height="310" rx="12" fill="#f3eee6" stroke="#a96b45" stroke-width="1.5" />
+  <rect x="68" y="160" width="170" height="24" rx="12" fill="#a96b45" />
+  <text x="153" y="176" text-anchor="middle" class="sans" font-size="11" font-weight="700" letter-spacing="0.8" fill="#fffdf8">KONCENTRIRANA META</text>
+
+  <text x="68" y="212" class="serif" font-size="18" font-weight="700" fill="#171612">1.000 kupaca HW novčanika</text>
+  <text x="68" y="233" class="sans" font-size="12.5" fill="#474034">Specijalizirani uređaji jednog brenda (1 kvadratić = 10 uređaja)</text>
+
+  <!-- Mreža 25x4 = 100 kvadratića (svih 100 glinenih = 100% Bitcoin namjena) -->
+  <g fill="#a96b45">
+    <!-- Red 1 -->
+    <rect x="68" y="248" width="9" height="9" rx="1.5" /><rect x="81" y="248" width="9" height="9" rx="1.5" /><rect x="94" y="248" width="9" height="9" rx="1.5" /><rect x="107" y="248" width="9" height="9" rx="1.5" /><rect x="120" y="248" width="9" height="9" rx="1.5" />
+    <rect x="133" y="248" width="9" height="9" rx="1.5" /><rect x="146" y="248" width="9" height="9" rx="1.5" /><rect x="159" y="248" width="9" height="9" rx="1.5" /><rect x="172" y="248" width="9" height="9" rx="1.5" /><rect x="185" y="248" width="9" height="9" rx="1.5" />
+    <rect x="198" y="248" width="9" height="9" rx="1.5" /><rect x="211" y="248" width="9" height="9" rx="1.5" /><rect x="224" y="248" width="9" height="9" rx="1.5" /><rect x="237" y="248" width="9" height="9" rx="1.5" /><rect x="250" y="248" width="9" height="9" rx="1.5" />
+    <rect x="263" y="248" width="9" height="9" rx="1.5" /><rect x="276" y="248" width="9" height="9" rx="1.5" /><rect x="289" y="248" width="9" height="9" rx="1.5" /><rect x="302" y="248" width="9" height="9" rx="1.5" /><rect x="315" y="248" width="9" height="9" rx="1.5" />
+    <rect x="328" y="248" width="9" height="9" rx="1.5" /><rect x="341" y="248" width="9" height="9" rx="1.5" /><rect x="354" y="248" width="9" height="9" rx="1.5" /><rect x="367" y="248" width="9" height="9" rx="1.5" /><rect x="380" y="248" width="9" height="9" rx="1.5" />
+    <!-- Red 2 -->
+    <rect x="68" y="261" width="9" height="9" rx="1.5" /><rect x="81" y="261" width="9" height="9" rx="1.5" /><rect x="94" y="261" width="9" height="9" rx="1.5" /><rect x="107" y="261" width="9" height="9" rx="1.5" /><rect x="120" y="261" width="9" height="9" rx="1.5" />
+    <rect x="133" y="261" width="9" height="9" rx="1.5" /><rect x="146" y="261" width="9" height="9" rx="1.5" /><rect x="159" y="261" width="9" height="9" rx="1.5" /><rect x="172" y="261" width="9" height="9" rx="1.5" /><rect x="185" y="261" width="9" height="9" rx="1.5" />
+    <rect x="198" y="261" width="9" height="9" rx="1.5" /><rect x="211" y="261" width="9" height="9" rx="1.5" /><rect x="224" y="261" width="9" height="9" rx="1.5" /><rect x="237" y="261" width="9" height="9" rx="1.5" /><rect x="250" y="261" width="9" height="9" rx="1.5" />
+    <rect x="263" y="261" width="9" height="9" rx="1.5" /><rect x="276" y="261" width="9" height="9" rx="1.5" /><rect x="289" y="261" width="9" height="9" rx="1.5" /><rect x="302" y="261" width="9" height="9" rx="1.5" /><rect x="315" y="261" width="9" height="9" rx="1.5" />
+    <rect x="328" y="261" width="9" height="9" rx="1.5" /><rect x="341" y="261" width="9" height="9" rx="1.5" /><rect x="354" y="261" width="9" height="9" rx="1.5" /><rect x="367" y="261" width="9" height="9" rx="1.5" /><rect x="380" y="261" width="9" height="9" rx="1.5" />
+    <!-- Red 3 -->
+    <rect x="68" y="274" width="9" height="9" rx="1.5" /><rect x="81" y="274" width="9" height="9" rx="1.5" /><rect x="94" y="274" width="9" height="9" rx="1.5" /><rect x="107" y="274" width="9" height="9" rx="1.5" /><rect x="120" y="274" width="9" height="9" rx="1.5" />
+    <rect x="133" y="274" width="9" height="9" rx="1.5" /><rect x="146" y="274" width="9" height="9" rx="1.5" /><rect x="159" y="274" width="9" height="9" rx="1.5" /><rect x="172" y="274" width="9" height="9" rx="1.5" /><rect x="185" y="274" width="9" height="9" rx="1.5" />
+    <rect x="198" y="274" width="9" height="9" rx="1.5" /><rect x="211" y="274" width="9" height="9" rx="1.5" /><rect x="224" y="274" width="9" height="9" rx="1.5" /><rect x="237" y="274" width="9" height="9" rx="1.5" /><rect x="250" y="274" width="9" height="9" rx="1.5" />
+    <rect x="263" y="274" width="9" height="9" rx="1.5" /><rect x="276" y="274" width="9" height="9" rx="1.5" /><rect x="289" y="274" width="9" height="9" rx="1.5" /><rect x="302" y="274" width="9" height="9" rx="1.5" /><rect x="315" y="274" width="9" height="9" rx="1.5" />
+    <rect x="328" y="274" width="9" height="9" rx="1.5" /><rect x="341" y="274" width="9" height="9" rx="1.5" /><rect x="354" y="274" width="9" height="9" rx="1.5" /><rect x="367" y="274" width="9" height="9" rx="1.5" /><rect x="380" y="274" width="9" height="9" rx="1.5" />
+    <!-- Red 4 -->
+    <rect x="68" y="287" width="9" height="9" rx="1.5" /><rect x="81" y="287" width="9" height="9" rx="1.5" /><rect x="94" y="287" width="9" height="9" rx="1.5" /><rect x="107" y="287" width="9" height="9" rx="1.5" /><rect x="120" y="287" width="9" height="9" rx="1.5" />
+    <rect x="133" y="287" width="9" height="9" rx="1.5" /><rect x="146" y="287" width="9" height="9" rx="1.5" /><rect x="159" y="287" width="9" height="9" rx="1.5" /><rect x="172" y="287" width="9" height="9" rx="1.5" /><rect x="185" y="287" width="9" height="9" rx="1.5" />
+    <rect x="198" y="287" width="9" height="9" rx="1.5" /><rect x="211" y="287" width="9" height="9" rx="1.5" /><rect x="224" y="287" width="9" height="9" rx="1.5" /><rect x="237" y="287" width="9" height="9" rx="1.5" /><rect x="250" y="287" width="9" height="9" rx="1.5" />
+    <rect x="263" y="287" width="9" height="9" rx="1.5" /><rect x="276" y="287" width="9" height="9" rx="1.5" /><rect x="289" y="287" width="9" height="9" rx="1.5" /><rect x="302" y="287" width="9" height="9" rx="1.5" /><rect x="315" y="287" width="9" height="9" rx="1.5" />
+    <rect x="328" y="287" width="9" height="9" rx="1.5" /><rect x="341" y="287" width="9" height="9" rx="1.5" /><rect x="354" y="287" width="9" height="9" rx="1.5" /><rect x="367" y="287" width="9" height="9" rx="1.5" /><rect x="380" y="287" width="9" height="9" rx="1.5" />
+  </g>
+
+  <text x="68" y="314" class="sans" font-size="11.5" fill="#474034">Svaki kupac na popisu dijeli istu namjenu: čuvanje Bitcoina.</text>
+
+  <rect x="68" y="328" width="364" height="108" rx="8" fill="#fffdf8" stroke="#ddd2c2" stroke-width="1" />
+  <text x="84" y="357" class="serif" font-size="25" font-weight="700" fill="#a96b45">100 BTC</text>
+  <text x="214" y="353" class="sans" font-size="12.5" font-weight="700" fill="#171612">1.000 × 0,1 BTC</text>
+  <text x="84" y="380" class="sans" font-size="12" fill="#474034">Koncentrirano iza jednog brenda, popisa kupaca,</text>
+  <text x="84" y="397" class="sans" font-size="12" fill="#474034">dostave, prateće aplikacije i specifičnog firmwarea.</text>
+  <text x="84" y="421" class="sans" font-size="11.5" font-weight="700" fill="#a96b45">100× veći očekivani plijen po uređaju</text>
+
+  <!-- Središnja VS oznaka -->
+  <circle cx="480" cy="297" r="18" fill="#fffdf8" stroke="#ddd2c2" stroke-width="1.5" />
+  <text x="480" y="301" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#474034">VS</text>
+
+  <!-- DESNI PANEL: Obični prijenosnici -->
+  <rect x="508" y="142" width="404" height="310" rx="12" fill="#f3eee6" stroke="#213f31" stroke-width="1.5" />
+  <rect x="528" y="160" width="170" height="24" rx="12" fill="#213f31" />
+  <text x="613" y="176" text-anchor="middle" class="sans" font-size="11" font-weight="700" letter-spacing="0.8" fill="#fffdf8">RASPRŠENA META</text>
+
+  <text x="528" y="212" class="serif" font-size="18" font-weight="700" fill="#171612">1.000 običnih prijenosnika</text>
+  <text x="528" y="233" class="sans" font-size="12.5" fill="#474034">Robna računala bez Bitcoin oznake (10 od 1.000 potpisuje)</text>
+
+  <!-- Mreža 25x4 = 100 kvadratića (99 neutralnih + 1 zeleni = 10 od 1.000) -->
+  <g fill="#d3c7b4">
+    <!-- Red 1 -->
+    <rect x="528" y="248" width="9" height="9" rx="1.5" /><rect x="541" y="248" width="9" height="9" rx="1.5" /><rect x="554" y="248" width="9" height="9" rx="1.5" /><rect x="567" y="248" width="9" height="9" rx="1.5" /><rect x="580" y="248" width="9" height="9" rx="1.5" />
+    <rect x="593" y="248" width="9" height="9" rx="1.5" /><rect x="606" y="248" width="9" height="9" rx="1.5" /><rect x="619" y="248" width="9" height="9" rx="1.5" /><rect x="632" y="248" width="9" height="9" rx="1.5" /><rect x="645" y="248" width="9" height="9" rx="1.5" />
+    <rect x="658" y="248" width="9" height="9" rx="1.5" /><rect x="671" y="248" width="9" height="9" rx="1.5" /><rect x="684" y="248" width="9" height="9" rx="1.5" /><rect x="697" y="248" width="9" height="9" rx="1.5" /><rect x="710" y="248" width="9" height="9" rx="1.5" />
+    <rect x="723" y="248" width="9" height="9" rx="1.5" /><rect x="736" y="248" width="9" height="9" rx="1.5" /><rect x="749" y="248" width="9" height="9" rx="1.5" /><rect x="762" y="248" width="9" height="9" rx="1.5" /><rect x="775" y="248" width="9" height="9" rx="1.5" />
+    <rect x="788" y="248" width="9" height="9" rx="1.5" /><rect x="801" y="248" width="9" height="9" rx="1.5" /><rect x="814" y="248" width="9" height="9" rx="1.5" /><rect x="827" y="248" width="9" height="9" rx="1.5" /><rect x="840" y="248" width="9" height="9" rx="1.5" />
+    <!-- Red 2 -->
+    <rect x="528" y="261" width="9" height="9" rx="1.5" /><rect x="541" y="261" width="9" height="9" rx="1.5" /><rect x="554" y="261" width="9" height="9" rx="1.5" /><rect x="567" y="261" width="9" height="9" rx="1.5" /><rect x="580" y="261" width="9" height="9" rx="1.5" />
+    <rect x="593" y="261" width="9" height="9" rx="1.5" /><rect x="606" y="261" width="9" height="9" rx="1.5" /><rect x="619" y="261" width="9" height="9" rx="1.5" /><rect x="632" y="261" width="9" height="9" rx="1.5" /><rect x="645" y="261" width="9" height="9" rx="1.5" />
+    <rect x="658" y="261" width="9" height="9" rx="1.5" /><rect x="671" y="261" width="9" height="9" rx="1.5" /><rect x="684" y="261" width="9" height="9" rx="1.5" /><rect x="697" y="261" width="9" height="9" rx="1.5" /><rect x="710" y="261" width="9" height="9" rx="1.5" />
+    <rect x="723" y="261" width="9" height="9" rx="1.5" /><rect x="736" y="261" width="9" height="9" rx="1.5" /><rect x="749" y="261" width="9" height="9" rx="1.5" /><rect x="762" y="261" width="9" height="9" rx="1.5" /><rect x="775" y="261" width="9" height="9" rx="1.5" />
+    <rect x="788" y="261" width="9" height="9" rx="1.5" /><rect x="801" y="261" width="9" height="9" rx="1.5" /><rect x="814" y="261" width="9" height="9" rx="1.5" /><rect x="827" y="261" width="9" height="9" rx="1.5" /><rect x="840" y="261" width="9" height="9" rx="1.5" />
+    <!-- Red 3 (stupac 18 = x=749 označen zelenom kao 1 od 100 = 10 od 1.000) -->
+    <rect x="528" y="274" width="9" height="9" rx="1.5" /><rect x="541" y="274" width="9" height="9" rx="1.5" /><rect x="554" y="274" width="9" height="9" rx="1.5" /><rect x="567" y="274" width="9" height="9" rx="1.5" /><rect x="580" y="274" width="9" height="9" rx="1.5" />
+    <rect x="593" y="274" width="9" height="9" rx="1.5" /><rect x="606" y="274" width="9" height="9" rx="1.5" /><rect x="619" y="274" width="9" height="9" rx="1.5" /><rect x="632" y="274" width="9" height="9" rx="1.5" /><rect x="645" y="274" width="9" height="9" rx="1.5" />
+    <rect x="658" y="274" width="9" height="9" rx="1.5" /><rect x="671" y="274" width="9" height="9" rx="1.5" /><rect x="684" y="274" width="9" height="9" rx="1.5" /><rect x="697" y="274" width="9" height="9" rx="1.5" /><rect x="710" y="274" width="9" height="9" rx="1.5" />
+    <rect x="723" y="274" width="9" height="9" rx="1.5" /><rect x="736" y="274" width="9" height="9" rx="1.5" />
+    <rect x="749" y="274" width="9" height="9" rx="1.5" fill="#213f31" />
+    <rect x="762" y="274" width="9" height="9" rx="1.5" /><rect x="775" y="274" width="9" height="9" rx="1.5" />
+    <rect x="788" y="274" width="9" height="9" rx="1.5" /><rect x="801" y="274" width="9" height="9" rx="1.5" /><rect x="814" y="274" width="9" height="9" rx="1.5" /><rect x="827" y="274" width="9" height="9" rx="1.5" /><rect x="840" y="274" width="9" height="9" rx="1.5" />
+    <!-- Red 4 -->
+    <rect x="528" y="287" width="9" height="9" rx="1.5" /><rect x="541" y="287" width="9" height="9" rx="1.5" /><rect x="554" y="287" width="9" height="9" rx="1.5" /><rect x="567" y="287" width="9" height="9" rx="1.5" /><rect x="580" y="287" width="9" height="9" rx="1.5" />
+    <rect x="593" y="287" width="9" height="9" rx="1.5" /><rect x="606" y="287" width="9" height="9" rx="1.5" /><rect x="619" y="287" width="9" height="9" rx="1.5" /><rect x="632" y="287" width="9" height="9" rx="1.5" /><rect x="645" y="287" width="9" height="9" rx="1.5" />
+    <rect x="658" y="287" width="9" height="9" rx="1.5" /><rect x="671" y="287" width="9" height="9" rx="1.5" /><rect x="684" y="287" width="9" height="9" rx="1.5" /><rect x="697" y="287" width="9" height="9" rx="1.5" /><rect x="710" y="287" width="9" height="9" rx="1.5" />
+    <rect x="723" y="287" width="9" height="9" rx="1.5" /><rect x="736" y="287" width="9" height="9" rx="1.5" /><rect x="749" y="287" width="9" height="9" rx="1.5" /><rect x="762" y="287" width="9" height="9" rx="1.5" /><rect x="775" y="287" width="9" height="9" rx="1.5" />
+    <rect x="788" y="287" width="9" height="9" rx="1.5" /><rect x="801" y="287" width="9" height="9" rx="1.5" /><rect x="814" y="287" width="9" height="9" rx="1.5" /><rect x="827" y="287" width="9" height="9" rx="1.5" /><rect x="840" y="287" width="9" height="9" rx="1.5" />
+  </g>
+
+  <text x="528" y="314" class="sans" font-size="11.5" fill="#474034">99% služi za ured, školu, kod ili računovodstvo — bez Bitcoin traga.</text>
+
+  <rect x="528" y="328" width="364" height="108" rx="8" fill="#fffdf8" stroke="#ddd2c2" stroke-width="1" />
+  <text x="544" y="357" class="serif" font-size="25" font-weight="700" fill="#213f31">1 BTC</text>
+  <text x="644" y="353" class="sans" font-size="12.5" font-weight="700" fill="#171612">10 × 0,1 BTC</text>
+  <text x="544" y="380" class="sans" font-size="12" fill="#474034">Račun ne otkriva namjenu; nema popisa Bitcoin</text>
+  <text x="544" y="397" class="sans" font-size="12" fill="#474034">kupaca ni jedinstvenog firmwarea za masovno pražnjenje.</text>
+  <text x="544" y="421" class="sans" font-size="11.5" font-weight="700" fill="#213f31">100× niži očekivani plijen po uređaju</text>
+
+  <!-- Donja traka sa sažetkom jednadžbe -->
+  <rect x="48" y="468" width="864" height="38" rx="8" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1" />
+  <text x="480" y="491" text-anchor="middle" class="sans" font-size="12.5" fill="#171612">
+    <tspan font-weight="700" fill="#b98d4b">Očekivana isplata napadača</tspan>
+    <tspan> = vjerojatnost uspjeha × potencijalni plijen − trošak napada · Rast brenda izravno diže nagradu za njegov proboj.</tspan>
+  </text>
+</svg>

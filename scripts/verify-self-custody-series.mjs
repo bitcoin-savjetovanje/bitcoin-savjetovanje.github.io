@@ -43,6 +43,26 @@ function checkInternalLinks(label, html) {
   }
 }
 
+function checkReferencedImages(label, html) {
+  const imgSrcs = [
+    ...html.matchAll(/(?:src|srcSet)="(\/images\/[^"?\s]+)/g),
+  ].map((match) => match[1])
+
+  const uniquePaths = new Set(imgSrcs)
+  expect(
+    `${label}: članak mora referencirati najmanje jednu lokalnu sliku iz /images/`,
+    uniquePaths.size > 0
+  )
+
+  for (const imgPath of uniquePaths) {
+    const distAsset = path.join(dist, imgPath.replace(/^\//, ""))
+    expect(
+      `${label}: nedostaje ili je prazna slika ${imgPath}`,
+      fs.existsSync(distAsset) && fs.statSync(distAsset).size > 200
+    )
+  }
+}
+
 // 1. Provjeri hub stranicu serijala
 const hubHtml = readDist("vodici/bitcoin-core-samostalna-pohrana/index.html")
 if (hubHtml) {
@@ -128,6 +148,10 @@ for (const moduleName of importedModules) {
     html.includes("guide-series-banner")
   )
   expect(
+    `${slug}: nedostaje provjera prije nastavka (checklist)`,
+    html.includes("guide-checklist-card")
+  )
+  expect(
     `${slug}: sadrži TODO`,
     !html.includes("TODO")
   )
@@ -136,21 +160,7 @@ for (const moduleName of importedModules) {
     !/[\u0400-\u04FF]/.test(html)
   )
 
-  for (const ext of ["webp", "jpg"]) {
-    expect(
-      `${slug}: nedostaje cover slika /images/self-custody/${slug}-cover.${ext}`,
-      fs.existsSync(
-        path.join(dist, "images/self-custody", `${slug}-cover.${ext}`)
-      )
-    )
-    expect(
-      `${slug}: nedostaje inline slika /images/self-custody/${slug}-inline.${ext}`,
-      fs.existsSync(
-        path.join(dist, "images/self-custody", `${slug}-inline.${ext}`)
-      )
-    )
-  }
-
+  checkReferencedImages(slug, html)
   checkInternalLinks(slug, html)
 }
 

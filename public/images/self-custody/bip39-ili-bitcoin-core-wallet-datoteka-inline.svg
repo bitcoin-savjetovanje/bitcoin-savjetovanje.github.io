@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="btc-entropy-title btc-entropy-desc">
+  <title id="btc-entropy-title">Tok entropije i nastanak ključeva u Bitcoin Coreu v32.1</title>
+  <desc id="btc-entropy-desc">Dijagram prikazuje pet izvora entropije u Bitcoin Coreu v32.1, njihovo kriptografsko miješanje kroz SHA-512 i SeedStrengthen, nastanak 32-bajtnog tajnog ključa u key.cpp, izgradnju BIP32 glavnog ključa i descriptor novčanika u wallet.cpp te pohranu u šifriranu backup datoteku bez BIP39 riječi.</desc>
+
+  <defs>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#213f31" />
+    </marker>
+    <marker id="arrow-clay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#a96b45" />
+    </marker>
+    <marker id="arrow-brass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b98d4b" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="540" fill="#fbfaf5" rx="12" />
+  <rect x="12" y="12" width="936" height="516" fill="#fffdf8" stroke="#ddd2c2" stroke-width="1" rx="8" />
+
+  <!-- Editorial Header -->
+  <text x="36" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#213f31">BITCOIN CORE V32.1 · NASTANAK KORIJENSKOG KLJUČA</text>
+  <text x="36" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#171612">Od slojevite entropije do šifrirane backup datoteke</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#ddd2c2" stroke-width="1" />
+
+  <!-- Column Headers -->
+  <text x="36" y="103" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#a96b45">1. IZVORI ENTROPIJE</text>
+  <text x="348" y="103" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#213f31">2. MIJEŠANJE I PROVJERA</text>
+  <text x="632" y="103" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#b98d4b">3. NOVČANIK I BACKUP</text>
+
+  <!-- Column 1: 5 Entropy Sources -->
+  <!-- Box 1: OS Rand -->
+  <rect x="36" y="116" width="268" height="62" rx="6" fill="#fffdf8" stroke="#213f31" stroke-width="1.5" />
+  <text x="50" y="139" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="700" fill="#171612">OS slučajnost (GetOSRand)</text>
+  <text x="50" y="159" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#474034">getrandom() / getentropy() · staje ako zakaže</text>
+
+  <!-- Box 2: CPU RNG -->
+  <rect x="36" y="190" width="268" height="62" rx="6" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1" />
+  <text x="50" y="213" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="700" fill="#171612">Hardverska slučajnost CPU-a</text>
+  <text x="50" y="233" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#474034">RDRAND / RDSEED kad postoji (dodatni sloj)</text>
+
+  <!-- Box 3: Time & Process Events -->
+  <rect x="36" y="264" width="268" height="62" rx="6" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1" />
+  <text x="50" y="287" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="700" fill="#171612">Precizno vrijeme i događaji</text>
+  <text x="50" y="307" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#474034">SeedSlow i SeedPeriodic tijekom izvršavanja</text>
+
+  <!-- Box 4: Static & Dynamic Environment -->
+  <rect x="36" y="338" width="268" height="62" rx="6" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1" />
+  <text x="50" y="361" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="700" fill="#171612">Statičko i dinamičko okruženje</text>
+  <text x="50" y="381" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#474034">SeedStartup: memorija, sustav i proces</text>
+
+  <!-- Box 5: Internal RNG State -->
+  <rect x="36" y="412" width="268" height="62" rx="6" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1" />
+  <text x="50" y="435" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="700" fill="#171612">Unutarnje RNG stanje</text>
+  <text x="50" y="455" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#474034">Akumulator pamti i miješa prethodno stanje</text>
+
+  <!-- Connectors Col 1 -> Col 2 Top -->
+  <path d="M 304 147 L 324 147 L 324 198" fill="none" stroke="#a96b45" stroke-width="1.3" />
+  <path d="M 304 221 L 324 221 L 324 198" fill="none" stroke="#a96b45" stroke-width="1.3" />
+  <path d="M 304 295 L 324 295 L 324 198" fill="none" stroke="#a96b45" stroke-width="1.3" />
+  <path d="M 304 369 L 324 369 L 324 198" fill="none" stroke="#a96b45" stroke-width="1.3" />
+  <path d="M 304 443 L 324 443 L 324 198" fill="none" stroke="#a96b45" stroke-width="1.3" />
+  <line x1="324" y1="198" x2="345" y2="198" stroke="#213f31" stroke-width="1.8" marker-end="url(#arrow-green)" />
+
+  <!-- Column 2 Top: SHA-512 & SeedStrengthen -->
+  <rect x="348" y="116" width="244" height="164" rx="6" fill="#fffdf8" stroke="#213f31" stroke-width="1.5" />
+  <text x="364" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#213f31">src/random.cpp</text>
+  <text x="364" y="164" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" fill="#171612">SHA-512 miješanje</text>
+  <text x="364" y="183" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" fill="#171612">i SeedStrengthen</text>
+  <line x1="364" y1="196" x2="576" y2="196" stroke="#ddd2c2" stroke-width="1" />
+  <text x="364" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Miješa sve izvore, stari akumulator</text>
+  <text x="364" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">  i brojač kroz SHA-512</text>
+  <text x="364" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Početno jačanje stanja pri startu</text>
+  <text x="364" y="270" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#a96b45">Nijedan izvor ne stoji sam</text>
+
+  <!-- Arrow Col 2 Top -> Col 2 Bottom -->
+  <line x1="470" y1="280" x2="470" y2="310" stroke="#213f31" stroke-width="1.8" marker-end="url(#arrow-green)" />
+
+  <!-- Column 2 Bottom: 32-byte Key -->
+  <rect x="348" y="314" width="244" height="160" rx="6" fill="#f3eee6" stroke="#a96b45" stroke-width="1.5" />
+  <text x="364" y="336" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#a96b45">src/key.cpp · CKey::MakeNewKey</text>
+  <text x="364" y="362" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" fill="#171612">32-bajtni tajni ključ</text>
+  <line x1="364" y1="375" x2="576" y2="375" stroke="#ddd2c2" stroke-width="1" />
+  <text x="364" y="395" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Poziva GetStrongRandBytes()</text>
+  <text x="364" y="414" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Rejection sampling: valjani</text>
+  <text x="364" y="431" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">  raspon krivulje secp256k1</text>
+  <text x="364" y="451" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Provjera javnog ključa i potpisa</text>
+
+  <!-- Connector Col 2 Bottom -> Col 3 Top -->
+  <path d="M 592 362 L 612 362 L 612 200 L 629 200" fill="none" stroke="#b98d4b" stroke-width="1.8" marker-end="url(#arrow-brass)" />
+
+  <!-- Column 3 Top: BIP32 & Descriptor Wallet -->
+  <rect x="632" y="116" width="292" height="164" rx="6" fill="#fffdf8" stroke="#b98d4b" stroke-width="1.5" />
+  <text x="648" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#a96b45">src/wallet/wallet.cpp</text>
+  <text x="648" y="164" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" fill="#171612">BIP32 glavni ključ</text>
+  <text x="648" y="183" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" fill="#171612">i descriptor novčanik</text>
+  <line x1="648" y1="196" x2="908" y2="196" stroke="#ddd2c2" stroke-width="1" />
+  <text x="648" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#213f31">SetupOwnDescriptorScriptPubKeyMans</text>
+  <text x="648" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Grane za primanje i ostatak (change)</text>
+  <text x="648" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Legacy, SegWit i Taproot deskriptori</text>
+  <text x="648" y="270" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Keypool priprema buduće adrese</text>
+
+  <!-- Arrow Col 3 Top -> Col 3 Bottom -->
+  <line x1="778" y1="280" x2="778" y2="310" stroke="#213f31" stroke-width="1.8" marker-end="url(#arrow-green)" />
+
+  <!-- Column 3 Bottom: Encrypted Backup File -->
+  <rect x="632" y="314" width="292" height="160" rx="6" fill="#213f31" stroke="#213f31" stroke-width="1.5" />
+  <text x="648" y="336" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#b98d4b">backupwallet + encryptwallet</text>
+  <text x="648" y="362" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" fill="#fffdf8">Šifrirana backup datoteka</text>
+  <line x1="648" y1="375" x2="908" y2="375" stroke="#476657" stroke-width="1" />
+  <text x="648" y="395" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#f3eee6">• Čuva korijen, deskriptore i oznake</text>
+  <text x="648" y="414" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#f3eee6">• Privatne ključeve zaključava lozinka</text>
+  <text x="648" y="433" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#f3eee6">• Bez 12 ili 24 BIP39 riječi na papiru</text>
+  <text x="648" y="454" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#e5c896">Stroj čuva datoteku · Čovjek čuva lozinku</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="490" x2="924" y2="490" stroke="#ddd2c2" stroke-width="1" />
+  <text x="36" y="512" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">Bitcoin Core v32.1 ne izlaže goli korijenski ključ za ručno prepisivanje: entropija ostaje u stroju, a čovjek upravlja neovisnom lozinkom i planom oporavka.</text>
+</svg>

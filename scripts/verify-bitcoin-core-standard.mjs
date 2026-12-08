@@ -105,7 +105,8 @@ for (const schemaType of [
   includes("Core strukturirani podaci", core, schemaType)
 }
 includes("Core datum objave", core, '"datePublished":"2026-08-04"')
-includes("Core datum izmjene", core, '"dateModified":"2026-08-04"')
+includes("Core datum izmjene", core, '"dateModified":"2026-12-08"')
+includes("Core sigurnosna revizija", core, "08.12.2026.")
 includes("Core slug", core, 'data-guide-slug="bitcoin-core-standard"')
 
 for (const heading of [
@@ -119,29 +120,43 @@ for (const heading of [
   "PSBT tijek rada",
   "Oporavak i nasljeđivanje",
   "Za koga ovaj model nije",
+  "Detaljni serijal: Bitcoin Core samostalna pohrana",
+  "GPG",
+  "Vault",
+  "Node",
 ]) {
   includes("Core sadržaj", core, heading)
 }
 
+for (const seriesHref of [
+  "/vodici/bitcoin-core-samostalna-pohrana/",
+  "/vodici/model-prijetnji-prije-alata/",
+  "/vodici/hardverski-novcanici-ekonomija-sigurnosti/",
+  "/vodici/bip39-ili-bitcoin-core-wallet-datoteka/",
+  "/vodici/vlastiti-bitcoin-core-node-provjera/",
+]) {
+  includes("Core serijal poveznica", core, `href="${seriesHref}"`)
+}
+
 for (const source of [
-  "https://bitcoincore.org/en/releases/31.1/",
-  "https://bitcoincore.org/en/doc/31.0.0/rpc/wallet/createwallet/",
-  "https://bitcoincore.org/en/doc/31.0.0/rpc/wallet/backupwallet/",
-  "https://bitcoincore.org/en/doc/31.0.0/rpc/wallet/restorewallet/",
-  "https://bitcoincore.org/en/doc/31.0.0/rpc/wallet/encryptwallet/",
-  "https://bitcoincore.org/en/doc/31.0.0/rpc/wallet/importdescriptors/",
-  "https://bitcoincore.org/en/doc/31.0.0/rpc/wallet/walletcreatefundedpsbt/",
-  "https://bitcoincore.org/en/doc/31.0.0/rpc/wallet/walletprocesspsbt/",
-  "https://bitcoincore.org/en/doc/31.0.0/rpc/rawtransactions/finalizepsbt/",
-  "https://bitcoincore.org/en/doc/31.0.0/rpc/wallet/rescanblockchain/",
-  "https://github.com/bitcoin/bitcoin/blob/v31.1/doc/managing-wallets.md",
-  "https://github.com/bitcoin/bitcoin/blob/v31.1/doc/psbt.md",
-  "https://github.com/bitcoin/bitcoin/blob/v31.1/doc/descriptors.md#basic-multisig-example",
-  "https://github.com/bitcoin/bitcoin/blob/v31.1/src/wallet/wallet.cpp#L3311-L3324",
-  "https://github.com/bitcoin/bitcoin/blob/v31.1/src/key.cpp#L157-L163",
-  "https://github.com/bitcoin/bitcoin/blob/v31.1/src/random.cpp#L455-L472",
-  "https://github.com/bitcoin/bitcoin/blob/v31.1/src/random.cpp#L568-L570",
-  "https://github.com/bitcoin/bitcoin/blob/v31.1/src/wallet/rpc/transactions.cpp#L885-L889",
+  "https://bitcoincore.org/en/releases/32.1/",
+  "https://bitcoincore.org/en/doc/32.0.0/rpc/wallet/createwallet/",
+  "https://bitcoincore.org/en/doc/32.0.0/rpc/wallet/backupwallet/",
+  "https://bitcoincore.org/en/doc/32.0.0/rpc/wallet/restorewallet/",
+  "https://bitcoincore.org/en/doc/32.0.0/rpc/wallet/encryptwallet/",
+  "https://bitcoincore.org/en/doc/32.0.0/rpc/wallet/importdescriptors/",
+  "https://bitcoincore.org/en/doc/32.0.0/rpc/wallet/walletcreatefundedpsbt/",
+  "https://bitcoincore.org/en/doc/32.0.0/rpc/wallet/walletprocesspsbt/",
+  "https://bitcoincore.org/en/doc/32.0.0/rpc/rawtransactions/finalizepsbt/",
+  "https://bitcoincore.org/en/doc/32.0.0/rpc/wallet/rescanblockchain/",
+  "https://github.com/bitcoin/bitcoin/blob/v32.1/doc/managing-wallets.md",
+  "https://github.com/bitcoin/bitcoin/blob/v32.1/doc/psbt.md",
+  "https://github.com/bitcoin/bitcoin/blob/v32.1/doc/descriptors.md#basic-multisig-example",
+  "https://github.com/bitcoin/bitcoin/blob/v32.1/src/wallet/wallet.cpp#L3650-L3674",
+  "https://github.com/bitcoin/bitcoin/blob/v32.1/src/key.cpp#L163-L169",
+  "https://github.com/bitcoin/bitcoin/blob/v32.1/src/random.cpp#L484-L554",
+  "https://github.com/bitcoin/bitcoin/blob/v32.1/src/random.cpp#L607-L610",
+  "https://github.com/bitcoin/bitcoin/blob/v32.1/src/wallet/rpc/transactions.cpp#L915-L918",
 ]) {
   includes("Core službeni izvor", core, `href="${source}"`)
 }

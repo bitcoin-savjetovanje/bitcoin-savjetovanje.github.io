@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="node-svg-title node-svg-desc">
+  <title id="node-svg-title">Archival Full Node i Pruned Node u Bitcoin Coreu v32.1</title>
+  <desc id="node-svg-desc">Usporedba arhivskog i pruned čvora: oba u potpunosti validiraju svaki blok od geneze, ali arhivski čuva sve blokove za rescanblockchain dok pruned briše blokove ispod pruneheight granice.</desc>
+
+  <!-- Background and editorial frame -->
+  <rect width="960" height="540" fill="#fbfaf5" />
+  <rect x="20" y="20" width="920" height="500" rx="14" fill="#fffdf8" stroke="#ddd2c2" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="48" y="54" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="1.6" fill="#a96b45">
+    USPOREDBA ČUVANJA BLOKOVA · BITCOIN CORE v32.1
+  </text>
+  <text x="48" y="84" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#171612">
+    Archival Full Node i Pruned Node: ista provjera, različita povijest na disku
+  </text>
+  <line x1="48" y1="104" x2="912" y2="104" stroke="#ddd2c2" stroke-width="1.2" />
+
+  <!-- Shared consensus validation banner -->
+  <rect x="48" y="118" width="864" height="54" rx="10" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1.2" />
+  <text x="480" y="141" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700" fill="#213f31">
+    Oba načina prolaze puni IBD: provjeravaju svaki blok od geneze i svako pravilo konsenzusa
+  </text>
+  <text x="480" y="160" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#474034">
+    Razlika nije u sigurnosti provjere, nego u tome brišu li se stari sirovi blokovi s diska nakon validacije.
+  </text>
+
+  <!-- LEFT CARD: Archival Full Node -->
+  <rect x="48" y="188" width="414" height="310" rx="12" fill="#fffdf8" stroke="#213f31" stroke-width="1.8" />
+  <rect x="68" y="204" width="236" height="22" rx="11" fill="#213f31" />
+  <text x="186" y="219" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#fffdf8">
+    PREPORUKA ZA TRAJNI KOORDINATOR
+  </text>
+  <text x="68" y="248" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" fill="#171612">
+    Archival Full Node
+  </text>
+  <text x="68" y="268" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#474034">
+    Svi validirani blokovi trajno ostaju pohranjeni lokalno
+  </text>
+
+  <!-- Left chain blocks -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">
+    <rect x="68" y="294" width="74" height="34" rx="6" fill="#eef4f0" stroke="#213f31" stroke-width="1.4" />
+    <text x="105" y="315" fill="#213f31">Blok #0</text>
+    <line x1="142" y1="311" x2="156" y2="311" stroke="#213f31" stroke-width="1.4" />
+
+    <rect x="156" y="294" width="74" height="34" rx="6" fill="#eef4f0" stroke="#213f31" stroke-width="1.4" />
+    <text x="193" y="315" fill="#213f31">Stari</text>
+    <line x1="230" y1="311" x2="244" y2="311" stroke="#213f31" stroke-width="1.4" />
+
+    <rect x="244" y="294" width="74" height="34" rx="6" fill="#eef4f0" stroke="#213f31" stroke-width="1.4" />
+    <text x="281" y="315" fill="#213f31">Nedavni</text>
+    <line x1="318" y1="311" x2="332" y2="311" stroke="#213f31" stroke-width="1.4" />
+
+    <rect x="332" y="294" width="74" height="34" rx="6" fill="#213f31" stroke="#213f31" stroke-width="1.4" />
+    <text x="369" y="315" fill="#fffdf8">Vrh lanca</text>
+  </g>
+  <text x="68" y="348" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#213f31">
+    Cijela mapa blocks + aktivni UTXO skup (chainstate)
+  </text>
+
+  <line x1="68" y1="364" x2="442" y2="364" stroke="#ddd2c2" stroke-width="1" />
+
+  <rect x="68" y="378" width="374" height="102" rx="8" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1" />
+  <text x="84" y="401" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-weight="700" fill="#213f31">
+    Obnova starog novčanika (rescanblockchain)
+  </text>
+  <text x="84" y="423" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#474034">
+    Prolazi kroz bilo koju visinu od geneze izravno s diska.
+  </text>
+  <text x="84" y="442" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#474034">
+    Uvoz starijih deskriptora i starih backupa radi odmah,
+  </text>
+  <text x="84" y="461" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#474034">
+    bez ponovnog preuzimanja stotina gigabajta u krizi.
+  </text>
+
+  <!-- RIGHT CARD: Pruned Node -->
+  <rect x="498" y="188" width="414" height="310" rx="12" fill="#fffdf8" stroke="#b98d4b" stroke-width="1.8" />
+  <rect x="518" y="204" width="214" height="22" rx="11" fill="#a96b45" />
+  <text x="625" y="219" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#fffdf8">
+    KOMPROMIS ZA OGRANIČENI DISK
+  </text>
+  <text x="518" y="248" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" fill="#171612">
+    Pruned Node
+  </text>
+  <text x="518" y="268" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#474034">
+    Stari blokovi brišu se nakon potpune validacije
+  </text>
+
+  <!-- Prune boundary label -->
+  <text x="692" y="286" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#a96b45">
+    pruneheight
+  </text>
+
+  <!-- Right chain blocks -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">
+    <rect x="518" y="294" width="72" height="34" rx="6" fill="#faf6ef" stroke="#b98d4b" stroke-width="1.3" stroke-dasharray="4 3" />
+    <text x="554" y="315" fill="#8c7f6c">Obrisano</text>
+    <line x1="590" y1="311" x2="604" y2="311" stroke="#b98d4b" stroke-width="1.2" stroke-dasharray="3 2" />
+
+    <rect x="604" y="294" width="72" height="34" rx="6" fill="#faf6ef" stroke="#b98d4b" stroke-width="1.3" stroke-dasharray="4 3" />
+    <text x="640" y="315" fill="#8c7f6c">Obrisano</text>
+
+    <!-- Prune cut line -->
+    <line x1="692" y1="291" x2="692" y2="332" stroke="#a96b45" stroke-width="1.8" stroke-dasharray="4 3" />
+
+    <rect x="708" y="294" width="74" height="34" rx="6" fill="#eef4f0" stroke="#213f31" stroke-width="1.4" />
+    <text x="745" y="315" fill="#213f31">Nedavni</text>
+    <line x1="782" y1="311" x2="796" y2="311" stroke="#213f31" stroke-width="1.4" />
+
+    <rect x="796" y="294" width="74" height="34" rx="6" fill="#213f31" stroke="#213f31" stroke-width="1.4" />
+    <text x="833" y="315" fill="#fffdf8">Vrh lanca</text>
+  </g>
+  <text x="518" y="348" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#a96b45">
+    Zadržan nedavni prozor blokova + puni UTXO skup (chainstate)
+  </text>
+
+  <line x1="518" y1="364" x2="892" y2="364" stroke="#ddd2c2" stroke-width="1" />
+
+  <rect x="518" y="378" width="374" height="102" rx="8" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1" />
+  <text x="534" y="401" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-weight="700" fill="#a96b45">
+    Granica u RPC-u (transactions.cpp)
+  </text>
+  <text x="534" y="423" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#474034">
+    rescanblockchain odbija visine ispod pruneheight.
+  </text>
+  <text x="534" y="442" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#474034">
+    Stari novčanik bez svježe povijesti traži ponovno
+  </text>
+  <text x="534" y="461" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#474034">
+    preuzimanje blokova ili prelazak na arhivski čvor.
+  </text>
+</svg>

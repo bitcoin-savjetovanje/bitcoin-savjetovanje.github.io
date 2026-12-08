@@ -1,0 +1,1366 @@
+/* ==========================================================================
+   Bitcoin Savjetovanje — Editorial Components, Delight & Light/Dark Polish
+   Loaded LAST in src/entry-client.tsx. Zero `transition: all`.
+   ========================================================================== */
+
+/* ---------- 1. Icon Morph Utility (opacity + scale + blur) ---------- */
+.icon-morph {
+  position: relative;
+  display: inline-grid;
+  width: 1rem;
+  height: 1rem;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.icon-morph__item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  scale: 0.25;
+  filter: blur(4px);
+  transition-property: opacity, scale, filter;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.icon-morph__item[data-visible="true"] {
+  opacity: 1;
+  scale: 1;
+  filter: blur(0);
+}
+
+/* ---------- 2. Header Brand, CTA Sheen & Arrow Micro-shifts ---------- */
+.site-header__logo {
+  transition-property: transform;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.site-header__brand:hover .site-header__logo {
+  transform: rotate(-8deg) scale(1.04);
+}
+
+.site-theme-toggle {
+  transition-property: background-color, border-color, color, scale;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.site-theme-toggle:active {
+  scale: 0.96;
+}
+
+:is(.cta-primary, .op-button--primary, .op-button--light) {
+  position: relative;
+  overflow: hidden;
+  transition-property: background-color, border-color, color, box-shadow, scale;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:is(.cta-primary, .op-button--primary)::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -65%;
+  width: 45%;
+  background: linear-gradient(
+    105deg,
+    transparent,
+    rgb(255 255 255 / 22%),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  transition-property: transform;
+  transition-duration: 520ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.cta-primary, .op-button--primary):hover::after {
+    transform: translateX(360%) skewX(-18deg);
+  }
+}
+
+:is(.op-text-link, .op-about__links a, .founder-text-link, .guide-back-link) svg {
+  transition-property: transform;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:is(.op-text-link, .op-about__links a, .founder-text-link):hover svg {
+  transform: translate(2px, -1px);
+}
+
+.guide-back-link:hover svg {
+  transform: translateX(-2px);
+}
+
+.op-about img,
+.founder-portrait img {
+  transition-property: transform;
+  transition-duration: 420ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .op-about figure:hover img,
+  .founder-portrait:hover img {
+    transform: scale(1.02);
+  }
+}
+
+/* ---------- 3. Desktop-Only Cursor Spotlight ---------- */
+@media (hover: hover) and (pointer: fine) {
+  :is(
+    .op-area-grid > article,
+    .op-guide-grid > article,
+    .op-principles__grid > article,
+    .op-support-principle__grid > article,
+    .op-support-methods__grid > article,
+    .op-fit aside,
+    .founder-experience__grid > article,
+    .founder-public-work__grid > article,
+    .guide-takeaways__card,
+    .guide-mid-break,
+    .guide-mid-v4v,
+    .guide-related-card,
+    .guide-next-card,
+    .guide-section-card,
+    .guide-data-card,
+    .case-panel,
+    .bitcoin-today-metric-card
+  ) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  :is(
+    .op-area-grid > article,
+    .op-guide-grid > article,
+    .op-principles__grid > article,
+    .op-support-principle__grid > article,
+    .op-support-methods__grid > article,
+    .op-fit aside,
+    .founder-experience__grid > article,
+    .founder-public-work__grid > article,
+    .guide-takeaways__card,
+    .guide-mid-break,
+    .guide-mid-v4v,
+    .guide-related-card,
+    .guide-next-card,
+    .guide-section-card,
+    .guide-data-card,
+    .case-panel,
+    .bitcoin-today-metric-card
+  )::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      260px circle at var(--delight-x, 50%) var(--delight-y, 50%),
+      color-mix(in oklab, var(--bitcoin-orange), transparent 89%),
+      transparent 70%
+    );
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 240ms;
+    transition-timing-function: ease-out;
+    pointer-events: none;
+  }
+
+  :is(
+    .op-area-grid > article,
+    .op-guide-grid > article,
+    .op-principles__grid > article,
+    .op-support-principle__grid > article,
+    .op-support-methods__grid > article,
+    .op-fit aside,
+    .founder-experience__grid > article,
+    .founder-public-work__grid > article,
+    .guide-takeaways__card,
+    .guide-mid-break,
+    .guide-mid-v4v,
+    .guide-related-card,
+    .guide-next-card,
+    .guide-section-card,
+    .guide-data-card,
+    .case-panel,
+    .bitcoin-today-metric-card
+  ):hover::before {
+    opacity: 1;
+  }
+}
+
+/* ---------- 4. Scroll Choreography (Below the Fold Only) ---------- */
+[data-delight-reveal="true"] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition-property: opacity, transform;
+  transition-duration: 240ms;
+  transition-delay: var(--delight-delay, 0ms);
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-delight-reveal="true"].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- 5. Reading Progress Gradient ---------- */
+.reading-progress span {
+  background: linear-gradient(
+    90deg,
+    var(--btcp-navy),
+    var(--primary),
+    var(--bitcoin-orange-soft)
+  );
+  transition-property: width;
+  transition-duration: 120ms;
+  transition-timing-function: linear;
+}
+
+/* ---------- 6. Home & About Additions (Expectation + 3 Principles) ---------- */
+.op-hero__expectation {
+  max-width: 38rem;
+  margin: 1.1rem 0 0;
+  color: var(--op-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.op-hero__expectation a {
+  color: var(--op-ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--primary), transparent 45%);
+  text-underline-offset: 0.2rem;
+}
+
+.op-principles__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.op-principles__grid article {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.35rem 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: var(--shadow-border);
+}
+
+.op-principles__grid article svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  color: var(--accent-eyebrow);
+  flex-shrink: 0;
+}
+
+.op-principles__grid h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.op-principles__grid p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.founder-principles__grid {
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 900px) {
+  .op-principles__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 7. Conversation Topic Pill & Calendar Status ---------- */
+.op-booking-topic {
+  margin-top: 1.4rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid color-mix(in oklab, var(--primary), var(--border) 60%);
+  border-radius: 0.9rem;
+  background: color-mix(in oklab, var(--btcp-gold-soft), var(--card) 55%);
+}
+
+.op-booking-topic span {
+  display: block;
+  color: var(--accent-eyebrow);
+  font-size: 0.72rem;
+  font-weight: 760;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.op-booking-topic p {
+  margin: 0.35rem 0 0;
+  color: var(--foreground);
+  font-size: 0.96rem;
+  font-weight: 560;
+  line-height: 1.5;
+}
+
+.conversation-calendar__placeholder-status {
+  margin-bottom: 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+  font-weight: 550;
+  text-align: center;
+}
+
+/* ---------- 8. Guides: "U 60 sekundi" 3-Card Takeaways ---------- */
+.guide-takeaways {
+  margin-block: 2.25rem;
+  padding: clamp(1.25rem, 3vw, 1.85rem);
+  border: 1px solid color-mix(in oklab, var(--primary), var(--border) 68%);
+  border-radius: 1.15rem;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--btcp-gold-soft), var(--card) 60%),
+    var(--card)
+  );
+  box-shadow: var(--shadow-border);
+}
+
+.guide-takeaways__header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.1rem;
+}
+
+.guide-takeaways__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--primary), var(--border) 55%);
+  background: var(--card);
+  color: var(--accent-eyebrow);
+  font-size: 0.72rem;
+  font-weight: 760;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.guide-takeaways__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.guide-takeaways__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--card);
+}
+
+.guide-takeaways__card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.guide-takeaways__icon {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 0.55rem;
+  background: color-mix(in oklab, var(--btcp-gold-soft), var(--card) 25%);
+  color: var(--accent-eyebrow);
+}
+
+.guide-takeaways__eyebrow {
+  margin: 0;
+  color: var(--accent-eyebrow);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.guide-takeaways__text {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 0.94rem;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+@media (max-width: 900px) {
+  .guide-takeaways__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 9. Collapsible <details> TOC with Chevron & Tabular Numbers ---------- */
+.guide-toc-details {
+  padding: clamp(1.15rem, 2.5vw, 1.6rem);
+  border-radius: 1.1rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow-border);
+}
+
+.guide-toc-details__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.guide-toc-details__summary::-webkit-details-marker {
+  display: none;
+}
+
+.guide-toc-details__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.05rem;
+}
+
+.guide-toc-details__count {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--muted-foreground);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.guide-toc-details__chevron {
+  flex-shrink: 0;
+  color: var(--accent-eyebrow);
+  transition-property: transform;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.guide-toc-details[open] .guide-toc-details__chevron {
+  transform: rotate(180deg);
+}
+
+.guide-toc-details__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 1.25rem;
+  margin: 1rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.guide-toc-details__list a {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.55rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transition-property: background-color, color;
+  transition-duration: 150ms;
+}
+
+.guide-toc-details__list a:hover,
+.guide-toc-details__list a[aria-current="location"] {
+  background: var(--btcp-gold-soft);
+  color: var(--foreground);
+}
+
+.guide-toc-details__num {
+  color: var(--accent-eyebrow);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .guide-toc-details__list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 10. H2 Optical Alignment & Anchor Copy Link ---------- */
+.guide-heading-with-icon {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.guide-pictogram {
+  flex: 0 0 auto;
+  margin-top: 0.16em;
+}
+
+.guide-heading-with-anchor {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.guide-heading-with-anchor__main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.guide-heading-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.55rem;
+  flex-shrink: 0;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  background: transparent;
+  color: var(--muted-foreground);
+  opacity: 0.35;
+  cursor: pointer;
+  transition-property: opacity, background-color, border-color, color, scale;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.guide-content-section h2:hover .guide-heading-anchor,
+.bip110-article__section-heading:hover .guide-heading-anchor,
+.guide-heading-anchor:focus-visible,
+.guide-heading-anchor[data-copied="true"] {
+  opacity: 1;
+  border-color: var(--border);
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.guide-heading-anchor[data-copied="true"] {
+  border-color: color-mix(in oklab, var(--primary), var(--border) 50%);
+  color: var(--accent-eyebrow);
+}
+
+.guide-heading-anchor:active {
+  scale: 0.96;
+}
+
+.guide-heading-anchor__toast {
+  font-size: 0.74rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.guide-heading-anchor__toast:empty {
+  display: none;
+}
+
+/* ---------- 11. Mid-Article Visual Breaks, Mid V4V Card & HR Divider ---------- */
+.guide-mid-break {
+  margin-block: 2.25rem;
+  padding: clamp(1.25rem, 3vw, 1.85rem);
+  border: 1px solid var(--border);
+  border-radius: 1.15rem;
+  background: var(--card);
+  box-shadow: var(--shadow-border);
+}
+
+.guide-mid-break__header {
+  margin-bottom: 1.15rem;
+}
+
+.guide-mid-break__eyebrow {
+  margin: 0;
+  color: var(--accent-eyebrow);
+  font-size: 0.72rem;
+  font-weight: 760;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.guide-mid-break__header h3 {
+  margin: 0.35rem 0 0;
+  font-size: 1.28rem;
+  line-height: 1.25;
+}
+
+.guide-mid-break__comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.guide-mid-break__column {
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--secondary);
+}
+
+.guide-mid-break__column.is-highlighted {
+  border-color: color-mix(in oklab, var(--primary), var(--border) 48%);
+  background: color-mix(in oklab, var(--btcp-gold-soft), var(--card) 55%);
+}
+
+.guide-mid-break__column h4 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: var(--foreground);
+}
+
+.guide-mid-break__column ul {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-mid-break__column li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.guide-mid-break__column.is-highlighted li svg {
+  margin-top: 0.2rem;
+  color: var(--accent-eyebrow);
+}
+
+.guide-mid-break__flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-mid-break__flow li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--secondary);
+}
+
+.guide-mid-break__step-num {
+  color: var(--accent-eyebrow);
+  font-size: 0.75rem;
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+}
+
+.guide-mid-break__flow h4,
+.guide-mid-break__scenarios h4 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--foreground);
+}
+
+.guide-mid-break__flow p,
+.guide-mid-break__scenarios p {
+  margin: 0.35rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.58;
+}
+
+.guide-mid-break__scenarios {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.guide-mid-break__scenarios article {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--secondary);
+}
+
+.guide-mid-break__badge {
+  margin: 0 0 0.45rem !important;
+  color: var(--accent-eyebrow) !important;
+  font-size: 0.7rem !important;
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 820px) {
+  .guide-mid-break__comparison,
+  .guide-mid-break__flow,
+  .guide-mid-break__scenarios {
+    grid-template-columns: 1fr;
+  }
+}
+
+.guide-mid-v4v {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-block: 2.5rem;
+  padding: clamp(1.3rem, 3vw, 1.8rem);
+  border: 1px solid color-mix(in oklab, var(--primary), var(--border) 62%);
+  border-radius: 1.15rem;
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--btcp-gold-soft), var(--card) 55%),
+    var(--card)
+  );
+  box-shadow: var(--shadow-border);
+}
+
+.guide-mid-v4v__copy {
+  max-width: 34rem;
+}
+
+.guide-mid-v4v__eyebrow {
+  margin: 0;
+  color: var(--accent-eyebrow);
+  font-size: 0.71rem;
+  font-weight: 760;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.guide-mid-v4v__copy h3 {
+  margin: 0.35rem 0 0;
+  font-size: 1.18rem;
+  line-height: 1.3;
+}
+
+.guide-mid-v4v__copy p:last-child {
+  margin: 0.45rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.guide-mid-v4v__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.guide-mid-v4v__primary,
+.guide-mid-v4v__secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.65rem;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 650;
+  text-decoration: none !important;
+  transition-property: background-color, border-color, color, scale;
+  transition-duration: 160ms;
+}
+
+.guide-mid-v4v__primary {
+  background: var(--primary);
+  color: var(--primary-foreground) !important;
+}
+
+.guide-mid-v4v__primary:hover {
+  background: var(--cta-orange-hover);
+  color: var(--primary-foreground) !important;
+}
+
+.guide-mid-v4v__secondary {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground) !important;
+}
+
+.guide-mid-v4v__secondary:hover {
+  background: var(--secondary);
+}
+
+.guide-mid-v4v__primary:active,
+.guide-mid-v4v__secondary:active {
+  scale: 0.96;
+}
+
+.guide-divider {
+  width: min(12rem, 45%);
+  height: 1px;
+  margin: clamp(2.75rem, 4.5vw, 3.75rem) auto;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+
+.guide-sections-stack > .guide-content-section + .guide-content-section,
+.guide-sections-stack > .guide-mid-break + .guide-content-section,
+.guide-sections-stack > .guide-mid-v4v + .guide-content-section,
+.guide-divider + .guide-content-section {
+  margin-top: clamp(3.5rem, 6vw, 5rem);
+}
+
+.guide-content-section
+  > div
+  > :is(.guide-data-grid, .guide-card-grid, .guide-table-shell, .guide-callout) {
+  margin-block: 1.75rem;
+}
+
+.bip110-article__body h2 {
+  margin-top: clamp(2.75rem, 4.5vw, 3.75rem);
+}
+
+.guide-sticky-cta__support-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--primary), transparent 55%);
+  text-underline-offset: 0.22rem;
+}
+
+.guide-sticky-cta__support-link:hover {
+  color: var(--accent-eyebrow);
+}
+
+/* ---------- 12. Lightbox & Image Zoom ---------- */
+.guide-section-image-zoom {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.guide-section-image-zoom__badge {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  background: rgb(16 24 34 / 72%);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  opacity: 0.85;
+  transition-property: opacity, transform;
+  transition-duration: 160ms;
+}
+
+.guide-section-image-zoom:hover .guide-section-image-zoom__badge {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.guide-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: rgb(10 15 22 / 84%);
+  backdrop-filter: blur(8px);
+  animation: guide-lightbox-in 180ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes guide-lightbox-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.guide-lightbox__dialog {
+  position: relative;
+  max-width: min(92vw, 72rem);
+  max-height: 90vh;
+}
+
+.guide-lightbox__close {
+  position: absolute;
+  top: -0.75rem;
+  right: -0.75rem;
+  z-index: 2;
+  display: inline-grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 22%);
+  background: rgb(18 27 38 / 92%);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 45%);
+  transition-property: background-color, scale;
+  transition-duration: 150ms;
+}
+
+.guide-lightbox__close:hover {
+  background: var(--primary);
+}
+
+.guide-lightbox__close:active {
+  scale: 0.96;
+}
+
+.guide-lightbox__figure {
+  margin: 0;
+  padding: 0.6rem;
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 55%);
+}
+
+.guide-lightbox__figure img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(88vh - 5rem);
+  border-radius: 0.65rem;
+  object-fit: contain;
+  outline: 1px solid var(--image-outline);
+  outline-offset: -1px;
+}
+
+.guide-lightbox__figure figcaption {
+  padding: 0.75rem 0.5rem 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ---------- 13. Floating V4V Reader Pill & Popover ---------- */
+.v4v-reader {
+  position: fixed;
+  bottom: max(1rem, calc(env(safe-area-inset-bottom) + 0.5rem));
+  z-index: 45;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition-property: opacity, transform;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.v4v-reader--left {
+  left: max(1rem, env(safe-area-inset-left));
+}
+
+.v4v-reader--right {
+  right: max(1rem, env(safe-area-inset-right));
+}
+
+.v4v-reader.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.v4v-reader-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0 0.95rem 0 0.65rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--primary), var(--border) 55%);
+  background: color-mix(in oklab, var(--card), transparent 4%);
+  color: var(--foreground);
+  font-size: 0.84rem;
+  font-weight: 650;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 12px 30px rgb(24 22 18 / 14%),
+    0 0 0 1px rgb(0 0 0 / 4%);
+  transition-property: border-color, background-color, box-shadow, scale;
+  transition-duration: 160ms;
+}
+
+.v4v-reader-pill:hover {
+  border-color: var(--primary);
+  box-shadow:
+    0 14px 32px rgb(24 22 18 / 20%),
+    0 0 0 1px color-mix(in oklab, var(--primary), transparent 65%);
+}
+
+.v4v-reader-pill:active {
+  scale: 0.96;
+}
+
+.v4v-reader-pill__ring-bg {
+  stroke: var(--border);
+}
+
+.v4v-reader-pill__ring-fg {
+  stroke: var(--primary);
+  transition-property: stroke-dashoffset;
+  transition-duration: 160ms;
+}
+
+.v4v-reader-pill__pct {
+  font-size: 0.8rem;
+  font-weight: 720;
+}
+
+.v4v-reader-pill__sep {
+  width: 1px;
+  height: 1rem;
+  background: var(--border);
+}
+
+.v4v-reader-pill__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent-eyebrow);
+}
+
+.v4v-reader-popover {
+  position: absolute;
+  bottom: calc(100% + 0.65rem);
+  width: min(21rem, calc(100vw - 2rem));
+  padding: 1.05rem;
+  border-radius: 1.15rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: 0 20px 52px rgb(20 18 14 / 22%);
+}
+
+.v4v-reader--left .v4v-reader-popover {
+  left: 0;
+}
+
+.v4v-reader--right .v4v-reader-popover {
+  right: 0;
+}
+
+.v4v-reader-popover__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.v4v-reader-popover__eyebrow {
+  margin: 0;
+  color: var(--accent-eyebrow);
+  font-size: 0.68rem;
+  font-weight: 760;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.v4v-reader-popover__title {
+  margin: 0.25rem 0 0;
+  color: var(--foreground);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.v4v-reader-popover__close {
+  display: inline-grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  margin: -0.35rem -0.35rem 0 0;
+  border: 0;
+  border-radius: 0.65rem;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.v4v-reader-popover__close:hover {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+.v4v-reader-popover__progress {
+  margin-top: 0.85rem;
+}
+
+.v4v-reader-popover__progress span {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--muted-foreground);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.v4v-reader-popover__track {
+  height: 0.35rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--secondary);
+}
+
+.v4v-reader-popover__track span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+.v4v-reader-popover__actions {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+}
+
+.v4v-reader-popover__action {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition-property: background-color, border-color, color, scale;
+  transition-duration: 150ms;
+}
+
+.v4v-reader-popover__action:hover {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+.v4v-reader-popover__action.is-primary {
+  justify-content: space-between;
+  border-color: transparent;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.v4v-reader-popover__action.is-primary:hover {
+  background: var(--cta-orange-hover);
+  color: var(--primary-foreground);
+}
+
+.v4v-reader-popover__action:active {
+  scale: 0.96;
+}
+
+/* ---------- 14. Structured Footer & Back-to-Top Tablet/Mobile Clearance ---------- */
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.85fr);
+  gap: 2.5rem 3rem;
+  align-items: start;
+}
+
+.site-footer__columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.site-footer__columns h2 {
+  margin: 0 0 0.65rem;
+  font-size: 0.76rem !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase;
+  color: oklch(86% 0.015 90) !important;
+}
+
+.site-footer__columns ul {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__columns a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 900px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer__columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .site-footer--has-sticky-cta {
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  }
+
+  .back-to-top-button {
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, calc(env(safe-area-inset-bottom) + 0.5rem));
+  }
+
+  .back-to-top-button[data-has-sticky-cta="true"],
+  .v4v-reader[data-has-sticky-cta="true"] {
+    bottom: calc(
+      max(0.65rem, calc(env(safe-area-inset-bottom) + 0.25rem)) + 4.35rem
+    );
+  }
+}
+
+/* ---------- 15. Interactive Tool Polish (Assessment, BudgetZero, Search) ---------- */
+.bitcoin-check__timeline-point.is-clickable {
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  transition-property: transform, background-color, scale;
+  transition-duration: 150ms;
+}
+
+.bitcoin-check__timeline-point.is-clickable:hover {
+  transform: scale(1.14);
+}
+
+.bitcoin-check__timeline-point.is-clickable:active {
+  scale: 0.96;
+}
+
+.budget-zero-progress__button {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  min-height: 2.5rem;
+  padding: 0.15rem 0.35rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.budget-zero-progress__button:hover {
+  text-decoration: underline;
+}
+
+.budget-zero-inline-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.budget-zero-confirm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: 1rem;
+  padding: 0.95rem 1.25rem;
+  border: 1px solid color-mix(in oklab, var(--destructive), var(--border) 55%);
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--destructive), var(--card) 92%);
+}
+
+.budget-zero-confirm-bar p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 560;
+}
+
+.budget-zero-result-footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.site-search__result[data-highlighted="true"] {
+  border-color: color-mix(in oklab, var(--primary), var(--border) 50%);
+  background: var(--btcp-gold-soft);
+}
+
+/* ---------- 16. Reduced Motion Override ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-delight-reveal="true"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .cta-primary::after,
+  .op-button--primary::after {
+    display: none !important;
+  }
+
+  .guide-lightbox {
+    animation: none !important;
+  }
+}

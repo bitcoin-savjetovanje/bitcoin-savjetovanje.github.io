@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { CalendarDays } from "lucide-react"
 
 import { CalBookingLink } from "@/components/CalBookingLink"
+import { useTheme } from "@/components/theme-provider"
 import { Button } from "@/components/ui/button"
 import {
   BOOKING_URL,
@@ -28,11 +29,20 @@ const calInlineStyle = {
   minHeight: "43rem",
 } as const
 
-function CalendarPlaceholder() {
+function CalendarPlaceholder({ timedOut }: { timedOut?: boolean }) {
   return (
-    <div className="conversation-calendar__placeholder" aria-hidden="true">
-      <div className="conversation-calendar__placeholder-bar" />
-      <div className="conversation-calendar__placeholder-grid">
+    <div
+      className="conversation-calendar__placeholder"
+      role="status"
+      aria-live="polite"
+    >
+      <div className="conversation-calendar__placeholder-status">
+        {timedOut
+          ? "Kalendar se sporije učitava. Možete odabrati termin izravno putem poveznice ispod."
+          : "Učitavanje slobodnih termina…"}
+      </div>
+      <div className="conversation-calendar__placeholder-bar" aria-hidden="true" />
+      <div className="conversation-calendar__placeholder-grid" aria-hidden="true">
         {Array.from({ length: 35 }, (_, index) => (
           <span key={index} />
         ))}
@@ -54,16 +64,19 @@ export function CalInlineEmbed({
   )
   const [shouldLoad, setShouldLoad] = useState(false)
   const [loadFailed, setLoadFailed] = useState(false)
+  const [calendarReady, setCalendarReady] = useState(false)
+  const [timedOut, setTimedOut] = useState(false)
+  const { resolvedTheme } = useTheme()
 
   const config = useMemo(
     () => ({
       layout: "month_view" as const,
       useSlotsViewOnSmallScreen: "true",
-      theme: "light" as const,
+      theme: resolvedTheme,
       ...(prefillQuestion ? { pitanje: prefillQuestion } : {}),
       ...(prefillContext ? { kontekst: prefillContext } : {}),
     }),
-    [prefillContext, prefillQuestion]
+    [prefillContext, prefillQuestion, resolvedTheme]
   )
 
   useEffect(() => {
@@ -80,7 +93,10 @@ export function CalInlineEmbed({
   }, [])
 
   useEffect(() => {
-    if (!isDesktop || !topicReady || shouldLoad) {
+    const domDark = document.documentElement.classList.contains("dark")
+    const themeSynced = domDark ? resolvedTheme === "dark" : true
+
+    if (!isDesktop || !topicReady || !themeSynced || shouldLoad) {
       return
     }
 
@@ -92,7 +108,7 @@ export function CalInlineEmbed({
         mode: "desktop",
       })
     }
-  }, [isDesktop, shouldLoad, topicReady])
+  }, [isDesktop, resolvedTheme, shouldLoad, topicReady])
 
   useEffect(() => {
     if (!shouldLoad || !isDesktop) {
@@ -109,6 +125,8 @@ export function CalInlineEmbed({
         return
       }
 
+      setCalendarReady(true)
+      setTimedOut(false)
       setLoadFailed(false)
       trackFirstPartyInteraction("conversation-inline-calendar-ready", {
         mode: "desktop",
@@ -145,10 +163,10 @@ export function CalInlineEmbed({
 
         calApi = cal
         cal("ui", {
-          theme: "light",
+          theme: resolvedTheme,
           cssVarsPerTheme: {
-            light: { "cal-brand": "#D97824" },
-            dark: { "cal-brand": "#D97824" },
+            light: { "cal-brand": "#b85600" },
+            dark: { "cal-brand": "#d97824" },
           },
           hideEventTypeDetails: true,
           layout: "month_view",
@@ -178,7 +196,19 @@ export function CalInlineEmbed({
       })
       calApi("off", { action: "linkFailed", callback: handleFailure })
     }
-  }, [isDesktop, shouldLoad])
+  }, [isDesktop, resolvedTheme, shouldLoad])
+
+  useEffect(() => {
+    if (!shouldLoad || !isDesktop || calendarReady || loadFailed) {
+      return
+    }
+
+    const timer = window.setTimeout(() => {
+      setTimedOut(true)
+    }, 8000)
+
+    return () => window.clearTimeout(timer)
+  }, [calendarReady, isDesktop, loadFailed, shouldLoad])
 
   return (
     <section
@@ -215,8 +245,9 @@ export function CalInlineEmbed({
       <div className="conversation-calendar__desktop">
         <div className="conversation-calendar__frame">
           {shouldLoad && isDesktop ? (
-            <Suspense fallback={<CalendarPlaceholder />}>
+            <Suspense fallback={<CalendarPlaceholder timedOut={timedOut} />}>
               <LazyCal
+                key={resolvedTheme}
                 namespace={CAL_BOOKING_NAMESPACE}
                 calLink={CAL_BOOKING_LINK}
                 style={calInlineStyle}
@@ -225,7 +256,7 @@ export function CalInlineEmbed({
               />
             </Suspense>
           ) : (
-            <CalendarPlaceholder />
+            <CalendarPlaceholder timedOut={timedOut} />
           )}
         </div>
 

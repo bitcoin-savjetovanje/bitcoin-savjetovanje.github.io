@@ -274,9 +274,9 @@ export function ReadingEssay() {
                         {row.years}
                       </span>
                     </th>
-                    <td className="px-1">{format(row.low)}×</td>
-                    <td className="px-1">{format(row.high)}×</td>
-                    <td className="pl-1">{format(row.volatility)} %</td>
+                    <td className="px-1 tabular-nums">{format(row.low)}×</td>
+                    <td className="px-1 tabular-nums">{format(row.high)}×</td>
+                    <td className="pl-1 tabular-nums">{format(row.volatility)} %</td>
                   </tr>
                 ))}
               </tbody>

@@ -245,11 +245,27 @@ for (const [relativePath, expectedHeading] of headingRegressions) {
 for (const artifact of [
   "404.html",
   "robots.txt",
+  "rss.xml",
   "_headers",
   "downloads/sample-osobni-bitcoin-standard.pdf",
   "downloads/ogledni-sazetak-bitcoin-briefinga-za-upravu.pdf",
 ]) {
   check(fs.existsSync(path.join(distDir, artifact)), `Nedostaje ${artifact}`)
+}
+
+const rss = read("rss.xml")
+if (rss) {
+  check(rss.includes("<rss version=\"2.0\""), "rss.xml nema RSS 2.0 root element")
+  const rssItemTitles = [...rss.matchAll(/<item>[\s\S]*?<title>([\s\S]*?)<\/title>/g)].map(
+    (match) => match[1]
+  )
+  check(rssItemTitles.length >= 30, "rss.xml treba sadržavati sve vodiče")
+  for (const itemTitle of rssItemTitles) {
+    check(
+      !itemTitle.includes("Bitcoin Savjetovanje"),
+      `rss.xml stavka ponavlja naziv stranice u naslovu: ${itemTitle}`
+    )
+  }
 }
 
 if (failures.length) {

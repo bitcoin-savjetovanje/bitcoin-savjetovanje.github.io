@@ -95,12 +95,12 @@
   transition-property: background-color, color, box-shadow, scale;
 }
 .op-button--primary {
-  background: var(--op-orange);
+  background: var(--primary);
   color: var(--primary-foreground);
   box-shadow: var(--shadow-border);
 }
 .op-button--primary:hover {
-  background: color-mix(in oklab, var(--op-orange), black 10%);
+  background: var(--cta-orange-hover);
 }
 .op-button--light {
   background: var(--paper);
@@ -144,7 +144,7 @@
   max-width: 38rem;
   gap: 0.6rem;
   margin: 1.25rem 0 0;
-  color: var(--op-muted);
+  color: color-mix(in oklab, var(--op-ink), var(--op-muted) 45%);
   font-size: 0.83rem;
   line-height: 1.6;
 }
@@ -153,7 +153,7 @@
   height: 1rem;
   margin-top: 0.15rem;
   flex: none;
-  color: var(--op-green);
+  color: var(--accent-eyebrow);
 }
 
 .op-hero__visual {
@@ -261,13 +261,13 @@
 .op-bridge-copy {
   max-width: 52rem;
   margin: 3.5rem 0 0 auto;
-  color: var(--op-green);
+  color: var(--op-ink);
   font-size: clamp(1.25rem, 2vw, 1.7rem);
   line-height: 1.45;
 }
 
 .op-work {
-  background: #ece8df;
+  background: var(--secondary);
 }
 .op-area-grid {
   display: grid;
@@ -275,13 +275,13 @@
   gap: 1px;
   overflow: hidden;
   border-radius: 1.25rem;
-  background: rgba(24, 32, 25, 0.1);
-  box-shadow: 0 12px 45px rgba(43, 36, 27, 0.055);
+  background: var(--border);
+  box-shadow: var(--shadow-border);
 }
 .op-area-grid article {
   min-height: 16rem;
   padding: 2rem;
-  background: #f8f5ef;
+  background: var(--card);
 }
 .op-area-grid svg {
   width: 1.3rem;
@@ -399,10 +399,8 @@
   min-height: 20rem;
   padding: 2rem;
   border-radius: 1.1rem;
-  background: #ede8de;
-  box-shadow:
-    0 0 0 1px rgba(20, 30, 22, 0.055),
-    0 16px 45px rgba(42, 34, 24, 0.04);
+  background: var(--card);
+  box-shadow: var(--shadow-border);
 }
 .op-guide-grid h3 {
   margin: 2rem 0 1rem;
@@ -451,7 +449,7 @@
 }
 
 .op-fit {
-  background: #ece8df;
+  background: var(--secondary);
 }
 .op-fit__grid {
   display: grid;
@@ -552,7 +550,7 @@
 }
 
 .op-faq {
-  background: #ece8df;
+  background: var(--secondary);
 }
 .op-faq__grid {
   display: grid;
@@ -587,8 +585,8 @@
   flex: none;
   place-items: center;
   border-radius: 50%;
-  color: var(--op-green);
-  background: rgba(31, 59, 46, 0.08);
+  color: var(--accent-eyebrow);
+  background: color-mix(in oklab, var(--accent-eyebrow), transparent 88%);
   font-size: 1.25rem;
   transition-property: rotate, background-color;
 }
@@ -605,16 +603,14 @@
 
 .op-final {
   padding: clamp(5rem, 9vw, 8rem) 0;
-  background: #ede8df;
+  background: var(--secondary);
 }
 .op-final__panel {
   padding: clamp(3rem, 8vw, 6.5rem);
   border-radius: 1.5rem;
   text-align: center;
-  background: #f9f7f1;
-  box-shadow:
-    0 0 0 1px rgba(20, 30, 22, 0.055),
-    0 24px 70px rgba(45, 36, 25, 0.06);
+  background: var(--card);
+  box-shadow: var(--shadow-border);
 }
 .op-final__panel > svg {
   width: 1.35rem;
@@ -671,10 +667,8 @@
     margin: 0;
     aspect-ratio: 16 / 9;
     border-radius: 1.25rem;
-    background: #eee9df;
-    box-shadow:
-      0 0 0 1px rgba(0, 0, 0, 0.08),
-      0 20px 55px rgba(54, 45, 32, 0.1);
+    background: var(--muted);
+    box-shadow: var(--shadow-border);
     -webkit-mask-image: none;
     mask-image: none;
   }
@@ -797,7 +791,7 @@
 
 .op-booking-hero {
   padding: clamp(4.5rem, 8vw, 7.5rem) 0 clamp(5rem, 9vw, 8rem);
-  background: linear-gradient(180deg, #fbf9f4, var(--op-paper));
+  background: var(--op-paper);
 }
 .op-booking-hero__grid {
   display: grid;
@@ -828,8 +822,8 @@
   margin: 0;
   padding: 1.5rem;
   border-radius: 1rem;
-  background: #ede7dc;
-  box-shadow: 0 0 0 1px rgba(21, 32, 23, 0.06);
+  background: var(--card);
+  box-shadow: var(--shadow-border);
 }
 .op-booking-value > span {
   display: grid;
@@ -863,7 +857,7 @@
   display: flex;
   gap: 0.75rem;
   align-items: flex-start;
-  color: #494b43;
+  color: var(--op-muted);
 }
 .op-booking-facts svg {
   width: 1rem;
@@ -885,7 +879,7 @@
   height: 1rem;
   margin-top: 0.2rem;
   flex: none;
-  color: var(--op-green);
+  color: var(--accent-eyebrow);
 }
 .op-booking-safety p {
   margin: 0;
@@ -897,10 +891,8 @@
   position: static;
   overflow: visible;
   border-radius: 1.25rem;
-  background: white;
-  box-shadow:
-    0 0 0 1px rgba(20, 30, 22, 0.07),
-    0 24px 70px rgba(45, 36, 25, 0.08);
+  background: var(--card);
+  box-shadow: var(--shadow-border);
 }
 .op-booking-page .conversation-calendar__header {
   margin-bottom: 1rem;
@@ -1011,7 +1003,7 @@
       rgba(217, 120, 36, 0.1),
       transparent 26rem
     ),
-    linear-gradient(180deg, #fbf9f4, var(--op-paper));
+    var(--op-paper);
 }
 
 .op-support-hero__grid {
@@ -1118,7 +1110,7 @@
 }
 
 .op-support-methods {
-  background: #ece8df;
+  background: var(--secondary);
 }
 
 .op-support-methods__grid {
@@ -1127,14 +1119,14 @@
   gap: 1px;
   overflow: hidden;
   border-radius: 1.25rem;
-  background: rgba(24, 32, 25, 0.1);
-  box-shadow: 0 12px 45px rgba(43, 36, 27, 0.055);
+  background: var(--border);
+  box-shadow: var(--shadow-border);
 }
 
 .op-support-methods__grid article {
   min-height: 22rem;
   padding: 2rem;
-  background: #f8f5ef;
+  background: var(--card);
 }
 
 .op-support-methods__grid svg {

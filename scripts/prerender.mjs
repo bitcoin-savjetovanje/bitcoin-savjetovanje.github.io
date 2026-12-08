@@ -171,10 +171,55 @@ ${urls}
 `
 }
 
+function rfc822Date(isoDate) {
+  const parsed = new Date(`${isoDate}T09:00:00Z`)
+  return Number.isNaN(parsed.getTime())
+    ? new Date().toUTCString()
+    : parsed.toUTCString()
+}
+
+function rssFeed(guides, siteUrl, guideHref) {
+  const sorted = [...guides].sort((a, b) =>
+    (b.updatedAt || b.publishedAt).localeCompare(a.updatedAt || a.publishedAt)
+  )
+  const latestDate =
+    sorted[0]?.updatedAt || sorted[0]?.publishedAt || "2026-08-19"
+
+  const items = sorted
+    .map((guide) => {
+      const link = `${siteUrl}${guideHref(guide.slug)}`
+      const description = guide.metaDescription || guide.excerpt || ""
+      const pubDate = rfc822Date(guide.publishedAt || guide.updatedAt)
+
+      return `    <item>
+      <title>${xmlEscape(guide.title)}</title>
+      <link>${xmlEscape(link)}</link>
+      <guid isPermaLink="true">${xmlEscape(link)}</guid>
+      <pubDate>${xmlEscape(pubDate)}</pubDate>
+      <category>${xmlEscape(guide.category)}</category>
+      <description>${xmlEscape(description)}</description>
+    </item>`
+    })
+    .join("\n")
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Bitcoin Savjetovanje — Vodiči</title>
+    <link>${xmlEscape(siteUrl)}/vodici/</link>
+    <description>Otvoreni vodiči o Bitcoinu kao novcu, samostalnom skrbništvu, sigurnosti, proračunu i dugoročnom financijskom okviru.</description>
+    <language>hr</language>
+    <lastBuildDate>${xmlEscape(rfc822Date(latestDate))}</lastBuildDate>
+    <atom:link href="${xmlEscape(siteUrl)}/rss.xml" rel="self" type="application/rss+xml" />
+${items}
+  </channel>
+</rss>
+`
+}
+
 const template = await fs.readFile(templatePath, "utf8")
-const { render, prerenderRoutes, notFoundRoute } = await import(
-  pathToFileURL(serverEntry).href
-)
+const { render, prerenderRoutes, notFoundRoute, guides, guideHref, SITE_URL } =
+  await import(pathToFileURL(serverEntry).href)
 
 await Promise.all(
   prerenderRoutes.map(async (route) => {
@@ -203,3 +248,7 @@ Sitemap: https://bitcoin-savjetovanje.com/sitemap.xml
 `
 )
 await fs.writeFile(path.join(distDir, "sitemap.xml"), sitemap(prerenderRoutes))
+await fs.writeFile(
+  path.join(distDir, "rss.xml"),
+  rssFeed(guides, SITE_URL, guideHref)
+)

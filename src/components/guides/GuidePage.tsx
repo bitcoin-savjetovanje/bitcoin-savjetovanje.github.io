@@ -1,23 +1,24 @@
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   CalendarDays,
   Check,
   CheckCircle2,
+  ChevronDown,
   Compass,
   Copy,
-  FileText,
   ListChecks,
   ShieldAlert,
-  ShieldCheck,
-  Users,
-  type LucideIcon,
+  Sparkles,
 } from "lucide-react"
-import { useEffect, useState } from "react"
+import { Fragment, useEffect, useState } from "react"
 
 import { Bip110GuideArticle } from "@/components/guides/Bip110GuideArticle"
 import { GuideCoverFigure } from "@/components/guides/GuideCoverFigure"
+import { GuideHeadingLink } from "@/components/guides/GuideHeadingLink"
+import { GuideLightboxProvider } from "@/components/guides/GuideLightbox"
+import { GuideMidBreakCard } from "@/components/guides/GuideMidBreakCard"
+import { GuideMidV4VCard } from "@/components/guides/GuideMidV4VCard"
 import { GuideVisual } from "@/components/guides/GuideVisual"
 import { GuideMetaBadges } from "@/components/guides/GuideMetaBadges"
 import { GuideSectionVisual } from "@/components/guides/GuideSectionVisual"
@@ -26,7 +27,12 @@ import { GuideTableScrollArea } from "@/components/guides/GuideTableScrollArea"
 import { GuideVideoEmbed } from "@/components/guides/GuideVideoEmbed"
 import { Button } from "@/components/ui/button"
 import { BIP110_GUIDE_SLUG } from "@/content/bip110Guide"
-import { resolveGuideCover, resolveGuideTheme } from "@/content/guideVisuals"
+import {
+  getGuideMidBreak,
+  getGuideTakeaways,
+  resolveSectionIcon,
+} from "@/content/guideEnhancements"
+import { resolveGuideTheme } from "@/content/guideVisuals"
 import {
   findGuide,
   guideHref,
@@ -34,7 +40,6 @@ import {
   type Guide,
   type GuideCodeBlock,
   type GuideSection,
-  type GuideSectionVisual as GuideSectionVisualContent,
 } from "@/content/guides"
 import { CONVERSATION_PATH, SUPPORT_WORK_PATH } from "@/content/site"
 import {
@@ -105,10 +110,12 @@ function isStandaloneKeySentence(text: string) {
   )
 }
 
-function renderGuideParagraph(paragraph: string) {
+import type { LucideIcon } from "lucide-react"
+
+function renderGuideParagraph(paragraph: string, index: number) {
   return (
     <p
-      key={paragraph}
+      key={`${index}-${paragraph.slice(0, 24)}`}
       className={[
         isStandaloneFormula(paragraph) ? "guide-formula-line" : null,
         isStandaloneKeySentence(paragraph) ? "guide-key-sentence" : null,
@@ -125,33 +132,6 @@ function guideListItemClass(item: string) {
   return isStandaloneFormula(item)
     ? "guide-formula-list-item"
     : "list-disc pl-1"
-}
-
-const guideSectionIcons: LucideIcon[] = [
-  BookOpen,
-  CheckCircle2,
-  ShieldCheck,
-  Users,
-  ListChecks,
-  FileText,
-]
-
-const categorySummaryIntro: Record<Guide["category"], string> = {
-  "Osobni proračun nulte osnove":
-    "Prvo se vidi što novac mora napraviti prije Bitcoin odluke.",
-  "Život bez duga":
-    "Prvo se vidi kako dug mijenja mir, vrijeme i sposobnost čekanja.",
-  Davanje: "Prvo se vidi kada davanje dolazi iz reda, a kada iz pritiska.",
-  "Bitcoin kao novac":
-    "Prvo se razdvaja Bitcoin kao novac od špekulacije, kapitala i navike.",
-  "Neto imovina":
-    "Prvo se razdvaja novac, potrošnja, kapital i stvarna uloga Bitcoina.",
-  "Vrijeme i volatilnost":
-    "Prvo se razdvaja tržišni signal od osobnih pravila odlučivanja.",
-  "Sigurnost i obitelj":
-    "Prvo se razdvaja kontrola, oporavak i ono što obitelj stvarno može provesti.",
-  Poslovanje:
-    "Prvo se razdvaja likvidnost, evidencija, odgovornost i sigurnost.",
 }
 
 function GuidePictogram({
@@ -190,16 +170,16 @@ function GuideSecurityAlert({ guide }: { guide: Guide }) {
         </div>
       </div>
       <div className="guide-security-alert__content">
-        {guide.securityAlert.body.map((paragraph) => (
-          <p key={paragraph}>{renderWithGlossary(paragraph)}</p>
+        {guide.securityAlert.body.map((paragraph, idx) => (
+          <p key={`sa-body-${idx}`}>{renderWithGlossary(paragraph)}</p>
         ))}
         <ul>
-          {guide.securityAlert.items.map((item) => (
-            <li key={item}>{renderWithGlossary(item)}</li>
+          {guide.securityAlert.items.map((item, idx) => (
+            <li key={`sa-item-${idx}`}>{renderWithGlossary(item)}</li>
           ))}
         </ul>
-        {guide.securityAlert.afterItems?.map((paragraph) => (
-          <p key={paragraph}>{renderWithGlossary(paragraph)}</p>
+        {guide.securityAlert.afterItems?.map((paragraph, idx) => (
+          <p key={`sa-after-${idx}`}>{renderWithGlossary(paragraph)}</p>
         ))}
         <p className="guide-security-alert__emphasis">
           {renderWithGlossary(guide.securityAlert.emphasis)}
@@ -213,54 +193,6 @@ function GuideSecurityAlert({ guide }: { guide: Guide }) {
       </div>
     </aside>
   )
-}
-
-function buildGuideSummary(guide: Guide) {
-  if (guide.summary || guide.sections.length === 0) {
-    return guide.summary
-  }
-
-  return {
-    title: "Brza orijentacija",
-    items: [
-      categorySummaryIntro[guide.category],
-      guide.practicalQuestion
-        ? `Praktično pitanje: ${guide.practicalQuestion}`
-        : `Tema vodiča: ${guide.category}.`,
-      "Okvir prvo razdvaja uloge, rizike i sljedeći razuman korak.",
-    ],
-  }
-}
-
-function resolveInlineSectionVisual(
-  guide: Guide,
-  section: GuideSection,
-  sectionIndex: number
-): GuideSectionVisualContent | undefined {
-  if (section.visual) {
-    return section.visual
-  }
-
-  const guideHasSectionVisual = guide.sections.some((item) => item.visual)
-
-  const visualSectionIndex = Math.min(1, guide.sections.length - 1)
-
-  if (guideHasSectionVisual || sectionIndex !== visualSectionIndex) {
-    return undefined
-  }
-
-  const cover = resolveGuideCover(guide)
-
-  return {
-    type: "image-card",
-    variant: "full-width",
-    title: section.heading,
-    caption:
-      cover.caption ??
-      "Vizualna pauza koja povezuje temu vodiča s konkretnim čitateljskim okvirom.",
-    src: cover.webpSrc ?? cover.src,
-    alt: cover.alt,
-  }
 }
 
 function GuideCodeBlockCard({ block }: { block: GuideCodeBlock }) {
@@ -295,7 +227,7 @@ function GuideCodeBlockCard({ block }: { block: GuideCodeBlock }) {
           type="button"
           className="guide-code-block__copy"
           onClick={handleCopy}
-          aria-label={`Kopiraj: ${block.title ?? "naredba"}`}
+          aria-label={`Kopirajte: ${block.title ?? "naredba"}`}
         >
           {copied ? (
             <>
@@ -305,7 +237,7 @@ function GuideCodeBlockCard({ block }: { block: GuideCodeBlock }) {
           ) : (
             <>
               <Copy className="size-3.5" aria-hidden="true" />
-              <span>Kopiraj</span>
+              <span>Kopirajte</span>
             </>
           )}
         </button>
@@ -372,27 +304,27 @@ function GuideSeriesBanner({ guide }: { guide: Guide }) {
 }
 
 function GuideSectionVisualSlot({
-  guide,
   section,
-  sectionIndex,
 }: {
-  guide: Guide
   section: GuideSection
-  sectionIndex: number
 }) {
-  const visual = resolveInlineSectionVisual(guide, section, sectionIndex)
-
-  if (!visual) {
+  if (!section.visual) {
     return null
   }
 
-  return <GuideSectionVisual visual={visual} />
+  return <GuideSectionVisual visual={section.visual} />
 }
 
 export function GuidePage({ guide }: { guide: Guide }) {
   const [readingProgress, setReadingProgress] = useState(0)
   const guideTheme = resolveGuideTheme(guide)
-  const guideSummary = buildGuideSummary(guide)
+  const takeaways = getGuideTakeaways(guide)
+  const guideHasSectionVisual = guide.sections.some((item) => item.visual)
+  const midBreak = !guideHasSectionVisual ? getGuideMidBreak(guide) : undefined
+  const midBreakSectionIndex =
+    guide.sections.length >= 2 ? Math.min(1, guide.sections.length - 1) : -1
+  const midV4VSectionIndex =
+    guide.sections.length >= 4 ? Math.floor(guide.sections.length / 2) : -1
   const relatedGuides = guide.relatedSlugs
     .map((slug) => findGuide(slug))
     .filter((item): item is Guide => Boolean(item))
@@ -451,12 +383,13 @@ export function GuidePage({ guide }: { guide: Guide }) {
   }, [])
 
   return (
-    <article
-      className="guide-editorial-page"
-      data-guide-article
-      data-guide-slug={guide.slug}
-      data-guide-theme={guideTheme}
-    >
+    <GuideLightboxProvider>
+      <article
+        className="guide-editorial-page"
+        data-guide-article
+        data-guide-slug={guide.slug}
+        data-guide-theme={guideTheme}
+      >
       <div className="reading-progress" aria-hidden="true">
         <span style={{ width: `${readingProgress}%` }} />
       </div>
@@ -540,8 +473,8 @@ export function GuidePage({ guide }: { guide: Guide }) {
         <GuideSeriesBanner guide={guide} />
         {guide.statusNotes?.length ? (
           <section className="guide-status-note">
-            {guide.statusNotes.map((note) => (
-              <p key={note}>{renderWithGlossary(note)}</p>
+            {guide.statusNotes.map((note, idx) => (
+              <p key={`status-${idx}`}>{renderWithGlossary(note)}</p>
             ))}
           </section>
         ) : null}
@@ -563,8 +496,8 @@ export function GuidePage({ guide }: { guide: Guide }) {
         {guide.intro ? (
           <section className="guide-content-section guide-intro-section">
             <div>
-              {guide.intro.map((paragraph) => (
-                <p key={paragraph}>{renderWithGlossary(paragraph)}</p>
+              {guide.intro.map((paragraph, idx) => (
+                <p key={`intro-${idx}`}>{renderWithGlossary(paragraph)}</p>
               ))}
             </div>
           </section>
@@ -572,339 +505,396 @@ export function GuidePage({ guide }: { guide: Guide }) {
         {guide.introVisual ? (
           <GuideSectionVisual visual={guide.introVisual} />
         ) : null}
-        {guideSummary ? (
+        {takeaways.length > 0 ? (
           <section
-            className="guide-summary-callout"
+            className="guide-takeaways"
             aria-labelledby="guide-summary-heading"
           >
-            <h2 id="guide-summary-heading" className="guide-heading-with-icon">
-              <GuidePictogram icon={CheckCircle2} />
-              <span>{guideSummary.title}</span>
-            </h2>
-            <ul>
-              {guideSummary.items.map((item) => (
-                <li key={item}>{renderWithGlossary(item)}</li>
+            <div className="guide-takeaways__header">
+              <span className="guide-takeaways__pill">
+                <Sparkles className="size-3.5" aria-hidden="true" />
+                U 60 sekundi
+              </span>
+              <h2 id="guide-summary-heading" className="sr-only">
+                {guide.summary?.title ?? "U 60 sekundi"}
+              </h2>
+            </div>
+            <div className="guide-takeaways__grid">
+              {takeaways.map(({ eyebrow, text, icon: CardIcon }, idx) => (
+                <article
+                  key={`takeaway-${idx}`}
+                  className="guide-takeaways__card"
+                >
+                  <div className="guide-takeaways__card-top">
+                    <span className="guide-takeaways__icon" aria-hidden="true">
+                      <CardIcon className="size-4" strokeWidth={2.1} />
+                    </span>
+                    <p className="guide-takeaways__eyebrow">{eyebrow}</p>
+                  </div>
+                  <p className="guide-takeaways__text">
+                    {renderWithGlossary(text)}
+                  </p>
+                </article>
               ))}
-            </ul>
+            </div>
           </section>
         ) : null}
         <GuideSecurityAlert guide={guide} />
         {sectionLinks.length > 0 ? (
-          <nav aria-labelledby="guide-toc-heading" className="guide-toc-card">
-            <h2 id="guide-toc-heading" className="guide-heading-with-icon">
-              <GuidePictogram icon={ListChecks} />
-              <span>U ovom vodiču</span>
-            </h2>
-            <ol>
-              {sectionLinks.map((section) => (
-                <li key={section.id}>
-                  <a href={`#${section.id}`}>{section.heading}</a>
+          <details className="guide-toc-card guide-toc-details" open>
+            <summary className="guide-toc-details__summary">
+              <span className="guide-toc-details__title">
+                <GuidePictogram icon={ListChecks} />
+                <span>U ovom vodiču</span>
+                <span className="guide-toc-details__count tabular-nums">
+                  {sectionLinks.length} poglavlja
+                </span>
+              </span>
+              <ChevronDown
+                className="guide-toc-details__chevron size-4"
+                aria-hidden="true"
+              />
+            </summary>
+            <ol className="guide-toc-details__list">
+              {sectionLinks.map((section, idx) => (
+                <li key={`${section.id}-${idx}`}>
+                  <a href={`#${section.id}`}>
+                    <span className="guide-toc-details__num tabular-nums">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span>{section.heading}</span>
+                  </a>
                 </li>
               ))}
             </ol>
-          </nav>
+          </details>
         ) : null}
         <div className="guide-layout">
           <div className="min-w-0">
-            <div className="space-y-12">
+            <div className="guide-sections-stack space-y-12">
               {guide.slug === BIP110_GUIDE_SLUG ? (
                 <Bip110GuideArticle />
               ) : (
-                guide.sections.map((section, sectionIndex) => (
-                  <section
-                    key={section.heading}
-                    id={slugifyHeading(section.heading)}
-                    className="guide-content-section scroll-mt-24"
-                  >
-                    <h2 className="guide-heading-with-icon">
-                      <GuidePictogram
-                        icon={
-                          guideSectionIcons[
-                            sectionIndex % guideSectionIcons.length
-                          ]
-                        }
-                      />
-                      <span>{section.heading}</span>
-                    </h2>
-                    <div>
-                      {section.visualPosition === "top" ? (
-                        <GuideSectionVisualSlot
-                          guide={guide}
-                          section={section}
-                          sectionIndex={sectionIndex}
-                        />
+                guide.sections.map((section, sectionIndex) => {
+                  const sectionId = slugifyHeading(section.heading)
+                  const SectionIcon = resolveSectionIcon(
+                    section.heading,
+                    guide.category,
+                    sectionIndex
+                  )
+
+                  return (
+                    <Fragment key={`${sectionId}-${sectionIndex}`}>
+                      {sectionIndex === midV4VSectionIndex ? (
+                        <GuideMidV4VCard />
                       ) : null}
-                      {section.showSecurityReviewDate &&
-                      guide.securityReviewDate ? (
-                        <p className="guide-security-review-date">
-                          Posljednja sigurnosna provjera preporuka:{" "}
-                          {guide.securityReviewDate}
-                        </p>
-                      ) : null}
-                      {section.body.map(renderGuideParagraph)}
-                      {section.callout && !section.calloutAfterItems ? (
-                        <blockquote className="guide-callout">
-                          {section.calloutTitle ? (
-                            <strong className="guide-callout__title">
-                              <GuidePictogram
-                                icon={CheckCircle2}
-                                className="guide-pictogram--inline"
-                              />
-                              <span>{section.calloutTitle}</span>
-                            </strong>
+                      <section
+                        id={sectionId}
+                        className="guide-content-section scroll-mt-24"
+                      >
+                        <h2 className="guide-heading-with-icon guide-heading-with-anchor">
+                          <span className="guide-heading-with-anchor__main">
+                            <GuidePictogram icon={SectionIcon} />
+                            <span>{section.heading}</span>
+                          </span>
+                          <GuideHeadingLink
+                            id={sectionId}
+                            heading={section.heading}
+                          />
+                        </h2>
+                        <div>
+                          {section.visualPosition === "top" ? (
+                            <GuideSectionVisualSlot section={section} />
                           ) : null}
-                          <p>{renderWithGlossary(section.callout)}</p>
-                        </blockquote>
-                      ) : null}
-                      {section.dataCards ? (
-                        <div className="guide-data-grid">
-                          {section.dataCards.map((item) => (
-                            <article
-                              className="guide-data-card"
-                              key={item.value}
-                            >
-                              <strong>{item.value}</strong>
-                              <span>{renderWithGlossary(item.label)}</span>
-                            </article>
-                          ))}
-                        </div>
-                      ) : null}
-                      {section.table ? (
-                        <GuideTableScrollArea>
-                          <table className="guide-table">
-                            <thead>
-                              <tr>
-                                {section.table.columns.map((column) => (
-                                  <th key={column} scope="col">
-                                    {column}
-                                  </th>
-                                ))}
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {section.table.rows.map((row, rowIndex) => (
-                                <tr key={row.join("-")}>
-                                  {row.map((cell, cellIndex) => (
-                                    <td key={`${rowIndex}-${cellIndex}`}>
-                                      {renderWithGlossary(cell)}
-                                    </td>
-                                  ))}
-                                </tr>
+                          {section.showSecurityReviewDate &&
+                          guide.securityReviewDate ? (
+                            <p className="guide-security-review-date">
+                              Posljednja sigurnosna provjera preporuka:{" "}
+                              {guide.securityReviewDate}
+                            </p>
+                          ) : null}
+                          {section.body.map(renderGuideParagraph)}
+                          {section.callout && !section.calloutAfterItems ? (
+                            <blockquote className="guide-callout">
+                              {section.calloutTitle ? (
+                                <strong className="guide-callout__title">
+                                  <GuidePictogram
+                                    icon={CheckCircle2}
+                                    className="guide-pictogram--inline"
+                                  />
+                                  <span>{section.calloutTitle}</span>
+                                </strong>
+                              ) : null}
+                              <p>{renderWithGlossary(section.callout)}</p>
+                            </blockquote>
+                          ) : null}
+                          {section.dataCards ? (
+                            <div className="guide-data-grid">
+                              {section.dataCards.map((item, idx) => (
+                                <article
+                                  className="guide-data-card"
+                                  key={`${item.value}-${idx}`}
+                                >
+                                  <strong>{item.value}</strong>
+                                  <span>{renderWithGlossary(item.label)}</span>
+                                </article>
                               ))}
-                            </tbody>
-                          </table>
-                        </GuideTableScrollArea>
-                      ) : null}
-                      {section.cards ? (
-                        <div className="guide-card-grid">
-                          {section.cards.map((card) => (
-                            <article
-                              className="guide-section-card"
-                              key={card.title}
-                            >
-                              <h3>{card.title}</h3>
-                              {card.text ? (
-                                <p>{renderWithGlossary(card.text)}</p>
-                              ) : null}
-                            </article>
-                          ))}
-                        </div>
-                      ) : null}
-                      {section.items ? (
-                        <ul className="grid gap-2 pl-5">
-                          {section.items.map((item) => (
-                            <li key={item} className={guideListItemClass(item)}>
-                              {renderWithGlossary(item)}
-                            </li>
-                          ))}
-                        </ul>
-                      ) : null}
-                      {section.orderedItems ? (
-                        <ol className="guide-ordered-steps">
-                          {section.orderedItems.map((item) => (
-                            <li key={item}>{renderWithGlossary(item)}</li>
-                          ))}
-                        </ol>
-                      ) : null}
-                      <GuideCodeBlocks blocks={section.codeBlocks} />
-                      {section.callout && section.calloutAfterItems ? (
-                        <blockquote className="guide-callout">
-                          {section.calloutTitle ? (
-                            <strong className="guide-callout__title">
-                              <GuidePictogram
-                                icon={CheckCircle2}
-                                className="guide-pictogram--inline"
-                              />
-                              <span>{section.calloutTitle}</span>
-                            </strong>
+                            </div>
                           ) : null}
-                          <p>{renderWithGlossary(section.callout)}</p>
-                        </blockquote>
-                      ) : null}
-                      {section.link ? (
-                        <p>
-                          {section.link.before}{" "}
-                          <a
-                            href={section.link.href}
-                            className="font-semibold text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary"
-                            {...linkSecurityProps(section.link.href)}
-                          >
-                            {section.link.label}
-                          </a>
-                          {renderLinkAfter(section.link.after)}
-                        </p>
-                      ) : null}
-                      {section.links ? (
-                        <ul className="guide-source-list">
-                          {section.links.map((item) => (
-                            <li key={`${item.href}-${item.label}`}>
-                              <a
-                                href={item.href}
-                                {...linkSecurityProps(item.href)}
-                              >
-                                {item.label}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : null}
-                      {section.subsections ? (
-                        <div className="guide-subsection-list">
-                          {section.subsections.map((subsection) => (
-                            <section
-                              key={subsection.heading}
-                              className="guide-subsection"
-                            >
-                              <h3>{subsection.heading}</h3>
-                              {subsection.body.map(renderGuideParagraph)}
-                              {subsection.callout ? (
-                                <blockquote className="guide-callout">
-                                  {subsection.calloutTitle ? (
-                                    <strong className="guide-callout__title">
-                                      <GuidePictogram
-                                        icon={CheckCircle2}
-                                        className="guide-pictogram--inline"
-                                      />
-                                      <span>{subsection.calloutTitle}</span>
-                                    </strong>
+                          {section.table ? (
+                            <GuideTableScrollArea>
+                              <table className="guide-table">
+                                <thead>
+                                  <tr>
+                                    {section.table.columns.map((column, idx) => (
+                                      <th key={`${column}-${idx}`} scope="col">
+                                        {column}
+                                      </th>
+                                    ))}
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {section.table.rows.map((row, rowIndex) => (
+                                    <tr key={`row-${rowIndex}`}>
+                                      {row.map((cell, cellIndex) => (
+                                        <td key={`${rowIndex}-${cellIndex}`}>
+                                          {renderWithGlossary(cell)}
+                                        </td>
+                                      ))}
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </GuideTableScrollArea>
+                          ) : null}
+                          {section.cards ? (
+                            <div className="guide-card-grid">
+                              {section.cards.map((card, idx) => (
+                                <article
+                                  className="guide-section-card"
+                                  key={`${card.title}-${idx}`}
+                                >
+                                  <h3>{card.title}</h3>
+                                  {card.text ? (
+                                    <p>{renderWithGlossary(card.text)}</p>
                                   ) : null}
-                                  <p>
-                                    {renderWithGlossary(subsection.callout)}
-                                  </p>
-                                </blockquote>
+                                </article>
+                              ))}
+                            </div>
+                          ) : null}
+                          {section.items ? (
+                            <ul className="grid gap-2 pl-5">
+                              {section.items.map((item, idx) => (
+                                <li
+                                  key={`item-${idx}`}
+                                  className={guideListItemClass(item)}
+                                >
+                                  {renderWithGlossary(item)}
+                                </li>
+                              ))}
+                            </ul>
+                          ) : null}
+                          {section.orderedItems ? (
+                            <ol className="guide-ordered-steps">
+                              {section.orderedItems.map((item, idx) => (
+                                <li key={`ordered-${idx}`}>
+                                  {renderWithGlossary(item)}
+                                </li>
+                              ))}
+                            </ol>
+                          ) : null}
+                          <GuideCodeBlocks blocks={section.codeBlocks} />
+                          {section.callout && section.calloutAfterItems ? (
+                            <blockquote className="guide-callout">
+                              {section.calloutTitle ? (
+                                <strong className="guide-callout__title">
+                                  <GuidePictogram
+                                    icon={CheckCircle2}
+                                    className="guide-pictogram--inline"
+                                  />
+                                  <span>{section.calloutTitle}</span>
+                                </strong>
                               ) : null}
-                              {subsection.table ? (
-                                <GuideTableScrollArea>
-                                  <table className="guide-table">
-                                    <thead>
-                                      <tr>
-                                        {subsection.table.columns.map(
-                                          (column) => (
-                                            <th key={column} scope="col">
-                                              {column}
-                                            </th>
-                                          )
-                                        )}
-                                      </tr>
-                                    </thead>
-                                    <tbody>
-                                      {subsection.table.rows.map(
-                                        (row, rowIndex) => (
-                                          <tr key={row.join("-")}>
-                                            {row.map((cell, cellIndex) => (
-                                              <td
-                                                key={`${rowIndex}-${cellIndex}`}
-                                              >
-                                                {renderWithGlossary(cell)}
-                                              </td>
-                                            ))}
+                              <p>{renderWithGlossary(section.callout)}</p>
+                            </blockquote>
+                          ) : null}
+                          {section.link ? (
+                            <p>
+                              {section.link.before}{" "}
+                              <a
+                                href={section.link.href}
+                                className="font-semibold text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary"
+                                {...linkSecurityProps(section.link.href)}
+                              >
+                                {section.link.label}
+                              </a>
+                              {renderLinkAfter(section.link.after)}
+                            </p>
+                          ) : null}
+                          {section.links ? (
+                            <ul className="guide-source-list">
+                              {section.links.map((item, idx) => (
+                                <li key={`${item.href}-${idx}`}>
+                                  <a
+                                    href={item.href}
+                                    {...linkSecurityProps(item.href)}
+                                  >
+                                    {item.label}
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : null}
+                          {section.subsections ? (
+                            <div className="guide-subsection-list">
+                              {section.subsections.map((subsection, subIdx) => (
+                                <section
+                                  key={`${subsection.heading}-${subIdx}`}
+                                  className="guide-subsection"
+                                >
+                                  <h3>{subsection.heading}</h3>
+                                  {subsection.body.map(renderGuideParagraph)}
+                                  {subsection.callout ? (
+                                    <blockquote className="guide-callout">
+                                      {subsection.calloutTitle ? (
+                                        <strong className="guide-callout__title">
+                                          <GuidePictogram
+                                            icon={CheckCircle2}
+                                            className="guide-pictogram--inline"
+                                          />
+                                          <span>{subsection.calloutTitle}</span>
+                                        </strong>
+                                      ) : null}
+                                      <p>
+                                        {renderWithGlossary(subsection.callout)}
+                                      </p>
+                                    </blockquote>
+                                  ) : null}
+                                  {subsection.table ? (
+                                    <GuideTableScrollArea>
+                                      <table className="guide-table">
+                                        <thead>
+                                          <tr>
+                                            {subsection.table.columns.map(
+                                              (column, idx) => (
+                                                <th
+                                                  key={`${column}-${idx}`}
+                                                  scope="col"
+                                                >
+                                                  {column}
+                                                </th>
+                                              )
+                                            )}
                                           </tr>
+                                        </thead>
+                                        <tbody>
+                                          {subsection.table.rows.map(
+                                            (row, rowIndex) => (
+                                              <tr key={`subrow-${rowIndex}`}>
+                                                {row.map((cell, cellIndex) => (
+                                                  <td
+                                                    key={`${rowIndex}-${cellIndex}`}
+                                                  >
+                                                    {renderWithGlossary(cell)}
+                                                  </td>
+                                                ))}
+                                              </tr>
+                                            )
+                                          )}
+                                        </tbody>
+                                      </table>
+                                    </GuideTableScrollArea>
+                                  ) : null}
+                                  {subsection.cards ? (
+                                    <div className="guide-card-grid">
+                                      {subsection.cards.map((card, idx) => (
+                                        <article
+                                          className="guide-section-card"
+                                          key={`${card.title}-${idx}`}
+                                        >
+                                          <h4>{card.title}</h4>
+                                          {card.text ? (
+                                            <p>
+                                              {renderWithGlossary(card.text)}
+                                            </p>
+                                          ) : null}
+                                        </article>
+                                      ))}
+                                    </div>
+                                  ) : null}
+                                  {subsection.items ? (
+                                    <ul className="grid gap-2 pl-5">
+                                      {subsection.items.map((item, idx) => (
+                                        <li
+                                          key={`subitem-${idx}`}
+                                          className={guideListItemClass(item)}
+                                        >
+                                          {renderWithGlossary(item)}
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  ) : null}
+                                  {subsection.orderedItems ? (
+                                    <ol className="guide-ordered-steps">
+                                      {subsection.orderedItems.map(
+                                        (item, idx) => (
+                                          <li key={`subordered-${idx}`}>
+                                            {renderWithGlossary(item)}
+                                          </li>
                                         )
                                       )}
-                                    </tbody>
-                                  </table>
-                                </GuideTableScrollArea>
-                              ) : null}
-                              {subsection.cards ? (
-                                <div className="guide-card-grid">
-                                  {subsection.cards.map((card) => (
-                                    <article
-                                      className="guide-section-card"
-                                      key={card.title}
-                                    >
-                                      <h4>{card.title}</h4>
-                                      {card.text ? (
-                                        <p>{renderWithGlossary(card.text)}</p>
-                                      ) : null}
-                                    </article>
-                                  ))}
-                                </div>
-                              ) : null}
-                              {subsection.items ? (
-                                <ul className="grid gap-2 pl-5">
-                                  {subsection.items.map((item) => (
-                                    <li
-                                      key={item}
-                                      className={guideListItemClass(item)}
-                                    >
-                                      {renderWithGlossary(item)}
-                                    </li>
-                                  ))}
-                                </ul>
-                              ) : null}
-                              {subsection.orderedItems ? (
-                                <ol className="guide-ordered-steps">
-                                  {subsection.orderedItems.map((item) => (
-                                    <li key={item}>
-                                      {renderWithGlossary(item)}
-                                    </li>
-                                  ))}
-                                </ol>
-                              ) : null}
-                              <GuideCodeBlocks blocks={subsection.codeBlocks} />
-                              {subsection.link ? (
-                                <p>
-                                  {subsection.link.before}{" "}
-                                  <a
-                                    href={subsection.link.href}
-                                    className="font-semibold text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary"
-                                    {...linkSecurityProps(subsection.link.href)}
-                                  >
-                                    {subsection.link.label}
-                                  </a>
-                                  {renderLinkAfter(subsection.link.after)}
-                                </p>
-                              ) : null}
-                              {subsection.links ? (
-                                <ul className="guide-source-list">
-                                  {subsection.links.map((item) => (
-                                    <li key={`${item.href}-${item.label}`}>
+                                    </ol>
+                                  ) : null}
+                                  <GuideCodeBlocks
+                                    blocks={subsection.codeBlocks}
+                                  />
+                                  {subsection.link ? (
+                                    <p>
+                                      {subsection.link.before}{" "}
                                       <a
-                                        href={item.href}
-                                        {...linkSecurityProps(item.href)}
+                                        href={subsection.link.href}
+                                        className="font-semibold text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary"
+                                        {...linkSecurityProps(
+                                          subsection.link.href
+                                        )}
                                       >
-                                        {item.label}
+                                        {subsection.link.label}
                                       </a>
-                                    </li>
-                                  ))}
-                                </ul>
-                              ) : null}
-                            </section>
-                          ))}
+                                      {renderLinkAfter(subsection.link.after)}
+                                    </p>
+                                  ) : null}
+                                  {subsection.links ? (
+                                    <ul className="guide-source-list">
+                                      {subsection.links.map((item, idx) => (
+                                        <li key={`${item.href}-${idx}`}>
+                                          <a
+                                            href={item.href}
+                                            {...linkSecurityProps(item.href)}
+                                          >
+                                            {item.label}
+                                          </a>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  ) : null}
+                                </section>
+                              ))}
+                            </div>
+                          ) : null}
+                          {section.visualPosition !== "top" ? (
+                            <GuideSectionVisualSlot section={section} />
+                          ) : null}
+                          {midBreak && sectionIndex === midBreakSectionIndex ? (
+                            <GuideMidBreakCard midBreak={midBreak} />
+                          ) : null}
                         </div>
-                      ) : null}
-                      {section.visualPosition !== "top" ? (
-                        <GuideSectionVisualSlot
-                          guide={guide}
-                          section={section}
-                          sectionIndex={sectionIndex}
-                        />
-                      ) : null}
-                    </div>
-                  </section>
-                ))
+                      </section>
+                    </Fragment>
+                  )
+                })
               )}
             </div>
+            <hr className="guide-divider" />
             {guide.checklist ? (
               <section
                 id="provjera-prije-nastavka"
@@ -921,8 +911,8 @@ export function GuidePage({ guide }: { guide: Guide }) {
                   </p>
                 ) : null}
                 <ul className="guide-checklist-card__items">
-                  {guide.checklist.items.map((item) => (
-                    <li key={item}>
+                  {guide.checklist.items.map((item, idx) => (
+                    <li key={`chk-${idx}`}>
                       <Check className="size-4 shrink-0" aria-hidden="true" />
                       <span>{renderWithGlossary(item)}</span>
                     </li>
@@ -1017,8 +1007,8 @@ export function GuidePage({ guide }: { guide: Guide }) {
               <section id="faq" className="guide-faq-section scroll-mt-24">
                 <h2>FAQ</h2>
                 <div className="guide-faq-list">
-                  {guide.faq.map((item) => (
-                    <details className="guide-faq-item" key={item.question}>
+                  {guide.faq.map((item, idx) => (
+                    <details className="guide-faq-item" key={`faq-${idx}`}>
                       <summary>{item.question}</summary>
                       <p>{renderWithGlossary(item.answer)}</p>
                     </details>
@@ -1040,8 +1030,8 @@ export function GuidePage({ guide }: { guide: Guide }) {
                 <p>{guide.extraCta.text}</p>
                 {guide.extraCta.items ? (
                   <ul>
-                    {guide.extraCta.items.map((item) => (
-                      <li key={item}>{renderWithGlossary(item)}</li>
+                    {guide.extraCta.items.map((item, idx) => (
+                      <li key={`extra-${idx}`}>{renderWithGlossary(item)}</li>
                     ))}
                   </ul>
                 ) : null}
@@ -1055,7 +1045,10 @@ export function GuidePage({ guide }: { guide: Guide }) {
               </div>
             ) : null}
             {guide.hideDefaultFinalCta ? null : (
-              <div className="guide-final-cta-card">
+              <div
+                className="guide-final-cta-card"
+                data-v4v-bottom-sentinel="true"
+              >
                 <h2>
                   {guide.finalCtaTitle ??
                     "Želite ovo primijeniti na svoju situaciju?"}
@@ -1108,6 +1101,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
           <GuideStickyCta readingProgress={readingProgress} />
         </div>
       </div>
-    </article>
+      </article>
+    </GuideLightboxProvider>
   )
 }

@@ -46,7 +46,15 @@ const dimensionIcons: Record<QuickAssessmentDimension, ReactNode> = {
   security: <KeyRound aria-hidden="true" />,
 }
 
-function AssessmentProgress({ currentIndex }: { currentIndex: number }) {
+function AssessmentProgress({
+  currentIndex,
+  answers,
+  onJumpTo,
+}: {
+  currentIndex: number
+  answers: QuickAssessmentAnswers
+  onJumpTo: (index: number) => void
+}) {
   return (
     <div className="bitcoin-check__progress">
       <div className="bitcoin-check__progress-copy">
@@ -70,22 +78,46 @@ function AssessmentProgress({ currentIndex }: { currentIndex: number }) {
         aria-valuenow={currentIndex + 1}
         aria-valuetext={`Pitanje ${currentIndex + 1} od ${quickAssessmentQuestions.length}`}
       >
-        {quickAssessmentQuestions.map((question, index) => (
-          <span
-            key={question.id}
-            className="bitcoin-check__timeline-point"
-            data-state={
-              index < currentIndex
-                ? "complete"
-                : index === currentIndex
-                  ? "current"
+        {quickAssessmentQuestions.map((question, index) => {
+          const isAnswered = Boolean(answers[question.id])
+          const isClickable =
+            index !== currentIndex && (index < currentIndex || isAnswered)
+          const state =
+            index < currentIndex
+              ? "complete"
+              : index === currentIndex
+                ? "current"
+                : isAnswered
+                  ? "complete"
                   : "future"
-            }
-            aria-hidden="true"
-          >
-            {index < currentIndex ? <Check /> : null}
-          </span>
-        ))}
+
+          if (isClickable) {
+            return (
+              <button
+                key={question.id}
+                type="button"
+                className="bitcoin-check__timeline-point is-clickable"
+                data-state={state}
+                onClick={() => onJumpTo(index)}
+                aria-label={`Pitanje ${index + 1}: ${question.prompt}`}
+                title={`Pitanje ${index + 1}`}
+              >
+                {state === "complete" ? <Check /> : null}
+              </button>
+            )
+          }
+
+          return (
+            <span
+              key={question.id}
+              className="bitcoin-check__timeline-point"
+              data-state={state}
+              aria-hidden="true"
+            >
+              {state === "complete" ? <Check /> : null}
+            </span>
+          )
+        })}
       </div>
     </div>
   )
@@ -276,6 +308,7 @@ function AssessmentResult({
   onRestart: () => void
 }) {
   const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle")
+  const copyTimerRef = useRef<number | null>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const content = quickAssessmentResultContent[result.key]
   const date = formatDate(new Date(), "Europe/Zagreb") ?? "—"
@@ -287,6 +320,11 @@ function AssessmentResult({
 
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true })
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current)
+      }
+    }
   }, [])
 
   async function copySummary() {
@@ -311,6 +349,12 @@ function AssessmentResult({
       }
 
       setCopyStatus("copied")
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current)
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopyStatus("idle")
+      }, 2400)
       trackFirstPartyInteraction("assessment-copy-summary")
     } catch {
       setCopyStatus("failed")
@@ -408,8 +452,17 @@ function AssessmentResult({
           Ispišite ili spremite kao PDF
         </button>
         <button type="button" onClick={copySummary}>
-          <Clipboard aria-hidden="true" />
-          Kopirajte sažetak
+          <span className="icon-morph" aria-hidden="true">
+            <Clipboard
+              className="icon-morph__item size-4"
+              data-visible={copyStatus !== "copied" ? "true" : undefined}
+            />
+            <Check
+              className="icon-morph__item size-4"
+              data-visible={copyStatus === "copied" ? "true" : undefined}
+            />
+          </span>
+          {copyStatus === "copied" ? "Kopirano" : "Kopirajte sažetak"}
         </button>
         <button type="button" onClick={onRestart}>
           <RotateCcw aria-hidden="true" />
@@ -555,8 +608,14 @@ export function QuickBitcoinStandardAssessment({
     const frame = window.requestAnimationFrame(() => {
       legendRef.current?.focus({ preventScroll: true })
 
-      if (!alignEntireAssessment) {
-        legendRef.current?.scrollIntoView({ block: "start" })
+      if (!alignEntireAssessment && legendRef.current) {
+        const rect = legendRef.current.getBoundingClientRect()
+        const comfortablyVisible =
+          rect.top >= 80 && rect.top <= window.innerHeight * 0.65
+
+        if (!comfortablyVisible) {
+          legendRef.current.scrollIntoView({ block: "start" })
+        }
       }
     })
 
@@ -640,7 +699,11 @@ export function QuickBitcoinStandardAssessment({
 
         {phase === "questions" ? (
           <div className="bitcoin-check__card">
-            <AssessmentProgress currentIndex={questionIndex} />
+            <AssessmentProgress
+              currentIndex={questionIndex}
+              answers={answers}
+              onJumpTo={(index) => setQuestionIndex(index)}
+            />
             <AssessmentQuestion
               key={currentQuestion.id}
               question={currentQuestion}

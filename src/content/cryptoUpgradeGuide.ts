@@ -5,7 +5,7 @@ export const CRYPTO_UPGRADE_GUIDE_SLUG = "nadogradnja-bitcoin-kriptografije"
 export const cryptoUpgradeGuide: Guide = {
   slug: CRYPTO_UPGRADE_GUIDE_SLUG,
   title: "Mijenja li Bitcoin svoju glavnu bravu — i što to znači za cijenu?",
-  eyebrow: "Živi vodič Bitcoin savjetovanja",
+  eyebrow: "Živi vodič · Kriptografija",
   seoTitle:
     "Mijenja li Bitcoin svoju glavnu bravu — i što to znači za cijenu?",
   ogTitle:

@@ -26,10 +26,12 @@ import "@/components/bitcoin-today/market-sentiment.css"
 import "@/styles/mining-energy-pulse.css"
 import "@/styles/btcpavao-design-language.css"
 import "@/styles/self-custody-series.css"
+import "@/styles/site-delight.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { initConversationCalendarWarmup } from "@/lib/conversationCalendarWarmup"
 import { sanitizeConversationLocation } from "@/lib/conversationUrl"
 import { initCtaClickEvents } from "@/lib/ctaEvents"
+import { initSiteDelight } from "@/lib/siteDelight"
 
 sanitizeConversationLocation()
 initCtaClickEvents()
@@ -72,6 +74,8 @@ async function mount() {
   } else {
     createRoot(rootElement).render(app)
   }
+
+  initSiteDelight()
 }
 
 void mount()

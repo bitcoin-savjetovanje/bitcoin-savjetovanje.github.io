@@ -2,6 +2,9 @@ import {
   ArrowRight,
   ArrowUpRight,
   CalendarDays,
+  FlaskConical,
+  HeartHandshake,
+  Scale,
   ShieldCheck,
 } from "lucide-react"
 import type { ReactNode } from "react"
@@ -197,12 +200,28 @@ const profileLinks = [
 ] as const
 
 const boundaryItems = [
-  "ne govorim vam kada morate kupiti ili prodati",
-  "ne dajem univerzalni postotak imovine za Bitcoin",
-  "ne preuzimam pristup uređajima ili novčanicima",
-  "ne izrađujem portfelje drugih kriptovaluta",
-  "kada je potreban licencirani stručnjak, to jasno odvajamo od Bitcoin savjetovanja",
-  "konačna odluka ostaje vaša",
+  "ključevi, seed riječi i uređaji uvijek ostaju isključivo pod vašom kontrolom",
+  "savjetovanje je fokusirano na Bitcoin kao novac i dugoročni sustav, bez altcoin portfelja",
+  "porezna, pravna i računovodstvena pitanja jasno odvajamo za licencirane stručnjake",
+  "konačna odluka i provedba uvijek ostaju vaše",
+] as const
+
+const founderPrinciples = [
+  {
+    icon: Scale,
+    title: "Bez sukoba interesa",
+    copy: "Bez sponzora, affiliate poveznica, provizija i prodaje strahom. Preporuka polazi isključivo od vaše stvarne situacije.",
+  },
+  {
+    icon: FlaskConical,
+    title: "Testirano prije podučavanja",
+    copy: "Svaki postupak skrbništva, oporavka i proračuna prvo prolazi vlastitu praksu i provjeru prije nego postane vodič.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Value for Value",
+    copy: "Otvoreni vodiči i uvodni razgovor bez obveze. Nakon suradnje sami procjenjujete vrijednost.",
+  },
 ] as const
 
 function FounderPortrait() {
@@ -293,10 +312,8 @@ export function PavaoPahljina() {
             <p className="founder-hero__safety">
               <ShieldCheck aria-hidden="true" />
               <span>
-                Ne upravljam sredstvima, ne preuzimam skrbništvo i nikada ne
-                tražim privatne ključeve, Bitcoin Core wallet backup datoteke,
-                wallet passphraseove, početne riječi drugih walleta ni pristup
-                novčaniku.
+                Sva sredstva, privatni ključevi, sigurnosne kopije i odluke
+                uvijek ostaju isključivo pod vašom kontrolom.
               </span>
             </p>
           </div>
@@ -380,6 +397,15 @@ export function PavaoPahljina() {
                   </span>
                   <h3>{item.title}</h3>
                   <p>{item.copy}</p>
+                </article>
+              ))}
+            </div>
+            <div className="op-principles__grid founder-principles__grid">
+              {founderPrinciples.map(({ icon: Icon, title, copy }) => (
+                <article key={title}>
+                  <Icon aria-hidden="true" />
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
                 </article>
               ))}
             </div>
@@ -536,12 +562,11 @@ export function PavaoPahljina() {
             <div className="founder-boundaries__panel">
               <div>
                 <p className="founder-eyebrow">Jasno od početka</p>
-                <h2>Granice mojeg rada</h2>
+                <h2>Okvir i odgovornost suradnje</h2>
                 <p>
-                  Ne upravljam vašim sredstvima, ne preuzimam skrbništvo, ne
-                  tražim privatne ključeve, Bitcoin Core wallet backup datoteke,
-                  wallet passphraseove ni početne riječi drugih walleta te ne
-                  pružam trgovačke, pravne, porezne ili računovodstvene savjete.
+                  Moj je posao pomoći vam razumjeti rizike, kompromise i
+                  redoslijed koraka — kako biste odluke donosili mirno i
+                  samostalno, uz punu kontrolu nad vlastitim sustavom.
                 </p>
               </div>
               <ul>

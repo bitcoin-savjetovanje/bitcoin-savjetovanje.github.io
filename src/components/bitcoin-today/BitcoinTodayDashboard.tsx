@@ -382,7 +382,7 @@ export function BitcoinTodayDashboard() {
                         ? "—"
                         : `${bitFormatter.format(bitsPerEuro)} bitova`}
                     </strong>
-                    <span>
+                    <span className="tabular-nums">
                       Za 100 € danas:{" "}
                       {integerFormatter.format(price.satsPer100Eur)} sats
                     </span>

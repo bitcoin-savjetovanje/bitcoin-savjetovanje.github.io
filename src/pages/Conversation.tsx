@@ -1,10 +1,30 @@
+import { useEffect, useState } from "react"
 import { CalendarDays, Check, ShieldCheck } from "lucide-react"
 
 import { CalInlineEmbed } from "@/components/CalInlineEmbed"
 import { Seo } from "@/components/Seo"
 import { conversationRoute } from "@/content/clientRoutes"
+import {
+  conversationTopics,
+  type ConversationTopicId,
+} from "@/content/conversation"
+import { sanitizeConversationLocation } from "@/lib/conversationUrl"
 
 export function Conversation() {
+  const [topicId, setTopicId] = useState<ConversationTopicId | null>(null)
+  const [topicReady, setTopicReady] = useState(false)
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      setTopicId(sanitizeConversationLocation())
+      setTopicReady(true)
+    })
+
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
+
+  const activeTopic = topicId ? conversationTopics[topicId] : null
+
   return (
     <div className="open-practice op-booking-page">
       <Seo {...conversationRoute} />
@@ -18,6 +38,12 @@ export function Conversation() {
               suradnja. Dovoljno je opisati pitanje, odluku ili dio svojeg
               Bitcoin sustava koji želite provjeriti.
             </p>
+            {activeTopic ? (
+              <div className="op-booking-topic" role="status">
+                <span>Odabrani fokus: {activeTopic.label}</span>
+                <p>{activeTopic.question}</p>
+              </div>
+            ) : null}
           </div>
 
           <div className="op-booking-details">
@@ -29,16 +55,16 @@ export function Conversation() {
                   vrijednost.
                 </h2>
                 <p>
-                  Nema cijene prije razgovora ni obvezne daljnje suradnje. Nakon
-                  što je vrijednost pružena, sami odlučujete želite li, koliko i
-                  kada tu vrijednost uzvratiti.
+                  Počinjemo razgovorom o vašoj stvarnoj situaciji, bez obvezne
+                  daljnje suradnje. Tek nakon što osjetite stvarnu korist, sami
+                  odlučujete želite li, koliko i kada uzvratiti vrijednost.
                 </p>
               </div>
             </div>
 
             <ul className="op-booking-facts">
               <li>
-                <Check aria-hidden="true" /> bez minimalnog iznosa
+                <Check aria-hidden="true" /> slobodna procjena iznosa
               </li>
               <li>
                 <Check aria-hidden="true" /> jedno pitanje je dovoljno
@@ -47,25 +73,28 @@ export function Conversation() {
                 <Check aria-hidden="true" /> radimo koliko ima smisla
               </li>
               <li>
-                <Check aria-hidden="true" /> plaćanje može biti u eurima ili
-                Bitcoinu
+                <Check aria-hidden="true" /> plaćanje u eurima ili Bitcoinu
               </li>
             </ul>
 
             <aside className="op-booking-safety">
               <ShieldCheck aria-hidden="true" />
               <p>
-                U bilješci ne šaljite iznose, adrese, seed riječi, privatne
-                ključeve, passphrase, wallet backup datoteke, fotografije
-                sigurnosnih kopija, lozinke ni pristup uređajima. Za početak je
-                dovoljna jedna ili dvije rečenice bez osjetljivih podataka.
+                U bilješci opišite samo osnovni kontekst — bez iznosa, adresa,
+                seed riječi, privatnih ključeva, passphraseova i fotografija
+                sigurnosnih kopija. Jedna ili dvije rečenice sasvim su dovoljne
+                za pripremu.
               </p>
             </aside>
           </div>
         </div>
 
         <div className="op-shell op-booking-calendar-shell">
-          <CalInlineEmbed topicReady />
+          <CalInlineEmbed
+            prefillQuestion={activeTopic?.question}
+            prefillContext={activeTopic?.context}
+            topicReady={topicReady}
+          />
         </div>
       </header>
 
@@ -102,7 +131,7 @@ export function Conversation() {
                 <h3>Jasno zaključujemo ima li nastavak smisla</h3>
                 <p>
                   Možemo završiti jednim odgovorom ili dogovoriti sljedeći
-                  razgovor. Ništa ne morate kupiti unaprijed.
+                  razgovor — bez obveze nastavka.
                 </p>
               </div>
             </li>

@@ -7,7 +7,7 @@ export const bip110Guide: Guide = {
   slug: BIP110_GUIDE_SLUG,
   title:
     "Zašto ne podržavam BIP-110: prostor u bloku i budućnost Bitcoina kao novca",
-  eyebrow: "Napredni vodič Bitcoin savjetovanja",
+  eyebrow: "Napredni vodič · Protokol",
   seoTitle:
     "Zašto ne podržavam BIP-110: prostor u bloku i budućnost Bitcoina kao novca",
   ogTitle:

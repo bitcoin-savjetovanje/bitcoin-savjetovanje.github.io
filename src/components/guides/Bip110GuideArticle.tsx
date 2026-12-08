@@ -20,10 +20,14 @@ import {
   ShieldCheck,
   Sparkles,
   UsersRound,
+  ZoomIn,
   type LucideIcon,
 } from "lucide-react"
-import { useEffect, useState } from "react"
+import { Fragment, useEffect, useState } from "react"
 
+import { GuideHeadingLink } from "@/components/guides/GuideHeadingLink"
+import { useGuideLightbox } from "@/components/guides/GuideLightbox"
+import { GuideMidV4VCard } from "@/components/guides/GuideMidV4VCard"
 import source from "@/content/bip110-guide.txt?raw"
 import { renderWithGlossary } from "@/utils/glossary"
 import { slugifyHeading } from "@/utils/readingTime"
@@ -295,7 +299,8 @@ export function Bip110GuideArticle() {
   const [activeSection, setActiveSection] = useState(
     slugifyHeading(tableOfContents[0]?.text ?? "")
   )
-  const [tocExpanded, setTocExpanded] = useState(false)
+  const lightbox = useGuideLightbox()
+  const midInsertIndex = Math.floor(articleTokens.length * 0.48)
 
   useEffect(() => {
     const headings = tableOfContents
@@ -332,74 +337,80 @@ export function Bip110GuideArticle() {
 
   return (
     <div className="bip110-article">
-      <nav
-        aria-labelledby="bip110-toc-heading"
-        className="guide-toc-card bip110-article__toc"
+      <details
+        className="guide-toc-card guide-toc-details bip110-article__toc"
+        open
       >
-        <div className="bip110-article__toc-header">
-          <h2 id="bip110-toc-heading">U ovom vodiču</h2>
-          <button
-            type="button"
-            className="bip110-article__toc-toggle"
-            aria-controls="bip110-toc-list"
-            aria-expanded={tocExpanded}
-            onClick={() => setTocExpanded((current) => !current)}
-          >
-            <span>{tocExpanded ? "Sakrij sadržaj" : "Prikaži sadržaj"}</span>
-            <ChevronDown aria-hidden="true" />
-          </button>
-        </div>
-        <ol id="bip110-toc-list" data-expanded={tocExpanded ? "true" : undefined}>
-          {tableOfContents.map((item) => (
-            <li key={item.text}>
-              <a
-                href={`#${slugifyHeading(item.text)}`}
-                aria-current={
-                  activeSection === slugifyHeading(item.text)
-                    ? "location"
-                    : undefined
-                }
-                onClick={() => setTocExpanded(false)}
-              >
-                {item.text}
-              </a>
-            </li>
-          ))}
+        <summary className="guide-toc-details__summary">
+          <span className="guide-toc-details__title">
+            U ovom vodiču
+            <span className="guide-toc-details__count tabular-nums">
+              {tableOfContents.length} poglavlja
+            </span>
+          </span>
+          <ChevronDown className="guide-toc-details__chevron size-4" aria-hidden="true" />
+        </summary>
+        <ol id="bip110-toc-list" className="guide-toc-details__list">
+          {tableOfContents.map((item, tocIndex) => {
+            const id = slugifyHeading(item.text)
+            return (
+              <li key={`${id}-${tocIndex}`}>
+                <a
+                  href={`#${id}`}
+                  aria-current={activeSection === id ? "location" : undefined}
+                >
+                  <span className="guide-toc-details__num tabular-nums">
+                    {String(tocIndex + 1).padStart(2, "0")}
+                  </span>
+                  <span>{item.text}</span>
+                </a>
+              </li>
+            )
+          })}
         </ol>
-      </nav>
+      </details>
 
       <div className="bip110-article__body">
         {articleTokens.map((token, tokenIndex) => {
+          const midBanner =
+            tokenIndex === midInsertIndex ? (
+              <GuideMidV4VCard key="bip110-mid-v4v" />
+            ) : null
+
           if (token.type === "heading") {
             if (token.level === 2) {
               const Pictogram = sectionPictograms[token.text]
+              const sectionId = slugifyHeading(token.text)
 
               return (
-                <h2
-                  className="bip110-article__section-heading"
-                  id={slugifyHeading(token.text)}
-                  key={`${token.type}-${token.text}`}
-                >
-                  {Pictogram ? (
-                    <span
-                      className="bip110-article__section-pictogram"
-                      aria-hidden="true"
-                    >
-                      <Pictogram strokeWidth={1.9} />
+                <Fragment key={`${token.type}-${tokenIndex}`}>
+                  {midBanner}
+                  <h2
+                    className="bip110-article__section-heading guide-heading-with-anchor"
+                    id={sectionId}
+                  >
+                    <span className="guide-heading-with-anchor__main">
+                      {Pictogram ? (
+                        <span
+                          className="bip110-article__section-pictogram"
+                          aria-hidden="true"
+                        >
+                          <Pictogram strokeWidth={1.9} />
+                        </span>
+                      ) : null}
+                      <span>{token.text}</span>
                     </span>
-                  ) : null}
-                  <span>{token.text}</span>
-                </h2>
+                    <GuideHeadingLink id={sectionId} heading={token.text} />
+                  </h2>
+                </Fragment>
               )
             }
 
             return (
-              <h3
-                id={slugifyHeading(token.text)}
-                key={`${token.type}-${token.text}`}
-              >
-                {token.text}
-              </h3>
+              <Fragment key={`${token.type}-${tokenIndex}`}>
+                {midBanner}
+                <h3 id={slugifyHeading(token.text)}>{token.text}</h3>
+              </Fragment>
             )
           }
 
@@ -407,70 +418,110 @@ export function Bip110GuideArticle() {
             const visual = visuals[token.index - 1]
 
             if (!visual) {
-              return null
+              return midBanner
             }
 
             return (
-              <figure
-                className="bip110-article__visual"
-                key={`${token.type}-${token.index}`}
-              >
-                <img
-                  src={visual.src}
-                  alt={visual.alt}
-                  width="1672"
-                  height="941"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
+              <Fragment key={`${token.type}-${tokenIndex}`}>
+                {midBanner}
+                <figure className="bip110-article__visual">
+                  {lightbox ? (
+                    <button
+                      type="button"
+                      className="guide-section-image-link guide-section-image-zoom"
+                      onClick={() =>
+                        lightbox.openLightbox({
+                          src: visual.src,
+                          alt: visual.alt,
+                        })
+                      }
+                      aria-label={`Uvećajte ilustraciju: ${visual.alt}`}
+                    >
+                      <img
+                        src={visual.src}
+                        alt={visual.alt}
+                        width="1672"
+                        height="941"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span
+                        className="guide-section-image-zoom__badge"
+                        aria-hidden="true"
+                      >
+                        <ZoomIn className="size-3.5" />
+                      </span>
+                    </button>
+                  ) : (
+                    <img
+                      src={visual.src}
+                      alt={visual.alt}
+                      width="1672"
+                      height="941"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                </figure>
+              </Fragment>
             )
           }
 
           if (token.type === "list") {
             return (
-              <ul
-                className="bip110-article__list"
-                key={`${token.type}-${tokenIndex}`}
-              >
-                {token.items.map((item, itemIndex) => (
-                  <li key={`${item}-${itemIndex}`}>
-                    {renderArticleText(item)}
-                  </li>
-                ))}
-              </ul>
+              <Fragment key={`${token.type}-${tokenIndex}`}>
+                {midBanner}
+                <ul className="bip110-article__list">
+                  {token.items.map((item, itemIndex) => (
+                    <li key={`${tokenIndex}-li-${itemIndex}`}>
+                      {renderArticleText(item)}
+                    </li>
+                  ))}
+                </ul>
+              </Fragment>
             )
           }
 
           if (token.type === "formula") {
             return (
-              <div
-                className="bip110-article__formula"
-                key={`${token.type}-${tokenIndex}`}
-              >
-                {token.lines.map((line) => (
-                  <p key={line}>{renderArticleText(line)}</p>
-                ))}
-              </div>
+              <Fragment key={`${token.type}-${tokenIndex}`}>
+                {midBanner}
+                <div className="bip110-article__formula">
+                  {token.lines.map((line, lineIndex) => (
+                    <p key={`${tokenIndex}-f-${lineIndex}`}>
+                      {renderArticleText(line)}
+                    </p>
+                  ))}
+                </div>
+              </Fragment>
             )
           }
 
           if (token.type === "closing") {
             return (
-              <blockquote
-                className="bip110-article__closing"
-                key={`${token.type}-${tokenIndex}`}
-              >
-                {token.lines.map((line) => (
-                  <p key={line}>{renderArticleText(line)}</p>
-                ))}
-              </blockquote>
+              <Fragment key={`${token.type}-${tokenIndex}`}>
+                {midBanner}
+                <blockquote className="bip110-article__closing">
+                  {token.lines.map((line, lineIndex) => (
+                    <p key={`${tokenIndex}-c-${lineIndex}`}>
+                      {renderArticleText(line)}
+                    </p>
+                  ))}
+                </blockquote>
+              </Fragment>
             )
           }
 
-          return token.lines.map((line, lineIndex) => (
-            <p key={`${line}-${lineIndex}`}>{renderArticleText(line)}</p>
-          ))
+          return (
+            <Fragment key={`${token.type}-${tokenIndex}`}>
+              {midBanner}
+              {token.lines.map((line, lineIndex) => (
+                <p key={`${tokenIndex}-p-${lineIndex}`}>
+                  {renderArticleText(line)}
+                </p>
+              ))}
+            </Fragment>
+          )
         })}
       </div>
     </div>

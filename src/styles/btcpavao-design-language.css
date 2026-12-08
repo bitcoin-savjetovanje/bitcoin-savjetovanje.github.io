@@ -379,7 +379,9 @@ html.dark .site-header {
 
 html.dark .hero-section,
 html.dark .op-hero,
+html.dark .op-booking-hero,
 html.dark .op-support-hero,
+html.dark .conversation-booking-hero,
 html.dark .bitcoin-money-hero {
   background:
     radial-gradient(
@@ -388,6 +390,23 @@ html.dark .bitcoin-money-hero {
       transparent 28rem
     ),
     var(--background);
+}
+
+html.dark .op-circle-link {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+html.dark .home-outline-button {
+  border-color: color-mix(in oklab, var(--accent-eyebrow), var(--border) 50%) !important;
+  background: color-mix(in oklab, var(--card), transparent 4%) !important;
+  color: var(--accent-eyebrow) !important;
+}
+
+html.dark .home-outline-button:hover {
+  border-color: var(--accent-eyebrow) !important;
+  background: color-mix(in oklab, var(--accent-eyebrow), var(--card) 86%) !important;
+  color: var(--foreground) !important;
 }
 
 html.dark .op-button--light {

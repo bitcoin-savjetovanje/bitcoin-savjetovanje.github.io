@@ -4,6 +4,7 @@ import { ArrowUp } from "lucide-react"
 import { Footer } from "@/components/layout/Footer"
 import { Header } from "@/components/layout/Header"
 import { StickyMobileCta } from "@/components/layout/StickyMobileCta"
+import { V4VReaderPill } from "@/components/layout/V4VReaderPill"
 import { Button } from "@/components/ui/button"
 import { trackFirstPartyInteraction } from "@/lib/ctaEvents"
 
@@ -459,7 +460,9 @@ export function App({
   const [familyCtaInView, setFamilyCtaInView] = useState(false)
   const [homeStickyConversation, setHomeStickyConversation] = useState(false)
   const currentPath = getInitialPath(path)
+  const isGuideDetail = currentPath.startsWith("/vodici/")
   const hasStickyMobileCta =
+    !isGuideDetail &&
     currentPath !== "/razgovor" &&
     currentPath !== "/podrzite-rad" &&
     currentPath !== "/provjera-bitcoin-standarda" &&
@@ -611,30 +614,37 @@ export function App({
   }, [])
 
   return (
-    <div
-      className={`min-h-screen bg-background text-foreground ${
-        hasStickyMobileCta
-          ? "pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:pb-0"
-          : ""
-      }`}
-    >
+    <div className="min-h-screen bg-background text-foreground">
       <Header currentPath={currentPath} />
       <main id="top">
         <Suspense fallback={null}>
           <Route path={currentPath} routeComponents={routeComponents} />
         </Suspense>
       </main>
-      <Footer />
+      <Footer hasStickyMobileCta={hasStickyMobileCta} />
       {hasStickyMobileCta ? (
         <StickyMobileCta visible={stickyMobileCtaVisible} />
       ) : null}
+      <V4VReaderPill
+        currentPath={currentPath}
+        stickyMobileCtaVisible={stickyMobileCtaVisible}
+      />
 
       {showBackToTop && hasBackToTop ? (
         <Button
           type="button"
           size="icon"
+          data-has-sticky-cta={stickyMobileCtaVisible ? "true" : undefined}
           className="back-to-top-button fixed z-50 size-10 rounded-full border border-border/70 bg-background/94 text-foreground shadow-lg hover:bg-muted hover:text-foreground lg:right-6 lg:bottom-6"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => {
+            const reduced = window.matchMedia(
+              "(prefers-reduced-motion: reduce)"
+            ).matches
+            window.scrollTo({
+              top: 0,
+              behavior: reduced ? "auto" : "smooth",
+            })
+          }}
           aria-label="Povratak na vrh"
         >
           <ArrowUp className="size-4 stroke-[2.5]" />

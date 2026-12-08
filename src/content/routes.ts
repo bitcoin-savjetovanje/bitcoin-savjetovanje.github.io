@@ -666,9 +666,11 @@ export const guideRouteMetas: RouteMeta[] = guides.map((guide) => ({
 export const guideAliasRouteMetas: RouteMeta[] = guides.flatMap((guide) =>
   (guide.previousSlugs ?? []).map((previousSlug) => ({
     path: `/vodici/${previousSlug}`,
-    title: `${guide.title} | Bitcoin Savjetovanje`,
+    title: `${guide.seoTitle ?? guide.title} | Bitcoin Savjetovanje`,
     description: guide.metaDescription,
     canonical: `${SITE_URL}${guideHref(guide.slug)}`,
+    ogTitle: guide.ogTitle ?? guide.title,
+    ogDescription: guide.ogDescription ?? guide.metaDescription,
     schema: guideSchema(guide),
     type: "guide" as const,
     lastmod: guide.updatedAt,

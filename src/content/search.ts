@@ -18,6 +18,7 @@ import {
   PRIVACY_PATH,
   SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
   SELF_CUSTODY_SERIES_PATH,
+  SUPPORT_WORK_PATH,
   TIME_VOLATILITY_PATH,
   LONG_TERM_TREND_PATH,
   bitcoinMoneySeo,
@@ -40,6 +41,7 @@ import {
   samplePersonalBitcoinStandardSeo,
   securitySeo,
   selfCustodySeriesSeo,
+  supportWorkSeo,
   timeVolatilitySeo,
   longTermTrendSeo,
 } from "./site"
@@ -285,6 +287,15 @@ const pageEntries: SearchEntry[] = [
     kind: "Stranica",
     category: "Kontakt",
     keywords: "razgovor uvodni poziv konzultacija dogovoriti termin",
+  },
+  {
+    title: plainTitle(supportWorkSeo.title),
+    description: supportWorkSeo.description,
+    href: SUPPORT_WORK_PATH,
+    kind: "Stranica",
+    category: "Podrška",
+    keywords:
+      "podržite rad value for value podrška bitcoin lightning satoshi otvoreni vodiči",
   },
   {
     title: plainTitle(samplePersonalBitcoinStandardSeo.title),

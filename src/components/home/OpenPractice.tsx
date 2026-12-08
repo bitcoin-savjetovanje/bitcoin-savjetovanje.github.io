@@ -5,11 +5,14 @@ import {
   BookOpen,
   CalendarDays,
   Check,
-  CircleHelp,
+  Compass,
   FileText,
+  FlaskConical,
+  HeartHandshake,
   KeyRound,
   Landmark,
   Network,
+  Scale,
   ShieldCheck,
   Users,
 } from "lucide-react"
@@ -51,7 +54,7 @@ const workAreas = [
   },
   {
     icon: Landmark,
-    title: "Budžet i likvidnost",
+    title: "Proračun i likvidnost",
     copy: "Odnos fiat pričuve i Bitcoina, buduće obveze, stvarni višak, veći troškovi i održiv plan akumulacije.",
   },
   {
@@ -87,7 +90,7 @@ const steps = [
 
 const guides = [
   {
-    label: "SELF-CUSTODY",
+    label: "SAMOSTALNO SKRBNIŠTVO",
     title: "Bitcoin Core Standard za dugoročnu štednju",
     copy: "Vlastita provjera, sigurnosni model i postupci za dugoročnu kontrolu nad Bitcoinom.",
     href: "/vodici/bitcoin-core-standard/",
@@ -99,10 +102,28 @@ const guides = [
     href: "/vodici/sigurnost-ne-smije-ovisiti-samo-o-vama/",
   },
   {
-    label: "BUDŽET I STRATEGIJA",
+    label: "PRORAČUN I STRATEGIJA",
     title: "Zašto redovita kupnja nije cijeli sustav?",
     copy: "DCA može biti korisno pravilo, ali ne rješava pričuvu, dug, veće troškove ni sigurnost.",
     href: "/vodici/dca-nije-dovoljan/",
+  },
+] as const
+
+const operatingPrinciples = [
+  {
+    icon: Scale,
+    title: "Bez sukoba interesa",
+    copy: "Radim bez sponzora, partnerskih (affiliate) poveznica, provizija na proizvode i prodaje strahom. Preporuka ovisi isključivo o vašem modelu prijetnji.",
+  },
+  {
+    icon: FlaskConical,
+    title: "Testirano prije podučavanja",
+    copy: "Svaki postupak skrbništva, oporavka i vođenja proračuna najprije prolazi dugotrajnu stvarnu primjenu i provjeru prije nego što uđe u javne vodiče ili rad s ljudima.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Value for Value",
+    copy: "Počinjemo otvorenim znanjem i kratkim uvodnim razgovorom bez obveze. Za daljnji rad ne postoji fiksna cijena unaprijed — vrijednost procjenjujete nakon iskustva.",
   },
 ] as const
 
@@ -168,9 +189,9 @@ export function OpenPractice() {
             <p className="op-eyebrow">INDIVIDUALNO BITCOIN SAVJETOVANJE</p>
             <h1>Bitcoin savjetovanje za stvarni život.</h1>
             <p className="op-hero__lead">
-              Individualno radim s ljudima na Bitcoin strategiji, sigurnosti,
-              samostalnom skrbništvu, proračunu i dugoročnom planu — polazeći od
-              njihove konkretne situacije.
+              Pomažem pojedincima, obiteljima i poduzetnicima povezati
+              Bitcoin, samostalno skrbništvo, proračun i nasljeđivanje u jasan
+              sustav — bez predaje ključeva i bez prodaje proizvoda.
             </p>
             <div className="op-actions">
               <Button
@@ -183,13 +204,20 @@ export function OpenPractice() {
                   Rezervirajte razgovor
                 </a>
               </Button>
-              <a className="op-text-link" href={SUPPORT_WORK_PATH}>
-                Podržite rad <ArrowRight aria-hidden="true" />
+              <a className="op-text-link" href="/vodici/">
+                Krenite od vodiča <ArrowRight aria-hidden="true" />
               </a>
             </div>
+            <p className="op-hero__expectation">
+              Počinjemo besplatnim 15-minutnim uvodnim razgovorom bez obveze.
+              Daljnji individualni rad funkcionira po{" "}
+              <a href="#value-for-value">Value for Value</a> principu — bez
+              unaprijed određene cijene.
+            </p>
             <p className="op-safety-note">
-              <ShieldCheck aria-hidden="true" /> Ne tražim privatne ključeve,
-              seed riječi, passphrase ni pristup vašem Bitcoinu.
+              <ShieldCheck aria-hidden="true" /> Ključevi, seed riječi,
+              passphrase i uređaji uvijek ostaju isključivo pod vašom
+              kontrolom.
             </p>
           </div>
           <figure className="op-hero__visual">
@@ -356,7 +384,7 @@ export function OpenPractice() {
                 <a
                   href={guide.href}
                   className="op-circle-link"
-                  aria-label={`Otvori: ${guide.title}`}
+                  aria-label={`Otvorite: ${guide.title}`}
                 >
                   <ArrowUpRight aria-hidden="true" />
                 </a>
@@ -395,12 +423,13 @@ export function OpenPractice() {
             </ul>
           </div>
           <aside>
-            <CircleHelp aria-hidden="true" />
-            <h3>Nije za svaki cilj.</h3>
+            <Compass aria-hidden="true" />
+            <h3>Jasan fokus rada.</h3>
             <p>
-              Ne radim s altcoin portfeljima, trading signalima, predviđanjem
-              cijene ni obećanjima brzog prinosa. Ako tražite da netko odluku
-              donese umjesto vas, ovo vjerojatno nije pravi oblik rada.
+              Radim isključivo na Bitcoinu, samostalnom skrbništvu, osobnom
+              novčanom toku i dugoročnom planu. Ovakav način rada najviše koristi
+              ljudima koji žele razumjeti kompromise i sami zadržati punu
+              odgovornost za svoje odluke.
             </p>
           </aside>
         </div>
@@ -420,24 +449,37 @@ export function OpenPractice() {
             <figcaption>Pavao Pahljina · Bitcoin savjetnik</figcaption>
           </figure>
           <div>
-            <p className="op-eyebrow">O MENI</p>
+            <p className="op-eyebrow">O PAVLU PAHLJINI</p>
             <h2>
-              Pogledajte kako razmišljam prije nego što rezervirate razgovor.
+              Više od 10.000 sati pretvaranja Bitcoin teorije u svakodnevnu
+              praksu.
             </h2>
             <p>
-              Bitcoin sam prvi put kupio 2014. godine. Razumijevanje nije došlo
-              s prvom kupnjom, nego kroz godine rada, pogrešaka, istraživanja i
-              pokušaja da Bitcoin postane dio stvarnog života.
+              Bitcoin sam prvi put kupio 2014. godine, a od 2020. živim i radim
+              na punom Bitcoin standardu. Godine operativnog rada u Bitcoin
+              industriji, edukaciji i vođenju projekata pokazale su mi isto:
+              pravi problem rijetko je manjak informacija — pravi je izazov
+              povezati novac, sigurnost i obiteljske okolnosti u sustav koji
+              funkcionira godinama.
             </p>
             <p>
-              Velik dio onoga što znam već dijelim javno kroz vodiče, tekstove,
-              Bitcoin zajednicu, podcast, LinkedIn i razgovore. Individualni rad
-              nastavlja se tamo gdje javna informacija više nije dovoljna za
-              specifičnu situaciju.
+              Gotovo sve što znam dijelim otvoreno kroz vodiče, knjigu u
+              nastajanju i zajednicu DvadesetJedan. Individualni rad počinje
+              ondje gdje opći tekst više nije dovoljan za vašu konkretnu
+              situaciju.
             </p>
+            <div className="op-principles__grid">
+              {operatingPrinciples.map(({ icon: Icon, title, copy }) => (
+                <article key={title}>
+                  <Icon aria-hidden="true" />
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
+                </article>
+              ))}
+            </div>
             <div className="op-about__links">
               <a href={PAVAO_PAHLJINA_PATH}>
-                Više o meni <ArrowRight aria-hidden="true" />
+                Više o Pavlu Pahljini <ArrowRight aria-hidden="true" />
               </a>
               <a href={DVADESET_JEDAN_URL} target="_blank" rel="noreferrer">
                 DvadesetJedan <ArrowUpRight aria-hidden="true" />
@@ -466,8 +508,11 @@ export function OpenPractice() {
         <div className="op-shell op-faq__grid">
           <div className="op-heading">
             <p className="op-eyebrow">ČESTA PITANJA</p>
-            <h2>Razumno je biti skeptičan.</h2>
-            <p>Model je neobičan. Zato pravila trebaju biti jasna.</p>
+            <h2>Česta pitanja o suradnji i Value for Value modelu.</h2>
+            <p>
+              Ovakav način rada nije uobičajen, pa sva pravila ostavljam
+              otvorenima i jasnima od prvog trenutka.
+            </p>
           </div>
           <div className="op-faq__list">
             {faqs.map((faq) => (

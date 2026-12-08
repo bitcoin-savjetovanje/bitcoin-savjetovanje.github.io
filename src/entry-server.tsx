@@ -1,7 +1,10 @@
+/* eslint-disable react-refresh/only-export-components */
 import { renderToString } from "react-dom/server"
 
 import App, { type RouteComponents } from "./App"
 import { ThemeProvider } from "@/components/theme-provider"
+export { guides, guideHref } from "@/content/guides"
+export { SITE_URL } from "@/content/site"
 export { notFoundRoute, prerenderRoutes } from "@/content/routes"
 
 let routeComponentsPromise: Promise<RouteComponents> | null = null

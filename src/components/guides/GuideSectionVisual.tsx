@@ -1,5 +1,7 @@
 import type { ReactNode } from "react"
+import { ZoomIn } from "lucide-react"
 
+import { useGuideLightbox } from "@/components/guides/GuideLightbox"
 import type { GuideSectionVisual as GuideSectionVisualContent } from "@/content/guides"
 
 type GuideSectionVisualProps = {
@@ -32,7 +34,11 @@ function ExternalLink({
 }
 
 export function GuideSectionVisual({ visual }: GuideSectionVisualProps) {
+  const lightbox = useGuideLightbox()
+
   if (visual.type === "image-card") {
+    const canZoom = !visual.href && Boolean(lightbox)
+
     return (
       <figure
         className={`guide-section-visual guide-section-visual--image ${
@@ -43,19 +49,49 @@ export function GuideSectionVisual({ visual }: GuideSectionVisualProps) {
               : ""
         }`}
       >
-        <ExternalLink href={visual.href} className="guide-section-image-link">
-          <picture>
-            {visual.webpSrc ? (
-              <source srcSet={visual.webpSrc} type="image/webp" />
-            ) : null}
-            <img
-              src={visual.src}
-              alt={visual.alt}
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
-        </ExternalLink>
+        {canZoom ? (
+          <button
+            type="button"
+            className="guide-section-image-link guide-section-image-zoom"
+            onClick={() =>
+              lightbox?.openLightbox({
+                src: visual.src,
+                alt: visual.alt,
+                caption: visual.caption ?? visual.title,
+              })
+            }
+            aria-label={`Uvećajte ilustraciju: ${visual.alt}`}
+          >
+            <picture>
+              {visual.webpSrc ? (
+                <source srcSet={visual.webpSrc} type="image/webp" />
+              ) : null}
+              <img
+                src={visual.src}
+                alt={visual.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <span className="guide-section-image-zoom__badge" aria-hidden="true">
+              <ZoomIn className="size-3.5" />
+            </span>
+          </button>
+        ) : (
+          <ExternalLink href={visual.href} className="guide-section-image-link">
+            <picture>
+              {visual.webpSrc ? (
+                <source srcSet={visual.webpSrc} type="image/webp" />
+              ) : null}
+              <img
+                src={visual.src}
+                alt={visual.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </ExternalLink>
+        )}
         {visual.title || visual.caption || visual.credit ? (
           <figcaption>
             {visual.title ? <span>{visual.title}</span> : null}
@@ -78,9 +114,9 @@ export function GuideSectionVisual({ visual }: GuideSectionVisualProps) {
           {visual.caption ? <p>{visual.caption}</p> : null}
         </div>
         <div className="guide-product-grid">
-          {visual.items.map((item) => (
+          {visual.items.map((item, idx) => (
             <ExternalLink
-              key={item.name}
+              key={`${item.name}-${idx}`}
               href={item.href}
               className="guide-product-card"
             >
@@ -123,8 +159,8 @@ export function GuideSectionVisual({ visual }: GuideSectionVisualProps) {
           {visual.caption ? <p>{visual.caption}</p> : null}
         </div>
         <div className="guide-chart-gallery">
-          {visual.items.map((item) => (
-            <figure key={item.name} className="guide-chart-card">
+          {visual.items.map((item, idx) => (
+            <figure key={`${item.name}-${idx}`} className="guide-chart-card">
               <ExternalLink
                 href={item.href}
                 className="guide-chart-card__image"
@@ -166,9 +202,9 @@ export function GuideSectionVisual({ visual }: GuideSectionVisualProps) {
         {visual.caption ? <p>{visual.caption}</p> : null}
       </div>
       <div className="guide-logo-grid">
-        {visual.items.map((item) => (
+        {visual.items.map((item, idx) => (
           <ExternalLink
-            key={item.name}
+            key={`${item.name}-${idx}`}
             href={item.href}
             className="guide-logo-card"
           >

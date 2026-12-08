@@ -152,12 +152,11 @@ function isTypingTarget(target: EventTarget | null) {
 }
 
 function resultCountLabel(count: number) {
-  if (count === 1) {
-    return "1 rezultat"
-  }
+  const mod10 = count % 10
+  const mod100 = count % 100
 
-  if (count >= 2 && count <= 4) {
-    return `${count} rezultata`
+  if (mod10 === 1 && mod100 !== 11) {
+    return `${count} rezultat`
   }
 
   return `${count} rezultata`
@@ -171,6 +170,7 @@ export function SiteSearch({ onOpen }: SiteSearchProps) {
   const loadPromiseRef = useRef<Promise<void> | null>(null)
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
+  const [activeIndex, setActiveIndex] = useState(0)
   const deferredQuery = useDeferredValue(query)
   const [entries, setEntries] = useState<SearchEntry[]>([])
   const [loadState, setLoadState] = useState<LoadState>("idle")
@@ -290,16 +290,34 @@ export function SiteSearch({ onOpen }: SiteSearchProps) {
     }
   }, [closeSearch, open])
 
+  useEffect(() => {
+    setActiveIndex(0)
+  }, [deferredQuery])
+
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
-    const firstResult = results[0]
+    const targetResult = results[activeIndex] ?? results[0]
 
-    if (!firstResult) {
+    if (!targetResult) {
       return
     }
 
-    window.location.assign(firstResult.href)
+    window.location.assign(targetResult.href)
+  }
+
+  function handleInputKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+    if (!results.length) {
+      return
+    }
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault()
+      setActiveIndex((current) => (current + 1) % results.length)
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault()
+      setActiveIndex((current) => (current - 1 + results.length) % results.length)
+    }
   }
 
   return (
@@ -310,7 +328,7 @@ export function SiteSearch({ onOpen }: SiteSearchProps) {
         variant="outline"
         size="icon"
         className="site-search__trigger"
-        aria-label="Pretraži stranicu"
+        aria-label="Pretražite stranicu"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => {
@@ -349,12 +367,13 @@ export function SiteSearch({ onOpen }: SiteSearchProps) {
                 autoComplete="off"
                 aria-describedby={statusId}
                 onFocus={loadEntries}
+                onKeyDown={handleInputKeyDown}
                 onChange={(event) => setQuery(event.target.value)}
               />
               <button
                 type="button"
                 className="site-search__clear"
-                aria-label={query ? "Obriši pretragu" : undefined}
+                aria-label={query ? "Obrišite pretragu" : undefined}
                 aria-hidden={!query}
                 data-visible={query ? "true" : undefined}
                 disabled={!query}
@@ -392,11 +411,13 @@ export function SiteSearch({ onOpen }: SiteSearchProps) {
           {loadState !== "error" && entries.length > 0 ? (
             results.length > 0 ? (
               <ul className="site-search__results">
-                {results.map((result) => (
+                {results.map((result, idx) => (
                   <li key={`${result.kind}-${result.href}`}>
                     <a
                       className="site-search__result"
+                      data-highlighted={idx === activeIndex ? "true" : undefined}
                       href={result.href}
+                      onMouseEnter={() => setActiveIndex(idx)}
                       onClick={closeSearch}
                     >
                       <span className="site-search__result-top">

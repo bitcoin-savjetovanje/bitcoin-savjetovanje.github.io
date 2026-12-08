@@ -127,8 +127,8 @@ function SplitVisual({
         <div key={side.label} className={tileClass}>
           <h3 className="text-lg font-semibold">{side.label}</h3>
           <ul className="mt-4 grid gap-2 text-sm leading-6 text-muted-foreground">
-            {side.items.map((item) => (
-              <li key={item} className="flex gap-2">
+            {side.items.map((item, idx) => (
+              <li key={`${item}-${idx}`} className="flex gap-2">
                 <Check className="positive-icon mt-1 size-3.5 shrink-0" />
                 <span>{item}</span>
               </li>
@@ -204,8 +204,8 @@ function TrendVisual({
         </svg>
       </div>
       <div className="grid gap-3">
-        {states.map((state) => (
-          <div key={state.label} className={tileClass}>
+        {states.map((state, idx) => (
+          <div key={`${state.label}-${idx}`} className={tileClass}>
             <h3 className="text-base font-semibold">{state.label}</h3>
             <p className="mt-1 text-sm leading-6 text-muted-foreground">
               {state.description}
@@ -247,8 +247,8 @@ function NetworkVisual({
         {center}
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        {nodes.map((node) => (
-          <div key={node} className={`${tileClass} text-center font-semibold`}>
+        {nodes.map((node, idx) => (
+          <div key={`${node}-${idx}`} className={`${tileClass} text-center font-semibold`}>
             {node}
           </div>
         ))}
@@ -263,7 +263,7 @@ function SafetyVisual({
   return (
     <div className="grid gap-3 md:grid-cols-3">
       {zones.map((zone, index) => (
-        <div key={zone.label} className={tileClass}>
+        <div key={`${zone.label}-${index}`} className={tileClass}>
           <span className="text-sm font-semibold text-muted-foreground">
             {String(index + 1).padStart(2, "0")}
           </span>

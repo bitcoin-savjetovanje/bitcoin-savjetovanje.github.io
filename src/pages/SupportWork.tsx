@@ -23,7 +23,7 @@ const supportEmail = `mailto:${EMAIL}?subject=${encodeURIComponent(
 const publicWork = [
   "vodiči i dugi urednički tekstovi",
   "interaktivni alati i javni modeli",
-  "ogledni dokumenti bez prijave i paywalla",
+  "ogledni dokumenti bez prijave i naplate",
   "knjiga i drugi materijali u nastajanju",
 ] as const
 
@@ -38,10 +38,10 @@ export function SupportWork() {
             <p className="op-eyebrow">VALUE FOR VALUE ZA JAVNI RAD</p>
             <h1>Otvoreni sadržaj postoji da bi se koristio.</h1>
             <p className="op-support-hero__lead">
-              Vodiči, alati i drugi javni materijali dostupni su bez paywalla.
-              Ako su vam pomogli razumjeti problem, donijeti odluku ili izbjeći
-              pogrešku, tu vrijednost možete dobrovoljno vratiti i omogućiti
-              nastavak rada.
+              Vodiči, alati i drugi javni materijali dostupni su bez
+              zaključavanja i naplate. Ako su vam pomogli razumjeti problem,
+              donijeti odluku ili izbjeći pogrešku, tu vrijednost možete
+              dobrovoljno vratiti i podržati nastavak rada.
             </p>
             <div className="op-actions">
               <Button
@@ -129,9 +129,8 @@ export function SupportWork() {
               ))}
             </ul>
             <p>
-              Ne obećavam raspored objava ni posebne pogodnosti zauzvrat.
-              Vrijednost podrške je u tome da kvalitetan javni rad može
-              nastaviti postojati.
+              Podrška izravno održava javni rad otvorenim — bez zaključavanja
+              sadržaja, pretplata i skrivenih paketa.
             </p>
           </div>
         </div>
@@ -144,8 +143,8 @@ export function SupportWork() {
             <h2>Podrška može biti novčana, ali nije samo novčana.</h2>
             <p>
               Ako želite uzvratiti novčanu vrijednost u eurima, Bitcoinu ili
-              putem Lightninga, javite se kako biste dobili aktualne podatke. Ne
-              objavljujem trajne adrese ni podatke za plaćanje u samom sadržaju.
+              putem Lightninga, javite se za aktualne podatke. Podatke šaljem
+              izravno na upit kako se ne bi koristile zastarjele adrese.
             </p>
           </div>
 

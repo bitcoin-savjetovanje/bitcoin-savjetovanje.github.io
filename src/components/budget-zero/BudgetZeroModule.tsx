@@ -6,12 +6,14 @@ import {
   Check,
   CircleAlert,
   CircleCheckBig,
+  Clipboard,
   HandCoins,
   HeartHandshake,
   Landmark,
   LockKeyhole,
   MoreHorizontal,
   Plus,
+  Printer,
   ReceiptText,
   RotateCcw,
   Save,
@@ -176,7 +178,15 @@ function withFinancialChange(
   }
 }
 
-function StepProgress({ currentStep }: { currentStep: BudgetZeroStep }) {
+function StepProgress({
+  currentStep,
+  maxReachedIndex,
+  onStepSelect,
+}: {
+  currentStep: BudgetZeroStep
+  maxReachedIndex: number
+  onStepSelect: (step: BudgetZeroStep) => void
+}) {
   const activeIndex = stepOrder.indexOf(currentStep)
 
   return (
@@ -185,6 +195,7 @@ function StepProgress({ currentStep }: { currentStep: BudgetZeroStep }) {
         {stepOrder.map((step, index) => {
           const isActive = step === currentStep
           const isComplete = index < activeIndex
+          const canJump = !isActive && index <= maxReachedIndex
 
           return (
             <li
@@ -193,10 +204,25 @@ function StepProgress({ currentStep }: { currentStep: BudgetZeroStep }) {
               data-complete={isComplete || undefined}
               aria-current={isActive ? "step" : undefined}
             >
-              <span aria-hidden="true">
-                {isComplete ? <Check /> : index + 1}
-              </span>
-              <span>{stepLabels[step]}</span>
+              {canJump ? (
+                <button
+                  type="button"
+                  className="budget-zero-progress__button"
+                  onClick={() => onStepSelect(step)}
+                >
+                  <span aria-hidden="true">
+                    {isComplete ? <Check /> : index + 1}
+                  </span>
+                  <span>{stepLabels[step]}</span>
+                </button>
+              ) : (
+                <>
+                  <span aria-hidden="true">
+                    {isComplete ? <Check /> : index + 1}
+                  </span>
+                  <span>{stepLabels[step]}</span>
+                </>
+              )}
             </li>
           )
         })}
@@ -405,18 +431,19 @@ function AccountStep({
     )
   }
 
+  const [confirmingAccountId, setConfirmingAccountId] = useState<string | null>(
+    null
+  )
+
   function removeAccount(id: string) {
     const account = draft.accounts.find((candidate) => candidate.id === id)
 
-    if (
-      typeof window !== "undefined" &&
-      account &&
-      account.balanceEuros > 0 &&
-      !window.confirm("Želite li ukloniti ovaj račun i njegov iznos?")
-    ) {
+    if (account && account.balanceEuros > 0 && confirmingAccountId !== id) {
+      setConfirmingAccountId(id)
       return
     }
 
+    setConfirmingAccountId(null)
     onChange(
       withFinancialChange(draft, {
         accounts: draft.accounts.filter((account) => account.id !== id),
@@ -531,16 +558,37 @@ function AccountStep({
                   }))
                 }
               />
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-lg"
-                title={"Ukloni račun " + account.label}
-                aria-label={"Ukloni račun " + account.label}
-                onClick={() => removeAccount(account.id)}
-              >
-                <Trash2 aria-hidden="true" />
-              </Button>
+              {confirmingAccountId === account.id ? (
+                <div className="budget-zero-inline-confirm" role="group" aria-label="Potvrda uklanjanja računa">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="destructive"
+                    onClick={() => removeAccount(account.id)}
+                  >
+                    Uklonite
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => setConfirmingAccountId(null)}
+                  >
+                    Odustanite
+                  </Button>
+                </div>
+              ) : (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-lg"
+                  title={"Uklonite račun " + account.label}
+                  aria-label={"Uklonite račun " + account.label}
+                  onClick={() => removeAccount(account.id)}
+                >
+                  <Trash2 aria-hidden="true" />
+                </Button>
+              )}
             </div>
           )
         })}
@@ -705,17 +753,20 @@ function AllocationStep({
     )
   }
 
+  const [confirmingCategoryId, setConfirmingCategoryId] = useState<string | null>(
+    null
+  )
+
   function removeCustomCategory(category: BudgetCategory) {
     if (
-      typeof window !== "undefined" &&
       category.assignedEuros > 0 &&
-      !window.confirm(
-        "Ova kategorija sadrži namijenjeni iznos. Želite li je ukloniti?"
-      )
+      confirmingCategoryId !== category.id
     ) {
+      setConfirmingCategoryId(category.id)
       return
     }
 
+    setConfirmingCategoryId(null)
     const nextDraft = withFinancialChange(draft, {
       categories: draft.categories.filter(
         (candidate) => candidate.id !== category.id
@@ -860,16 +911,41 @@ function AllocationStep({
                           emptyIsZero
                         />
                         {category.source === "custom" ? (
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon-lg"
-                            title={"Ukloni kategoriju " + category.label}
-                            aria-label={"Ukloni kategoriju " + category.label}
-                            onClick={() => removeCustomCategory(category)}
-                          >
-                            <Trash2 aria-hidden="true" />
-                          </Button>
+                          confirmingCategoryId === category.id ? (
+                            <div
+                              className="budget-zero-inline-confirm"
+                              role="group"
+                              aria-label="Potvrda uklanjanja kategorije"
+                            >
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="destructive"
+                                onClick={() => removeCustomCategory(category)}
+                              >
+                                Uklonite
+                              </Button>
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="ghost"
+                                onClick={() => setConfirmingCategoryId(null)}
+                              >
+                                Odustanite
+                              </Button>
+                            </div>
+                          ) : (
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon-lg"
+                              title={"Uklonite kategoriju " + category.label}
+                              aria-label={"Uklonite kategoriju " + category.label}
+                              onClick={() => removeCustomCategory(category)}
+                            >
+                              <Trash2 aria-hidden="true" />
+                            </Button>
+                          )
                         ) : (
                           <span
                             className="budget-zero-category-row__spacer"
@@ -1253,11 +1329,53 @@ function ResultStep({
   onEdit: (step: BudgetZeroStep) => void
   onReset: () => void
 }) {
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">(
+    "idle"
+  )
+  const copyTimerRef = useRef<number | null>(null)
   const scenario =
     draft.expectedMonthlyIncomeEuros !== null
       ? calculateStressScenario(draft.expectedMonthlyIncomeEuros)
       : null
   const complete = isBudgetZeroComplete(draft)
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current)
+      }
+    }
+  }, [])
+
+  async function copyBudgetSummary() {
+    const lines = [
+      "Proračun nulte razine",
+      `Ukupno raspoloživo: ${formatEuroFromEuros(summary.availableEuros)}`,
+      `Namijenjeno: ${formatEuroFromEuros(summary.assignedEuros)}`,
+      `Još za namijeniti: ${formatEuroFromEuros(summary.remainingEuros)}`,
+      "",
+      "Namjene po područjima:",
+      ...budgetAreas.map(
+        (area) =>
+          `- ${area.label}: ${formatEuroFromEuros(summary.areaTotalsEuros[area.id])}`
+      ),
+      "",
+      `Moje pravilo: ${personalRuleSentence(draft.personalRule)}`,
+    ]
+
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"))
+      setCopyStatus("copied")
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current)
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopyStatus("idle")
+      }, 2400)
+    } catch {
+      setCopyStatus("failed")
+    }
+  }
 
   return (
     <section className="budget-zero-step budget-zero-result">
@@ -1397,10 +1515,37 @@ function ResultStep({
           <LockKeyhole aria-hidden="true" />
           <span>Rezultat je spremljen samo u ovom pregledniku.</span>
         </div>
-        <Button type="button" variant="outline" onClick={onReset}>
-          <RotateCcw aria-hidden="true" />
-          Novi proračun
-        </Button>
+        <div className="budget-zero-result-footer__actions">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => void copyBudgetSummary()}
+          >
+            <span className="icon-morph" aria-hidden="true">
+              <Clipboard
+                className="icon-morph__item size-4"
+                data-visible={copyStatus !== "copied" ? "true" : undefined}
+              />
+              <Check
+                className="icon-morph__item size-4"
+                data-visible={copyStatus === "copied" ? "true" : undefined}
+              />
+            </span>
+            {copyStatus === "copied" ? "Sažetak kopiran" : "Kopirajte sažetak"}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => window.print()}
+          >
+            <Printer aria-hidden="true" />
+            Ispišite
+          </Button>
+          <Button type="button" variant="outline" onClick={onReset}>
+            <RotateCcw aria-hidden="true" />
+            Novi proračun
+          </Button>
+        </div>
       </div>
     </section>
   )
@@ -1412,6 +1557,10 @@ export function BudgetZeroModule() {
   const [savedDraft, setSavedDraft] = useState<BudgetZeroDraftV1 | null>(null)
   const [draft, setDraft] = useState<BudgetZeroDraftV1>(() => createDraft())
   const [saveState, setSaveState] = useState<SaveState>("idle")
+  const [maxReachedIndex, setMaxReachedIndex] = useState(0)
+  const [confirmAction, setConfirmAction] = useState<
+    null | "start-new" | "reset"
+  >(null)
   const storageRef = useRef<BudgetZeroStorageAdapter | null>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
 
@@ -1515,16 +1664,13 @@ export function BudgetZeroModule() {
   }, [draft.currentStep, started])
 
   function startNew() {
-    if (
-      savedDraft &&
-      typeof window !== "undefined" &&
-      !window.confirm(
-        "Započinjanje novog proračuna zamijenit će trenutačno spremljeni proračun. Nastaviti?"
-      )
-    ) {
+    if (savedDraft && confirmAction !== "start-new") {
+      setConfirmAction("start-new")
       return
     }
 
+    setConfirmAction(null)
+    setMaxReachedIndex(0)
     setDraft(createDraft())
     storageRef.current?.clear()
     setSavedDraft(null)
@@ -1537,24 +1683,26 @@ export function BudgetZeroModule() {
       return
     }
 
+    setConfirmAction(null)
+    setMaxReachedIndex(stepOrder.indexOf(savedDraft.currentStep))
     setDraft(savedDraft)
     setStarted(true)
   }
 
   function goToStep(step: BudgetZeroStep) {
+    setConfirmAction(null)
+    setMaxReachedIndex((current) => Math.max(current, stepOrder.indexOf(step)))
     setDraft((currentDraft) => withStep(currentDraft, step))
   }
 
   function reset() {
-    if (
-      typeof window !== "undefined" &&
-      !window.confirm(
-        "Želite li izbrisati lokalno spremljeni proračun i započeti ispočetka?"
-      )
-    ) {
+    if (confirmAction !== "reset") {
+      setConfirmAction("reset")
       return
     }
 
+    setConfirmAction(null)
+    setMaxReachedIndex(0)
     storageRef.current?.clear()
     setSavedDraft(null)
     setDraft(createDraft())
@@ -1564,33 +1712,81 @@ export function BudgetZeroModule() {
 
   if (!started) {
     return (
-      <Intro
-        hydrated={hydrated}
-        savedDraft={savedDraft}
-        onStart={startNew}
-        onResume={resume}
-      />
+      <>
+        <Intro
+          hydrated={hydrated}
+          savedDraft={savedDraft}
+          onStart={startNew}
+          onResume={resume}
+        />
+        {confirmAction === "start-new" ? (
+          <div className="budget-zero-confirm-bar" role="alertdialog" aria-label="Potvrda novog proračuna">
+            <p>
+              Započinjanje novog proračuna zamijenit će trenutačno spremljeni
+              nacrt. Želite li nastaviti?
+            </p>
+            <div className="budget-zero-inline-confirm">
+              <Button type="button" size="sm" variant="destructive" onClick={startNew}>
+                Započnite novi
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => setConfirmAction(null)}
+              >
+                Zadržite postojeći
+              </Button>
+            </div>
+          </div>
+        ) : null}
+      </>
     )
   }
 
   return (
     <section className="budget-zero-module budget-zero-workspace">
       <header className="budget-zero-workspace__topbar">
-        <StepProgress currentStep={draft.currentStep} />
+        <StepProgress
+          currentStep={draft.currentStep}
+          maxReachedIndex={maxReachedIndex}
+          onStepSelect={goToStep}
+        />
         <div className="budget-zero-workspace__tools">
           <SaveIndicator state={saveState} />
           <Button
             type="button"
             variant="ghost"
             size="icon-lg"
-            title="Izbriši lokalni proračun"
-            aria-label="Izbriši lokalni proračun"
+            title="Izbrišite lokalni proračun"
+            aria-label="Izbrišite lokalni proračun"
             onClick={reset}
           >
             <Trash2 aria-hidden="true" />
           </Button>
         </div>
       </header>
+      {confirmAction === "reset" ? (
+        <div className="budget-zero-confirm-bar" role="alertdialog" aria-label="Potvrda brisanja proračuna">
+          <p>
+            Želite li izbrisati lokalno spremljeni proračun i započeti
+            ispočetka?
+          </p>
+          <div className="budget-zero-inline-confirm">
+            <Button type="button" size="sm" variant="destructive" onClick={reset}>
+              Izbrišite
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => setConfirmAction(null)}
+            >
+              Odustanite
+            </Button>
+          </div>
+        </div>
+      ) : null}
 
       {saveState === "memory" ? (
         <p className="budget-zero-storage-warning" role="status">
@@ -1629,9 +1825,12 @@ export function BudgetZeroModule() {
           headingRef={headingRef}
           onChange={setDraft}
           onBack={() => goToStep("allocation")}
-          onContinue={(reviewedDraft) =>
+          onContinue={(reviewedDraft) => {
+            setMaxReachedIndex((current) =>
+              Math.max(current, stepOrder.indexOf("rule"))
+            )
             setDraft(withStep(reviewedDraft, "rule"))
-          }
+          }}
         />
       ) : null}
 

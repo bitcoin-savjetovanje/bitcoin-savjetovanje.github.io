@@ -91,7 +91,7 @@ export function MiniLineChart({
           vectorEffect="non-scaling-stroke"
         />
       </svg>
-      <div className="bitcoin-today-chart__axis" aria-hidden="true">
+      <div className="bitcoin-today-chart__axis tabular-nums" aria-hidden="true">
         <span>{formatDate(firstPoint.at)}</span>
         <span>{formatValue(lastPoint.value)}</span>
         <span>{formatDate(lastPoint.at)}</span>

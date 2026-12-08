@@ -40,10 +40,10 @@ export const bitcoinCoreStandardGuide: Guide = {
     "obiteljski-pristup-bitcoinu",
   ],
   cover: {
-    webpSrc: "/images/skrbnistvo-sigurnost-hero.webp",
-    src: "/images/skrbnistvo-sigurnost-hero.jpg",
-    alt: "Mirna mediteranska scena o odvajanju Bitcoin sigurnosti, oporavka i obiteljskih uloga",
-    position: "52% 54%",
+    webpSrc: "/images/bitcoin-core-standard-cover-20261208.webp",
+    src: "/images/bitcoin-core-standard-cover-20261208.jpg",
+    alt: "Klesani travertinski zaglavni kamen okružen bilježnicom, mjedenim pretincem, dvjema zapečaćenim omotnicama i kompasom na osunčanoj mediteranskoj terasi uz more",
+    position: "50% 50%",
     caption:
       "Bitcoin Core Standard odvaja potpisivanje, koordinaciju, provjeru mreže i oporavak u jasno dokumentirane uloge.",
   },

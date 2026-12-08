@@ -251,23 +251,45 @@ export function TrendModelLesson() {
             uvodi jedan dio računa.
           </p>
           <div className={panelStyle + " mt-5"}>
-            <div className="flex items-center justify-between gap-5">
-              <span className="shrink-0 text-sm font-semibold text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <span className="shrink-0 text-sm font-semibold text-muted-foreground tabular-nums">
                 Korak {step + 1} od {steps.length}
               </span>
-              <span
-                className="flex h-1.5 w-28 overflow-hidden rounded-full bg-muted"
-                role="progressbar"
-                aria-label="Napredak kroz lekciju"
-                aria-valuemin={0}
-                aria-valuemax={steps.length}
-                aria-valuenow={step + 1}
-              >
+              <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1" role="group" aria-label="Odabir koraka lekcije">
+                  {steps.map((s, idx) => (
+                    <button
+                      key={s.title}
+                      type="button"
+                      onClick={() => setStep(idx)}
+                      aria-current={idx === step ? "step" : undefined}
+                      aria-label={`Korak ${idx + 1}: ${s.title}`}
+                      className={`inline-flex size-7 items-center justify-center rounded-full text-xs font-semibold tabular-nums transition-[background-color,color,scale] duration-150 active:scale-[0.96] ${
+                        idx === step
+                          ? "bg-primary text-primary-foreground"
+                          : idx < step
+                            ? "bg-primary/18 text-foreground hover:bg-primary/28"
+                            : "bg-muted text-muted-foreground hover:bg-muted/80"
+                      }`}
+                    >
+                      {idx + 1}
+                    </button>
+                  ))}
+                </div>
                 <span
-                  className="h-full bg-primary"
-                  style={{ width: ((step + 1) / steps.length) * 100 + "%" }}
-                />
-              </span>
+                  className="hidden h-1.5 w-20 overflow-hidden rounded-full bg-muted sm:flex"
+                  role="progressbar"
+                  aria-label="Napredak kroz lekciju"
+                  aria-valuemin={0}
+                  aria-valuemax={steps.length}
+                  aria-valuenow={step + 1}
+                >
+                  <span
+                    className="h-full bg-primary transition-[width] duration-200"
+                    style={{ width: ((step + 1) / steps.length) * 100 + "%" }}
+                  />
+                </span>
+              </div>
             </div>
             <h4
               ref={titleRef}

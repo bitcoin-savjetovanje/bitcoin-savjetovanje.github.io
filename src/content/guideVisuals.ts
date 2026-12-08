@@ -186,10 +186,10 @@ const coverOverridesBySlug: Record<string, Partial<GuideCover>> = {
     "50% 52%"
   ),
   "ne-cekajte-savrseno-dno-bitcoina": {
-    webpSrc: "/images/vrijeme-volatilnost-hero-20260521.webp",
-    src: "/images/vrijeme-volatilnost-hero-20260521.jpg",
-    alt: "Mirna mediteranska scena koja simbolizira Bitcoin odluke bez pogađanja savršenog dna.",
-    position: "52% 52%",
+    webpSrc: "/images/ne-cekajte-savrseno-dno-bitcoina-cover-20261208.webp",
+    src: "/images/ne-cekajte-savrseno-dno-bitcoina-cover-20261208.jpg",
+    alt: "Mjedeni pješčani sat uz otvorenu lanenu bilježnicu i sedam ravnomjerno složenih kamenih oblutaka na osunčanoj mediteranskoj terasi uz more",
+    position: "50% 50%",
     caption:
       "Ciklusi su koristan kontekst, ali osobni Bitcoin plan ne smije ovisiti o pogađanju jednog kvartala.",
   },

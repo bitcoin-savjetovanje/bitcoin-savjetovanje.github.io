@@ -479,7 +479,7 @@ export function OpenPractice() {
             </div>
             <div className="op-about__links">
               <a href={PAVAO_PAHLJINA_PATH}>
-                Više o Pavlu Pahljini <ArrowRight aria-hidden="true" />
+                Više o meni <ArrowRight aria-hidden="true" />
               </a>
               <a href={DVADESET_JEDAN_URL} target="_blank" rel="noreferrer">
                 DvadesetJedan <ArrowUpRight aria-hidden="true" />

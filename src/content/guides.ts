@@ -1179,7 +1179,7 @@ const guideEntries: Guide[] = [
     },
     sections: [
       {
-        heading: "Novac koji odmah nestaje",
+        heading: "Zašto novac nestaje isti dan",
         body: [
           "Ako novac stigne danas i nestane sutra, on ne daje mnogo slobode. Možda pokriva trošak, ali ne stvara prostor. Živite blizu sljedećeg računa. Svako novo plaćanje traži brzu odluku, a svaka promjena cijene Bitcoina izgleda važnije nego što možda jest.",
           "Takav život nije uvijek posljedica neodgovornosti. Ponekad je posljedica malog prihoda, visokih troškova, duga ili obiteljskih okolnosti. Ali dok novac odmah nestaje, Bitcoin odluke su pod pritiskom. Nije dovoljno imati uvjerenje. Treba imati vrijeme.",
@@ -1319,7 +1319,7 @@ const guideEntries: Guide[] = [
     },
     sections: [
       {
-        heading: "Dug nije samo broj",
+        heading: "Što zapravo vidite kad pogledate dug",
         body: [
           "Dug se najčešće promatra matematički: kolika je kamata, kolika je rata, koliko traje otplata i može li se zadržavanje duga isplatiti u usporedbi s nečim drugim. Taj pogled vidi tablicu, ali propušta čovjeka.",
           "Dug nije samo financijska stavka u bilanci. Dug je stanje. Dok dug postoji, dio budućeg rada već je obećan prije nego što je odrađen. Zato dug ne stoji sa strane Bitcoin odluke. On je već u njoj.",
@@ -1484,9 +1484,9 @@ const guideEntries: Guide[] = [
     },
     sections: [
       {
-        heading: "Bitcoin nije opravdanje za dug",
+        heading: "Zašto kupnja na kredit ruši osnovni princip",
         body: [
-          "Zadužiti se za Bitcoin znači pokušati kupiti novac budućim novcem. To nije Bitcoin standard, nego fiat ponašanje primijenjeno na Bitcoin.",
+          "Kada netko posegne za kreditom radi kupnje Bitcoina, mijenja samu logiku sustava: umjesto stvarnog viška koristi obećanje budućeg rada i ponaša se po fiat obrascu.",
           "Bitcoin nije opravdanje za dug. Ako se pravilo slomi zato što vjerujete u buduću cijenu, tada Bitcoin više nije novac u sustavu. Postaje razlog za trošenje novca koji još niste zaradili.",
         ],
       },
@@ -1558,9 +1558,9 @@ const guideEntries: Guide[] = [
     },
     sections: [
       {
-        heading: "Davanje nije ostatak",
+        heading: "Zašto je davanje namjerna stavka proračuna",
         body: [
-          "Davanje nije ono što se dogodi ako nešto slučajno ostane. Ako je samo ostatak, tada ovisi o raspoloženju, krivnji ili pritisku trenutka. Jedan mjesec postoji, drugi mjesec nestane. Nema pravilo i nema mir.",
+          "Kada se davanje svodi na slučajni ostatak na kraju mjeseca, ono ovisi o raspoloženju, krivnji ili pritisku trenutka. Jedan mjesec postoji, drugi mjesec nestane — bez pravila i bez mira.",
           "Ne radi se o dokazivanju dobrote novcem. Ova praksa ima smisla tek kada proračun i dug ne stvaraju pritisak.",
           "U osobnom Bitcoin standardu davanje dobiva mjesto u osobnom proračunu nulte osnove. Ne zato da bi netko dokazao dobrotu, nego zato da novac prestane biti nejasan. Svaki euro treba namjenu. Dio novca, kada je temelj uređen, može dobiti namjenu za druge ljude.",
         ],
@@ -2279,11 +2279,11 @@ const guideEntries: Guide[] = [
       parts: ["novac ulazi", "novac izlazi"],
       result: "novac koji ostaje",
       caption:
-        "Bitcoin standard počinje kada mjesec može stajati na vlastitim nogama.",
+        "Razlika između priljeva i odljeva pokazuje ima li mjesec stabilnu podlogu.",
     },
     sections: [
       {
-        heading: "Novac koji ostaje",
+        heading: "Što znači kada mjesec pokriva sam sebe",
         body: [
           "Novac ulazi kroz plaću, posao, klijente, prodaju ili druge izvore. Novac izlazi kroz troškove, račune, dug, obiteljske potrebe i odluke. Ako redovito ulazi više novca nego što izlazi, sustav diše. Ako redovito izlazi više nego što ulazi, sustav se oslanja na dug, prodaju imovine ili nadu.",
           "Gledajte prosjek, ne samo jedan mjesec. Dobar početak je usporediti novac koji ulazi i novac koji izlazi kroz zadnja tri mjeseca.",
@@ -4755,13 +4755,13 @@ const guideEntries: Guide[] = [
     ],
     disclaimer:
       "Ovaj članak je edukativnog karaktera i ne predstavlja investicijski savjet. Digitalni kredit, preferred equity, Bitcoin treasury kompanije i slični instrumenti mogu imati složene rizike, uključujući kreditni rizik, tržišni rizik, likvidnosni rizik i rizik kapitalne strukture.",
-    finalCta: "Zatraži Bitcoin savjetovanje",
+    finalCta: "Rezervirajte razgovor",
     finalCtaTitle:
       "Želite razumjeti kako Bitcoin može ući u vašu osobnu ili poslovnu strategiju?",
     finalCtaPrompt:
       "Bitcoin više nije samo tema za pojedince. Sve više kompanija, investitora i obiteljskih ureda razmatra kako ga uključiti u dugoročnu strategiju štednje, riznice i zaštite kapitala. Kroz Bitcoin savjetovanje pomažemo razumjeti osnovne principe, rizike, samostalnu pohranu, regulativni kontekst i strateške mogućnosti.",
     finalSecondaryCta: {
-      label: "Pročitaj više vodiča",
+      label: "Pogledajte sve vodiče",
       href: "/vodici/",
       dataCta: "guide-final-guides-index",
     },
@@ -4785,6 +4785,9 @@ const guideEntries: Guide[] = [
     relatedSlugs: [
       "bitcoin-core-standard",
       "sigurnost-ne-smije-ovisiti-samo-o-vama",
+      "oporavak-bez-izvornih-racunala-i-godisnja-vjezba",
+      "jedan-potpis-ili-multisig-descriptori-i-politike",
+      "model-prijetnji-prije-alata",
       "bitcoin-kao-novac",
       "bitcoin-u-neto-imovini",
     ],
@@ -4843,6 +4846,14 @@ const guideEntries: Guide[] = [
           "Obiteljski pristup treba postaviti prije krize. U krizi ljudi žure, boje se i traže brze odgovore. Tada su pogreške najskuplje.",
           "Zato osobni Bitcoin standard uključuje kratke upute, jasne zabrane i osobu od povjerenja. Kontrola ostaje kod vlasnika, ali sustav ne ovisi samo o jednoj osobi.",
         ],
+        link: {
+          before:
+            "Kako sastaviti priručnik bez tajni i provjeriti ga u godišnjoj vježbi pročitajte u vodiču",
+          label:
+            "Oporavak bez izvornih računala, priručnik bez tajni i godišnja vježba",
+          href: "/vodici/oporavak-bez-izvornih-racunala-i-godisnja-vjezba/",
+          after: ".",
+        },
       },
       {
         heading: "Minimalna obiteljska uputa",
@@ -4879,6 +4890,9 @@ const guideEntries: Guide[] = [
     relatedSlugs: [
       "bitcoin-core-standard",
       "obiteljski-pristup-bitcoinu",
+      "model-prijetnji-prije-alata",
+      "oporavak-bez-izvornih-racunala-i-godisnja-vjezba",
+      "jedan-potpis-ili-multisig-descriptori-i-politike",
       "bitcoin-kao-novac",
       "bitcoin-u-neto-imovini",
     ],
@@ -4921,6 +4935,13 @@ const guideEntries: Guide[] = [
           "Ako sve znate samo vi, nastaje situacija u kojoj jedna greška znači gubitak pristupa. Bolest, nesreća, smrt ili obična pogreška mogu ostaviti obitelj bez smjera.",
           "Dobar sustav ne predaje kontrolu drugima, ali uklanja potpunu ovisnost o jednoj osobi. Postoje upute, osobe od povjerenja i jasna pravila opreza. Takav pristup praktično nadograđuje Bitcoin standard.",
         ],
+        link: {
+          before:
+            "Cjelovit put od modela prijetnji do dokazanog obiteljskog oporavka donosi",
+          label: "serijal Bitcoin Core samostalna pohrana",
+          href: "/vodici/bitcoin-core-samostalna-pohrana/",
+          after: ".",
+        },
       },
       {
         heading: "Informacija nije isto što i pristup",
@@ -5502,6 +5523,9 @@ const guideEntries: Guide[] = [
       "prihod-nije-slobodan-novac",
       "sigurnost-ne-smije-ovisiti-samo-o-vama",
       "obiteljski-pristup-bitcoinu",
+      "jedan-potpis-ili-multisig-descriptori-i-politike",
+      "model-prijetnji-prije-alata",
+      "oporavak-bez-izvornih-racunala-i-godisnja-vjezba",
     ],
     visual: {
       type: "safety",
@@ -5545,6 +5569,14 @@ const guideEntries: Guide[] = [
           "Poslovni Bitcoin treba evidenciju, ovlaštene osobe, pravila odobravanja transakcija i plan nedostupnosti ključne osobe. To ne znači da svi znaju sve. Znači da postoji uređen put.",
           "Kod većih iznosa ima smisla razmišljati o razdvajanju dužnosti, profesionalnoj pomoći i dokumentima koji su usklađeni s pravnim i računovodstvenim obvezama. Svaki stručnjak može pomoći u svojem dijelu.",
         ],
+        link: {
+          before:
+            "Kada razdvajanje dužnosti i više ovlaštenih osoba traže kvorum, objašnjava vodič",
+          label:
+            "Jedan potpis ili multisig: politika ovlasti, descriptori i vremenski odgođen oporavak",
+          href: "/vodici/jedan-potpis-ili-multisig-descriptori-i-politike/",
+          after: ".",
+        },
       },
       {
         heading: "Što se nikada ne stavlja u pogrešne dokumente",

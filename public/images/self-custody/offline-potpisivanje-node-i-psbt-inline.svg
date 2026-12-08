@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="btc-psbt-title btc-psbt-desc">
+  <title id="btc-psbt-title">Granica povjerenja između online Nodea i offline potpisnika kroz PSBT</title>
+  <desc id="btc-psbt-desc">Dijagram prikazuje dva odvojena računala i prijenosni USB most između njih. Korak 1 je jednokratno uparivanje slanjem javnog watch-only izvoza s offline potpisnika na online Node uz provjeru getwalletinfo da su privatni ključevi onemogućeni. Korak 2 je svako plaćanje: Node stvara nepotpisani PSBT prijedlog, offline potpisnik provjerava primatelja, iznos, naknadu i change izlaz prije potpisa i spremanja pod novim imenom, a Node emitira završenu transakciju.</desc>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="540" fill="#fbfaf5" rx="12" />
+  <rect x="12" y="12" width="936" height="516" fill="#fffdf8" stroke="#ddd2c2" stroke-width="1" rx="8" />
+
+  <!-- Editorial Header -->
+  <text x="36" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.4" fill="#213f31">FAZA III · GRANICA POVJERENJA I PSBT TIJEK (CORE V32.1)</text>
+  <text x="36" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#171612">Dva računala: jednokratno uparivanje i svako plaćanje</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#ddd2c2" stroke-width="1" />
+
+  <!-- Column 1: Online Node -->
+  <rect x="36" y="96" width="272" height="380" rx="8" fill="#fffdf8" stroke="#a96b45" stroke-width="1.5" />
+  <rect x="48" y="108" width="248" height="46" rx="6" fill="#f3eee6" />
+  <text x="60" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#a96b45">1. ONLINE OKRUŽENJE</text>
+  <text x="60" y="146" font-family="Georgia, 'Times New Roman', serif" font-size="15.5" font-weight="700" fill="#171612">Online Node</text>
+
+  <text x="52" y="175" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#213f31">ŠTO ŽIVI OVDJE</text>
+  <text x="52" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Validira sve blokove i pravila</text>
+  <text x="52" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Watch-only kopija novčanika</text>
+  <text x="62" y="233" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="600" fill="#a96b45">private_keys_enabled: false</text>
+  <text x="52" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Oznake UTXO-a (uz GPG backup)</text>
+  <text x="52" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Priprema nepotpisani .psbt</text>
+  <text x="52" y="294" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Emitira transakciju (Broadcast Tx)</text>
+
+  <line x1="52" y1="312" x2="292" y2="312" stroke="#ddd2c2" stroke-width="1" />
+
+  <rect x="48" y="324" width="248" height="138" rx="6" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1" />
+  <text x="62" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#a96b45">NIKADA NA NODEU</text>
+  <text x="62" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">× Privatni ključevi za trošenje</text>
+  <text x="62" y="386" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">× Core wallet passphrase</text>
+  <text x="62" y="406" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">× GPG backup lozinke</text>
+  <text x="62" y="426" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">× Potpisni wallet.dat</text>
+  <text x="62" y="448" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#6b6254">Krađa Nodea otkriva tragove, ne novac.</text>
+
+  <!-- Column 2: Transfer USB Bridge -->
+  <rect x="324" y="96" width="312" height="380" rx="8" fill="#fbfaf5" stroke="#b98d4b" stroke-width="1.5" stroke-dasharray="6 4" />
+  <text x="340" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="0.8" fill="#8a6429">PRIJENOSNI USB MOST (KONTROLIRANI MEDIJ)</text>
+  <text x="340" y="142" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" fill="#171612">Jedina dopuštena razmjena</text>
+
+  <!-- Step 1: One-time pairing -->
+  <rect x="338" y="158" width="284" height="114" rx="6" fill="#fffdf8" stroke="#ddd2c2" stroke-width="1" />
+  <text x="350" y="177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="0.8" fill="#213f31">KORAK 1 · JEDNOKRATNO UPARIVANJE</text>
+  <text x="350" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#171612">← watch-only.dat (Offline → Node)</text>
+  <text x="350" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" fill="#474034">Sadrži javne deskriptore, povijest i oznake.</text>
+  <text x="350" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="600" fill="#a96b45">Node: getwalletinfo → false</text>
+  <text x="350" y="256" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" font-weight="600" fill="#213f31">Usporedi cijelu prvu adresu na oba ekrana.</text>
+
+  <!-- Step 2: Every payment PSBT -->
+  <rect x="338" y="284" width="284" height="122" rx="6" fill="#fffdf8" stroke="#b98d4b" stroke-width="1.2" />
+  <text x="350" y="303" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="0.8" fill="#8a6429">KORAK 2 · SVAKO PLAĆANJE (PSBT)</text>
+  <text x="350" y="324" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#a96b45">→ nepotpisani.psbt (Node → Offline)</text>
+  <text x="350" y="342" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" fill="#474034">Prijedlog transakcije bez privatnih ključeva.</text>
+  <text x="350" y="365" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#213f31">← potpisani.psbt (Offline → Node)</text>
+  <text x="350" y="383" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" fill="#474034">Spremljen pod novim imenom nakon</text>
+  <text x="350" y="397" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.8" fill="#474034">ručne provjere izlaza i potpisa.</text>
+
+  <!-- USB Hygiene strip -->
+  <rect x="338" y="416" width="284" height="46" rx="6" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1" />
+  <text x="350" y="434" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.8" font-weight="700" letter-spacing="0.8" fill="#a96b45">HIGIJENA PRIJENOSNOG MEDIJA</text>
+  <text x="350" y="451" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.6" fill="#474034">Namjenski stick samo za ovo — nikad s backupom.</text>
+
+  <!-- Column 3: Offline Signer -->
+  <rect x="652" y="96" width="272" height="380" rx="8" fill="#213f31" stroke="#213f31" stroke-width="1.5" />
+  <rect x="664" y="108" width="248" height="46" rx="6" fill="#183025" />
+  <text x="676" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#e5c896">2. OFFLINE OKRUŽENJE</text>
+  <text x="676" y="146" font-family="Georgia, 'Times New Roman', serif" font-size="15.5" font-weight="700" fill="#fffdf8">Offline potpisnik</text>
+
+  <text x="668" y="175" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#e5c896">ŠTO ŽIVI OVDJE</text>
+  <text x="668" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#f3eee6">• Čisti Debian ili Live RAM Vault</text>
+  <text x="668" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#f3eee6">• Bez mreže (kabel i Wi-Fi isključeni)</text>
+  <text x="668" y="236" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#f3eee6">• Šifrirani potpisni novčanik</text>
+  <text x="678" y="253" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="600" fill="#e5c896">private_keys_enabled: true</text>
+  <text x="668" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#f3eee6">• Ne treba preuzeti blockchain</text>
+  <text x="668" y="294" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#f3eee6">• Sign Tx i Save… pod novim imenom</text>
+
+  <line x1="668" y1="312" x2="908" y2="312" stroke="#365c4a" stroke-width="1" />
+
+  <rect x="664" y="324" width="248" height="138" rx="6" fill="#183025" stroke="#b98d4b" stroke-width="1" />
+  <text x="678" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="0.8" fill="#e5c896">PROVJERA PRIJE POTPISA</text>
+  <text x="678" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#fffdf8">✓ Adresa primatelja (svaki znak)</text>
+  <text x="678" y="386" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#fffdf8">✓ Točan iznos slanja</text>
+  <text x="678" y="406" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#fffdf8">✓ Rudarska naknada (sat/vB)</text>
+  <text x="678" y="426" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#fffdf8">✓ Change izlaz (vraća li se meni?)</text>
+  <text x="678" y="448" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#e5c896">Znak petljanja? STANI bez lozinke.</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="490" x2="924" y2="490" stroke="#ddd2c2" stroke-width="1" />
+  <text x="36" y="512" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">Nikada ne potpisujte naslijepo: online Node predlaže transakciju, ali offline potpisnik ima zadnju riječ i nikada ne pušta ključ van.</text>
+</svg>

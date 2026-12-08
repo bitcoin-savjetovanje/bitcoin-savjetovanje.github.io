@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="btc-policy-title btc-policy-desc">
+  <title id="btc-policy-title">Dvije neovisne osi Bitcoin skrbništva: redundantnost backupa i politika ovlasti</title>
+  <desc id="btc-policy-desc">Urednički dijagram dviju neovisnih osi Bitcoin skrbništva. Okomita os prikazuje redundantnost backupa (koliko kopija istog ključa ili GPG arhive postoji), dok vodoravna os prikazuje politiku ovlasti (1-od-1 pojedinac naspram 2-od-3 zajedničkog upravljanja obitelji ili tvrtke uz opcionalni vremenski odgođen oporavak).</desc>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="540" fill="#fbfaf5" rx="12" />
+  <rect x="12" y="12" width="936" height="516" fill="#fffdf8" stroke="#ddd2c2" stroke-width="1" rx="8" />
+
+  <!-- Editorial Header -->
+  <text x="36" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#213f31">FAZA IV · DVIJE NEOVISNE OSI BITCOIN SKRBNIŠTVA</text>
+  <text x="36" y="65" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#171612">Redundantnost backupa nije politika ovlasti</text>
+  <line x1="36" y1="79" x2="924" y2="79" stroke="#ddd2c2" stroke-width="1" />
+
+  <!-- Left Y-Axis (Vertical: Redundantnost backupa) -->
+  <line x1="120" y1="432" x2="120" y2="104" stroke="#213f31" stroke-width="2" />
+  <polygon points="120,95 115,107 125,107" fill="#213f31" />
+
+  <text x="108" y="114" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#213f31">Više</text>
+  <text x="108" y="127" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#213f31">kopija</text>
+
+  <text x="58" y="268" text-anchor="middle" transform="rotate(-90 58 268)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#213f31">OKOMITA OS · REDUNDANTNOST BACKUPA</text>
+  <text x="76" y="268" text-anchor="middle" transform="rotate(-90 76 268)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#474034">(kopije istog ključa / GPG arhive)</text>
+
+  <text x="108" y="416" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#a96b45">Jedna</text>
+  <text x="108" y="429" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#a96b45">kopija</text>
+
+  <!-- Column Headers -->
+  <rect x="140" y="94" width="382" height="28" rx="5" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1" />
+  <text x="156" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="1" fill="#213f31">1-OD-1 · POJEDINAČNA OVLAST (SINGLE-SIG)</text>
+
+  <rect x="542" y="94" width="382" height="28" rx="5" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1" />
+  <text x="558" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="1" fill="#8a6429">2-OD-3 · ZAJEDNIČKO UPRAVLJANJE (+ TIMELOCK)</text>
+
+  <!-- Quadrant 1: Top-Left (High Redundancy + 1-of-1) -->
+  <rect x="140" y="134" width="382" height="142" rx="7" fill="#f2f6f3" stroke="#213f31" stroke-width="2" />
+  <text x="156" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#213f31">DOVRŠEN SUSTAV ZA POJEDINCA</text>
+  <text x="156" y="180" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" fill="#171612">Provjereni single-sig + GPG backupi</text>
+  <text x="156" y="203" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• 1 offline Core potpisnik + odvojeni GPG slojevi</text>
+  <text x="156" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Više .gpg kopija i lozinki na zasebnim mjestima</text>
+  <text x="156" y="241" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#213f31">• Otpornost na kvar bez suigrača i bez odbora</text>
+  <text x="156" y="262" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#474034">Jednostavna obnova, niska ciljanost, nula tuđih suključeva.</text>
+
+  <!-- Quadrant 2: Top-Right (High Redundancy + 2-of-3 / Governance) -->
+  <rect x="542" y="134" width="382" height="142" rx="7" fill="#fffdf8" stroke="#b98d4b" stroke-width="1.75" />
+  <text x="558" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#8a6429">CILJANO UPRAVLJANJE (POLITIKA OVLASTI)</text>
+  <text x="558" y="180" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" fill="#171612">2-od-3 multisig + backup svakog signera</text>
+  <text x="558" y="203" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Svaki sudionik čuva svoj signer + puni descriptor</text>
+  <text x="558" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Obitelj, tvrtka ili izravna otpornost na prisilu</text>
+  <text x="558" y="241" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#8a6429">• Opcionalni after(...) timelock tek nakon Regtesta</text>
+  <text x="558" y="262" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#474034">Veći trošak koordinacije i očuvanja javne politike.</text>
+
+  <!-- Quadrant 3: Bottom-Left (Low Redundancy + 1-of-1) -->
+  <rect x="140" y="292" width="382" height="142" rx="7" fill="#f9f5ef" stroke="#ddd2c2" stroke-width="1.25" />
+  <text x="156" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#a96b45">KRHKA JEDNOSTAVNOST</text>
+  <text x="156" y="338" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" fill="#171612">Jedan potpis s jednom kopijom</text>
+  <text x="156" y="361" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Jedan disk, jedna bilježnica ili neprovjerena kopija</text>
+  <text x="156" y="380" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Požar, kvar flasha ili zaborav brišu cijeli saldo</text>
+  <text x="156" y="399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#a96b45">• Rješenje nije multisig — rješenje su GPG backupi</text>
+  <text x="156" y="420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#474034">Nedostaje redundantnost kopija, ne drugi potpisnik.</text>
+
+  <!-- Quadrant 4: Bottom-Right (Low Redundancy + 2-of-3) -->
+  <rect x="542" y="292" width="382" height="142" rx="7" fill="#fbf3ef" stroke="#a96b45" stroke-width="1.5" />
+  <text x="558" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#a96b45">ZAMKA LAŽNE SIGURNOSTI</text>
+  <text x="558" y="338" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-weight="700" fill="#171612">2-od-3 multisig bez dokazanih backupa</text>
+  <text x="558" y="361" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Tri uređaja, ali izgubljen descriptor ili kopija</text>
+  <text x="558" y="380" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">• Kvar jednoga + loš backup drugog = zaključan 1-od-3</text>
+  <text x="558" y="399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#a96b45">• Visoka složenost bez stvarne otpornosti na gubitak</text>
+  <text x="558" y="420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#474034">Najčešća posljedica miješanja backupa i kvoruma.</text>
+
+  <!-- Bottom X-Axis (Horizontal: Politika ovlasti) -->
+  <line x1="140" y1="454" x2="914" y2="454" stroke="#a96b45" stroke-width="2" />
+  <polygon points="924,454 912,449 912,459" fill="#a96b45" />
+
+  <text x="140" y="475" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#213f31">1-OD-1 (POJEDINAC)</text>
+  <text x="532" y="475" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#a96b45">VODORAVNA OS · POLITIKA OVLASTI (TKO ODOBRAVA TROŠENJE)</text>
+  <text x="924" y="475" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#8a6429">M-OD-N (+ TIMELOCK)</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="493" x2="924" y2="493" stroke="#ddd2c2" stroke-width="1" />
+  <text x="36" y="514" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">Pomicanje gore (šifrirane GPG kopije) rješava kvar i gubitak. Pomicanje udesno (multisig ili timelock) mijenja tko i kada smije trošiti.</text>
+</svg>

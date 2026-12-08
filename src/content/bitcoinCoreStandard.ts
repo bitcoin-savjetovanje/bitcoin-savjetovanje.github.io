@@ -511,6 +511,9 @@ export const selfCustodyOrCustodianGuide: Guide = {
     "bitcoin-core-standard",
     "sigurnost-ne-smije-ovisiti-samo-o-vama",
     "obiteljski-pristup-bitcoinu",
+    "model-prijetnji-prije-alata",
+    "bip39-ili-bitcoin-core-wallet-datoteka",
+    "prijelaz-na-stvarni-bitcoin-i-migracija-s-bip39",
   ],
   visual: {
     type: "split",
@@ -581,6 +584,12 @@ export const selfCustodyOrCustodianGuide: Guide = {
         "Obnoviti wallet na zasebnom uređaju i provjeriti dokumentaciju.",
         "Tek zatim razmotriti povećavanje salda ili složenosti.",
       ],
+      link: {
+        before: "Korak po korak kroz cijeli sustav učenja i testiranja vodi vas",
+        label: "serijal Bitcoin Core samostalna pohrana",
+        href: "/vodici/bitcoin-core-samostalna-pohrana/",
+        after: ".",
+      },
     },
     {
       heading: "Dugoročni saldo i dnevna uporaba nisu isto",

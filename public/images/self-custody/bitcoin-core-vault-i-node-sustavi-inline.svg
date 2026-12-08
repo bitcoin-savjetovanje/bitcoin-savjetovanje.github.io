@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="vault-node-verify-title vault-node-verify-desc">
+  <title id="vault-node-verify-title">Neovisna provjera Vault i Node ISO slika bez slijepog povjerenja</title>
+  <desc id="vault-node-verify-desc">Urednički dijagram u tri stupca: usporedba potpisanih upstream izvora (Debian 13 APT paketi, Bitcoin Core 32.1 i KeePassXC 2.8.0) s raspakiranim SquashFS sadržajem Vault v0.9.0 i Node v0.1.0-rc.5 ISO slika pomoću xorriso, unsquashfs i cmp bajt-po-bajt usporedbe te pregled otvorenog koda public_export.py i chain_backup.py.</desc>
+
+  <defs>
+    <marker id="arrow-olive" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#213f31" />
+    </marker>
+    <marker id="arrow-terracotta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#a96b45" />
+    </marker>
+    <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#b98d4b" />
+    </marker>
+  </defs>
+
+  <!-- Pozadina i urednički okvir -->
+  <rect width="960" height="540" fill="#fbfaf5" />
+  <rect x="20" y="20" width="920" height="500" rx="14" fill="#fffdf8" stroke="#ddd2c2" stroke-width="1.5" />
+
+  <!-- Zaglavlje -->
+  <text x="48" y="52" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#a96b45">
+    NEOVISNA PROVJERA ISO SLIKA · BEZ SLIJEPOG POVJERENJA U AUTORA
+  </text>
+  <text x="48" y="81" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#171612">
+    Kako provjeriti Vault v0.9.0 i Node v0.1.0-rc.5 bajt po bajt
+  </text>
+  <line x1="48" y1="98" x2="912" y2="98" stroke="#ddd2c2" stroke-width="1.2" />
+
+  <!-- Vodeće načelo -->
+  <rect x="48" y="110" width="864" height="44" rx="10" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1.2" />
+  <text x="480" y="137" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-weight="700" fill="#213f31">
+    Cilj nije vjerovati autoru slike. Cilj je povezati programe s izvornim projektima i pročitati dodani kod.
+  </text>
+
+  <!-- STUPAC 1 GORE: Upstream izvori -->
+  <rect x="48" y="170" width="270" height="124" rx="12" fill="#fffdf8" stroke="#213f31" stroke-width="1.6" />
+  <rect x="64" y="182" width="128" height="20" rx="10" fill="#213f31" />
+  <text x="128" y="196" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" letter-spacing="0.7" fill="#fffdf8">
+    UPSTREAM IZVORI
+  </text>
+  <text x="64" y="222" font-family="Georgia, 'Times New Roman', serif" font-size="15.5" font-weight="700" fill="#171612">
+    Potpisani izvorni paketi
+  </text>
+  <text x="64" y="244" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#474034">
+    • Debian 13 APT katalog i paketi
+  </text>
+  <text x="64" y="262" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#474034">
+    • Bitcoin Core 32.1 (guix.sigs PGP)
+  </text>
+  <text x="64" y="280" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#474034">
+    • KeePassXC 2.8.0 AppImage potpis
+  </text>
+
+  <!-- STUPAC 1 DOLJE: Vault / Node ISO -->
+  <rect x="48" y="308" width="270" height="124" rx="12" fill="#fffdf8" stroke="#a96b45" stroke-width="1.6" />
+  <rect x="64" y="320" width="142" height="20" rx="10" fill="#a96b45" />
+  <text x="135" y="334" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" letter-spacing="0.7" fill="#fffdf8">
+    PREUZETA ISO SLIKA
+  </text>
+  <text x="64" y="360" font-family="Georgia, 'Times New Roman', serif" font-size="15.5" font-weight="700" fill="#171612">
+    Vault v0.9.0 / Node rc.5
+  </text>
+  <text x="64" y="382" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#474034">
+    • Vault: PGP SHA256SUMS.asc + SHA-256
+  </text>
+  <text x="64" y="400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#474034">
+    • Node rc.5: SHA-256 (PGP na čekanju)
+  </text>
+  <text x="64" y="418" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#474034">
+    • Provjera na disku bez pokretanja
+  </text>
+
+  <!-- Strelice Stupac 1 -> Stupac 2 -->
+  <line x1="319" y1="232" x2="354" y2="232" stroke="#213f31" stroke-width="1.8" marker-end="url(#arrow-olive)" />
+  <line x1="319" y1="370" x2="354" y2="370" stroke="#a96b45" stroke-width="1.8" marker-end="url(#arrow-terracotta)" />
+
+  <!-- STUPAC 2 GORE: Referentni binari -->
+  <rect x="358" y="170" width="260" height="124" rx="12" fill="#fffdf8" stroke="#213f31" stroke-width="1.6" />
+  <rect x="374" y="182" width="136" height="20" rx="10" fill="#213f31" />
+  <text x="442" y="196" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" letter-spacing="0.7" fill="#fffdf8">
+    IZVORNI BINARI
+  </text>
+  <text x="374" y="222" font-family="Georgia, 'Times New Roman', serif" font-size="15.5" font-weight="700" fill="#171612">
+    Izdvojeni uzorci za cmp
+  </text>
+  <text x="374" y="244" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#474034">
+    • tar -xzf iz Core 32.1 arhive
+  </text>
+  <text x="374" y="262" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#474034">
+    • --appimage-extract iz KeePassXC
+  </text>
+  <rect x="374" y="272" width="228" height="16" rx="4" fill="#f3eee6" />
+  <text x="488" y="283.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#213f31">
+    bitcoin-qt · bitcoin-cli · keepassxc
+  </text>
+
+  <!-- STUPAC 2 DOLJE: Raspakiranje SquashFS -->
+  <rect x="358" y="308" width="260" height="124" rx="12" fill="#fffdf8" stroke="#a96b45" stroke-width="1.6" />
+  <rect x="374" y="320" width="150" height="20" rx="10" fill="#a96b45" />
+  <text x="449" y="334" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" letter-spacing="0.7" fill="#fffdf8">
+    RASPAKIRANJE ISO-a
+  </text>
+  <text x="374" y="360" font-family="Georgia, 'Times New Roman', serif" font-size="15.5" font-weight="700" fill="#171612">
+    Otvaranje SquashFS-a
+  </text>
+  <text x="374" y="382" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#474034">
+    • xorriso vadi filesystem.squashfs
+  </text>
+  <text x="374" y="400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#474034">
+    • unsquashfs -cat čita datoteke
+  </text>
+  <rect x="374" y="410" width="228" height="16" rx="4" fill="#f3eee6" />
+  <text x="488" y="421.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#a96b45">
+    xorriso + unsquashfs (na disku)
+  </text>
+
+  <!-- Strelice Stupac 2 -> Stupac 3 -->
+  <line x1="619" y1="226" x2="654" y2="226" stroke="#213f31" stroke-width="1.8" marker-end="url(#arrow-olive)" />
+  <path d="M 619 342 L 638 342 L 638 262 L 654 262" fill="none" stroke="#a96b45" stroke-width="1.8" marker-end="url(#arrow-terracotta)" />
+  <line x1="619" y1="380" x2="654" y2="380" stroke="#b98d4b" stroke-width="1.8" marker-end="url(#arrow-gold)" />
+
+  <!-- STUPAC 3 GORE: Usporedba bajt po bajt -->
+  <rect x="658" y="170" width="254" height="128" rx="12" fill="#eef4f0" stroke="#213f31" stroke-width="1.8" />
+  <rect x="674" y="182" width="142" height="20" rx="10" fill="#213f31" />
+  <text x="745" y="196" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" letter-spacing="0.7" fill="#fffdf8">
+    DOKAZ PODUDARANJA
+  </text>
+  <text x="674" y="222" font-family="Georgia, 'Times New Roman', serif" font-size="15.5" font-weight="700" fill="#171612">
+    Bajt-po-bajt (cmp)
+  </text>
+  <text x="674" y="244" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#474034">
+    Uspoređuje izvađene programe
+  </text>
+  <text x="674" y="261" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#474034">
+    izravno s izvornim izdanjima.
+  </text>
+  <rect x="674" y="271" width="222" height="19" rx="5" fill="#213f31" />
+  <text x="785" y="284" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#fffdf8">
+    MATCH bitcoin-qt / cli / keepassxc
+  </text>
+
+  <!-- STUPAC 3 DOLJE: Pregled otvorenog koda -->
+  <rect x="658" y="310" width="254" height="122" rx="12" fill="#fffdf8" stroke="#b98d4b" stroke-width="1.6" />
+  <rect x="674" y="322" width="154" height="20" rx="10" fill="#b98d4b" />
+  <text x="751" y="336" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" letter-spacing="0.7" fill="#fffdf8">
+    PREGLED DODANOG KODA
+  </text>
+  <text x="674" y="362" font-family="Georgia, 'Times New Roman', serif" font-size="15.5" font-weight="700" fill="#171612">
+    Što radi sloj autora?
+  </text>
+  <text x="674" y="384" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#474034">
+    • Vault: public_export.py
+  </text>
+  <text x="674" y="402" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#474034">
+    • Node: app/chain_backup.py
+  </text>
+  <text x="674" y="420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#8f672e">
+    + recenzija i AI pregled revizije
+  </text>
+
+  <!-- Donja traka: iskren status reproducibilnosti -->
+  <rect x="48" y="448" width="864" height="54" rx="10" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1.2" />
+  <text x="68" y="470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#171612">
+    <tspan font-weight="700" fill="#a96b45">ISKREN STATUS PONOVLJIVIH IZGRADNJI:</tspan> Neovisna bajt-identična izgradnja za Vault v0.9.0 i Node v0.1.0-rc.5 još nije demonstrirana.
+  </text>
+  <text x="68" y="489" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#474034">
+    Ranije potvrde pripadaju isključivo svojim starim izdanjima (npr. Node RC3). Svaka nova verzija zahtijeva novu provjeru potpisa, sažetaka i koda.
+  </text>
+</svg>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="btc-mig-title btc-mig-desc">
+  <title id="btc-mig-title">Čista migracija u valovima bez uvoza starih BIP39 riječi</title>
+  <desc id="btc-mig-desc">Urednički dijagram prikazuje on-chain prijenos u promišljenim valovima sa starog hardverskog novčanika i BIP39 riječi na potpuno novi Bitcoin Core v32.1 sustav koji je prethodno obnovljen dok je prazan, uz očuvanje odvojenosti UTXO-a i lokalnih oznaka te nadzor starog uređaja prije umirovljenja.</desc>
+
+  <defs>
+    <marker id="arrow-forest" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#213f31" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="540" fill="#fbfaf5" rx="12" />
+  <rect x="12" y="12" width="936" height="516" fill="#fffdf8" stroke="#ddd2c2" stroke-width="1" rx="8" />
+
+  <!-- Editorial Header -->
+  <text x="36" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#213f31">BITCOIN CORE V32.1 · ČISTA MIGRACIJA BEZ NASLJEĐIVANJA RIZIKA</text>
+  <text x="36" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#171612">Prijelaz u valovima umjesto uvoza 24 BIP39 riječi</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#ddd2c2" stroke-width="1" />
+
+  <!-- Column Headers -->
+  <text x="36" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#a96b45">1. STARI HARDVERSKI NOVČANIK / BIP39</text>
+  <text x="530" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.2" fill="#213f31">2. NOVI BITCOIN CORE V32.1 SUSTAV</text>
+
+  <!-- Left Column: Old HW / BIP39 -->
+  <rect x="36" y="116" width="324" height="310" rx="8" fill="#f3eee6" stroke="#a96b45" stroke-width="1.5" />
+  <text x="54" y="142" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700" fill="#171612">Odvojeni UTXO izvori (prije slanja)</text>
+
+  <!-- Wave 1 -->
+  <rect x="54" y="156" width="288" height="68" rx="6" fill="#fffdf8" stroke="#ddd2c2" stroke-width="1" />
+  <text x="68" y="177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="0.8" fill="#a96b45">VAL 1 · MALI TEST I POVLAČENJE</text>
+  <text x="68" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#171612">Prvi UTXO ili mali test u oba smjera</text>
+  <text x="68" y="213" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#474034">Dokaz potpisa i emitiranja prije većeg salda</text>
+
+  <!-- Wave 2 -->
+  <rect x="54" y="234" width="288" height="68" rx="6" fill="#fffdf8" stroke="#ddd2c2" stroke-width="1" />
+  <text x="68" y="255" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="0.8" fill="#a96b45">VAL 2 · ZASEBAN IZVOR ŠTEDNJE</text>
+  <text x="68" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#171612">Odabrani UTXO-i istog podrijetla</text>
+  <text x="68" y="291" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#474034">Bez spajanja nepovezanih ili KYC kovanica</text>
+
+  <!-- Wave 3 -->
+  <rect x="54" y="312" width="288" height="68" rx="6" fill="#fffdf8" stroke="#ddd2c2" stroke-width="1" />
+  <text x="68" y="333" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="0.8" fill="#a96b45">VAL 3 · PREOSTALI ČISTI IZLAZI</text>
+  <text x="68" y="352" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#171612">Svaki val ide na svježu adresu</text>
+  <text x="68" y="369" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#474034">Razmaknuto u vremenu, uz kontrolu naknada</text>
+
+  <!-- Left Bottom Note -->
+  <text x="54" y="398" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#a96b45">Stari uređaj i zapis ostaju pod nadzorom</text>
+  <text x="54" y="413" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#a96b45">dok ste sigurni da nema zakašnjelih uplata.</text>
+
+  <!-- Center Bridge -->
+  <!-- Prohibition Pill -->
+  <rect x="372" y="116" width="146" height="58" rx="6" fill="#fffdf8" stroke="#a96b45" stroke-width="1.5" />
+  <text x="445" y="136" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#a96b45">ZLATNO PRAVILO</text>
+  <text x="445" y="153" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" font-weight="700" fill="#171612">NIKAD uvoz</text>
+  <text x="445" y="167" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#474034">24 BIP39 riječi</text>
+
+  <!-- Wave Arrows -->
+  <text x="445" y="198" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#213f31">Val 1 → Adresa A</text>
+  <line x1="364" y1="208" x2="520" y2="208" stroke="#213f31" stroke-width="2" marker-end="url(#arrow-forest)" />
+
+  <text x="445" y="262" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#213f31">Val 2 → Adresa B</text>
+  <line x1="364" y1="272" x2="520" y2="272" stroke="#213f31" stroke-width="2" marker-end="url(#arrow-forest)" />
+
+  <text x="445" y="326" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" fill="#213f31">Val 3 → Adresa C</text>
+  <line x1="364" y1="336" x2="520" y2="336" stroke="#213f31" stroke-width="2" marker-end="url(#arrow-forest)" />
+
+  <!-- On-chain Pill -->
+  <rect x="372" y="362" width="146" height="64" rx="6" fill="#213f31" />
+  <text x="445" y="382" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#b98d4b">ON-CHAIN PRIJENOS</text>
+  <text x="445" y="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#fffdf8">Novi korijen povjerenja</text>
+  <text x="445" y="416" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#f3eee6">Vlastiti Node emitira</text>
+
+  <!-- Right Column: New Bitcoin Core v32.1 -->
+  <rect x="530" y="116" width="394" height="310" rx="8" fill="#fffdf8" stroke="#213f31" stroke-width="1.5" />
+
+  <!-- Precondition Banner -->
+  <rect x="548" y="132" width="358" height="62" rx="6" fill="#213f31" />
+  <text x="564" y="151" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" fill="#b98d4b">PREDUVJET PRIJE PRVE UPLATE</text>
+  <text x="564" y="169" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" font-weight="700" fill="#fffdf8">Novi novčanik stvoren offline i obnovljen prazan</text>
+  <text x="564" y="185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#f3eee6">Adresa potvrđena znak po znak na Vaultu i watch-only Nodeu</text>
+
+  <!-- Destination UTXO Boxes -->
+  <rect x="548" y="206" width="358" height="44" rx="5" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1" />
+  <text x="562" y="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#171612">Adresa A · Oznaka sačuvana lokalno</text>
+  <text x="562" y="241" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#474034">Odvojen UTXO 1 · test potvrđen u oba smjera</text>
+
+  <rect x="548" y="258" width="358" height="44" rx="5" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1" />
+  <text x="562" y="276" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#171612">Adresa B · Oznaka sačuvana lokalno</text>
+  <text x="562" y="293" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#474034">Odvojen UTXO 2 · bez miješanja povijesti na lancu</text>
+
+  <rect x="548" y="310" width="358" height="44" rx="5" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1" />
+  <text x="562" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#171612">Adresa C · Oznaka sačuvana lokalno</text>
+  <text x="562" y="345" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#474034">Odvojen UTXO 3 · praćenje i emitiranje preko Nodea</text>
+
+  <!-- Right Bottom Box: Labels & Operational Separation -->
+  <rect x="548" y="366" width="358" height="46" rx="5" fill="#fffdf8" stroke="#b98d4b" stroke-width="1" />
+  <text x="562" y="384" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#8a6429">Oznake (labels) zaštićene GPG-om u watch-only backupu</text>
+  <text x="562" y="401" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#474034">Dnevna potrošnja: odvojeni mali operativni novčanik</text>
+
+  <!-- Bottom Timeline Strip -->
+  <rect x="36" y="440" width="888" height="38" rx="6" fill="#f3eee6" stroke="#ddd2c2" stroke-width="1" />
+  <text x="52" y="463" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" fill="#213f31">UMIROVLJENJE STAROG UREĐAJA:   1. Saldo 0 i potvrđeni valovi   →   2. Razdoblje nadzora za zakašnjele uplate   →   3. Brisanje i povlačenje pločice</text>
+
+  <!-- Footer -->
+  <line x1="36" y1="492" x2="924" y2="492" stroke="#ddd2c2" stroke-width="1" />
+  <text x="36" y="513" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#474034">On-chain migracija prekida vezu sa starim uređajem i BIP39 entropijom; uvoz 24 riječi samo seli stari rizik u novo kućište.</text>
+</svg>

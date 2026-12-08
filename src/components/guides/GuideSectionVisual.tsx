@@ -38,7 +38,9 @@ export function GuideSectionVisual({ visual }: GuideSectionVisualProps) {
         className={`guide-section-visual guide-section-visual--image ${
           visual.variant === "full-width"
             ? "guide-section-visual--image-full"
-            : ""
+            : visual.variant === "editorial-frame"
+              ? "guide-section-visual--editorial-frame"
+              : ""
         }`}
       >
         <ExternalLink href={visual.href} className="guide-section-image-link">

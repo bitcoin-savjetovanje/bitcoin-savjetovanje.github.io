@@ -52,7 +52,7 @@ export const cryptoUpgradeGuide: Guide = {
       visualPosition: "top",
       visual: {
         type: "image-card",
-        variant: "full-width",
+        variant: "editorial-frame",
         src: "/images/guide-kriptografija/02-upozorenje-horizont.webp",
         alt: "Visokotehnološki tablet na kamenoj terasi uz mjedeni pješčani sat i dalekozor okrenut prema maglovitom jadranskom horizontu",
       },
@@ -69,14 +69,14 @@ export const cryptoUpgradeGuide: Guide = {
       visualPosition: "top",
       visual: {
         type: "image-card",
-        variant: "full-width",
+        variant: "editorial-frame",
         src: "/images/guide-kriptografija/03-sef-dvoja-vrata.webp",
         alt: "Dvojna visokotehnološka komora trezora od brušenog mjeda i fasetiranog kobaltno plavog oklopnog stakla ugrađena u dalmatinski kameni zid",
       },
       body: [
         "Unatoč skepsi prema žurbi, skupina od desetero najiskusnijih Bitcoin programera odlučila je da ne smije sjediti prekriženih ruku. Objavili su prvi nacrt plana — ne kao gotov zakon koji odmah stupa na snagu, nego kao prijedlog za raspravu koji bi do siječnja 2027. trebao prerasti u formalnu dokumentaciju i kod.",
-        "Da bismo razumjeli njihov plan, ne treba nam ni jedna jednadžba. Zamislite da danas svi vlasnici Bitcoina drže svoj novac iza jedne te iste, petnaest godina stare brave. Ta je brava brza, jeftina i nikad nije popustila, ali ako jednog dana stignu super-moćna kvantna računala — ili ako nova AI matematika pokaže da su brave te veličine postale ranjivije nego što smo mislili — cijela bi se mreža našla u utrci s vremenom.",
-        "Programeri zato predlažu novi tip Bitcoin adrese koji funkcionira kao sef s dvije velike prednosti. Prvo, za razliku od nekih današnjih adresa, ovaj novi sef uopće ne pokazuje kako izgleda vaša brava sve do samog trenutka kada trošite novac. Ipak, najnovije mjerenje s same Bitcoin mreže podsjetilo je zašto ni to nije dovoljno za sve: u praksi se čak 92 % vrijednosti koja se aktivno troši na starijim adresama još uvijek šalje s ključeva koje su korisnici već ranije pokazali javnosti.",
+        "Da bismo razumjeli njihov plan, ne treba nam nijedna jednadžba. Zamislite da danas svi vlasnici Bitcoina drže svoj novac iza jedne te iste, petnaest godina stare brave. Ta je brava brza, jeftina i nikad nije popustila, ali ako jednog dana stignu supermoćna kvantna računala — ili ako nova AI matematika pokaže da su brave te veličine postale ranjivije nego što smo mislili — cijela bi se mreža našla u utrci s vremenom.",
+        "Programeri zato predlažu novi tip Bitcoin adrese koji funkcionira kao sef s dvije velike prednosti. Prvo, za razliku od nekih današnjih adresa, ovaj novi sef uopće ne pokazuje kako izgleda vaša brava sve do samog trenutka kada trošite novac. Ipak, najnovije mjerenje sa same Bitcoin mreže podsjetilo je zašto ni to nije dovoljno za sve: u praksi se čak 92 % vrijednosti koja se aktivno troši na starijim adresama još uvijek šalje s ključeva koje su korisnici već ranije pokazali javnosti.",
         "Drugo, novi sef u sebi nosi dvoja vrata: lakša vrata za svaki dan i teška vrata za krajnju nuždu.",
       ],
       items: [
@@ -90,7 +90,7 @@ export const cryptoUpgradeGuide: Guide = {
       visualPosition: "top",
       visual: {
         type: "image-card",
-        variant: "full-width",
+        variant: "editorial-frame",
         src: "/images/guide-kriptografija/04-stara-i-nova-brava.webp",
         alt: "Dvije brave na isklesanim kamenim postoljima u dalmatinskom dvorištu: masivni mjedeni lokot i novi safirno plavi optički lokot povezani mjedenom vagom",
       },
@@ -106,12 +106,12 @@ export const cryptoUpgradeGuide: Guide = {
       visualPosition: "top",
       visual: {
         type: "image-card",
-        variant: "full-width",
+        variant: "editorial-frame",
         src: "/images/guide-kriptografija/05-trziste-cijena-horizont.webp",
         alt: "Prozirni kobaltno plavi i mjedeni trezor pokraj pomorskog kompasa na kamenom zidiću iznad mirnog Jadranskog mora u zalazak sunca",
       },
       body: [
-        "Za nekoga tko prati tržište, ključna je razlika između buke u naslovima i stvarnog stanja na mreži. Nitko danas ne može ukrasti ni jedan jedini bitcoin, nikakva promjena pravila nije ni blizu aktivacije (prvi nacrti očekuju se u siječnju 2027., a eventualna primjena tek puno kasnije nakon dugog testiranja), i nijedna postojeća adresa nije ugrožena preko noći.",
+        "Za nekoga tko prati tržište, ključna je razlika između buke u naslovima i stvarnog stanja na mreži. Nitko danas ne može ukrasti nijedan jedini bitcoin, nikakva promjena pravila nije ni blizu aktivacije (prvi nacrti očekuju se u siječnju 2027., a eventualna primjena tek puno kasnije nakon dugog testiranja), i nijedna postojeća adresa nije ugrožena preko noći.",
         "Kratkoročno gledano (dani i tjedni pred nama), cijena ostaje osjetljiva na strah i naslove. Tržište kriptovaluta reagira refleksno kad god se pojave priče o „tajnim vladinim upozorenjima“, „AI razbijanju šifri“ ili svađama među developerima. Ako se na društvenim mrežama nastave širiti teorije zavjere o gašenju starih kovanica ili o „insajderskim informacijama“, to može stvarati povremene padove i kratkoročnu nervozu — slično paničnoj prodaji koja se već vidjela prošlog tjedna.",
         "No ispod te površinske nervoze stoji snažna institucionalna podloga. Veliki igrači koji drže goleme količine Bitcoina za svoje klijente — uključujući BlackRock, Fidelity, Coinbase, Strategy, Blockstream i druge — već su javno stali iza inicijative za kvantno-otpornu nadogradnju i najavili njezino financiranje i testiranje. Za veliki kapital ovo nije znak slabosti Bitcoina, nego upravo suprotno: dokaz da mreža ima vrhunske inženjere koji problem rješavaju godinama prije nego što postane stvaran rizik.",
         "Gledajući nekoliko mjeseci unaprijed, smjer tržišta ovisit će o dva jasna scenarija:",

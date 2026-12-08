@@ -27,7 +27,7 @@ function findFirstTermMatch(text: string, term: GlossaryTerm) {
   return variants.reduce<GlossaryMatch | null>((bestMatch, variant) => {
     const pattern = new RegExp(
       `(^|[^${WORD_BOUNDARY}])(${escapeRegExp(variant)})(?![${WORD_BOUNDARY}])`,
-      "iu"
+      term.caseSensitive ? "u" : "iu"
     )
     const match = pattern.exec(text)
 

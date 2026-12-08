@@ -1,6 +1,7 @@
 export type GlossaryTerm = {
   id: string
   priority?: number
+  caseSensitive?: boolean
   terms: string[]
   title: string
   description: string
@@ -1617,6 +1618,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     id: "sata",
     priority: 60,
+    caseSensitive: true,
     terms: ["SATA", "SATA-e", "SATA-u"],
     title: "SATA",
     description:
@@ -1638,6 +1640,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   },
   {
     id: "mstr",
+    caseSensitive: true,
     terms: ["MSTR"],
     title: "MSTR",
     description:
@@ -1645,6 +1648,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   },
   {
     id: "strc",
+    caseSensitive: true,
     terms: ["STRC", "Stretch"],
     title: "STRC",
     description:

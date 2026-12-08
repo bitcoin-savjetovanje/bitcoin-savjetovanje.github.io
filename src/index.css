@@ -15753,6 +15753,27 @@
   outline-offset: -1px;
 }
 
+.guide-section-visual--editorial-frame {
+  overflow: hidden;
+  margin: clamp(1.1rem, 2.4vw, 1.8rem) 0;
+  border-radius: 1rem;
+  background: var(--paper);
+  padding: 0.4rem;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.055),
+    0 0.35rem 0.85rem rgba(48, 37, 24, 0.055),
+    0 1.5rem 3.6rem rgba(48, 37, 24, 0.075);
+}
+
+.guide-section-visual--editorial-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.6rem;
+  outline: 1px solid rgba(0, 0, 0, 0.1);
+  outline-offset: -1px;
+}
+
 .bip110-article__formula,
 .bip110-article__closing {
   border: 0;
@@ -15948,12 +15969,14 @@
     height: 1rem;
   }
 
-  .bip110-article__visual {
+  .bip110-article__visual,
+  .guide-section-visual--editorial-frame {
     border-radius: 0.8rem;
     padding: 0.3rem;
   }
 
-  .bip110-article__visual img {
+  .bip110-article__visual img,
+  .guide-section-visual--editorial-frame img {
     border-radius: 0.5rem;
   }
 }

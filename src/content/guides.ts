@@ -81,7 +81,7 @@ export type GuideSectionVisual =
       alt: string
       href?: string
       credit?: string
-      variant?: "full-width"
+      variant?: "full-width" | "editorial-frame"
     }
   | {
       type: "chart-gallery"

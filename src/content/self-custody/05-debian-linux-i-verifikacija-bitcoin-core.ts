@@ -48,8 +48,8 @@ export const debianLinuxIVerifikacijaBitcoinCoreGuide: Guide = {
     "hardverski-novcanici-ekonomija-sigurnosti",
   ],
   cover: {
-    webpSrc: "/images/skrbnistvo-sigurnost-hero-20260521.webp",
-    src: "/images/skrbnistvo-sigurnost-hero-20260521.jpg",
+    webpSrc: "/images/self-custody/debian-linux-i-verifikacija-bitcoin-core-cover.webp",
+    src: "/images/self-custody/debian-linux-i-verifikacija-bitcoin-core-cover.jpg",
     alt: "Čisto tamnosivo prijenosno računalo uz mjedeni voštani pečat i lanenu tkaninu na toplom mediteranskom vapnencu u jutarnjem svjetlu",
     position: "50% 50%",
     caption:

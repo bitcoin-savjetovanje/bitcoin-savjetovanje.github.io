@@ -40,8 +40,8 @@ export const hardverskiNovcaniciEkonomijaSigurnostiGuide: Guide = {
     nextSlug: "bip39-ili-bitcoin-core-wallet-datoteka",
   },
   cover: {
-    webpSrc: "/images/bitkey-bitcoin-sigurnost-cover-20260625.webp",
-    src: "/images/bitkey-bitcoin-sigurnost-cover-20260625.jpg",
+    webpSrc: "/images/self-custody/hardverski-novcanici-ekonomija-sigurnosti-cover.webp",
+    src: "/images/self-custody/hardverski-novcanici-ekonomija-sigurnosti-cover.jpg",
     alt: "Red identičnih zapečaćenih drvenih kutija s prepoznatljivim voštanim pečatom nasuprot običnoj tamnoj bilježnici i keramičkoj šalici na kamenom stolu u toplom mediteranskom svjetlu",
     position: "50% 50%",
     caption:

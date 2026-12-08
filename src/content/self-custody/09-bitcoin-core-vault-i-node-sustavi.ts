@@ -48,8 +48,8 @@ export const bitcoinCoreVaultINodeSustaviGuide: Guide = {
     "debian-linux-i-verifikacija-bitcoin-core",
   ],
   cover: {
-    webpSrc: "/images/audiences/osobno-hero.webp",
-    src: "/images/audiences/osobno-hero.jpg",
+    webpSrc: "/images/self-custody/bitcoin-core-vault-i-node-sustavi-cover.webp",
+    src: "/images/self-custody/bitcoin-core-vault-i-node-sustavi-cover.jpg",
     alt: "Dvije ručno izrađene kutije za alat od maslinova drva na toplom mediteranskom vapnencu: manja zaključana kutija za offline potpisnik i otvorena arhivska kutija za online čvor, uz povećalo i mjedeno pomično mjerilo",
     position: "50% 50%",
     caption:

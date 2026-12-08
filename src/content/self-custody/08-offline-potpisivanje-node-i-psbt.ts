@@ -49,8 +49,8 @@ export const offlinePotpisivanjeNodeIPsbtGuide: Guide = {
     "samostalna-pohrana-ili-skrbnik",
   ],
   cover: {
-    webpSrc: "/images/skrbnistvo-sigurnost-hero.webp",
-    src: "/images/skrbnistvo-sigurnost-hero.jpg",
+    webpSrc: "/images/self-custody/offline-potpisivanje-node-i-psbt-cover.webp",
+    src: "/images/self-custody/offline-potpisivanje-node-i-psbt-cover.jpg",
     alt: "Dva odvojena minimalistička radna stola razdvojena trakom osunčanog mediteranskog dvorišta: na jednom mjedeni pečat, na drugom otvorena arhivska knjiga i šestar, a između njih jedna mala drvena palica kao prijenosni most",
     position: "50% 50%",
     caption:

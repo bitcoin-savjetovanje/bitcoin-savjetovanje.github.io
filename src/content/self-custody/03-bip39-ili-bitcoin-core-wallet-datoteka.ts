@@ -48,8 +48,8 @@ export const bip39IliBitcoinCoreWalletDatotekaGuide: Guide = {
     "samostalna-pohrana-ili-skrbnik",
   ],
   cover: {
-    webpSrc: "/images/povjerljivost-hero-20260601.webp",
-    src: "/images/povjerljivost-hero-20260601.jpg",
+    webpSrc: "/images/self-custody/bip39-ili-bitcoin-core-wallet-datoteka-cover.webp",
+    src: "/images/self-custody/bip39-ili-bitcoin-core-wallet-datoteka-cover.jpg",
     alt: "Mediteranski kameni stol s ugraviranim kamenim pločicama riječi pokraj otvorene bilježnice s jedne strane i voštanim pečatom zapečaćenim platnenim arhivskim paketom u kamenoj kutiji s druge strane na dnevnom svjetlu",
     position: "50% 50%",
     caption:

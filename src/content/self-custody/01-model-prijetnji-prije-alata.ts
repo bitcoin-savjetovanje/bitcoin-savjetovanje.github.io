@@ -38,8 +38,8 @@ export const modelPrijetnjiPrijeAlataGuide: Guide = {
     nextSlug: "hardverski-novcanici-ekonomija-sigurnosti",
   },
   cover: {
-    webpSrc: "/images/sigurnost-povjerenje-hero-20260601.webp",
-    src: "/images/sigurnost-povjerenje-hero-20260601.jpg",
+    webpSrc: "/images/self-custody/model-prijetnji-prije-alata-cover.webp",
+    src: "/images/self-custody/model-prijetnji-prije-alata-cover.jpg",
     alt: "Isklesani vapnenački kompas i tri kamena utega na toplom lanenom papiru na osunčanom mediteranskom kamenom stolu",
     position: "50% 50%",
     caption:

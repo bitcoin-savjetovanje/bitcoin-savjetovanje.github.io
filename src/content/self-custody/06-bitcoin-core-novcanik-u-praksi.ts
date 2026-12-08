@@ -48,8 +48,8 @@ export const bitcoinCoreNovcanikUPraksiGuide: Guide = {
     "bitcoin-core-backup-gpg-i-oporavak",
   ],
   cover: {
-    webpSrc: "/images/vremenski-oporavak-bitcoin-trezor-cover-20260625.webp",
-    src: "/images/vremenski-oporavak-bitcoin-trezor-cover-20260625.jpg",
+    webpSrc: "/images/self-custody/bitcoin-core-novcanik-u-praksi-cover.webp",
+    src: "/images/self-custody/bitcoin-core-novcanik-u-praksi-cover.jpg",
     alt: "Masivna mjedena brava s kombinacijom pokraj otvorene prazne krem bilježnice i isklesane zdjele od vapnenca s odvojenim tamnim riječnim oblucima na toplom kamenom stolu u mediteranskom svjetlu",
     position: "50% 50%",
     caption:

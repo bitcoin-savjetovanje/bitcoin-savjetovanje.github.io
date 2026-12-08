@@ -232,6 +232,30 @@ const guideCoverDimensionsByPath: Record<
     width: 1672,
     height: 941,
   },
+  "/images/self-custody/model-prijetnji-prije-alata-cover.jpg": {
+    width: 1600,
+    height: 800,
+  },
+  "/images/self-custody/hardverski-novcanici-ekonomija-sigurnosti-cover.jpg": {
+    width: 1600,
+    height: 800,
+  },
+  "/images/self-custody/bip39-ili-bitcoin-core-wallet-datoteka-cover.jpg": {
+    width: 1600,
+    height: 800,
+  },
+  "/images/self-custody/vlastiti-bitcoin-core-node-provjera-cover.jpg": { width: 1264, height: 848 },
+  "/images/self-custody/debian-linux-i-verifikacija-bitcoin-core-cover.jpg": { width: 1264, height: 848 },
+  "/images/self-custody/bitcoin-core-novcanik-u-praksi-cover.jpg": { width: 1264, height: 848 },
+  "/images/self-custody/bitcoin-core-backup-gpg-i-oporavak-cover.jpg": { width: 1264, height: 848 },
+  "/images/self-custody/offline-potpisivanje-node-i-psbt-cover.jpg": { width: 1264, height: 848 },
+  "/images/self-custody/bitcoin-core-vault-i-node-sustavi-cover.jpg": { width: 1264, height: 848 },
+  "/images/self-custody/prijelaz-na-stvarni-bitcoin-i-migracija-s-bip39-cover.jpg": { width: 1264, height: 848 },
+  "/images/self-custody/oporavak-bez-izvornih-racunala-i-godisnja-vjezba-cover.jpg": { width: 1264, height: 848 },
+  "/images/self-custody/jedan-potpis-ili-multisig-descriptori-i-politike-cover.jpg": {
+    width: 1600,
+    height: 800,
+  },
 }
 
 export function guideCoverSocialImage(path: string): SocialImageMeta {

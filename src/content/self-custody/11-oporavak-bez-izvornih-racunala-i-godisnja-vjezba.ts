@@ -51,8 +51,8 @@ export const oporavakBezIzvornihRacunalaIGodisnjaVjezbaGuide: Guide = {
   ],
   cover: {
     webpSrc:
-      "/images/sigurnost-ne-smije-ovisiti-samo-o-vama-cover-20260625.webp",
-    src: "/images/sigurnost-ne-smije-ovisiti-samo-o-vama-cover-20260625.jpg",
+      "/images/self-custody/oporavak-bez-izvornih-racunala-i-godisnja-vjezba-cover.webp",
+    src: "/images/self-custody/oporavak-bez-izvornih-racunala-i-godisnja-vjezba-cover.jpg",
     alt: "Kameni mediteranski stol s debelim uvezanim priručnikom od krem papira vezanim lanenom vrpcom, mjedenim utegom i dvjema zapečaćenim omotnicama na suprotnim kutovima kao simbol priručnika bez tajni i godišnje provjere",
     position: "50% 50%",
     caption:

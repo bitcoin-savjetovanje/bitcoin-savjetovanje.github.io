@@ -49,8 +49,8 @@ export const bitcoinCoreBackupGpgIOporavakGuide: Guide = {
     "samostalna-pohrana-ili-skrbnik",
   ],
   cover: {
-    webpSrc: "/images/vremenski-oporavak-bitcoin-trezor-hero-20260529.webp",
-    src: "/images/vremenski-oporavak-bitcoin-trezor-hero-20260529.jpg",
+    webpSrc: "/images/self-custody/bitcoin-core-backup-gpg-i-oporavak-cover.webp",
+    src: "/images/self-custody/bitcoin-core-backup-gpg-i-oporavak-cover.jpg",
     alt: "Tri ugniježđene kutije na mediteranskom vapnenačkom stolu uz dvije odvojene obične omotnice na dnevnom svjetlu kao metafora slojevitog GPG backupa",
     position: "50% 50%",
     caption:

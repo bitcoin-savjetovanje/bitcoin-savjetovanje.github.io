@@ -48,8 +48,8 @@ export const jedanPotpisIliMultisigDescriptoriIPolitikeGuide: Guide = {
     "sigurnost-ne-smije-ovisiti-samo-o-vama",
   ],
   cover: {
-    webpSrc: "/images/obiteljski-pristup-bitcoinu-cover-20260625.webp",
-    src: "/images/obiteljski-pristup-bitcoinu-cover-20260625.jpg",
+    webpSrc: "/images/self-custody/jedan-potpis-ili-multisig-descriptori-i-politike-cover.webp",
+    src: "/images/self-custody/jedan-potpis-ili-multisig-descriptori-i-politike-cover.jpg",
     alt: "Tri odvojene kamene ključanice uz mjedenu gredu i jedan brončani ključ na lanenom papiru na osunčanom mediteranskom kamenom stolu",
     position: "50% 50%",
     caption:

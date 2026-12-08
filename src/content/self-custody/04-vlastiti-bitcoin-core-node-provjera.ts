@@ -48,8 +48,8 @@ export const vlastitiBitcoinCoreNodeProvjeraGuide: Guide = {
     "debian-linux-i-verifikacija-bitcoin-core",
   ],
   cover: {
-    webpSrc: "/images/obiteljski-bitcoin-trezor-cover-20260625.webp",
-    src: "/images/obiteljski-bitcoin-trezor-cover-20260625.jpg",
+    webpSrc: "/images/self-custody/vlastiti-bitcoin-core-node-provjera-cover.webp",
+    src: "/images/self-custody/vlastiti-bitcoin-core-node-provjera-cover.jpg",
     alt: "Masivni stup od klesanog mediteranskog vapnenca u sunčanom dvorištu povezan urezanim kamenim kanalima s manjim mjedenim utezima sa strane",
     position: "50% 50%",
     caption:

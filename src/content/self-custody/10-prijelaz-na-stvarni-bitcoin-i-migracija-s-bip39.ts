@@ -49,8 +49,8 @@ export const prijelazNaStvarniBitcoinIMigracijaSBip39Guide: Guide = {
     "samostalna-pohrana-ili-skrbnik",
   ],
   cover: {
-    webpSrc: "/images/samostalna-pohrana-ili-skrbnik-cover-20260625.webp",
-    src: "/images/samostalna-pohrana-ili-skrbnik-cover-20260625.jpg",
+    webpSrc: "/images/self-custody/prijelaz-na-stvarni-bitcoin-i-migracija-s-bip39-cover.webp",
+    src: "/images/self-custody/prijelaz-na-stvarni-bitcoin-i-migracija-s-bip39-cover.jpg",
     alt: "Kamenite stepenice od bijelog mediteranskog vapnenca preko plitkog mirnog kanala od starog drvenog pristaništa do čvrste kamene terase na toplom poslijepodnevnom svjetlu",
     position: "50% 50%",
     caption:

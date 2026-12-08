@@ -49,11 +49,13 @@ export function GuideSectionVisual({ visual }: GuideSectionVisualProps) {
             decoding="async"
           />
         </ExternalLink>
-        <figcaption>
-          <span>{visual.title}</span>
-          {visual.caption}
-          {visual.credit ? <small>{visual.credit}</small> : null}
-        </figcaption>
+        {visual.title || visual.caption || visual.credit ? (
+          <figcaption>
+            {visual.title ? <span>{visual.title}</span> : null}
+            {visual.caption}
+            {visual.credit ? <small>{visual.credit}</small> : null}
+          </figcaption>
+        ) : null}
       </figure>
     )
   }

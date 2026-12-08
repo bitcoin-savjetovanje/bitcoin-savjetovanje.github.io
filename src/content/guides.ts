@@ -3,6 +3,7 @@ import {
   bitcoinCoreStandardGuide,
   selfCustodyOrCustodianGuide,
 } from "./bitcoinCoreStandard"
+import { cryptoUpgradeGuide } from "./cryptoUpgradeGuide"
 import { guideHref } from "./guideLinks"
 import { PRIMARY_CTA } from "./site"
 
@@ -27,6 +28,7 @@ export type GuideSection = {
     href: string
   }>
   visual?: GuideSectionVisual
+  visualPosition?: "top" | "bottom"
   link?: {
     before: string
     label: string
@@ -73,8 +75,8 @@ export type GuideSectionVisual =
     }
   | {
       type: "image-card"
-      title: string
-      caption: string
+      title?: string
+      caption?: string
       src: string
       alt: string
       href?: string
@@ -5509,6 +5511,7 @@ export const guides = [
   bitcoinCoreStandardGuide,
   selfCustodyOrCustodianGuide,
   bip110Guide,
+  cryptoUpgradeGuide,
 ].sort((first, second) => {
   if (first.order !== second.order) {
     return first.order - second.order
@@ -5548,6 +5551,7 @@ export const foundationalGuideSlugs = [
 ] as const
 
 export const researchGuideSlugs = [
+  "nadogradnja-bitcoin-kriptografije",
   "zasto-ne-podrzavam-bip-110-prostor-u-bloku-i-buducnost-bitcoina-kao-novca",
   "digitalni-kredit-nije-bitcoin",
   "digitalni-kredit-bitcoin-saylor",
@@ -5710,6 +5714,7 @@ export const guidesIndexAdditionalGroups = [
 ] as const
 
 export const guidesIndexOrderedSlugs = [
+  "nadogradnja-bitcoin-kriptografije",
   "zasto-ne-podrzavam-bip-110-prostor-u-bloku-i-buducnost-bitcoina-kao-novca",
   "svaki-euro-ima-namjenu",
   "stvarni-visak",

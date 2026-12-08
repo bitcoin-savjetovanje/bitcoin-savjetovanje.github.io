@@ -506,6 +506,13 @@ export function GuidePage({ guide }: { guide: Guide }) {
                       <span>{section.heading}</span>
                     </h2>
                     <div>
+                      {section.visualPosition === "top" ? (
+                        <GuideSectionVisualSlot
+                          guide={guide}
+                          section={section}
+                          sectionIndex={sectionIndex}
+                        />
+                      ) : null}
                       {section.showSecurityReviewDate &&
                       guide.securityReviewDate ? (
                         <p className="guide-security-review-date">
@@ -763,11 +770,13 @@ export function GuidePage({ guide }: { guide: Guide }) {
                           ))}
                         </div>
                       ) : null}
-                      <GuideSectionVisualSlot
-                        guide={guide}
-                        section={section}
-                        sectionIndex={sectionIndex}
-                      />
+                      {section.visualPosition !== "top" ? (
+                        <GuideSectionVisualSlot
+                          guide={guide}
+                          section={section}
+                          sectionIndex={sectionIndex}
+                        />
+                      ) : null}
                     </div>
                   </section>
                 ))

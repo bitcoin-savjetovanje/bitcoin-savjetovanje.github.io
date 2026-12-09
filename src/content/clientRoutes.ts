@@ -225,7 +225,7 @@ export const longTermTrendGuideRoute = clientRoute({
   description: longTermTrendGuideSeo.description,
   canonical: longTermTrendGuideSeo.canonical,
   type: "long-term-trend-guide",
-  ...socialImages.timeVolatility,
+  ...socialImages.longTermTrendGuide,
 })
 
 export const bitcoinTodayRoute = clientRoute({

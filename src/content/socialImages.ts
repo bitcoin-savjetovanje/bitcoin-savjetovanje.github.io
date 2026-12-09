@@ -75,6 +75,11 @@ export const socialImages = {
     width: 1672,
     height: 941,
   }),
+  longTermTrendGuide: socialImage({
+    path: "/images/dugorocni-trend-vodic-hero-v1.webp",
+    width: 1536,
+    height: 1024,
+  }),
   custodySecurity: socialImage({
     path: "/images/custody/bitcoin-skrbnistvo-oporavak-og-20260724.webp",
     width: 1200,

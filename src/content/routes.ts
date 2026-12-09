@@ -505,7 +505,7 @@ export const longTermTrendGuideRoute: RouteMeta = {
   type: "long-term-trend-guide",
   lastmod: "2026-12-09",
   ogType: "website",
-  ...socialImages.timeVolatility,
+  ...socialImages.longTermTrendGuide,
 }
 
 export const bitcoinTodayRoute: RouteMeta = {

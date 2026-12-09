@@ -303,43 +303,58 @@ export function LongTermTrendGuide() {
               </div>
             </div>
 
-            <div className="mt-6 max-w-4xl">
-              <p className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                <GraduationCap className="size-4" aria-hidden="true" />
-                Interaktivni vodič od potpune nule
-              </p>
-              <h1 className="mt-3 text-4xl leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-foreground sm:text-5xl lg:text-6xl">
-                Od zbrajanja do dugoročnog trenda Bitcoina
-              </h1>
-              <p className="mt-5 max-w-3xl text-lg leading-8 text-pretty text-muted-foreground sm:text-xl sm:leading-9">
-                Ako znate zbrajati, oduzimati, množiti i dijeliti — znate
-                dovoljno za početak. Ako vam se na riječi „logaritam” ili
-                „sinus” lagano stisne želudac od sjećanja na školsku ploču, na
-                pravom ste mjestu: ovdje nema ocjena i svaku brojku otkrit ćete
-                rukama.
-              </p>
+            <div className="mt-6 grid items-center gap-8 xl:grid-cols-[minmax(0,0.48fr)_minmax(0,0.52fr)] xl:gap-12">
+              <div className="max-w-3xl min-w-0">
+                <p className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                  <GraduationCap className="size-4" aria-hidden="true" />
+                  Interaktivni vodič od potpune nule
+                </p>
+                <h1 className="mt-3 text-4xl leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-foreground sm:text-5xl lg:text-6xl">
+                  Od zbrajanja do dugoročnog trenda Bitcoina
+                </h1>
+                <p className="mt-5 max-w-3xl text-lg leading-8 text-pretty text-muted-foreground sm:text-xl sm:leading-9">
+                  Ako znate zbrajati, oduzimati, množiti i dijeliti — znate
+                  dovoljno za početak. Ako vam se na riječi „logaritam” ili
+                  „sinus” lagano stisne želudac od sjećanja na školsku ploču, na
+                  pravom ste mjestu: ovdje nema ocjena i svaku brojku otkrit ćete
+                  rukama.
+                </p>
 
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <Button
-                  type="button"
-                  size="lg"
-                  onClick={() => openStation(0)}
-                  className="trend-main-action min-h-12 px-6 text-base font-semibold"
-                >
-                  <BookOpenText className="size-4" aria-hidden="true" />
-                  Krenite od nule (Stanica 01)
-                </Button>
-                <Button
-                  type="button"
-                  size="lg"
-                  variant="outline"
-                  onClick={() => openStation(4)}
-                  className="trend-secondary-action min-h-12 px-5 text-base"
-                >
-                  <LineChart className="size-4" aria-hidden="true" />
-                  Znam osnove — skok na model (Stanica 05)
-                </Button>
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                  <Button
+                    type="button"
+                    size="lg"
+                    onClick={() => openStation(0)}
+                    className="trend-main-action min-h-12 px-6 text-base font-semibold"
+                  >
+                    <BookOpenText className="size-4" aria-hidden="true" />
+                    Krenite od nule (Stanica 01)
+                  </Button>
+                  <Button
+                    type="button"
+                    size="lg"
+                    variant="outline"
+                    onClick={() => openStation(4)}
+                    className="trend-secondary-action min-h-12 px-5 text-base"
+                  >
+                    <LineChart className="size-4" aria-hidden="true" />
+                    Znam osnove — skok na model (Stanica 05)
+                  </Button>
+                </div>
               </div>
+
+              <figure className="trend-hero-image w-full min-w-0">
+                <img
+                  className="aspect-[3/2] w-full object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+                  src="/images/dugorocni-trend-vodic-hero-v1.webp"
+                  width="1536"
+                  height="1024"
+                  alt="Otvorena bilježnica s ručno nacrtanom kružnicom, valom i pravcem dugoročnog trenda uz mjedeni šestar, ravnalo, maslinovu grančicu i kameni simbol Bitcoina na mediteranskoj terasi uz more"
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                />
+              </figure>
             </div>
           </div>
         </section>

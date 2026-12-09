@@ -16,7 +16,6 @@ export const PARAMETERS = Object.freeze({
     delayCosineFrequency: 2.5,
     delayCosinePhaseH: 0.15,
     bandOffset: 5 / 6,
-    minersFloor: -1,
   }),
   series: Object.freeze({
     startH: 0,
@@ -25,7 +24,9 @@ export const PARAMETERS = Object.freeze({
   }),
 })
 
-export const POWER_LAW_LEVELS = Object.freeze([5, 4, 3, 2, 1, 0, -1, -2, -3])
+export const POWER_LAW_LEVELS = Object.freeze([
+  5, 4, 3, 2, 1, 0, -1, -2, -3, -4, -5,
+])
 export const WAVE_BANDS = Object.freeze([2, 0, -2])
 
 const MILLISECONDS_PER_DAY = 86_400_000
@@ -74,15 +75,11 @@ export function waveDelay(h) {
 function waveFactor(h, band) {
   const sine = Math.sin(2 * Math.PI * (h - waveDelay(h)))
   if (band === 2) return sine + PARAMETERS.wave.bandOffset
-  if (band === -2)
-    return Math.max(
-      PARAMETERS.wave.minersFloor,
-      sine - PARAMETERS.wave.bandOffset
-    )
+  if (band === -2) return sine - PARAMETERS.wave.bandOffset
   return sine
 }
 
-export function wavePrice(h, band) {
+export function wavePrice(h, band = 0) {
   if (h === 0) return 0
   const base =
     PARAMETERS.powerLaw.interceptLog10 +

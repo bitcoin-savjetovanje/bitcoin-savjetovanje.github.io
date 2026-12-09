@@ -39,14 +39,25 @@ export const MEMPOOL_SOURCES = {
   miningHistory: "https://mempool.space/api/v1/mining/hashrate/6m",
 } as const
 
+export const BLOCKSTREAM_SOURCES = {
+  blocks: "https://blockstream.info/api/blocks",
+} as const
+
+export const BLOCKCHAIN_INFO_SOURCES = {
+  latestBlock: "https://blockchain.info/latestblock",
+} as const
+
 export const KRAKEN_SOURCES = {
   dailyOhlc:
     "https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=1440&assetVersion=1",
+  ticker: "https://api.kraken.com/0/public/Ticker?pair=XBTUSD,XBTEUR",
 } as const
 
 export const COINBASE_SOURCES = {
   dailyCandles:
     "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400",
+  spotEur: "https://api.coinbase.com/v2/prices/BTC-EUR/spot",
+  spotUsd: "https://api.coinbase.com/v2/prices/BTC-USD/spot",
 } as const
 
 export const ALTERNATIVE_ME_SOURCES = {
@@ -149,6 +160,15 @@ export type CachedResourceResult<T> = {
 type CacheEnvelope = {
   fetchedAt: string
   payload: unknown
+  providerId?: string
+  sources?: string[]
+}
+
+export type FallbackResourceProvider<T> = {
+  id: string
+  sources: string[]
+  fetchValue: () => Promise<unknown>
+  normalize: (value: unknown) => T
 }
 
 type DifficultyResource = {
@@ -313,6 +333,62 @@ function positiveNumberLike(value: unknown, source: string, field: string) {
     return invalidData(source, `Polje ${field} nije ispravan pozitivan broj.`)
   }
   return parsed
+}
+
+export function normalizeKrakenPricePayload(
+  value: unknown
+): BitcoinPriceSnapshot {
+  const source = KRAKEN_SOURCES.ticker
+  const record = asRecord(value, source)
+  const errors = requiredArray(record, "error", source)
+  if (errors.length > 0) {
+    return invalidData(source, "Kraken je vratio pogrešku za cijenu.")
+  }
+
+  const result = asRecord(record.result, source)
+  const eurEntry = asRecord(result.XXBTZEUR ?? result.XBTEUR, source)
+  const usdEntry = asRecord(result.XXBTZUSD ?? result.XBTUSD, source)
+  const eurTrades = requiredArray(eurEntry, "c", source)
+  const usdTrades = requiredArray(usdEntry, "c", source)
+  const eur = positiveNumberLike(eurTrades[0], source, "EUR")
+  const usd = positiveNumberLike(usdTrades[0], source, "USD")
+
+  return {
+    eur,
+    usd,
+    satsPer100Eur: satsForEuros(100, eur),
+  }
+}
+
+export function normalizeCoinbaseSpotPricePayload(
+  value: unknown
+): BitcoinPriceSnapshot {
+  const container = asRecord(value, COINBASE_SOURCES.spotEur)
+
+  const readSpot = (
+    payload: unknown,
+    source: string,
+    expectedCurrency: "EUR" | "USD"
+  ) => {
+    const record = asRecord(payload, source)
+    const data = asRecord(record.data, source)
+    if (data.currency !== expectedCurrency) {
+      return invalidData(
+        source,
+        `Valuta odgovora mora biti ${expectedCurrency}.`
+      )
+    }
+    return positiveNumberLike(data.amount, source, expectedCurrency)
+  }
+
+  const eur = readSpot(container.eur, COINBASE_SOURCES.spotEur, "EUR")
+  const usd = readSpot(container.usd, COINBASE_SOURCES.spotUsd, "USD")
+
+  return {
+    eur,
+    usd,
+    satsPer100Eur: satsForEuros(100, eur),
+  }
 }
 
 export function normalizeKrakenPriceHistoryPayload(
@@ -480,7 +556,8 @@ export function normalizeSentimentPayload(value: unknown): SentimentResource {
 
 export function buildChainSnapshot(
   height: number,
-  lastBlockAt: string
+  lastBlockAt: string,
+  source: string = MEMPOOL_SOURCES.blocks
 ): BitcoinChainSnapshot {
   const lastBlockTimestamp = Date.parse(lastBlockAt)
   if (
@@ -489,7 +566,7 @@ export function buildChainSnapshot(
     !Number.isFinite(lastBlockTimestamp)
   ) {
     return invalidData(
-      MEMPOOL_SOURCES.blocks,
+      source,
       "Visina ili vrijeme posljednjeg bloka nisu ispravni."
     )
   }
@@ -514,8 +591,10 @@ export function buildChainSnapshot(
   }
 }
 
-export function normalizeChainPayload(value: unknown): BitcoinChainSnapshot {
-  const source = MEMPOOL_SOURCES.blocks
+export function normalizeChainPayload(
+  value: unknown,
+  source: string = MEMPOOL_SOURCES.blocks
+): BitcoinChainSnapshot {
   if (!Array.isArray(value) || value.length === 0) {
     return invalidData(source, "Popis blokova je prazan ili neispravan.")
   }
@@ -529,7 +608,23 @@ export function normalizeChainPayload(value: unknown): BitcoinChainSnapshot {
     positive: true,
   })
 
-  return buildChainSnapshot(height, asUnixDate(timestamp, source))
+  return buildChainSnapshot(height, asUnixDate(timestamp, source), source)
+}
+
+export function normalizeBlockchainInfoLatestBlockPayload(
+  value: unknown
+): BitcoinChainSnapshot {
+  const source = BLOCKCHAIN_INFO_SOURCES.latestBlock
+  const latestBlock = asRecord(value, source)
+  const height = requiredNumber(latestBlock, "height", source, {
+    integer: true,
+  })
+  const time = requiredNumber(latestBlock, "time", source, {
+    integer: true,
+    positive: true,
+  })
+
+  return buildChainSnapshot(height, asUnixDate(time, source), source)
 }
 
 export function normalizeFeesPayload(value: unknown): BitcoinFeesSnapshot {
@@ -721,7 +816,17 @@ function parseCacheEnvelope(value: unknown, source: string): CacheEnvelope {
     return invalidData(source, "Predmemorirani zapis nije ispravan.")
   }
 
-  return { fetchedAt: record.fetchedAt, payload: record.payload }
+  return {
+    fetchedAt: record.fetchedAt,
+    payload: record.payload,
+    providerId:
+      typeof record.providerId === "string" ? record.providerId : undefined,
+    sources: Array.isArray(record.sources)
+      ? record.sources.filter(
+          (entry): entry is string => typeof entry === "string"
+        )
+      : undefined,
+  }
 }
 
 async function readJsonWithLimit(
@@ -868,6 +973,129 @@ function logCacheFailure(error: unknown, source: string) {
   console.error(
     JSON.stringify({ event: "bitcoin_snapshot_cache_error", ...details })
   )
+}
+
+export async function loadCachedFallbackResource<T>(options: {
+  cache: SnapshotCache | null
+  cacheKey: string
+  providers: FallbackResourceProvider<T>[]
+  freshSeconds: number
+  maximumAgeSeconds: number
+  nowMs: number
+  schedule?: (promise: Promise<void>) => void
+  signal?: AbortSignal
+  onProviderError?: (error: SerializedSnapshotResourceError) => void
+}): Promise<CachedResourceResult<T>> {
+  if (options.providers.length === 0) {
+    throw new Error("Potreban je barem jedan izvor podataka.")
+  }
+
+  const primary = options.providers[0]
+  const fallbackSource = primary.sources[0] ?? "bitcoin-snapshot"
+  const cacheRequest = new Request(options.cacheKey, { method: "GET" })
+  let cached: { fetchedAt: string; value: T; sources: string[] } | null = null
+
+  if (options.cache) {
+    try {
+      const response = await options.cache.match(cacheRequest)
+      if (response) {
+        const envelope = parseCacheEnvelope(
+          await readJsonWithLimit(response, fallbackSource, 2_000_000),
+          fallbackSource
+        )
+        const provider =
+          (envelope.providerId
+            ? options.providers.find((entry) => entry.id === envelope.providerId)
+            : undefined) ?? primary
+        cached = {
+          fetchedAt: envelope.fetchedAt,
+          value: provider.normalize(envelope.payload),
+          sources:
+            envelope.sources && envelope.sources.length > 0
+              ? envelope.sources
+              : provider.sources,
+        }
+      }
+    } catch (error) {
+      logCacheFailure(error, fallbackSource)
+    }
+  }
+
+  const cachedAgeSeconds = cached
+    ? Math.max(0, (options.nowMs - Date.parse(cached.fetchedAt)) / 1_000)
+    : Number.POSITIVE_INFINITY
+
+  if (cached && cachedAgeSeconds <= options.freshSeconds) {
+    return {
+      value: cached.value,
+      asOf: cached.fetchedAt,
+      status: "live",
+      sources: cached.sources,
+      error: null,
+    }
+  }
+
+  let lastError: SerializedSnapshotResourceError | null = null
+  for (const provider of options.providers) {
+    const providerSource = provider.sources[0] ?? fallbackSource
+    try {
+      const payload = await provider.fetchValue()
+      const value = provider.normalize(payload)
+      const fetchedAt = new Date(options.nowMs).toISOString()
+
+      if (options.cache) {
+        const response = Response.json(
+          {
+            fetchedAt,
+            providerId: provider.id,
+            payload,
+            sources: provider.sources,
+          } satisfies CacheEnvelope,
+          {
+            headers: {
+              "Cache-Control": `public, max-age=${options.maximumAgeSeconds}`,
+            },
+          }
+        )
+        const cacheWrite = options.cache
+          .put(cacheRequest, response)
+          .catch((error: unknown) => logCacheFailure(error, providerSource))
+        if (options.schedule) options.schedule(cacheWrite)
+        else await cacheWrite
+      }
+
+      return {
+        value,
+        asOf: fetchedAt,
+        status: "live",
+        sources: provider.sources,
+        error: null,
+      }
+    } catch (error) {
+      const serialized = serializeResourceError(error, providerSource)
+      lastError = serialized
+      options.onProviderError?.(serialized)
+      if (options.signal?.aborted) break
+    }
+  }
+
+  if (cached && cachedAgeSeconds <= options.maximumAgeSeconds) {
+    return {
+      value: cached.value,
+      asOf: cached.fetchedAt,
+      status: "stale",
+      sources: cached.sources,
+      error: lastError,
+    }
+  }
+
+  return {
+    value: null,
+    asOf: null,
+    status: "unavailable",
+    sources: primary.sources,
+    error: lastError,
+  }
 }
 
 export async function loadCachedResource<T>(

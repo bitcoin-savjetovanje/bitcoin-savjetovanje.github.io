@@ -1,5 +1,5 @@
 import { trendSectionWidth } from "@/components/long-term-trend/trendLayout"
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
   ArrowDown,
   BookOpenText,
@@ -8,7 +8,6 @@ import {
   LineChart,
   LockKeyhole,
   MousePointer2,
-  RefreshCw,
 } from "lucide-react"
 
 import { Seo } from "@/components/Seo"
@@ -19,7 +18,7 @@ import { Button } from "@/components/ui/button"
 import { longTermTrendRoute } from "@/content/clientRoutes"
 
 const FULLSCREEN_CHART_PATH = "/dugorocni-trend/graf/"
-const EMBEDDED_CHART_PATH = `${FULLSCREEN_CHART_PATH}?v=20261127-price-colors`
+const EMBEDDED_CHART_PATH = `${FULLSCREEN_CHART_PATH}?v=20261209-clean-xaxis`
 
 const chartKeys = [
   {
@@ -57,10 +56,74 @@ const readingKeys = [
     series: "bands" as const,
     title: "PL pojasevi · razine oko trenda",
     description:
-      "PL1 je prva linija iznad PL0, PL2 druga, a PL−1 i PL−2 prve su dvije ispod njega. Što je broj dalje od nule, linija je udaljenija od PL0. Graf prikazuje razine od PL−3 do PL5.",
+      "PL1 je prva linija iznad PL0, PL2 druga, a PL−1 i PL−2 prve su dvije ispod njega. Što je broj dalje od nule, linija je udaljenija od PL0. Graf prikazuje razine od PL−5 do PL5.",
   },
   ...chartKeys.slice(1),
 ]
+
+const chapters = [
+  { id: "interaktivni-graf", label: "Graf" },
+  { id: "trenutna-interpretacija", label: "Trenutačno" },
+  { id: "rast-pl0", label: "Projekcije" },
+  { id: "h-time-kalkulator", label: "Kalkulator" },
+  { id: "formule-modela", label: "Formule" },
+  { id: "kako-tumaciti-trend", label: "Esej" },
+] as const
+
+function TrendChapterNav() {
+  const [activeId, setActiveId] = useState<string>(chapters[0].id)
+
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      return
+    }
+    const elements = chapters
+      .map((chapter) => document.getElementById(chapter.id))
+      .filter((el): el is HTMLElement => el !== null)
+    if (elements.length === 0) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (left, right) =>
+              left.boundingClientRect.top - right.boundingClientRect.top
+          )
+        if (visible[0]?.target.id) {
+          setActiveId(visible[0].target.id)
+        }
+      },
+      { rootMargin: "-22% 0px -60% 0px", threshold: [0, 0.2] }
+    )
+    for (const element of elements) observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <nav className="trend-chapter-nav" aria-label="Poglavlja stranice">
+      <div className={trendSectionWidth}>
+        <ul className="trend-chapter-list">
+          {chapters.map((chapter) => (
+            <li key={chapter.id}>
+              <a
+                href={`#${chapter.id}`}
+                aria-current={activeId === chapter.id ? "true" : undefined}
+                onClick={() => setActiveId(chapter.id)}
+                className="trend-chapter-link"
+              >
+                {chapter.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+  )
+}
 
 export function LongTermTrend() {
   const [chartInteractive, setChartInteractive] = useState(false)
@@ -72,7 +135,7 @@ export function LongTermTrend() {
 
       <link
         rel="stylesheet"
-        href="/dugorocni-trend/trend.css?v=20261125-colors-1"
+        href="/dugorocni-trend/trend.css?v=20261209-delight-5"
         precedence="trend"
       />
       <div className="trend-page group/trend">
@@ -97,7 +160,7 @@ export function LongTermTrend() {
                 <Button
                   asChild
                   size="lg"
-                  className="trend-main-action min-h-11 px-5"
+                  className="trend-main-action min-h-11 px-5 transition-transform duration-150 active:scale-[0.96]"
                 >
                   <a href="#interaktivni-graf">
                     Istražite graf
@@ -108,7 +171,7 @@ export function LongTermTrend() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="trend-secondary-action h-11 min-h-11 px-5"
+                  className="trend-secondary-action h-11 min-h-11 px-5 transition-transform duration-150 active:scale-[0.96]"
                 >
                   <a
                     href={FULLSCREEN_CHART_PATH}
@@ -138,9 +201,11 @@ export function LongTermTrend() {
           </div>
         </section>
 
+        <TrendChapterNav />
+
         <section
           id="interaktivni-graf"
-          className="scroll-mt-24 border-b border-border/70 bg-muted/25"
+          className="scroll-mt-32 border-b border-border/70 bg-muted/25"
         >
           <div className={trendSectionWidth + " py-12 sm:py-16"}>
             <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
@@ -156,8 +221,8 @@ export function LongTermTrend() {
                   Zumirajte, pomičite prikaz i kliknite stavke legende za
                   uključivanje dodatnih linija modela.
                 </p>
-                <div className="mt-4 inline-flex items-center gap-2 text-sm leading-6 text-muted-foreground">
-                  <RefreshCw className="size-4" aria-hidden="true" />
+                <div className="mt-4 inline-flex items-center gap-2.5 text-sm leading-6 text-muted-foreground">
+                  <span className="trend-live-dot" aria-hidden="true" />
                   Aktualna cijena osvježava se svake minute
                 </div>
               </div>
@@ -166,7 +231,7 @@ export function LongTermTrend() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="trend-secondary-action min-h-11 px-5"
+                className="trend-secondary-action min-h-11 px-5 transition-transform duration-150 active:scale-[0.96]"
               >
                 <a
                   href={FULLSCREEN_CHART_PATH}
@@ -180,7 +245,10 @@ export function LongTermTrend() {
               </Button>
             </div>
 
-            <figure className="trend-frame">
+            <figure
+              className="trend-frame"
+              data-interactive={chartInteractive ? "true" : "false"}
+            >
               <div className="relative flex flex-col">
                 <iframe
                   id="trend-chart-frame"
@@ -199,14 +267,14 @@ export function LongTermTrend() {
                   className={
                     chartInteractive
                       ? "pointer-events-none z-10 order-first self-start px-4 pt-4 pb-1 min-[900px]:absolute min-[900px]:inset-0 min-[900px]:self-auto min-[900px]:p-6"
-                      : "absolute inset-0 z-10"
+                      : "trend-activation-backdrop absolute inset-0 z-10"
                   }
                 >
                   <button
                     type="button"
                     className={
                       chartInteractive
-                        ? "trend-activation pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-foreground shadow-md min-[900px]:sticky min-[900px]:top-24"
+                        ? "trend-activation pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-foreground min-[900px]:sticky min-[900px]:top-32"
                         : "absolute inset-0 flex cursor-pointer items-center justify-center p-4 text-center focus-visible:ring-3 focus-visible:ring-primary focus-visible:ring-inset"
                     }
                     aria-controls="trend-chart-frame"
@@ -225,15 +293,22 @@ export function LongTermTrend() {
                   >
                     {chartInteractive ? (
                       <>
-                        <LockKeyhole className="size-4" aria-hidden="true" />
+                        <span className="icon-morph" aria-hidden="true">
+                          <LockKeyhole
+                            className="icon-morph__item size-4"
+                            data-visible="true"
+                          />
+                        </span>
                         Završite interakciju
                       </>
                     ) : (
-                      <span className="trend-activation flex max-w-[310px] items-start gap-3 rounded-xl px-5 py-4 text-left shadow-md">
-                        <MousePointer2
-                          className="mt-0.5 size-5 shrink-0 text-primary"
-                          aria-hidden="true"
-                        />
+                      <span className="trend-activation flex max-w-[310px] items-start gap-3 rounded-xl px-5 py-4 text-left">
+                        <span className="icon-morph mt-0.5 size-5" aria-hidden="true">
+                          <MousePointer2
+                            className="icon-morph__item size-5 text-primary"
+                            data-visible="true"
+                          />
+                        </span>
                         <span>
                           <strong className="block text-sm font-semibold text-foreground">
                             Aktivirajte graf
@@ -280,7 +355,10 @@ export function LongTermTrend() {
 
         <LongTermTrendAnalysis onOpenChart={() => setChartInteractive(true)} />
 
-        <section id="kako-citati-prikaz" className="scroll-mt-24 bg-background">
+        <section
+          id="kako-citati-prikaz"
+          className="trend-reveal-section scroll-mt-32 bg-background"
+        >
           <div
             className={
               trendSectionWidth +
@@ -339,7 +417,7 @@ export function LongTermTrend() {
               </a>
             </div>
 
-            <div className="divide-y divide-border/70 border-y border-border/70">
+            <div className="divide-y divide-border/45 border-y border-border/45">
               {readingKeys.map((item) => (
                 <article
                   key={item.title}

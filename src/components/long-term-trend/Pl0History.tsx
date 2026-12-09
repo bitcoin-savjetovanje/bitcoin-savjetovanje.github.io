@@ -1,7 +1,9 @@
-import { ArrowDownFromLine, ArrowUpFromLine, ChartScatter } from "lucide-react"
+import { useRef, type CSSProperties } from "react"
+import { ArrowDownFromLine, ArrowUpFromLine } from "lucide-react"
 
 import { formatDate } from "@/lib/formatDate"
 import type { Pl0HistorySummary } from "@/lib/pl0History"
+import { useInViewOnce } from "./useInViewOnce"
 
 const integer = new Intl.NumberFormat("hr-HR")
 const percent = new Intl.NumberFormat("hr-HR", {
@@ -17,11 +19,15 @@ export function Pl0History({
   history: Pl0HistorySummary | null
   failed: boolean
 }) {
+  const sectionRef = useRef<HTMLElement>(null)
+  const inView = useInViewOnce(sectionRef, 0.16)
+
   return (
     <section
+      ref={sectionRef}
       id="povijest-pl0"
       aria-labelledby="povijest-pl0-naslov"
-      className="mt-10 scroll-mt-24 border-t border-border/70 pt-10 sm:mt-12 sm:pt-12"
+      className="trend-reveal-section mt-14 scroll-mt-32 border-t border-border/60 pt-12 sm:mt-16 sm:pt-14"
     >
       <h3
         id="povijest-pl0-naslov"
@@ -31,40 +37,20 @@ export function Pl0History({
       </h3>
       {history ? (
         <>
-          <dl className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="trend-stagger-grid mt-7 grid gap-4 sm:grid-cols-2">
             <HistoryCard
               kind="below"
               label="Ispod PL0"
               value={integer.format(history.below) + " dana"}
               detail={percent.format(history.below / history.count)}
-              share={history.below / history.count}
+              share={inView ? history.below / history.count : 0}
             />
             <HistoryCard
               kind="above"
               label="Iznad PL0"
               value={integer.format(history.above) + " dana"}
               detail={percent.format(history.above / history.count)}
-              share={history.above / history.count}
-            />
-            <HistoryCard
-              kind="fit"
-              label="R² za PL0"
-              value={
-                history.rSquared === null
-                  ? "—"
-                  : percent.format(history.rSquared)
-              }
-              detail="Na logaritamskoj skali"
-            />
-            <HistoryCard
-              kind="fit"
-              label="R² za W0"
-              value={
-                history.waveRSquared === null
-                  ? "—"
-                  : percent.format(history.waveRSquared)
-              }
-              detail="Na logaritamskoj skali"
+              share={inView ? history.above / history.count : 0}
             />
           </dl>
           <p className="mt-4 max-w-4xl text-sm leading-6 text-muted-foreground">
@@ -75,9 +61,7 @@ export function Pl0History({
             {history.equal > 0 &&
               ` · dana točno na PL0: ${integer.format(history.equal)}`}
             . Za završene dane koristi se dnevna cijena, a za tekući dan
-            posljednja dostupna cijena. R² uspoređuje svaku liniju s istim nizom
-            dnevnih cijena na logaritamskoj skali. Vrijednost od 100 % znači da
-            se linija poklopila s cijenom svakog promatranog dana.
+            posljednja dostupna cijena.
           </p>
           <p className="mt-3 max-w-4xl text-sm leading-6 text-muted-foreground">
             Arhivska očitanja koriste izvorne datume modela. Deset praznina
@@ -119,7 +103,6 @@ export function Pl0History({
 const historyIcons = {
   below: ArrowDownFromLine,
   above: ArrowUpFromLine,
-  fit: ChartScatter,
 }
 
 function HistoryCard({
@@ -138,7 +121,7 @@ function HistoryCard({
   const Icon = historyIcons[kind]
   return (
     <div
-      className={`trend-history--${kind} trend-value-panel grid min-w-0 content-start rounded-2xl p-5 sm:p-6`}
+      className={`trend-history--${kind} trend-surface-card trend-value-panel grid min-w-0 content-start rounded-2xl p-5 sm:p-6`}
     >
       <dt className="flex items-center gap-2 text-sm font-medium text-foreground">
         <Icon className="trend-history-icon size-5" aria-hidden="true" />
@@ -151,7 +134,7 @@ function HistoryCard({
         {detail}
         {share !== undefined && (
           <span className="trend-history-track mt-4" aria-hidden="true">
-            <span style={{ width: `${100 * share}%` }} />
+            <span style={{ "--share": share } as CSSProperties} />
           </span>
         )}
       </dd>

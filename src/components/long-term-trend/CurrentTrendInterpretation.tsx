@@ -9,6 +9,7 @@ import {
   POWER_LAW_MAX_LEVEL,
   POWER_LAW_MIN_LEVEL,
   hForBlock,
+  powerLawBandPosition,
   powerLawBandPrice,
   powerLawEquivalentH,
   powerLawZone,
@@ -102,6 +103,81 @@ function approximateDuration(firstDate: string, secondDate: string) {
   ])}`
 }
 
+const BAND_SEGMENTS = [
+  { lower: -5, color: "var(--trend-pl-5)" },
+  { lower: -4, color: "var(--trend-pl-4)" },
+  { lower: -3, color: "var(--trend-pl-3)" },
+  { lower: -2, color: "var(--trend-pl-2)" },
+  { lower: -1, color: "var(--trend-pl-1)" },
+  { lower: 0, color: "var(--trend-pl0)" },
+  { lower: 1, color: "var(--trend-pl1)" },
+  { lower: 2, color: "var(--trend-pl2)" },
+  { lower: 3, color: "var(--trend-pl3)" },
+  { lower: 4, color: "var(--trend-pl4)" },
+] as const
+
+function ZoneBandStrip({
+  position,
+  zone,
+}: {
+  position: number | null
+  zone: PowerLawZone | null
+}) {
+  if (position === null) return null
+  const clamped = Math.max(
+    POWER_LAW_MIN_LEVEL,
+    Math.min(POWER_LAW_MAX_LEVEL, position)
+  )
+  const percentPos =
+    ((clamped - POWER_LAW_MIN_LEVEL) /
+      (POWER_LAW_MAX_LEVEL - POWER_LAW_MIN_LEVEL)) *
+    100
+  const formattedPosition =
+    "PL" +
+    (position < 0 ? "−" : "+") +
+    Math.abs(position).toLocaleString("hr-HR", {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    })
+
+  return (
+    <div className="mt-5 rounded-xl bg-muted/30 px-4 py-4 sm:px-5">
+      <div className="mb-2.5 flex items-center justify-between gap-2 text-xs font-medium text-muted-foreground">
+        <span>Karta svih 10 PL pojaseva</span>
+        <span className="font-semibold text-foreground tabular-nums">
+          Položaj: {formattedPosition}
+        </span>
+      </div>
+      <div className="trend-zone-strip" aria-hidden="true">
+        {BAND_SEGMENTS.map((segment) => (
+          <span
+            key={segment.lower}
+            className="trend-zone-segment"
+            data-active={
+              zone?.kind === "between" && zone.lowerLevel === segment.lower
+                ? "true"
+                : "false"
+            }
+            style={{ backgroundColor: segment.color }}
+          />
+        ))}
+        <span
+          className="trend-zone-marker"
+          style={{ left: `${percentPos}%` }}
+        />
+      </div>
+      <div
+        className="mt-2 flex justify-between text-xs font-medium text-muted-foreground tabular-nums"
+        aria-hidden="true"
+      >
+        <span>PL−5</span>
+        <span>PL0</span>
+        <span>PL+5</span>
+      </div>
+    </div>
+  )
+}
+
 export function CurrentTrendInterpretation({
   history,
   historyFailed,
@@ -112,15 +188,16 @@ export function CurrentTrendInterpretation({
   priceIsLive,
   onOpenChart,
 }: CurrentTrendInterpretationProps) {
-  const [view, setView] = useState<"zone" | "ratio">("zone")
   const [selected, setSelected] = useState<PeriodGroup | null>(null)
   const h = hForBlock(block)
   const pl0 = powerLawBandPrice(h, 0)
   const w0 = wavePrice(h, 0)
   if (!mapper || !Number.isFinite(price) || price <= 0 || pl0 <= 0 || w0 <= 0)
     return null
+  const minBandLabel = levelLabel(POWER_LAW_MIN_LEVEL)
   const lowerBand = powerLawBandPrice(h, POWER_LAW_MIN_LEVEL)
   const zone = powerLawZone(h, price)
+  const bandPosition = powerLawBandPosition(h, price)
   const equivalentH = powerLawEquivalentH(price)
   const equivalentDate =
     equivalentH !== null && equivalentH >= 0 && equivalentH <= MAX_H_VALUE
@@ -132,36 +209,44 @@ export function CurrentTrendInterpretation({
       : null
   const exact = history?.comparisons?.lowerBand
   const minimum = history?.lowestPriorRatio
-  const inZones = view === "zone"
-  const total = inZones ? (zoneHistory ? history?.count : 0) : exact?.count
-  const lower = inZones
-    ? history && zoneHistory
+
+  const zoneTotal = zoneHistory ? (history?.count ?? 0) : 0
+  const zoneLower =
+    history && zoneHistory
       ? history.count - zoneHistory.matchingDays - zoneHistory.higherDays
       : 0
-    : (exact?.below ?? 0)
-  const same = inZones ? (zoneHistory?.matchingDays ?? 0) : (exact?.equal ?? 0)
-  const higher = inZones ? (zoneHistory?.higherDays ?? 0) : (exact?.above ?? 0)
-  const share = total ? (inZones ? lower + same : lower) / total : null
-  const rows: { id: PeriodGroup; label: string; count: number }[] = inZones
-    ? [
-        ...(zone?.kind === "below"
-          ? []
-          : [{ id: "zoneLower" as const, label: "Niža zona", count: lower }]),
-        { id: "zoneSame", label: "Ista zona", count: same },
-        ...(zone?.kind === "above"
-          ? []
-          : [{ id: "zoneHigher" as const, label: "Viša zona", count: higher }]),
-      ]
-    : [
-        { id: "ratioLower", label: "Niži omjer", count: lower },
-        { id: "ratioHigher", label: "Viši omjer", count: higher },
-      ]
-  const active = rows.find((row) => row.id === selected && row.count > 0)
-  const gaugeLabel = inZones
-    ? zone?.kind === "below"
+  const zoneSame = zoneHistory?.matchingDays ?? 0
+  const zoneHigher = zoneHistory?.higherDays ?? 0
+  const zoneShare = zoneTotal ? (zoneLower + zoneSame) / zoneTotal : null
+  const zoneRows: { id: PeriodGroup; label: string; count: number }[] = [
+    ...(zone?.kind === "below"
+      ? []
+      : [{ id: "zoneLower" as const, label: "Niža zona", count: zoneLower }]),
+    { id: "zoneSame", label: "Ista zona", count: zoneSame },
+    ...(zone?.kind === "above"
+      ? []
+      : [{ id: "zoneHigher" as const, label: "Viša zona", count: zoneHigher }]),
+  ]
+  const zoneGaugeLabel =
+    zone?.kind === "below"
       ? "Dani u istoj PL zoni"
       : "Dani u istoj ili nižoj PL zoni"
-    : "Raniji dani s nižim omjerom prema PL−3"
+  const activeZone = zoneRows.find(
+    (row) => row.id === selected && row.count > 0
+  )
+
+  const ratioTotal = exact?.count ?? 0
+  const ratioLower = exact?.below ?? 0
+  const ratioHigher = exact?.above ?? 0
+  const ratioShare = ratioTotal ? ratioLower / ratioTotal : null
+  const ratioRows: { id: PeriodGroup; label: string; count: number }[] = [
+    { id: "ratioLower", label: "Niži omjer", count: ratioLower },
+    { id: "ratioHigher", label: "Viši omjer", count: ratioHigher },
+  ]
+  const ratioGaugeLabel = `Raniji dani s nižim omjerom prema ${minBandLabel}`
+  const activeRatio = ratioRows.find(
+    (row) => row.id === selected && row.count > 0
+  )
   const ratioText = (r: number) =>
     r.toLocaleString("hr-HR", {
       minimumFractionDigits: 3,
@@ -193,7 +278,7 @@ export function CurrentTrendInterpretation({
   })()
 
   return (
-    <section id="trenutna-interpretacija" className="scroll-mt-24">
+    <section id="trenutna-interpretacija" className="scroll-mt-32">
       <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
         Trenutačna cijena prema PL0 i W0
       </h3>
@@ -217,12 +302,13 @@ export function CurrentTrendInterpretation({
           Kazaljka pokazuje koliki je postotak ranijih dana imao niži omjer od
           današnjeg. Na sredini skale to je polovica dana.
         </p>
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
+        <div className="trend-stagger-grid mt-6 grid gap-5 sm:gap-6 md:grid-cols-2">
           <RatioGauge
             line="PL0"
             price={price}
             modelPrice={pl0}
             comparison={history?.comparisons?.PL0 ?? null}
+            rSquared={history?.rSquared ?? null}
             failed={historyFailed}
           />
           <RatioGauge
@@ -230,6 +316,7 @@ export function CurrentTrendInterpretation({
             price={price}
             modelPrice={w0}
             comparison={history?.comparisons?.W0 ?? null}
+            rSquared={history?.waveRSquared ?? null}
             failed={historyFailed}
           />
         </div>
@@ -237,196 +324,259 @@ export function CurrentTrendInterpretation({
           <p className="mt-3 text-sm text-muted-foreground">
             Usporedba obuhvaća{" "}
             {numberFormatter.format(history.comparisons.PL0.count)} ranijih dana
-            s cjenovnim zapisom. Današnje očitanje služi kao prag usporedbe.
+            s cjenovnim zapisom. Današnje očitanje služi kao prag usporedbe, a R²
+            mjeri uklapanje svake linije na logaritamskoj skali.
           </p>
         )}
       </div>
-      <article
+      <div
         id="povijesni-polozaj-zone"
-        className="mt-6 rounded-2xl border border-border bg-card p-5 sm:p-7"
+        className="trend-reveal-section mt-12 scroll-mt-32 border-t border-border/60 pt-10 sm:mt-14 sm:pt-12"
       >
         <h4 className="flex items-center gap-2 text-xl font-semibold">
           <Layers aria-hidden="true" className="size-5 shrink-0 text-primary" />
           Povijesni položaj cijene u PL pojasu
         </h4>
-        <p className="mt-2 text-base leading-7">
-          Cijena je <strong>{zoneLabel(zone)}</strong>. Donji pojas PL−3 iznosi{" "}
-          {priceFormatter.format(lowerBand)}. Tržišna cijena je{" "}
+        <p className="mt-2 max-w-3xl text-base leading-7">
+          Cijena je <strong>{zoneLabel(zone)}</strong>. Donji pojas{" "}
+          {minBandLabel} iznosi {priceFormatter.format(lowerBand)}. Tržišna
+          cijena je{" "}
           {price === lowerBand
             ? "na toj razini"
             : formatPercent(price / lowerBand - 1) +
               (price < lowerBand ? " ispod njega" : " iznad njega")}
           .
         </p>
-        <div
-          role="group"
-          aria-label="Odaberite povijesnu usporedbu"
-          className="mt-5 inline-flex flex-wrap gap-1 rounded-xl border border-border bg-muted/40 p-1"
-        >
-          {(
-            [
-              ["zone", "PL zone"],
-              ["ratio", "Omjer prema PL−3"],
-            ] as const
-          ).map(([key, title]) => (
-            <button
-              type="button"
-              key={key}
-              aria-pressed={view === key}
-              aria-controls="ocitanje-pl-zone"
-              onClick={() => {
-                if (view !== key) {
-                  setSelected(null)
-                  setView(key)
-                }
-              }}
-              className="min-h-11 rounded-lg px-3 text-sm font-semibold text-muted-foreground focus-visible:outline-2 focus-visible:outline-primary aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-sm"
-            >
-              {title}
-            </button>
-          ))}
-        </div>
+        <ZoneBandStrip position={bandPosition} zone={zone} />
         <div
           id="ocitanje-pl-zone"
-          className="mt-5 grid items-center gap-6 border-t border-border pt-5 md:grid-cols-2 md:gap-10"
+          className="trend-stagger-grid mt-6 grid gap-5 sm:gap-6 md:grid-cols-2"
         >
-          {share !== null && total ? (
+          {zoneShare !== null && zoneTotal > 0 && ratioShare !== null && ratioTotal > 0 ? (
             <>
-              <div className="text-center text-[var(--trend-pl0)]">
-                <Needle
-                  large
-                  share={share}
-                  label={gaugeLabel}
-                  description={
-                    zoneShareFormatter.format(share) + " · " + gaugeLabel
-                  }
-                />
-                <p className="mt-1 text-4xl font-semibold tracking-tight tabular-nums">
-                  {zoneShareFormatter.format(share)}
-                </p>
-                <p className="mt-1 text-sm font-medium text-foreground">
-                  {gaugeLabel}
-                </p>
-              </div>
-              <div>
-                <p className="text-lg font-semibold">
-                  {inZones
-                    ? "Koliko je dana cijena bila u svakoj zoni?"
-                    : "Koliko je dana omjer bio niži od današnjeg?"}
-                </p>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                  {inZones
-                    ? zone?.kind === "below"
-                      ? "Kazaljka pokazuje udio dana kada je cijena bila ispod tadašnjeg PL−3, u najnižoj prikazanoj zoni."
-                      : "Za svaki dan uspoređujemo cijenu s tadašnjim PL pojasevima. Kazaljka zbraja dane u današnjoj zoni i svim nižim zonama."
-                    : "Za svaki dan dijelimo cijenu s tadašnjom vrijednošću PL−3. Što je kazaljka bliže nuli, to je manje ranijih dana imalo niži omjer."}
-                </p>
-                <dl className="mt-4 divide-y divide-border border-y border-border">
-                  {rows.map(({ id, label, count }) => (
-                    <div
-                      key={id}
-                      className="grid grid-cols-[1fr_auto] items-center gap-x-3 py-1"
-                    >
-                      <dt className="font-medium">{label}</dt>
-                      <dd className="text-right font-semibold tabular-nums">
-                        <span className="block">
-                          {zoneShareFormatter.format(count / total)}
-                        </span>
-                        {count > 0 ? (
-                          <button
-                            type="button"
-                            aria-label={
-                              label +
-                              " · " +
-                              numberFormatter.format(count) +
-                              " " +
-                              plural(count, ["dan", "dana", "dana"]) +
-                              " · razdoblja"
-                            }
-                            aria-expanded={selected === id}
-                            className="min-h-11 rounded-sm text-sm font-medium text-primary underline underline-offset-4"
-                            onClick={() =>
-                              setSelected(selected === id ? null : id)
-                            }
-                          >
-                            {numberFormatter.format(count)}{" "}
-                            {plural(count, ["dan", "dana", "dana"])}
-                          </button>
-                        ) : (
-                          <span className="text-sm text-muted-foreground">
-                            0 dana
-                          </span>
-                        )}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                {active && history && (
-                  <HistoryPeriods
-                    key={active.id}
-                    label={active.label}
-                    periods={history.periods[active.id]}
-                    onClose={() => setSelected(null)}
-                    onOpenChart={onOpenChart}
+              <article className="trend-surface-card min-w-0 rounded-2xl border border-border/75 bg-card p-6 sm:p-8">
+                <h5 className="text-base font-semibold text-foreground">
+                  PL zone
+                </h5>
+                <div className="mt-4 text-center text-[var(--trend-pl0)]">
+                  <Needle
+                    share={zoneShare}
+                    label={zoneGaugeLabel}
+                    description={
+                      zoneShareFormatter.format(zoneShare) +
+                      " · " +
+                      zoneGaugeLabel
+                    }
                   />
-                )}
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                  {inZones && history ? (
-                    <>
+                  <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">
+                    {zoneShareFormatter.format(zoneShare)}
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-foreground">
+                    {zoneGaugeLabel}
+                  </p>
+                </div>
+                <div className="mt-6 border-t border-border/45 pt-5">
+                  <p className="text-lg font-semibold">
+                    Koliko je dana cijena bila u svakoj zoni?
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                    {zone?.kind === "below"
+                      ? `Kazaljka pokazuje udio dana kada je cijena bila ispod tadašnjeg ${minBandLabel}, u najnižoj prikazanoj zoni.`
+                      : "Za svaki dan uspoređujemo cijenu s tadašnjim PL pojasevima. Kazaljka zbraja dane u današnjoj zoni i svim nižim zonama."}
+                  </p>
+                  <dl className="mt-5 divide-y divide-border/45">
+                    {zoneRows.map(({ id, label, count }) => (
+                      <div
+                        key={id}
+                        className="grid grid-cols-[1fr_auto] items-center gap-x-4 py-3"
+                      >
+                        <dt className="font-medium text-foreground">{label}</dt>
+                        <dd className="text-right font-semibold tabular-nums">
+                          <span className="block">
+                            {zoneShareFormatter.format(count / zoneTotal)}
+                          </span>
+                          {count > 0 ? (
+                            <button
+                              type="button"
+                              aria-label={
+                                label +
+                                " · " +
+                                numberFormatter.format(count) +
+                                " " +
+                                plural(count, ["dan", "dana", "dana"]) +
+                                " · razdoblja"
+                              }
+                              aria-expanded={selected === id}
+                              className="min-h-11 rounded-sm text-sm font-medium text-primary underline underline-offset-4 transition-transform duration-150 active:scale-[0.96]"
+                              onClick={() =>
+                                setSelected(selected === id ? null : id)
+                              }
+                            >
+                              {numberFormatter.format(count)}{" "}
+                              {plural(count, ["dan", "dana", "dana"])}
+                            </button>
+                          ) : (
+                            <span className="text-sm text-muted-foreground">
+                              0 dana
+                            </span>
+                          )}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                  {activeZone && history && (
+                    <HistoryPeriods
+                      key={activeZone.id}
+                      label={activeZone.label}
+                      periods={history.periods[activeZone.id]}
+                      onClose={() => setSelected(null)}
+                      onOpenChart={onOpenChart}
+                    />
+                  )}
+                  {history && (
+                    <p className="mt-3 text-sm leading-6 text-muted-foreground">
                       Razdoblje od {formatDate(history.first)} do{" "}
                       {formatDate(history.last)} Ukupno{" "}
-                      {numberFormatter.format(total)} dana s očitanjem.
-                    </>
-                  ) : (
-                    <>
-                      Usporedba obuhvaća {numberFormatter.format(total)} dana
-                      prije današnjeg očitanja.
-                    </>
+                      {numberFormatter.format(zoneTotal)} dana s očitanjem.
+                    </p>
                   )}
-                </p>
-                {inZones && zoneHistory?.streak && (
-                  <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                    Cijena je u ovoj zoni{" "}
-                    {numberFormatter.format(zoneHistory.streak.days)}{" "}
-                    {plural(zoneHistory.streak.days, ["dan", "dana", "dana"])}{" "}
-                    zaredom, od {formatDate(zoneHistory.streak.start)}
+                  {zoneHistory?.streak && (
+                    <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                      Cijena je u ovoj zoni{" "}
+                      {numberFormatter.format(zoneHistory.streak.days)}{" "}
+                      {plural(zoneHistory.streak.days, ["dan", "dana", "dana"])}{" "}
+                      zaredom, od {formatDate(zoneHistory.streak.start)}
+                    </p>
+                  )}
+                </div>
+              </article>
+
+              <article className="trend-surface-card min-w-0 rounded-2xl border border-border/75 bg-card p-6 sm:p-8">
+                <h5 className="text-base font-semibold text-foreground">
+                  Omjer prema {minBandLabel}
+                </h5>
+                <div className="mt-4 text-center text-[var(--trend-pl0)]">
+                  <Needle
+                    share={ratioShare}
+                    label={ratioGaugeLabel}
+                    description={
+                      zoneShareFormatter.format(ratioShare) +
+                      " · " +
+                      ratioGaugeLabel
+                    }
+                  />
+                  <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">
+                    {zoneShareFormatter.format(ratioShare)}
                   </p>
-                )}
-              </div>
+                  <p className="mt-1 text-sm font-medium text-foreground">
+                    {ratioGaugeLabel}
+                  </p>
+                </div>
+                <div className="mt-6 border-t border-border/45 pt-5">
+                  <p className="text-lg font-semibold">
+                    Koliko je dana omjer bio niži od današnjeg?
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                    Za svaki dan dijelimo cijenu s tadašnjom vrijednošću{" "}
+                    {minBandLabel}. Što je kazaljka bliže nuli, to je manje
+                    ranijih dana imalo niži omjer.
+                  </p>
+                  <dl className="mt-5 divide-y divide-border/45">
+                    {ratioRows.map(({ id, label, count }) => (
+                      <div
+                        key={id}
+                        className="grid grid-cols-[1fr_auto] items-center gap-x-4 py-3"
+                      >
+                        <dt className="font-medium text-foreground">{label}</dt>
+                        <dd className="text-right font-semibold tabular-nums">
+                          <span className="block">
+                            {zoneShareFormatter.format(count / ratioTotal)}
+                          </span>
+                          {count > 0 ? (
+                            <button
+                              type="button"
+                              aria-label={
+                                label +
+                                " · " +
+                                numberFormatter.format(count) +
+                                " " +
+                                plural(count, ["dan", "dana", "dana"]) +
+                                " · razdoblja"
+                              }
+                              aria-expanded={selected === id}
+                              className="min-h-11 rounded-sm text-sm font-medium text-primary underline underline-offset-4 transition-transform duration-150 active:scale-[0.96]"
+                              onClick={() =>
+                                setSelected(selected === id ? null : id)
+                              }
+                            >
+                              {numberFormatter.format(count)}{" "}
+                              {plural(count, ["dan", "dana", "dana"])}
+                            </button>
+                          ) : (
+                            <span className="text-sm text-muted-foreground">
+                              0 dana
+                            </span>
+                          )}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                  {activeRatio && history && (
+                    <HistoryPeriods
+                      key={activeRatio.id}
+                      label={activeRatio.label}
+                      periods={history.periods[activeRatio.id]}
+                      onClose={() => setSelected(null)}
+                      onOpenChart={onOpenChart}
+                    />
+                  )}
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                    Usporedba obuhvaća {numberFormatter.format(ratioTotal)} dana
+                    prije današnjeg očitanja.
+                  </p>
+                </div>
+              </article>
             </>
           ) : (
-            <p role="status" className="text-sm text-muted-foreground">
+            <p
+              role="status"
+              className="text-sm text-muted-foreground md:col-span-2"
+            >
               {historyFailed
                 ? "Povijesna usporedba trenutačno nije dostupna."
                 : "Za usporedbu su potrebna dnevna očitanja i aktualna cijena."}
             </p>
           )}
         </div>
-        {minimum && exact && (
-          <p className="mt-6 border-t border-border pt-4 text-sm leading-6">
-            <strong>Najniži raniji omjer prema PL−3</strong> iznosio je{" "}
-            {ratioText(minimum.ratio)} ({formatDate(minimum.day)}). Današnji
-            omjer je {ratioText(exact.ratio)}
-            {exact.ratio === minimum.ratio
-              ? ", jednak ranijem minimumu."
-              : ", odnosno " +
-                formatPercent(exact.ratio / minimum.ratio - 1) +
-                (exact.ratio < minimum.ratio
-                  ? " ispod ranijeg minimuma."
-                  : " iznad ranijeg minimuma.")}
+        <div className="mt-6 space-y-3 rounded-xl bg-muted/35 p-4 sm:p-5">
+          {minimum && exact && (
+            <p className="text-sm leading-6 text-foreground">
+              <strong>Najniži raniji omjer prema {minBandLabel}</strong>{" "}
+              iznosio je {ratioText(minimum.ratio)} ({formatDate(minimum.day)}).
+              Današnji omjer je {ratioText(exact.ratio)}
+              {exact.ratio === minimum.ratio
+                ? ", jednak ranijem minimumu."
+                : ", odnosno " +
+                  formatPercent(exact.ratio / minimum.ratio - 1) +
+                  (exact.ratio < minimum.ratio
+                    ? " ispod ranijeg minimuma."
+                    : " iznad ranijeg minimuma.")}
+            </p>
+          )}
+          <p className="flex items-start gap-2.5 text-sm leading-6 text-muted-foreground">
+            <CalendarDays
+              aria-hidden="true"
+              className="mt-1 size-4 shrink-0 text-primary"
+            />
+            <span>
+              <strong className="text-foreground">
+                PL0 ekvivalentni datum.
+              </strong>{" "}
+              {timingText}
+            </span>
           </p>
-        )}
-        <p className="mt-4 flex items-start gap-2 border-t border-border pt-4 text-sm leading-6 text-muted-foreground">
-          <CalendarDays
-            aria-hidden="true"
-            className="mt-1 size-4 shrink-0 text-primary"
-          />
-          <span>
-            <strong className="text-foreground">PL0 ekvivalentni datum.</strong>{" "}
-            {timingText}
-          </span>
-        </p>
-      </article>
+        </div>
+      </div>
     </section>
   )
 }

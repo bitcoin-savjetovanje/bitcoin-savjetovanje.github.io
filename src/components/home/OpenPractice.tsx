@@ -449,7 +449,7 @@ export function OpenPractice() {
             <figcaption>Pavao Pahljina · Bitcoin savjetnik</figcaption>
           </figure>
           <div>
-            <p className="op-eyebrow">O PAVLU PAHLJINI</p>
+            <p className="op-eyebrow">O MENI</p>
             <h2>
               Više od 10.000 sati pretvaranja Bitcoin teorije u svakodnevnu
               praksu.

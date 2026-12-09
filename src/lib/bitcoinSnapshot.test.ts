@@ -12,20 +12,26 @@ import { test } from "node:test"
 
 import {
   ALTERNATIVE_ME_SOURCES,
+  BLOCKCHAIN_INFO_SOURCES,
+  BLOCKSTREAM_SOURCES,
   buildBitcoinSnapshot,
   buildChainSnapshot,
   buildTrendSnapshot,
   COINBASE_SOURCES,
   fetchJsonWithTimeout,
   KRAKEN_SOURCES,
+  loadCachedFallbackResource,
   loadCachedResource,
   MEMPOOL_SOURCES,
+  normalizeBlockchainInfoLatestBlockPayload,
   normalizeChainPayload,
   normalizeCoinbasePriceHistoryPayload,
+  normalizeCoinbaseSpotPricePayload,
   normalizeDifficultyPayload,
   normalizeFeesPayload,
   normalizeMiningHistoryPayload,
   normalizeKrakenPriceHistoryPayload,
+  normalizeKrakenPricePayload,
   normalizePricePayload,
   normalizeSentimentPayload,
   satsForEuros,
@@ -650,4 +656,194 @@ test("formatira ključne vrijednosti u hrvatskom zapisu", () => {
   equal(formatSnapshotInteger(958_917), "958.917")
   equal(formatSnapshotBtc(3.125), "3,125 BTC")
   match(formatSnapshotEuro(57_319).replace(/\s/g, " "), /57\.319 €/)
+})
+
+test("normalizira Blockstream, Blockchain.info, Kraken i Coinbase fallback odgovore", () => {
+  const blockstreamChain = normalizeChainPayload(
+    [{ height: 979_432, timestamp: 1_796_823_983 }],
+    BLOCKSTREAM_SOURCES.blocks
+  )
+  equal(blockstreamChain.height, 979_432)
+  equal(blockstreamChain.lastBlockAt, "2026-12-09T13:46:23.000Z")
+
+  const blockchainInfoChain = normalizeBlockchainInfoLatestBlockPayload({
+    height: 979_432,
+    time: 1_796_823_983,
+  })
+  equal(blockchainInfoChain.height, 979_432)
+  equal(blockchainInfoChain.lastBlockAt, "2026-12-09T13:46:23.000Z")
+
+  throws(
+    () =>
+      normalizeChainPayload(
+        [{ height: -1, timestamp: 1_796_823_983 }],
+        BLOCKSTREAM_SOURCES.blocks
+      ),
+    (error: unknown) =>
+      error instanceof SnapshotResourceError &&
+      error.code === "invalid-data" &&
+      error.source === BLOCKSTREAM_SOURCES.blocks
+  )
+
+  throws(
+    () => normalizeBlockchainInfoLatestBlockPayload({ height: 979_432 }),
+    (error: unknown) =>
+      error instanceof SnapshotResourceError &&
+      error.code === "invalid-data" &&
+      error.source === BLOCKCHAIN_INFO_SOURCES.latestBlock
+  )
+
+  const krakenPrice = normalizeKrakenPricePayload({
+    error: [],
+    result: {
+      XXBTZEUR: { c: ["45713.60000", "0.01"] },
+      XXBTZUSD: { c: ["49747.30000", "0.01"] },
+    },
+  })
+  equal(krakenPrice.eur, 45_713.6)
+  equal(krakenPrice.usd, 49_747.3)
+  equal(krakenPrice.satsPer100Eur, satsForEuros(100, 45_713.6))
+
+  throws(
+    () =>
+      normalizeKrakenPricePayload({
+        error: ["EGeneral:Temporary lockout"],
+        result: {},
+      }),
+    (error: unknown) =>
+      error instanceof SnapshotResourceError &&
+      error.code === "invalid-data" &&
+      error.source === KRAKEN_SOURCES.ticker
+  )
+
+  const coinbasePrice = normalizeCoinbaseSpotPricePayload({
+    eur: { data: { amount: "45671.985", base: "BTC", currency: "EUR" } },
+    usd: { data: { amount: "49706.155", base: "BTC", currency: "USD" } },
+  })
+  equal(coinbasePrice.eur, 45_671.985)
+  equal(coinbasePrice.usd, 49_706.155)
+  equal(coinbasePrice.satsPer100Eur, satsForEuros(100, 45_671.985))
+
+  throws(
+    () =>
+      normalizeCoinbaseSpotPricePayload({
+        eur: { data: { amount: "45671.985", base: "BTC", currency: "USD" } },
+        usd: { data: { amount: "49706.155", base: "BTC", currency: "USD" } },
+      }),
+    (error: unknown) =>
+      error instanceof SnapshotResourceError &&
+      error.code === "invalid-data" &&
+      error.source === COINBASE_SOURCES.spotEur
+  )
+})
+
+test("loadCachedFallbackResource prelazi na fallback kad primarni izvor zakaže i vraća stale iz cachea", async () => {
+  const cache = new MemoryCache()
+  const mempoolFail = true
+  let blockstreamFail = false
+  let blockchainInfoFail = false
+  const loggedErrors: string[] = []
+
+  const providers = [
+    {
+      id: "mempool",
+      sources: [MEMPOOL_SOURCES.blocks],
+      fetchValue: async () => {
+        if (mempoolFail) {
+          throw new SnapshotResourceError(
+            "timeout",
+            MEMPOOL_SOURCES.blocks,
+            "timeout"
+          )
+        }
+        return [{ height: 979_430, timestamp: 1_796_822_000 }]
+      },
+      normalize: normalizeChainPayload,
+    },
+    {
+      id: "blockstream",
+      sources: [BLOCKSTREAM_SOURCES.blocks],
+      fetchValue: async () => {
+        if (blockstreamFail) {
+          throw new SnapshotResourceError(
+            "http",
+            BLOCKSTREAM_SOURCES.blocks,
+            "HTTP 503",
+            503
+          )
+        }
+        return [{ height: 979_431, timestamp: 1_796_823_000 }]
+      },
+      normalize: (value: unknown) =>
+        normalizeChainPayload(value, BLOCKSTREAM_SOURCES.blocks),
+    },
+    {
+      id: "blockchain-info",
+      sources: [BLOCKCHAIN_INFO_SOURCES.latestBlock],
+      fetchValue: async () => {
+        if (blockchainInfoFail) {
+          throw new SnapshotResourceError(
+            "network",
+            BLOCKCHAIN_INFO_SOURCES.latestBlock,
+            "offline"
+          )
+        }
+        return { height: 979_432, time: 1_796_823_983 }
+      },
+      normalize: normalizeBlockchainInfoLatestBlockPayload,
+    },
+  ]
+
+  const first = await loadCachedFallbackResource({
+    cache,
+    cacheKey: "https://example.test/cache/chain",
+    providers,
+    freshSeconds: 60,
+    maximumAgeSeconds: 900,
+    nowMs: NOW,
+    onProviderError: (error) => loggedErrors.push(error.source),
+  })
+  equal(first.status, "live")
+  equal(first.value?.height, 979_431)
+  deepStrictEqual(first.sources, [BLOCKSTREAM_SOURCES.blocks])
+  deepStrictEqual(loggedErrors, [MEMPOOL_SOURCES.blocks])
+
+  const cachedFresh = await loadCachedFallbackResource({
+    cache,
+    cacheKey: "https://example.test/cache/chain",
+    providers,
+    freshSeconds: 60,
+    maximumAgeSeconds: 900,
+    nowMs: NOW + 30_000,
+  })
+  equal(cachedFresh.status, "live")
+  equal(cachedFresh.value?.height, 979_431)
+  deepStrictEqual(cachedFresh.sources, [BLOCKSTREAM_SOURCES.blocks])
+
+  blockstreamFail = true
+  const secondFallback = await loadCachedFallbackResource({
+    cache,
+    cacheKey: "https://example.test/cache/chain",
+    providers,
+    freshSeconds: 60,
+    maximumAgeSeconds: 900,
+    nowMs: NOW + 61_000,
+  })
+  equal(secondFallback.status, "live")
+  equal(secondFallback.value?.height, 979_432)
+  deepStrictEqual(secondFallback.sources, [BLOCKCHAIN_INFO_SOURCES.latestBlock])
+
+  blockchainInfoFail = true
+  const stale = await loadCachedFallbackResource({
+    cache,
+    cacheKey: "https://example.test/cache/chain",
+    providers,
+    freshSeconds: 60,
+    maximumAgeSeconds: 900,
+    nowMs: NOW + 122_000,
+  })
+  equal(stale.status, "stale")
+  equal(stale.value?.height, 979_432)
+  deepStrictEqual(stale.sources, [BLOCKCHAIN_INFO_SOURCES.latestBlock])
+  equal(stale.error?.source, BLOCKCHAIN_INFO_SOURCES.latestBlock)
 })

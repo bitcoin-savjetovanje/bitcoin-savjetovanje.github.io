@@ -44,6 +44,7 @@ const REVEAL_SELECTOR = [
   ".guide-related-section",
   ".guide-final-cta-card",
   ".case-panel",
+  ".trend-reveal-section",
 ].join(", ")
 
 const STAGGER_CHILD_SELECTOR = [
@@ -61,6 +62,7 @@ const STAGGER_CHILD_SELECTOR = [
   ".guide-takeaways__card",
   ".guide-card-grid > article",
   ".guide-data-grid > article",
+  ".trend-stagger-grid > *",
 ].join(", ")
 
 export function initSiteDelight() {

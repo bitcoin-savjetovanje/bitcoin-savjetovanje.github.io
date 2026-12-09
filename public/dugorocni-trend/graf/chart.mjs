@@ -13,7 +13,7 @@ import {
   selectVisibleYears,
   validateDataset,
   wavePrice,
-} from "./model.mjs?v=20261127-daily-v2"
+} from "./model.mjs?v=20261209-pl-5-w2-smooth"
 
 const Plotly = window.Plotly
 const plot = document.querySelector("#bitcoin-root-scale-chart")
@@ -55,7 +55,9 @@ const LINE_WIDTHS = Object.freeze({
   PL0: 2.5,
   "PL-1": 1.2,
   "PL-2": 1.2,
-  "PL-3": 1.5,
+  "PL-3": 1.2,
+  "PL-4": 1.2,
+  "PL-5": 1.5,
   W2: 1.5,
   W0: 1.5,
   "W-2": 1.5,
@@ -513,7 +515,7 @@ function makeGuides(visibleRange) {
       showarrow: false,
       xanchor: "center",
       yanchor: "top",
-      yshift: compact ? -22 : -18,
+      yshift: compact ? -8 : -6,
       font: { color: palette.guide, size: compact ? 10 : 11 },
     })
   }
@@ -668,8 +670,9 @@ function buildLayout() {
         autorange: true,
         minallowed: 0,
         maxallowed: PARAMETERS.finalHalving,
-        showgrid: true,
-        gridwidth: 1,
+        showgrid: false,
+        showticklabels: false,
+        ticks: "",
         showspikes: true,
         spikedash: "dot",
         spikemode: "across",

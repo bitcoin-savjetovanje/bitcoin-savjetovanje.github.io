@@ -1,9 +1,10 @@
 import { trendSectionWidth } from "@/components/long-term-trend/trendLayout"
 import { flushSync } from "react-dom"
-import { useRef, useState, type ReactNode } from "react"
+import { useRef, useState, type CSSProperties, type ReactNode } from "react"
 import {
   ArrowLeft,
   ArrowRight,
+  ChevronDown,
   RotateCcw,
   Blocks,
   Superscript,
@@ -38,7 +39,8 @@ const steps = [
 ]
 const mathStyle =
   "mt-3 text-xl font-semibold leading-relaxed tracking-tight text-foreground sm:text-2xl"
-const panelStyle = "rounded-2xl border border-border/70 bg-card p-5 sm:p-7"
+const panelStyle =
+  "trend-surface-card rounded-2xl border border-border/75 bg-card p-6 sm:p-8"
 
 function RootFormula() {
   return (
@@ -73,6 +75,8 @@ function Slider({
   display: string
   change: (value: number) => void
 }) {
+  const progress =
+    max > min ? `${(((value - min) / (max - min)) * 100).toFixed(2)}%` : "0%"
   return (
     <label className="mt-5 grid gap-2">
       <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm font-medium">
@@ -80,12 +84,13 @@ function Slider({
         <strong className="tabular-nums">{display}</strong>
       </span>
       <input
-        className="block h-11 w-full cursor-pointer accent-primary"
+        className="trend-range"
         type="range"
         min={min}
         max={max}
         step={step}
         value={value}
+        style={{ "--range-progress": progress } as CSSProperties}
         aria-valuetext={display}
         onChange={(event) => change(event.currentTarget.valueAsNumber)}
       />
@@ -96,7 +101,7 @@ function Slider({
 function Reading({ children }: { children: ReactNode }) {
   return (
     <div
-      className="mt-4 rounded-xl bg-muted/60 p-4 text-base leading-7 text-foreground sm:p-6"
+      className="mt-4 rounded-xl bg-muted/40 p-5 text-base leading-7 text-foreground sm:p-6"
       aria-live="polite"
     >
       {children}
@@ -105,20 +110,31 @@ function Reading({ children }: { children: ReactNode }) {
 }
 
 function SineDiagram({ phase }: { phase: number }) {
-  const x = (p: number) => 12 + p * 276
+  const x = (p: number) => 22 + p * 266
   const y = (p: number) => 53 - 35 * Math.sin(2 * Math.PI * p)
   const points = Array.from(
     { length: 101 },
     (_, i) => x(i / 100) + "," + y(i / 100)
   ).join(" ")
+  const px = x(phase)
+  const py = y(phase)
   return (
     <svg
       viewBox="0 0 300 106"
       className="mt-4 block w-full max-w-lg text-primary"
       aria-hidden="true"
     >
+      <text x="10" y="21" textAnchor="middle" fill="var(--trend-muted)" fontSize="9">
+        +1
+      </text>
+      <text x="10" y="56" textAnchor="middle" fill="var(--trend-muted)" fontSize="9">
+        0
+      </text>
+      <text x="10" y="91" textAnchor="middle" fill="var(--trend-muted)" fontSize="9">
+        −1
+      </text>
       <line
-        x1="12"
+        x1="22"
         y1="53"
         x2="288"
         y2="53"
@@ -132,7 +148,18 @@ function SineDiagram({ phase }: { phase: number }) {
         stroke="currentColor"
         strokeWidth="2.5"
       />
-      <circle cx={x(phase)} cy={y(phase)} r="5" fill="currentColor" />
+      <line
+        x1={px}
+        y1="53"
+        x2={px}
+        y2={py}
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeDasharray="2 3"
+        opacity="0.7"
+      />
+      <circle cx={px} cy={py} r="10" fill="currentColor" opacity="0.16" />
+      <circle cx={px} cy={py} r="5" fill="currentColor" />
       {[0, 0.25, 0.5, 0.75, 1].map((p) => (
         <text
           key={p}
@@ -151,6 +178,7 @@ function SineDiagram({ phase }: { phase: number }) {
 
 export function TrendModelLesson() {
   const [step, setStep] = useState(0)
+  const [direction, setDirection] = useState<"forward" | "backward" | null>(null)
   const [block, setBlock] = useState(840000)
   const [power, setPower] = useState(3)
   const [decade, setDecade] = useState(2)
@@ -175,24 +203,31 @@ export function TrendModelLesson() {
       change={setBlock}
     />
   )
-  const setLessonStep = (next: number) => {
-    flushSync(() => setStep(next))
-    titleRef.current?.focus()
+  const goToStep = (next: number, focusTitle = false) => {
+    setDirection(next >= step ? "forward" : "backward")
+    if (focusTitle) {
+      flushSync(() => setStep(next))
+      titleRef.current?.focus()
+    } else {
+      setStep(next)
+    }
   }
   const restart = () => {
     setBlock(840000)
     setPower(3)
     setDecade(2)
     setPhase(0.25)
-    setLessonStep(0)
+    setDirection("backward")
+    flushSync(() => setStep(0))
+    titleRef.current?.focus()
   }
 
   return (
     <section
       id="formule-modela"
-      className="scroll-mt-24 border-b border-border/70 bg-background"
+      className="trend-reveal-section scroll-mt-32 border-b border-border/70 bg-background"
     >
-      <div className={trendSectionWidth + " py-16 sm:py-20"}>
+      <div className={trendSectionWidth + " py-16 sm:py-24"}>
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           Kako se računaju PL0 i W0?
         </h2>
@@ -201,7 +236,7 @@ export function TrendModelLesson() {
           dolarima. W0 dodaje val koji tu cijenu tijekom ciklusa podiže i
           spušta.
         </p>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <div className="mt-7 grid gap-5 sm:gap-6 md:grid-cols-2">
           <article className={panelStyle}>
             <h3 className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
               <TrendMark series="model" />
@@ -228,9 +263,13 @@ export function TrendModelLesson() {
               d)) određuje položaj u valu. Pozitivan S podiže W0 iznad PL0,
               negativan ga spušta ispod, a pri S = 0 linije se sijeku.
             </p>
-            <details className="mt-4 border-t border-border/70 pt-3">
-              <summary className="cursor-pointer py-1 font-medium text-primary">
-                Kako se računa pomak d?
+            <details className="trend-details mt-5 border-t border-border/45 pt-4">
+              <summary className="flex cursor-pointer items-center justify-between gap-2 py-1 font-medium text-primary">
+                <span>Kako se računa pomak d?</span>
+                <ChevronDown
+                  className="trend-details-chevron size-4 shrink-0"
+                  aria-hidden="true"
+                />
               </summary>
               <p className="mt-2 leading-7">
                 Od bloka 688.800 (H ≥ 3,28) vrijedi d = 0,025, odnosno 5.250
@@ -261,7 +300,7 @@ export function TrendModelLesson() {
                     <button
                       key={s.title}
                       type="button"
-                      onClick={() => setStep(idx)}
+                      onClick={() => goToStep(idx)}
                       aria-current={idx === step ? "step" : undefined}
                       aria-label={`Korak ${idx + 1}: ${s.title}`}
                       className={`inline-flex size-7 items-center justify-center rounded-full text-xs font-semibold tabular-nums transition-[background-color,color,scale] duration-150 active:scale-[0.96] ${
@@ -291,18 +330,28 @@ export function TrendModelLesson() {
                 </span>
               </div>
             </div>
-            <h4
-              ref={titleRef}
-              tabIndex={-1}
-              className="mt-4 flex scroll-mt-24 items-center gap-2 text-xl font-semibold sm:text-2xl"
+            <div
+              key={step}
+              className={
+                direction === "forward"
+                  ? "trend-lesson-stage--forward"
+                  : direction === "backward"
+                    ? "trend-lesson-stage--backward"
+                    : ""
+              }
             >
-              <StepIcon
-                aria-hidden="true"
-                className="size-5 shrink-0 text-primary"
-              />
-              {steps[step].title}
-            </h4>
-            <div className="mt-3 leading-7 lg:grid lg:grid-flow-row-dense lg:grid-cols-2 lg:items-start lg:gap-x-10 lg:[&>p]:col-start-1">
+              <h4
+                ref={titleRef}
+                tabIndex={-1}
+                className="mt-4 flex scroll-mt-24 items-center gap-2 text-xl font-semibold sm:text-2xl"
+              >
+                <StepIcon
+                  aria-hidden="true"
+                  className="size-5 shrink-0 text-primary"
+                />
+                {steps[step].title}
+              </h4>
+              <div className="mt-3 leading-7 lg:grid lg:grid-flow-row-dense lg:grid-cols-2 lg:items-start lg:gap-x-10 lg:[&>p]:col-start-1">
               {step === 0 && (
                 <>
                   <p>
@@ -542,14 +591,15 @@ export function TrendModelLesson() {
                   </p>
                 </>
               )}
+              </div>
             </div>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4">
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-border/45 pt-5">
               <Button
                 type="button"
                 variant="outline"
                 disabled={step === 0}
-                onClick={() => setLessonStep(step - 1)}
-                className="min-h-11"
+                onClick={() => goToStep(step - 1, true)}
+                className="min-h-11 transition-transform duration-150 active:scale-[0.96]"
               >
                 <ArrowLeft aria-hidden="true" />
                 Natrag
@@ -557,14 +607,18 @@ export function TrendModelLesson() {
               {step < steps.length - 1 ? (
                 <Button
                   type="button"
-                  onClick={() => setLessonStep(step + 1)}
-                  className="min-h-11"
+                  onClick={() => goToStep(step + 1, true)}
+                  className="min-h-11 transition-transform duration-150 active:scale-[0.96]"
                 >
                   Sljedeći korak
                   <ArrowRight aria-hidden="true" />
                 </Button>
               ) : (
-                <Button type="button" onClick={restart} className="min-h-11">
+                <Button
+                  type="button"
+                  onClick={restart}
+                  className="min-h-11 transition-transform duration-150 active:scale-[0.96]"
+                >
                   <RotateCcw aria-hidden="true" />
                   Ponovite lekciju
                 </Button>

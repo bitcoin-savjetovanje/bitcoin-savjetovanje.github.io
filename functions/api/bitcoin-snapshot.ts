@@ -1,21 +1,30 @@
 import {
   ALTERNATIVE_ME_SOURCES,
+  BLOCKCHAIN_INFO_SOURCES,
+  BLOCKSTREAM_SOURCES,
+  COINBASE_SOURCES,
+  KRAKEN_SOURCES,
   MEMPOOL_SOURCES,
   SNAPSHOT_CACHE_POLICY,
   buildBitcoinSnapshot,
   fetchJsonWithTimeout,
+  loadCachedFallbackResource,
   loadCachedResource,
+  normalizeBlockchainInfoLatestBlockPayload,
   normalizeChainPayload,
+  normalizeCoinbaseSpotPricePayload,
   normalizeDifficultyPayload,
   normalizeFeesPayload,
+  normalizeKrakenPricePayload,
   normalizeMiningHistoryPayload,
   normalizePricePayload,
   normalizeSentimentPayload,
   snapshotResourceErrors,
+  type SerializedSnapshotResourceError,
   type SnapshotCache,
 } from "../_shared/bitcoinSnapshotServer.ts"
 
-const CACHE_VERSION = "v1"
+const CACHE_VERSION = "v2"
 
 function cacheKey(request: Request, group: string) {
   const url = new URL(request.url)
@@ -45,42 +54,122 @@ export const onRequestGet: PagesFunction = async (context) => {
   const cache = defaultCache()
   const schedule = (promise: Promise<void>) => context.waitUntil(promise)
   const signal = context.request.signal
+  const logFallbackError = (error: SerializedSnapshotResourceError) => {
+    console.warn(
+      JSON.stringify({ event: "bitcoin_snapshot_fallback_error", ...error })
+    )
+  }
 
   try {
     const [price, chain, fees, difficulty, miningHistory, sentiment] =
       await Promise.all([
-        loadCachedResource({
+        loadCachedFallbackResource({
           cache,
           cacheKey: cacheKey(context.request, "price"),
-          fetchValue: () =>
-            fetchJsonWithTimeout(MEMPOOL_SOURCES.price, { signal }),
+          providers: [
+            {
+              id: "mempool",
+              sources: [MEMPOOL_SOURCES.price],
+              fetchValue: () =>
+                fetchJsonWithTimeout(MEMPOOL_SOURCES.price, {
+                  signal,
+                  timeoutMs: 3_500,
+                }),
+              normalize: normalizePricePayload,
+            },
+            {
+              id: "kraken",
+              sources: [KRAKEN_SOURCES.ticker],
+              fetchValue: () =>
+                fetchJsonWithTimeout(KRAKEN_SOURCES.ticker, {
+                  signal,
+                  timeoutMs: 3_000,
+                }),
+              normalize: normalizeKrakenPricePayload,
+            },
+            {
+              id: "coinbase",
+              sources: [COINBASE_SOURCES.spotEur, COINBASE_SOURCES.spotUsd],
+              fetchValue: async () => {
+                const [eur, usd] = await Promise.all([
+                  fetchJsonWithTimeout(COINBASE_SOURCES.spotEur, {
+                    signal,
+                    timeoutMs: 2_500,
+                  }),
+                  fetchJsonWithTimeout(COINBASE_SOURCES.spotUsd, {
+                    signal,
+                    timeoutMs: 2_500,
+                  }),
+                ])
+                return { eur, usd }
+              },
+              normalize: normalizeCoinbaseSpotPricePayload,
+            },
+          ],
           ...SNAPSHOT_CACHE_POLICY.fast,
-          normalize: normalizePricePayload,
           nowMs,
           schedule,
-          sources: [MEMPOOL_SOURCES.price],
+          signal,
+          onProviderError: logFallbackError,
         }),
-        loadCachedResource({
+        loadCachedFallbackResource({
           cache,
           cacheKey: cacheKey(context.request, "chain"),
-          fetchValue: () =>
-            fetchJsonWithTimeout(MEMPOOL_SOURCES.blocks, {
-              maximumBytes: 1_500_000,
-              signal,
-            }),
+          providers: [
+            {
+              id: "mempool",
+              sources: [MEMPOOL_SOURCES.blocks],
+              fetchValue: () =>
+                fetchJsonWithTimeout(MEMPOOL_SOURCES.blocks, {
+                  maximumBytes: 1_500_000,
+                  signal,
+                  timeoutMs: 3_500,
+                }),
+              normalize: normalizeChainPayload,
+            },
+            {
+              id: "blockstream",
+              sources: [BLOCKSTREAM_SOURCES.blocks],
+              fetchValue: () =>
+                fetchJsonWithTimeout(BLOCKSTREAM_SOURCES.blocks, {
+                  maximumBytes: 1_500_000,
+                  signal,
+                  timeoutMs: 3_000,
+                }),
+              normalize: (value) =>
+                normalizeChainPayload(value, BLOCKSTREAM_SOURCES.blocks),
+            },
+            {
+              id: "blockchain-info",
+              sources: [BLOCKCHAIN_INFO_SOURCES.latestBlock],
+              fetchValue: () =>
+                fetchJsonWithTimeout(BLOCKCHAIN_INFO_SOURCES.latestBlock, {
+                  maximumBytes: 1_500_000,
+                  signal,
+                  timeoutMs: 2_500,
+                }),
+              normalize: normalizeBlockchainInfoLatestBlockPayload,
+            },
+          ],
           ...SNAPSHOT_CACHE_POLICY.fast,
-          normalize: normalizeChainPayload,
           nowMs,
           schedule,
-          sources: [MEMPOOL_SOURCES.blocks],
+          signal,
+          onProviderError: logFallbackError,
         }),
         loadCachedResource({
           cache,
           cacheKey: cacheKey(context.request, "fees"),
           fetchValue: async () => {
             const [recommended, mempool] = await Promise.all([
-              fetchJsonWithTimeout(MEMPOOL_SOURCES.recommendedFees, { signal }),
-              fetchJsonWithTimeout(MEMPOOL_SOURCES.mempool, { signal }),
+              fetchJsonWithTimeout(MEMPOOL_SOURCES.recommendedFees, {
+                signal,
+                timeoutMs: 4_500,
+              }),
+              fetchJsonWithTimeout(MEMPOOL_SOURCES.mempool, {
+                signal,
+                timeoutMs: 4_500,
+              }),
             ])
             return { recommended, mempool }
           },
@@ -94,7 +183,10 @@ export const onRequestGet: PagesFunction = async (context) => {
           cache,
           cacheKey: cacheKey(context.request, "difficulty"),
           fetchValue: () =>
-            fetchJsonWithTimeout(MEMPOOL_SOURCES.difficulty, { signal }),
+            fetchJsonWithTimeout(MEMPOOL_SOURCES.difficulty, {
+              signal,
+              timeoutMs: 4_500,
+            }),
           ...SNAPSHOT_CACHE_POLICY.difficulty,
           normalize: normalizeDifficultyPayload,
           nowMs,
@@ -105,7 +197,10 @@ export const onRequestGet: PagesFunction = async (context) => {
           cache,
           cacheKey: cacheKey(context.request, "mining-history"),
           fetchValue: () =>
-            fetchJsonWithTimeout(MEMPOOL_SOURCES.miningHistory, { signal }),
+            fetchJsonWithTimeout(MEMPOOL_SOURCES.miningHistory, {
+              signal,
+              timeoutMs: 4_500,
+            }),
           ...SNAPSHOT_CACHE_POLICY.miningHistory,
           normalize: normalizeMiningHistoryPayload,
           nowMs,

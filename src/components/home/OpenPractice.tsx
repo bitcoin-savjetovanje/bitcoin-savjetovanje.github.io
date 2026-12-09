@@ -449,7 +449,7 @@ export function OpenPractice() {
             <figcaption>Pavao Pahljina · Bitcoin savjetnik</figcaption>
           </figure>
           <div>
-            <p className="op-eyebrow">O PAVLU PAHLJINI</p>
+            <p className="op-eyebrow">O MENI</p>
             <h2>
               Više od 10.000 sati pretvaranja Bitcoin teorije u svakodnevnu
               praksu.
@@ -479,7 +479,7 @@ export function OpenPractice() {
             </div>
             <div className="op-about__links">
               <a href={PAVAO_PAHLJINA_PATH}>
-                Više o Pavlu Pahljini <ArrowRight aria-hidden="true" />
+                Više o meni <ArrowRight aria-hidden="true" />
               </a>
               <a href={DVADESET_JEDAN_URL} target="_blank" rel="noreferrer">
                 DvadesetJedan <ArrowUpRight aria-hidden="true" />

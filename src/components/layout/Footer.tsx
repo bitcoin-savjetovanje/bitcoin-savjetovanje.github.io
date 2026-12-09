@@ -124,7 +124,7 @@ export function Footer({
             <ul>
               <li>
                 <a href={PAVAO_PAHLJINA_PATH} data-link="footer-about">
-                  O Pavlu Pahljini
+                  O meni
                 </a>
               </li>
               <li>

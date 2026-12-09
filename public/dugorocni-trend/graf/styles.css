@@ -1,6 +1,8 @@
 :root {
   --trend-btc: var(--trend-line-btc);
   --trend-pl0: var(--trend-line-pl0);
+  --trend-pl-5: #432874;
+  --trend-pl-4: #6a3d9a;
   --trend-pl-3: #800080;
   --trend-pl-2: #4b0082;
   --trend-pl-1: #4169e1;
@@ -43,6 +45,8 @@
 
 html.trend-chart.dark {
   color-scheme: dark;
+  --trend-pl-5: #7c62b8;
+  --trend-pl-4: #9b72cf;
   --trend-paper: #202725;
   --trend-ink: #f0eee6;
   --trend-guide: #a7b3b6;

@@ -10,7 +10,7 @@ const POWER_LAW_INTERCEPT = 1.47
 const POWER_LAW_SLOPE = 5.38
 const POWER_LAW_DECAY_BASE = 0.79
 
-export const POWER_LAW_MIN_LEVEL = -3
+export const POWER_LAW_MIN_LEVEL = -5
 export const POWER_LAW_MAX_LEVEL = 5
 
 export type PowerLawZone = {

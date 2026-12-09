@@ -1,5 +1,7 @@
+import { useId, useRef } from "react"
 import { ArrowDown, ArrowUp, TrendingUp, Waves } from "lucide-react"
 import type { Pl0HistorySummary } from "@/lib/pl0History"
+import { useInViewOnce } from "./useInViewOnce"
 
 const integer = new Intl.NumberFormat("hr-HR")
 const ratioFormat = new Intl.NumberFormat("hr-HR", {
@@ -23,20 +25,33 @@ function dayCount(n: number) {
   return integer.format(n) + (n % 10 === 1 && n % 100 !== 11 ? " dan" : " dana")
 }
 
+const MINOR_TICKS = Array.from({ length: 19 }, (_, idx) => (idx + 1) * 5).filter(
+  (t) => t !== 25 && t !== 50 && t !== 75
+)
+
 export function Needle({
   share,
   label,
   description,
   large = false,
+  tone = "pl0",
 }: {
   share: number
   label: string
   description: string
   large?: boolean
+  tone?: "pl0" | "wave"
 }) {
-  const value = share * 100
+  const containerRef = useRef<HTMLDivElement>(null)
+  const inView = useInViewOnce(containerRef, 0.18)
+  const rawId = useId().replace(/:/g, "")
+  const gradientId = `needle-grad-${rawId}`
+  const value = Math.max(0, Math.min(100, share * 100))
+  const displayed = inView ? value : 0
+
   return (
     <div
+      ref={containerRef}
       className={
         "mx-auto mt-3 w-full " +
         (large ? "max-w-[420px]" : "max-w-[216px] sm:max-w-[264px]")
@@ -53,6 +68,23 @@ export function Needle({
         className="block h-auto w-full"
         aria-hidden="true"
       >
+        <defs>
+          <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="0%">
+            {tone === "wave" ? (
+              <>
+                <stop offset="0%" stopColor="var(--trend-pl-2)" />
+                <stop offset="55%" stopColor="var(--trend-w0)" />
+                <stop offset="100%" stopColor="var(--trend-pl4)" />
+              </>
+            ) : (
+              <>
+                <stop offset="0%" stopColor="var(--trend-pl-2)" />
+                <stop offset="55%" stopColor="var(--trend-pl0)" />
+                <stop offset="100%" stopColor="var(--trend-accent)" />
+              </>
+            )}
+          </linearGradient>
+        </defs>
         <path
           d="M 28 123 A 102 102 0 0 1 232 123"
           fill="none"
@@ -60,40 +92,61 @@ export function Needle({
           strokeWidth="10"
           strokeLinecap="round"
         />
-        {share > 0 && (
-          <path
-            d="M 28 123 A 102 102 0 0 1 232 123"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="10"
-            strokeLinecap="round"
-            pathLength="100"
-            strokeDasharray={value + " 101"}
-          />
-        )}
-        {[0, 25, 50, 75, 100].map((t) => (
+        <path
+          d="M 28 123 A 102 102 0 0 1 232 123"
+          fill="none"
+          stroke={`url(#${gradientId})`}
+          strokeWidth="10"
+          strokeLinecap="round"
+          pathLength={100}
+          strokeDasharray="100"
+          strokeDashoffset={100 - displayed}
+          opacity={displayed > 0 ? 1 : 0}
+          className="trend-needle-arc"
+        />
+        {MINOR_TICKS.map((t) => (
           <line
             key={t}
             x1="130"
             x2="130"
             y1="31"
-            y2="36"
+            y2="34"
             transform={`rotate(${-90 + t * 1.8} 130 123)`}
             stroke="var(--trend-guide)"
-            strokeWidth="1.5"
+            strokeWidth="1"
+            opacity="0.45"
           />
         ))}
-        <g transform={`rotate(${-90 + value * 1.8} 130 123)`}>
-          <path d="M 126 123 L 130 38 L 134 123 Z" fill="var(--trend-ink)" />
+        {[0, 25, 50, 75, 100].map((t) => (
+          <line
+            key={t}
+            x1="130"
+            x2="130"
+            y1="30"
+            y2="37"
+            transform={`rotate(${-90 + t * 1.8} 130 123)`}
+            stroke="var(--trend-guide)"
+            strokeWidth="1.6"
+          />
+        ))}
+        <g
+          className="trend-needle-arm"
+          style={{ transform: `rotate(${-90 + displayed * 1.8}deg)` }}
+        >
+          <path
+            d="M 126.5 123 L 130 37 L 133.5 123 Z"
+            fill="var(--trend-ink)"
+          />
         </g>
         <circle
           cx="130"
           cy="123"
-          r="6"
+          r="7"
           fill="var(--trend-paper)"
           stroke="var(--trend-ink)"
-          strokeWidth="3"
+          strokeWidth="2.5"
         />
+        <circle cx="130" cy="123" r="2.5" fill="var(--trend-accent)" />
         <g
           fill="var(--trend-muted)"
           fontSize="13"
@@ -120,12 +173,14 @@ export function RatioGauge({
   price,
   modelPrice,
   comparison,
+  rSquared,
   failed,
 }: {
   line: "PL0" | "W0"
   price: number
   modelPrice: number
   comparison: Comparison | null
+  rSquared?: number | null
   failed: boolean
 }) {
   const Icon = line === "PL0" ? TrendingUp : Waves
@@ -136,20 +191,31 @@ export function RatioGauge({
       : null
   return (
     <article
-      className="min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-7"
+      className="trend-surface-card min-w-0 rounded-2xl border border-border/75 bg-card p-6 sm:p-8"
       data-ratio-gauge={line}
     >
-      <h4 className="flex items-center gap-2 text-base font-semibold">
-        <Icon
-          aria-hidden="true"
-          className={
-            line === "PL0"
-              ? "size-5 text-[var(--trend-pl0)]"
-              : "size-5 text-fuchsia-800 dark:text-fuchsia-300"
-          }
-        />
-        {line === "PL0" ? "Dugoročni trend" : "Valni trend"} · {line}
-      </h4>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="flex items-center gap-2 text-base font-semibold">
+          <Icon
+            aria-hidden="true"
+            className={
+              line === "PL0"
+                ? "size-5 text-[var(--trend-pl0)]"
+                : "size-5 text-fuchsia-800 dark:text-fuchsia-300"
+            }
+          />
+          {line === "PL0" ? "Dugoročni trend" : "Valni trend"} · {line}
+        </h4>
+        {rSquared !== null && rSquared !== undefined && (
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full bg-muted/60 px-2.5 py-1 text-xs font-semibold text-foreground tabular-nums"
+            title="Koeficijent determinacije na logaritamskoj skali"
+          >
+            <span className="font-medium text-muted-foreground">R²</span>
+            {percent.format(rSquared)}
+          </span>
+        )}
+      </div>
       <p className="mt-4 flex flex-wrap items-baseline gap-x-2">
         <strong className="text-3xl font-semibold tracking-tight tabular-nums">
           {percent.format(Math.abs(ratio - 1))}
@@ -171,7 +237,7 @@ export function RatioGauge({
                 : "text-fuchsia-800 dark:text-fuchsia-300"
             }
           >
-            <p className="mt-5 border-t border-border pt-4 text-sm leading-6 font-medium text-foreground">
+            <p className="mt-6 border-t border-border/45 pt-5 text-sm leading-6 font-medium text-foreground">
               Niži omjer zabilježen je u{" "}
               <strong className="whitespace-nowrap tabular-nums">
                 {percent.format(share)}
@@ -180,13 +246,14 @@ export function RatioGauge({
             </p>
             <Needle
               share={share}
+              tone={line === "PL0" ? "pl0" : "wave"}
               label={`Povijesni položaj omjera prema ${line}`}
               description={
                 percent.format(share) + " ranijih dana imalo je niži omjer"
               }
             />
           </div>
-          <dl className="mt-2 grid grid-cols-2 gap-3 border-t border-border pt-4">
+          <dl className="mt-4 grid grid-cols-2 gap-4 border-t border-border/45 pt-5">
             {(
               [
                 ["Niži omjer", comparison.below, ArrowDown],

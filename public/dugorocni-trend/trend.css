@@ -27,10 +27,10 @@ html.trend-chart.dark {
   --trend-w0: #a21caf;
   --trend-w-2: #0f766e;
   --trend-guide: #5e6a71;
-  --trend-paper: #fffdf8;
+  --trend-paper: #ffffff;
   --trend-ink: #292925;
   --trend-muted: #565c5c;
-  --trend-rule: #dcdad1;
+  --trend-rule: #e4e4df;
   --trend-accent: #825110;
   --trend-low: var(--trend-pl-3);
   --trend-high: var(--trend-pl3);
@@ -41,6 +41,11 @@ html.trend-chart.dark {
     0 2px 6px rgb(28 24 18 / 5%),
     0 12px 28px -18px rgb(28 24 18 / 13%);
   --trend-card-highlight: inset 0 1px 0 rgb(255 255 255 / 65%);
+}
+
+html:not(.dark):has(.trend-page) {
+  --background: #fafaf9;
+  --muted: #f4f4f2;
 }
 
 html.dark:has(.trend-page),
@@ -81,6 +86,8 @@ html.dark:has(.trend-page),
   --ring: var(--trend-accent);
   --foreground: var(--trend-ink);
   --muted-foreground: var(--trend-muted);
+  --background: #fafaf9;
+  --muted: #f4f4f2;
   --card: var(--trend-paper);
   --border: var(--trend-rule);
   --shadow-border: 0 0 0 1px var(--trend-rule);

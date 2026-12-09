@@ -208,10 +208,10 @@ export function RatioGauge({
         </h4>
         {rSquared !== null && rSquared !== undefined && (
           <span
-            className="inline-flex items-center gap-1.5 rounded-full bg-muted/60 px-2.5 py-1 text-xs font-semibold text-foreground tabular-nums"
+            className="inline-flex items-baseline gap-1.5 rounded-full border border-border/65 bg-muted/55 px-3.5 py-1.5 text-base font-semibold tracking-tight text-foreground tabular-nums sm:text-lg"
             title="Koeficijent determinacije na logaritamskoj skali"
           >
-            <span className="font-medium text-muted-foreground">R²</span>
+            <span className="text-sm font-medium text-muted-foreground">R²</span>
             {percent.format(rSquared)}
           </span>
         )}

@@ -135,7 +135,7 @@ export function LongTermTrend() {
 
       <link
         rel="stylesheet"
-        href="/dugorocni-trend/trend.css?v=20261209-delight-3"
+        href="/dugorocni-trend/trend.css?v=20261209-delight-4"
         precedence="trend"
       />
       <div className="trend-page group/trend">

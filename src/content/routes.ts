@@ -56,6 +56,7 @@ import {
   supportWorkSeo,
   timeVolatilitySeo,
   longTermTrendSeo,
+  longTermTrendGuideSeo,
 } from "./site"
 import { guideCoverSocialImage, socialImages } from "./socialImages"
 
@@ -70,6 +71,7 @@ export type RouteType =
   | "net-worth"
   | "time-volatility"
   | "long-term-trend"
+  | "long-term-trend-guide"
   | "bitcoin-today"
   | "custody-security"
   | "missed-bitcoin"
@@ -463,6 +465,49 @@ export const longTermTrendRoute: RouteMeta = {
   ...socialImages.timeVolatility,
 }
 
+export const longTermTrendGuideRoute: RouteMeta = {
+  path: "/dugorocni-trend/vodic/",
+  title: longTermTrendGuideSeo.title,
+  description: longTermTrendGuideSeo.description,
+  canonical: longTermTrendGuideSeo.canonical,
+  schema: {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LearningResource",
+        name: "Od zbrajanja do dugoročnog trenda — Interaktivni vodič",
+        description: longTermTrendGuideSeo.description,
+        url: longTermTrendGuideSeo.canonical,
+        inLanguage: "hr-HR",
+        isAccessibleForFree: true,
+        learningResourceType: "Interaktivni vodič",
+        educationalLevel: "Početna razina",
+        isPartOf: {
+          "@type": "WebSite",
+          "@id": `${SITE_URL}/#website`,
+          name: "Bitcoin Savjetovanje",
+        },
+        about: [
+          "power-law model Bitcoina",
+          "potencije i korjenovanje",
+          "logaritamska skala",
+          "trigonometrija i val W0",
+          "koeficijent R2 i CAGR",
+        ],
+      },
+      breadcrumbSchema([
+        { name: "Početna", item: `${SITE_URL}/` },
+        { name: "Dugoročni trend Bitcoina", item: longTermTrendSeo.canonical },
+        { name: "Interaktivni vodič", item: longTermTrendGuideSeo.canonical },
+      ]),
+    ],
+  },
+  type: "long-term-trend-guide",
+  lastmod: "2026-12-09",
+  ogType: "website",
+  ...socialImages.timeVolatility,
+}
+
 export const bitcoinTodayRoute: RouteMeta = {
   path: BITCOIN_TODAY_PATH,
   title: bitcoinTodaySeo.title,
@@ -745,6 +790,7 @@ export const prerenderRoutes: RouteMeta[] = [
   netWorthRoute,
   timeVolatilityRoute,
   longTermTrendRoute,
+  longTermTrendGuideRoute,
   bitcoinTodayRoute,
   custodySecurityRoute,
   missedBitcoinRoute,

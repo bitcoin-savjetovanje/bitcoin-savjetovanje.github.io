@@ -19,6 +19,7 @@ export type RouteComponents = {
   NetWorth: ComponentType
   TimeVolatility: ComponentType
   LongTermTrend: ComponentType
+  LongTermTrendGuide: ComponentType
   BitcoinToday: ComponentType
   CustodySecurity: ComponentType
   MissedBitcoin: ComponentType
@@ -80,6 +81,11 @@ const lazyRouteComponents = {
   LongTermTrend: lazy(() =>
     import("@/pages/LongTermTrend").then((module) => ({
       default: module.LongTermTrend,
+    }))
+  ),
+  LongTermTrendGuide: lazy(() =>
+    import("@/pages/LongTermTrendGuide").then((module) => ({
+      default: module.LongTermTrendGuide,
     }))
   ),
   BitcoinToday: lazy(() =>
@@ -216,6 +222,10 @@ export async function loadHydrationRouteComponents(pathname: string) {
     routeComponents.LongTermTrend = (
       await import("@/pages/LongTermTrend")
     ).LongTermTrend
+  } else if (path === "/dugorocni-trend/vodic") {
+    routeComponents.LongTermTrendGuide = (
+      await import("@/pages/LongTermTrendGuide")
+    ).LongTermTrendGuide
   } else if (path === "/bitcoin-danas") {
     routeComponents.BitcoinToday = (
       await import("@/pages/BitcoinToday")
@@ -308,6 +318,7 @@ function Route({
     NetWorth,
     TimeVolatility,
     LongTermTrend,
+    LongTermTrendGuide,
     BitcoinToday,
     CustodySecurity,
     MissedBitcoin,
@@ -374,6 +385,10 @@ function Route({
 
   if (path === "/dugorocni-trend") {
     return <LongTermTrend />
+  }
+
+  if (path === "/dugorocni-trend/vodic") {
+    return <LongTermTrendGuide />
   }
 
   if (path === "/bitcoin-danas") {
@@ -467,6 +482,7 @@ export function App({
     currentPath !== "/podrzite-rad" &&
     currentPath !== "/provjera-bitcoin-standarda" &&
     currentPath !== "/dugorocni-trend" &&
+    currentPath !== "/dugorocni-trend/vodic" &&
     currentPath !== "/bitcoin-danas" &&
     currentPath !== "/mogao-sam-kupiti-bitcoin-ranije" &&
     currentPath !== "/poduzetnici" &&

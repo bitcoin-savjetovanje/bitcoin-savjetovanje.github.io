@@ -1,15 +1,6 @@
 import { trendSectionWidth } from "@/components/long-term-trend/trendLayout"
 import { useRef, useState } from "react"
-import {
-  ArrowDown,
-  BookOpenText,
-  Expand,
-  ExternalLink,
-  LineChart,
-  LockKeyhole,
-  MousePointer2,
-  RefreshCw,
-} from "lucide-react"
+import { ArrowDown, ArrowRight, BookOpenText, Expand, ExternalLink, GraduationCap, LineChart, LockKeyhole, MousePointer2, RefreshCw } from "lucide-react"
 
 import { Seo } from "@/components/Seo"
 import { LongTermTrendAnalysis } from "@/components/long-term-trend/HTimeCalculator"
@@ -17,6 +8,7 @@ import { ReadingEssay } from "@/components/long-term-trend/ReadingEssay"
 import { TrendMark } from "@/components/long-term-trend/TrendMark"
 import { Button } from "@/components/ui/button"
 import { longTermTrendRoute } from "@/content/clientRoutes"
+import { LONG_TERM_TREND_GUIDE_PATH } from "@/content/site"
 
 const FULLSCREEN_CHART_PATH = "/dugorocni-trend/graf/"
 const EMBEDDED_CHART_PATH = `${FULLSCREEN_CHART_PATH}?v=20261127-price-colors`
@@ -121,6 +113,18 @@ export function LongTermTrend() {
                   </a>
                 </Button>
               </div>
+              <p className="mt-5 text-sm leading-6 text-muted-foreground">
+                <a
+                  href={LONG_TERM_TREND_GUIDE_PATH}
+                  className="inline-flex min-h-11 items-center gap-2 font-medium text-primary underline underline-offset-4 transition-colors hover:text-foreground"
+                >
+                  <GraduationCap className="size-4 shrink-0" aria-hidden="true" />
+                  <span>
+                    Prvi put vidite PL0, korijensku skalu i W0? Prođite interaktivni vodič od nule
+                  </span>
+                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                </a>
+              </p>
             </div>
 
             <figure className="trend-hero-image w-full min-w-0">
@@ -337,6 +341,14 @@ export function LongTermTrend() {
               >
                 Zašto se pojasevi sužavaju i što mjeri R²?
               </a>
+              <p className="mt-2">
+                <a
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4"
+                  href={LONG_TERM_TREND_GUIDE_PATH}
+                >
+                  Kako rade korijenska i logaritamska skala od osnova? →
+                </a>
+              </p>
             </div>
 
             <div className="divide-y divide-border/70 border-y border-border/70">

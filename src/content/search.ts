@@ -21,6 +21,7 @@ import {
   SUPPORT_WORK_PATH,
   TIME_VOLATILITY_PATH,
   LONG_TERM_TREND_PATH,
+  LONG_TERM_TREND_GUIDE_PATH,
   bitcoinMoneySeo,
   bitcoinStandardCheckSeo,
   bitcoinTodaySeo,
@@ -44,6 +45,7 @@ import {
   supportWorkSeo,
   timeVolatilitySeo,
   longTermTrendSeo,
+  longTermTrendGuideSeo,
 } from "./site"
 
 export type SearchEntryKind = "Stranica" | "Vodič" | "Publika"
@@ -234,6 +236,15 @@ const pageEntries: SearchEntry[] = [
     category: "Alati",
     keywords:
       "dugoročni trend bitcoin graf power law korijenska skala halving ciklusi cijena model",
+  },
+  {
+    title: plainTitle(longTermTrendGuideSeo.title),
+    description: longTermTrendGuideSeo.description,
+    href: LONG_TERM_TREND_GUIDE_PATH,
+    kind: "Vodič",
+    category: "Dugoročni trend",
+    keywords:
+      "matematika potencije korjenovanje korijenska skala logaritam logaritamska skala sinus kosinus PL0 W0 R2 CAGR halving power law početnici interaktivni vodič",
   },
   {
     title: plainTitle(bitcoinTodaySeo.title),

@@ -21,6 +21,7 @@ export const BITCOIN_MONEY_PATH = "/bitcoin-kao-novac/"
 export const NET_WORTH_PATH = "/bitcoin-i-neto-imovina/"
 export const TIME_VOLATILITY_PATH = "/bitcoin-vrijeme-i-volatilnost/"
 export const LONG_TERM_TREND_PATH = "/dugorocni-trend/"
+export const LONG_TERM_TREND_GUIDE_PATH = "/dugorocni-trend/vodic/"
 export const BITCOIN_TODAY_PATH = "/bitcoin-danas/"
 export const CUSTODY_SECURITY_PATH = "/skrbnistvo-i-sigurnost/"
 export const BITCOIN_ADVICE_PATH = HOME_PATH
@@ -146,6 +147,13 @@ export const longTermTrendSeo = {
   description:
     "Interaktivni graf povijesne cijene Bitcoina, power-law putanja i halving ciklusa na korijenskoj skali.",
   canonical: `${SITE_URL}${LONG_TERM_TREND_PATH}`,
+}
+
+export const longTermTrendGuideSeo = {
+  title: "Od zbrajanja do dugoročnog trenda | Interaktivni vodič",
+  description:
+    "Interaktivni vodič od nule: potencije, korjenovanje, logaritmi, sinus, PL0, W0, R² i svakodnevno čitanje dugoročnog trenda Bitcoina kroz 11 praktičnih stanica.",
+  canonical: `${SITE_URL}${LONG_TERM_TREND_GUIDE_PATH}`,
 }
 
 export const bitcoinTodaySeo = {

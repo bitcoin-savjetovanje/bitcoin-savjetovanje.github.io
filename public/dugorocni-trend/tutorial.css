@@ -1,0 +1,205 @@
+/* Scoped styles for /dugorocni-trend/vodic/ (loaded alongside trend.css). */
+.trend-tutorial {
+  --trend-wave: #b4239f;
+  --trend-wave-soft: color-mix(in srgb, #b4239f 10%, var(--trend-paper));
+  --trend-success: #24674d;
+  --trend-success-soft: color-mix(in srgb, #24674d 10%, var(--trend-paper));
+  --trend-challenge-bg: color-mix(in srgb, var(--trend-accent) 7%, var(--trend-paper));
+  --trend-challenge-border: color-mix(in srgb, var(--trend-accent) 26%, var(--trend-rule));
+  --trend-elevated-shadow:
+    0 1px 2px rgba(23, 22, 18, 0.04),
+    0 8px 24px -8px rgba(23, 22, 18, 0.08);
+  --trend-card-shadow:
+    0 0 0 1px var(--trend-rule),
+    0 1px 3px rgba(23, 22, 18, 0.04);
+}
+
+html.dark:has(.trend-tutorial),
+.dark .trend-tutorial {
+  --trend-wave: #f08be2;
+  --trend-wave-soft: color-mix(in srgb, #f08be2 12%, var(--trend-paper));
+  --trend-success: #81c9a6;
+  --trend-success-soft: color-mix(in srgb, #81c9a6 12%, var(--trend-paper));
+  --trend-challenge-bg: color-mix(in srgb, var(--trend-accent) 10%, var(--trend-paper));
+  --trend-challenge-border: color-mix(in srgb, var(--trend-accent) 32%, var(--trend-rule));
+  --trend-elevated-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.2),
+    0 10px 28px -10px rgba(0, 0, 0, 0.45);
+  --trend-card-shadow:
+    0 0 0 1px var(--trend-rule),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.trend-tutorial-card {
+  background: var(--trend-paper);
+  border-radius: 16px;
+  box-shadow: var(--trend-card-shadow);
+}
+
+.trend-tutorial-elevated {
+  background: var(--trend-paper);
+  border-radius: 20px;
+  box-shadow: var(--trend-card-shadow), var(--trend-elevated-shadow);
+}
+
+.trend-tutorial-inner {
+  border-radius: 12px;
+}
+
+.trend-tutorial-formula-bar {
+  background: color-mix(in srgb, var(--trend-paper) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--trend-rule);
+}
+
+.trend-tutorial-token {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid transparent;
+  transition-property: background-color, border-color, color, transform, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.trend-tutorial-token:hover {
+  background: color-mix(in srgb, var(--trend-accent) 10%, var(--trend-paper));
+  border-color: color-mix(in srgb, var(--trend-accent) 30%, var(--trend-rule));
+}
+
+.trend-tutorial-token:active {
+  transform: scale(0.96);
+}
+
+.trend-tutorial-token[data-locked="true"] {
+  opacity: 0.54;
+}
+
+.trend-tutorial-token[data-active="true"] {
+  border-color: var(--trend-accent);
+  background: color-mix(in srgb, var(--trend-accent) 14%, var(--trend-paper));
+}
+
+.trend-tutorial-challenge {
+  background: var(--trend-challenge-bg);
+  border: 1px solid var(--trend-challenge-border);
+  border-radius: 16px;
+  transition-property: background-color, border-color;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.trend-tutorial-challenge[data-solved="true"] {
+  background: var(--trend-success-soft);
+  border-color: color-mix(in srgb, var(--trend-success) 38%, var(--trend-rule));
+}
+
+@keyframes tutorial-stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.trend-tutorial-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--trend-success);
+  background: color-mix(in srgb, var(--trend-success) 14%, var(--trend-paper));
+  border: 1px solid color-mix(in srgb, var(--trend-success) 32%, transparent);
+  animation: tutorial-stamp-in 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.trend-tutorial-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  min-height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.trend-tutorial-range::-webkit-slider-runnable-track {
+  height: 7px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--trend-rule) 82%, var(--trend-ink) 12%);
+}
+
+.trend-tutorial-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -7.5px;
+  border-radius: 9999px;
+  background: var(--trend-accent);
+  border: 2.5px solid var(--trend-paper);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.26);
+  transition-property: transform, background-color;
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.trend-tutorial-range:hover::-webkit-slider-thumb {
+  transform: scale(1.08);
+}
+
+.trend-tutorial-range:active::-webkit-slider-thumb {
+  transform: scale(0.96);
+}
+
+.trend-tutorial-range::-moz-range-track {
+  height: 7px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--trend-rule) 82%, var(--trend-ink) 12%);
+}
+
+.trend-tutorial-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--trend-accent);
+  border: 2.5px solid var(--trend-paper);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.26);
+}
+
+.trend-tutorial-press {
+  transition-property: transform, background-color, border-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.trend-tutorial-press:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.trend-tutorial svg text {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trend-tutorial-stamp {
+    animation: none;
+  }
+  .trend-tutorial-token,
+  .trend-tutorial-challenge,
+  .trend-tutorial-press,
+  .trend-tutorial-range::-webkit-slider-thumb {
+    transition-duration: 0ms;
+  }
+}

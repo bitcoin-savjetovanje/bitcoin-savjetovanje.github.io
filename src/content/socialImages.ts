@@ -75,6 +75,11 @@ export const socialImages = {
     width: 1672,
     height: 941,
   }),
+  howBitcoinWorks: socialImage({
+    path: "/images/how-bitcoin-works/07-lanac-suhozid.webp",
+    width: 1200,
+    height: 800,
+  }),
   custodySecurity: socialImage({
     path: "/images/custody/bitcoin-skrbnistvo-oporavak-og-20260724.webp",
     width: 1200,

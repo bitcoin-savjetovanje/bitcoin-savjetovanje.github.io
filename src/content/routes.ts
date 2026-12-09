@@ -56,6 +56,7 @@ import {
   supportWorkSeo,
   timeVolatilitySeo,
   longTermTrendSeo,
+  howBitcoinWorksSeo,
 } from "./site"
 import { guideCoverSocialImage, socialImages } from "./socialImages"
 
@@ -70,6 +71,7 @@ export type RouteType =
   | "net-worth"
   | "time-volatility"
   | "long-term-trend"
+  | "how-bitcoin-works"
   | "bitcoin-today"
   | "custody-security"
   | "missed-bitcoin"
@@ -463,6 +465,52 @@ export const longTermTrendRoute: RouteMeta = {
   ...socialImages.timeVolatility,
 }
 
+export const howBitcoinWorksRoute: RouteMeta = {
+  path: "/kako-bitcoin-radi/",
+  title: howBitcoinWorksSeo.title,
+  description: howBitcoinWorksSeo.description,
+  canonical: howBitcoinWorksSeo.canonical,
+  schema: {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LearningResource",
+        name: "Kako Bitcoin radi — interaktivni vodič",
+        description: howBitcoinWorksSeo.description,
+        url: howBitcoinWorksSeo.canonical,
+        inLanguage: "hr-HR",
+        isAccessibleForFree: true,
+        educationalLevel: "Beginner to Intermediate",
+        learningResourceType: "Interactive Simulation",
+        isPartOf: {
+          "@type": "WebSite",
+          "@id": `${SITE_URL}/#website`,
+          name: "Bitcoin Savjetovanje",
+        },
+        about: [
+          "kako Bitcoin radi",
+          "SHA-256",
+          "digitalni potpisi",
+          "UTXO",
+          "mempool",
+          "Proof of Work rudarenje",
+          "prilagodba težine",
+          "halving",
+          "puni čvorovi",
+        ],
+      },
+      breadcrumbSchema([
+        { name: "Početna", item: `${SITE_URL}/` },
+        { name: "Kako Bitcoin radi", item: howBitcoinWorksSeo.canonical },
+      ]),
+    ],
+  },
+  type: "how-bitcoin-works",
+  lastmod: "2026-12-09",
+  ogType: "website",
+  ...socialImages.howBitcoinWorks,
+}
+
 export const bitcoinTodayRoute: RouteMeta = {
   path: BITCOIN_TODAY_PATH,
   title: bitcoinTodaySeo.title,
@@ -745,6 +793,7 @@ export const prerenderRoutes: RouteMeta[] = [
   netWorthRoute,
   timeVolatilityRoute,
   longTermTrendRoute,
+  howBitcoinWorksRoute,
   bitcoinTodayRoute,
   custodySecurityRoute,
   missedBitcoinRoute,

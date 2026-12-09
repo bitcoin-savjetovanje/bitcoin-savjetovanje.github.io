@@ -460,6 +460,14 @@ export function LongTermTrend() {
               >
                 Bitcoin Wave
               </a>
+              . Ako želite razumjeti kako blokovi, halving i prilagodba težine
+              rade u samom protokolu, pogledajte i interaktivni vodič{" "}
+              <a
+                className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary"
+                href="/kako-bitcoin-radi/"
+              >
+                Kako Bitcoin radi
+              </a>
               .
             </p>
           </div>

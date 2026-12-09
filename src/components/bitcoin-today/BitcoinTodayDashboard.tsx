@@ -21,6 +21,7 @@ import {
   BITCOIN_MONEY_PATH,
   BITCOIN_STANDARD_CHECK_PATH,
   CUSTODY_SECURITY_PATH,
+  HOW_BITCOIN_WORKS_PATH,
   LONG_TERM_TREND_PATH,
 } from "@/content/site"
 import {
@@ -1036,6 +1037,9 @@ export function BitcoinTodayDashboard() {
                 ritam izdavanja blokova.
               </p>
             </div>
+            <GuideLink href={HOW_BITCOIN_WORKS_PATH}>
+              Kako Bitcoin radi (interaktivno)
+            </GuideLink>
           </div>
 
           <MethodDetails

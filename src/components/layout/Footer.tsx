@@ -9,6 +9,7 @@ import {
   BUSINESS_AUDIENCE_PATH,
   CONVERSATION_PATH,
   FAMILY_AUDIENCE_PATH,
+  HOW_BITCOIN_WORKS_PATH,
   LONG_TERM_TREND_PATH,
   MISSED_BITCOIN_PATH,
   PERSONAL_AUDIENCE_PATH,
@@ -104,6 +105,14 @@ export function Footer({
               <li>
                 <a href={LONG_TERM_TREND_PATH} data-link="footer-long-term-trend">
                   Dugoročni trend
+                </a>
+              </li>
+              <li>
+                <a
+                  href={HOW_BITCOIN_WORKS_PATH}
+                  data-link="footer-how-bitcoin-works"
+                >
+                  Kako Bitcoin radi
                 </a>
               </li>
               <li>

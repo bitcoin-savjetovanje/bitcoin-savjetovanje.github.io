@@ -19,6 +19,7 @@ import {
 import { guidesIndexRoute } from "@/content/clientRoutes"
 import {
   CONVERSATION_PATH,
+  HOW_BITCOIN_WORKS_PATH,
   PRIMARY_CTA,
   SUPPORT_WORK_PATH,
 } from "@/content/site"
@@ -272,6 +273,26 @@ export function GuidesIndex() {
               Nakon ova tri teksta nastavite kroz temeljne vodiče prema pitanju
               koje vam je trenutačno najvažnije.
             </p>
+            <div className="mt-6 rounded-2xl border border-border bg-card p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+              <div>
+                <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+                  Interaktivni uvod
+                </p>
+                <h3 className="mt-1.5 text-lg font-semibold text-foreground">
+                  Želite prvo vidjeti kako Bitcoin tehnički funkcionira iznutra?
+                </h3>
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                  Prođite devet kratkih laboratorija kroz SHA-256, digitalne
+                  potpise, UTXO, rudarenje i pune čvorove.
+                </p>
+              </div>
+              <Button asChild variant="outline" className="mt-4 min-h-11 shrink-0 sm:mt-0">
+                <a href={HOW_BITCOIN_WORKS_PATH} data-link="guides-how-bitcoin-works">
+                  Kako Bitcoin radi
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </a>
+              </Button>
+            </div>
           </section>
 
           <section

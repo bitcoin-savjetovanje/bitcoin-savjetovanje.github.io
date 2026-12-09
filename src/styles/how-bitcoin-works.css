@@ -1,0 +1,491 @@
+/* Interactive guide "/kako-bitcoin-radi/" — Mediterranean limestone, paper, ink, copper & sea palette. */
+
+.how-bitcoin-works-page {
+  --hbw-paper: var(--paper, #fffdf8);
+  --hbw-surface: var(--card, #fffdf8);
+  --hbw-well: color-mix(in oklch, var(--muted) 72%, var(--card));
+  --hbw-ink: var(--foreground);
+  --hbw-muted: var(--muted-foreground);
+  --hbw-border: var(--border);
+  --hbw-copper: #b86b24;
+  --hbw-copper-soft: color-mix(in srgb, var(--hbw-copper) 12%, var(--hbw-surface));
+  --hbw-copper-border: color-mix(in srgb, var(--hbw-copper) 38%, var(--hbw-border));
+  --hbw-valid: #24674d;
+  --hbw-valid-soft: color-mix(in srgb, var(--hbw-valid) 10%, var(--hbw-surface));
+  --hbw-valid-border: color-mix(in srgb, var(--hbw-valid) 35%, var(--hbw-border));
+  --hbw-invalid: #a63a2b;
+  --hbw-invalid-soft: color-mix(in srgb, var(--hbw-invalid) 10%, var(--hbw-surface));
+  --hbw-invalid-border: color-mix(in srgb, var(--hbw-invalid) 35%, var(--hbw-border));
+  --hbw-navy: var(--btcp-navy, #20374c);
+  overflow-x: clip;
+  color: var(--hbw-ink);
+}
+
+html.dark .how-bitcoin-works-page,
+.dark .how-bitcoin-works-page {
+  --hbw-copper: #e7ab64;
+  --hbw-valid: #7bc8a4;
+  --hbw-invalid: #ef8374;
+  --hbw-well: color-mix(in oklch, var(--muted) 65%, var(--card));
+}
+
+.hbw-shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .hbw-shell {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hbw-shell {
+    padding-inline: 2rem;
+  }
+}
+
+.hbw-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-eyebrow, var(--hbw-copper));
+}
+
+.hbw-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sticky gamified progress rail */
+.hbw-progress-rail {
+  position: sticky;
+  top: 4rem;
+  z-index: 30;
+  border-bottom: 1px solid var(--hbw-border);
+  background: color-mix(in oklch, var(--background) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.hbw-progress-rail__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-block: 0.6rem;
+}
+
+.hbw-cockpit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.hbw-rank-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--hbw-copper-border);
+  background: var(--hbw-copper-soft);
+  font-size: 0.76rem;
+  color: var(--hbw-ink);
+}
+
+.hbw-progress-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  overflow-x: auto;
+  padding-block: 0.15rem;
+  scrollbar-width: none;
+}
+
+.hbw-progress-steps::-webkit-scrollbar {
+  display: none;
+}
+
+.hbw-seal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.54rem;
+  border-radius: 999px;
+  border: 1px solid var(--hbw-border);
+  background: var(--hbw-surface);
+  color: var(--hbw-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.hbw-seal-pill:hover {
+  border-color: var(--hbw-copper-border);
+  color: var(--hbw-ink);
+}
+
+.hbw-seal-pill[data-unlocked="partial"] {
+  border-color: var(--hbw-copper-border);
+  background: var(--hbw-copper-soft);
+  color: var(--hbw-ink);
+}
+
+.hbw-seal-pill[data-unlocked="true"] {
+  border-color: var(--hbw-valid-border);
+  background: var(--hbw-valid-soft);
+  color: var(--hbw-valid);
+}
+
+.hbw-seal-pill[aria-current="step"],
+.hbw-seal-pill[aria-current="location"] {
+  border-color: var(--hbw-copper);
+  box-shadow: 0 0 0 1px var(--hbw-copper);
+  color: var(--hbw-ink);
+}
+
+.hbw-seal-pill__num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  background: var(--hbw-well);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hbw-seal-pill[data-unlocked="true"] .hbw-seal-pill__num {
+  background: var(--hbw-valid);
+  color: #fff;
+}
+
+html.dark .hbw-seal-pill[data-unlocked="true"] .hbw-seal-pill__num {
+  color: #102019;
+}
+
+/* Framed cards and labs with strict edge clearance (>=16px mobile, >=24px desktop) */
+.hbw-card,
+.hbw-lab-panel,
+.hbw-challenge-box,
+.hbw-quiz-box,
+.hbw-deep-dive,
+.hbw-metaphor-box,
+.hbw-syllabus-card {
+  border: 1px solid var(--hbw-border);
+  border-radius: 1.125rem;
+  background: var(--hbw-surface);
+  padding: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .hbw-card,
+  .hbw-lab-panel,
+  .hbw-challenge-box,
+  .hbw-quiz-box,
+  .hbw-deep-dive,
+  .hbw-metaphor-box,
+  .hbw-syllabus-card {
+    padding: 1.75rem;
+  }
+}
+
+.hbw-metaphor-box {
+  background: var(--hbw-well);
+}
+
+.hbw-metaphor-grid {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .hbw-metaphor-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 2.25rem;
+  }
+}
+
+.hbw-metaphor-figure {
+  margin: 0;
+}
+
+.hbw-quiz-box[data-completed="true"] {
+  border-color: var(--hbw-valid-border);
+  background: var(--hbw-valid-soft);
+}
+
+.hbw-quiz-option {
+  display: flex;
+  width: 100%;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--hbw-border);
+  background: var(--hbw-well);
+  text-align: left;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--hbw-ink);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.hbw-quiz-option:hover {
+  border-color: var(--hbw-copper-border);
+}
+
+.hbw-quiz-option[data-state="correct"] {
+  border-color: var(--hbw-valid);
+  background: var(--hbw-valid-soft);
+}
+
+.hbw-quiz-option[data-state="wrong"] {
+  border-color: var(--hbw-invalid);
+  background: var(--hbw-invalid-soft);
+}
+
+.hbw-quiz-option__letter {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--hbw-surface);
+  border: 1px solid var(--hbw-border);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.hbw-syllabus-card {
+  display: flex;
+  flex-direction: column;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.hbw-syllabus-card:hover {
+  border-color: var(--hbw-copper-border);
+}
+
+.hbw-syllabus-card--active {
+  border-color: var(--hbw-copper);
+  box-shadow: 0 0 0 1px var(--hbw-copper);
+}
+
+.hbw-challenge-box {
+  border-color: var(--hbw-copper-border);
+  background: var(--hbw-copper-soft);
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.hbw-challenge-box[data-completed="true"] {
+  border-color: var(--hbw-valid-border);
+  background: var(--hbw-valid-soft);
+}
+
+.hbw-deep-dive {
+  padding: 0;
+  overflow: hidden;
+}
+
+.hbw-deep-dive summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.25rem;
+  padding: 0.9rem 1.25rem;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .hbw-deep-dive summary {
+    padding: 1rem 1.75rem;
+  }
+}
+
+.hbw-deep-dive summary::-webkit-details-marker {
+  display: none;
+}
+
+.hbw-deep-dive__body {
+  border-top: 1px solid var(--hbw-border);
+  padding: 1.15rem 1.25rem 1.35rem;
+  color: var(--hbw-muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+@media (min-width: 768px) {
+  .hbw-deep-dive__body {
+    padding: 1.35rem 1.75rem 1.65rem;
+  }
+}
+
+/* 3D Hero & Blockchain Stage */
+.hbw-stage-3d {
+  position: relative;
+  width: 100%;
+  min-height: 22rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--hbw-border);
+  background: linear-gradient(
+    145deg,
+    color-mix(in oklch, var(--hbw-well) 85%, var(--hbw-surface)),
+    var(--hbw-surface)
+  );
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .hbw-stage-3d {
+    min-height: 25rem;
+  }
+}
+
+.hbw-stage-3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+/* SHA-256 256-bit grid (16x16) */
+.hbw-bit-grid {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 3px;
+  padding: 0.75rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--hbw-border);
+  background: var(--hbw-well);
+}
+
+.hbw-bit-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--hbw-border) 75%, transparent);
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.hbw-bit-cell[data-on="true"] {
+  background: var(--hbw-copper);
+}
+
+.hbw-bit-cell[data-changed="true"] {
+  outline: 1.5px solid var(--hbw-valid);
+  outline-offset: 0.5px;
+}
+
+/* UTXO Stone / Copper Tiles */
+.hbw-utxo-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-height: 5.25rem;
+  padding: 1rem 1.1rem;
+  border-radius: 0.9rem;
+  border: 1.5px solid var(--hbw-border);
+  background: var(--hbw-well);
+  text-align: left;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.hbw-utxo-tile[aria-pressed="true"] {
+  border-color: var(--hbw-copper);
+  background: var(--hbw-copper-soft);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--hbw-copper) 16%, transparent);
+}
+
+/* Status badges */
+.hbw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--hbw-border);
+  background: var(--hbw-well);
+  color: var(--hbw-muted);
+}
+
+.hbw-badge--valid {
+  border-color: var(--hbw-valid-border);
+  background: var(--hbw-valid-soft);
+  color: var(--hbw-valid);
+}
+
+.hbw-badge--invalid {
+  border-color: var(--hbw-invalid-border);
+  background: var(--hbw-invalid-soft);
+  color: var(--hbw-invalid);
+}
+
+.hbw-badge--copper {
+  border-color: var(--hbw-copper-border);
+  background: var(--hbw-copper-soft);
+  color: var(--hbw-copper);
+}
+
+/* Mempool blocks */
+.hbw-mempool-slot {
+  border-radius: 0.9rem;
+  border: 1px solid var(--hbw-border);
+  background: var(--hbw-well);
+  padding: 1rem;
+}
+
+.hbw-mempool-tx {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--hbw-border);
+  background: var(--hbw-surface);
+  font-size: 0.8rem;
+}
+
+.hbw-mempool-tx[data-user="true"] {
+  border-color: var(--hbw-copper);
+  background: var(--hbw-copper-soft);
+  font-weight: 650;
+}
+
+/* Blockchain cards */
+.hbw-chain-card {
+  border: 1.5px solid var(--hbw-valid-border);
+  border-radius: 1rem;
+  background: var(--hbw-surface);
+  padding: 1.15rem;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.hbw-chain-card[data-valid="false"] {
+  border-color: var(--hbw-invalid);
+  background: var(--hbw-invalid-soft);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .how-bitcoin-works-page * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

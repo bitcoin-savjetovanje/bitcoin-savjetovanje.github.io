@@ -182,13 +182,8 @@ export function initSiteDelight() {
     })
   }
 
-  function handleScrollOrResize() {
-    sweepVisibleTargets()
-    scheduleSweep()
-  }
-
-  window.addEventListener("scroll", handleScrollOrResize, { passive: true })
-  window.addEventListener("resize", handleScrollOrResize, { passive: true })
+  window.addEventListener("scroll", scheduleSweep, { passive: true })
+  window.addEventListener("resize", scheduleSweep, { passive: true })
 
   // Desktop-only cursor spotlight (rAF-throttled)
   let spotlightRaf = 0

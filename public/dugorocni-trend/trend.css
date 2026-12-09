@@ -154,6 +154,7 @@ html.dark:has(.trend-page) {
   border: 1px solid var(--trend-rule);
   border-radius: 16px;
   overflow: clip;
+  contain: layout paint;
   box-shadow: var(--trend-card-shadow);
   transition-property: box-shadow, border-color;
   transition-duration: 240ms;
@@ -166,12 +167,7 @@ html.dark:has(.trend-page) {
     var(--trend-card-shadow-hover);
 }
 .trend-page .trend-activation-backdrop {
-  background: color-mix(in srgb, var(--trend-paper) 22%, transparent);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  transition-property: background-color, backdrop-filter;
-  transition-duration: 200ms;
-  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  background: color-mix(in srgb, var(--trend-paper) 16%, transparent);
 }
 .trend-page .trend-activation {
   background: var(--trend-paper);
@@ -349,9 +345,7 @@ html.dark:has(.trend-page) {
   top: 4.55rem;
   z-index: 30;
   border-bottom: 1px solid color-mix(in srgb, var(--trend-rule) 75%, transparent);
-  background: color-mix(in srgb, var(--trend-paper) 88%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--trend-paper) 96%, transparent);
 }
 .trend-page .trend-chapter-list {
   display: flex;

@@ -1,11 +1,13 @@
 import {
   PARAMETERS,
+  dailyPriceTail,
   powerLawPrice,
   priceToRoot,
   rootToPrice,
   waveDelay,
   wavePrice,
 } from "../../public/dugorocni-trend/graf/model.mjs"
+import type { DailyClose, LivePricePoint } from "./pl0History.ts"
 import {
   BLOCKS_PER_HALVING,
   MAX_H_VALUE,
@@ -91,9 +93,13 @@ export type DailyReadingSummary = {
 }
 
 export function extractHistoricalPoints(
-  dataset: BitcoinWaveDataset
+  dataset: BitcoinWaveDataset,
+  mapper?: BitcoinWaveDateMapper | null,
+  closes: DailyClose[] = [],
+  live: LivePricePoint | null = null
 ): HistoricalPoint[] {
-  const points: HistoricalPoint[] = []
+  const days = new Map<string, { h: number; price: number; day?: string }>()
+  let fallbackIdx = 0
   for (const [h, usd, root, day] of dataset.observations) {
     const price = day ? usd : root ** ROOT_EXPONENT
     if (
@@ -102,16 +108,30 @@ export function extractHistoricalPoints(
       h > 0 &&
       price > 0
     ) {
-      points.push({
-        h,
-        price,
-        logH: Math.log10(h),
-        logPrice: Math.log10(price),
-        day,
-      })
+      const resolvedDay = day ?? mapper?.dateForH(h)
+      const key =
+        resolvedDay ?? `row-${String(fallbackIdx++).padStart(6, "0")}`
+      days.set(key, { h, price, day: resolvedDay })
     }
   }
-  return points
+
+  if (closes.length > 0 || live) {
+    for (const [h, usd, , day] of dailyPriceTail(dataset, closes, live)) {
+      if (Number.isFinite(h) && Number.isFinite(usd) && h > 0 && usd > 0) {
+        days.set(day, { h, price: usd, day })
+      }
+    }
+  }
+
+  return [...days.entries()]
+    .sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0))
+    .map(([, entry]) => ({
+      h: entry.h,
+      price: entry.price,
+      logH: Math.log10(entry.h),
+      logPrice: Math.log10(entry.price),
+      day: entry.day,
+    }))
 }
 
 export function downsamplePoints<T extends { h: number; price: number }>(

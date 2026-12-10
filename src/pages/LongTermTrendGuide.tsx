@@ -26,9 +26,11 @@ import {
   FALLBACK_ANCHOR,
   downsamplePoints,
   extractHistoricalPoints,
+  hForBlock,
   powerLawMedianPrice,
   type HistoricalPoint,
 } from "@/lib/trendTutorialMath"
+import type { DailyClose, LivePricePoint } from "@/lib/pl0History"
 import {
   DEFAULT_TUTORIAL_PROGRESS,
   loadTutorialProgress,
@@ -114,6 +116,7 @@ function renderStation(stationId: number, ctx: TutorialDataContext) {
 export function LongTermTrendGuide() {
   const [dataset, setDataset] = useState<BitcoinWaveDataset | null>(null)
   const [snapshot, setSnapshot] = useState<BitcoinSnapshot | null>(null)
+  const [dailyCloses, setDailyCloses] = useState<DailyClose[]>([])
   const [progress, setProgress] = useState<TutorialProgressState>(
     DEFAULT_TUTORIAL_PROGRESS
   )
@@ -175,14 +178,63 @@ export function LongTermTrendGuide() {
     return () => controller.abort()
   }, [])
 
+  useEffect(() => {
+    const controller = new AbortController()
+    async function loadDailyCloses() {
+      try {
+        const res = await fetch("/api/bitcoin-price-history", {
+          cache: "no-store",
+          signal: AbortSignal.any([
+            controller.signal,
+            AbortSignal.timeout(10_000),
+          ]),
+        })
+        if (!res.ok) return
+        const raw: unknown = await res.json()
+        if (
+          !controller.signal.aborted &&
+          typeof raw === "object" &&
+          raw !== null &&
+          "points" in raw &&
+          Array.isArray(raw.points) &&
+          raw.points.length > 0
+        ) {
+          setDailyCloses(raw.points as DailyClose[])
+        }
+      } catch {
+        // Static dataset points remain active if offline or during local preview
+      }
+    }
+    void loadDailyCloses()
+    return () => controller.abort()
+  }, [])
+
   const mapper = useMemo(
     () => (dataset ? createBitcoinWaveDateMapper(dataset.modelDates) : null),
     [dataset]
   )
 
+  const livePoint = useMemo<LivePricePoint | null>(() => {
+    const price = snapshot?.price.value?.usd
+    const height = snapshot?.chain.value?.height
+    const snapshotDay = snapshot?.generatedAt.slice(0, 10)
+    const priceDay = snapshot?.price.asOf?.slice(0, 10)
+    const chainDay = snapshot?.chain.asOf?.slice(0, 10)
+    const liveDay =
+      priceDay === snapshotDay && chainDay === snapshotDay
+        ? snapshotDay
+        : undefined
+    return liveDay && price && price > 0 && height !== undefined
+      ? { day: liveDay, h: hForBlock(height), usd: price }
+      : null
+  }, [snapshot])
+
   const historicalPoints = useMemo(
-    () => (dataset ? extractHistoricalPoints(dataset) : FALLBACK_POINTS),
-    [dataset]
+    () =>
+      dataset
+        ? extractHistoricalPoints(dataset, mapper, dailyCloses, livePoint)
+        : FALLBACK_POINTS,
+    [dataset, mapper, dailyCloses, livePoint]
   )
 
   const chartPoints = useMemo(

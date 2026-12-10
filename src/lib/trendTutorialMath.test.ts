@@ -1,15 +1,21 @@
 /// <reference types="node" />
 
+import fs from "node:fs"
 import { equal, ok } from "node:assert/strict"
 import { test } from "node:test"
 
-import { createBitcoinWaveDateMapper } from "./bitcoinWaveCalculator.ts"
+import {
+  createBitcoinWaveDateMapper,
+  isBitcoinWaveDataset,
+} from "./bitcoinWaveCalculator.ts"
+import { summarizePl0History } from "./pl0History.ts"
 import {
   PARAMETERS,
   computeCustomPowerLawR2,
   customBandAndWave,
   customPowerLawPrice,
   downsamplePoints,
+  extractHistoricalPoints,
   powerLawMedianPrice,
   powerLawPrice,
   simulateDailyReading,
@@ -124,4 +130,37 @@ test("simulateDailyReading vraća omjer 1× i nulti vremenski pomak kad je cijen
   ok(reading.daysDelta !== null && Math.abs(reading.daysDelta) <= 1)
   equal(reading.horizons.length, 4)
   ok(reading.pl0LowerShare !== null && reading.pl0LowerShare > 0.5)
+})
+
+test("extractHistoricalPoints + computeCustomPowerLawR2 poklapaju se sa summarizePl0History uz live rep cijena", () => {
+  const datasetRaw: unknown = JSON.parse(
+    fs.readFileSync(
+      new URL(
+        "../../public/dugorocni-trend/graf/bitcoin-wave-daily-v2.json",
+        import.meta.url
+      ),
+      "utf8"
+    )
+  )
+  ok(isBitcoinWaveDataset(datasetRaw))
+  const mapper = createBitcoinWaveDateMapper(datasetRaw.modelDates)
+  const closes = [
+    { closedAt: "2026-07-15T00:00:00.000Z", usd: 63500 },
+    { closedAt: "2026-07-16T00:00:00.000Z", usd: 64100 },
+    { closedAt: "2026-07-17T00:00:00.000Z", usd: 62800 },
+  ]
+  const live = { day: "2026-07-18", h: 4.5646, usd: 65000 }
+
+  const points = extractHistoricalPoints(datasetRaw, mapper, closes, live)
+  const r2Tutorial = computeCustomPowerLawR2(
+    points,
+    PARAMETERS.powerLaw.interceptLog10,
+    PARAMETERS.powerLaw.slope
+  )
+  const summary = summarizePl0History(datasetRaw, mapper, closes, live)
+
+  ok(summary !== null)
+  equal(points.length, summary.count)
+  ok(r2Tutorial !== null && summary.rSquared !== null)
+  ok(Math.abs(r2Tutorial - summary.rSquared) < 1e-12)
 })

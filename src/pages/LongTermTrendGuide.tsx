@@ -273,7 +273,7 @@ export function LongTermTrendGuide() {
       />
       <link
         rel="stylesheet"
-        href="/dugorocni-trend/tutorial.css?v=20261209-1"
+        href="/dugorocni-trend/tutorial.css?v=20261210-2"
         precedence="trend-tutorial"
       />
 

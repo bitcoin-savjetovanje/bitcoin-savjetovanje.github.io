@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import { BookOpenCheck, Lock, Map as MapIcon, X } from "lucide-react"
 import {
   PARAMETERS,
@@ -12,6 +12,7 @@ import { fmtFixed, fmtUsd, type FormulaTokenId, STATIONS } from "./types"
 type TokenDetail = {
   id: FormulaTokenId
   symbol: string
+  renderSymbol?: () => ReactNode
   name: string
   unlockedByStation: number
   plainTranslation: string
@@ -37,7 +38,12 @@ const TOKEN_DETAILS: Record<FormulaTokenId, TokenDetail> = {
   },
   intercept: {
     id: "intercept",
-    symbol: "10¹·⁴⁷",
+    symbol: "10^1,47",
+    renderSymbol: () => (
+      <>
+        10<sup className="ml-0.5 text-[0.78em] font-bold">1,47</sup>
+      </>
+    ),
     name: "Početno sidro pri H = 1",
     unlockedByStation: 4,
     plainTranslation:
@@ -55,7 +61,7 @@ const TOKEN_DETAILS: Record<FormulaTokenId, TokenDetail> = {
   },
   slope: {
     id: "slope",
-    symbol: "⁵·³⁸",
+    symbol: "5,38",
     name: "Eksponent rasta (nagib)",
     unlockedByStation: 1,
     plainTranslation:
@@ -125,7 +131,11 @@ export function LiveFormulaBar({
   const isTokenUnlocked = (id: FormulaTokenId) =>
     completed.includes(TOKEN_DETAILS[id].unlockedByStation)
 
-  const renderToken = (id: FormulaTokenId, accentClass: string) => {
+  const renderToken = (
+    id: FormulaTokenId,
+    accentClass: string,
+    isExponent = false
+  ) => {
     const detail = TOKEN_DETAILS[id]
     const unlocked = isTokenUnlocked(id)
     const active = inspected === id
@@ -136,17 +146,18 @@ export function LiveFormulaBar({
         data-locked={!unlocked}
         data-active={active}
         aria-expanded={active}
+        aria-label={`${detail.name} (${detail.symbol})`}
         title={
           unlocked
             ? `${detail.name} — kliknite za prijevod`
             : `${detail.name} (otključava se u Stanici ${detail.unlockedByStation + 1})`
         }
-        className={`trend-tutorial-token ${unlocked ? accentClass : "text-muted-foreground"}`}
+        className={`trend-tutorial-token${isExponent ? " trend-tutorial-token--exp" : ""} ${unlocked ? accentClass : "text-foreground/75"}`}
       >
         {!unlocked ? (
-          <Lock className="mr-1 size-3 shrink-0 opacity-70" aria-hidden="true" />
+          <Lock className="mr-1.5 size-3.5 shrink-0 opacity-75" aria-hidden="true" />
         ) : null}
-        <span>{detail.symbol}</span>
+        <span>{detail.renderSymbol ? detail.renderSymbol() : detail.symbol}</span>
       </button>
     )
   }
@@ -155,38 +166,38 @@ export function LiveFormulaBar({
 
   return (
     <div className="trend-tutorial-formula-bar lg:sticky lg:top-[4.75rem] lg:z-30">
-      <div className="mx-auto w-full max-w-[1600px] px-4 py-2.5 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm sm:text-base">
+      <div className="mx-auto w-full max-w-[1600px] px-4 py-3 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 text-base sm:text-lg">
             <span className="mr-1 hidden text-xs font-semibold tracking-wide text-muted-foreground uppercase xl:inline">
               Živa formula:
             </span>
-            <span className="inline-flex flex-wrap items-center gap-0.5 rounded-xl bg-muted/50 px-2 py-0.5">
+            <span className="inline-flex flex-wrap items-center gap-1 rounded-2xl border border-border/70 bg-muted/45 px-3 py-1.5">
               {renderToken("pl0", "text-[var(--trend-pl0)]")}
               <span className="px-0.5 text-muted-foreground">=</span>
               {renderToken("intercept", "text-foreground")}
               <span className="px-0.5 text-muted-foreground">×</span>
               <span className="inline-flex items-baseline">
                 {renderToken("h", "text-[var(--trend-btc)]")}
-                <sup className="-ml-0.5 text-[0.72em]">
-                  {renderToken("slope", "text-foreground")}
+                <sup className="relative -top-2 ml-1 inline-flex items-center leading-none">
+                  {renderToken("slope", "text-foreground", true)}
                 </sup>
               </span>
             </span>
 
             <span className="hidden text-muted-foreground sm:inline">·</span>
 
-            <span className="inline-flex flex-wrap items-center gap-0.5 rounded-xl bg-muted/50 px-2 py-0.5">
+            <span className="inline-flex flex-wrap items-center gap-1 rounded-2xl border border-border/70 bg-muted/45 px-3 py-1.5">
               {renderToken("w0", "text-[var(--trend-wave)]")}
-              <span className="px-0.5 text-muted-foreground">= PL0 × 10</span>
-              <sup className="inline-flex items-center gap-0.5 text-[0.72em]">
-                <span>(</span>
-                {renderToken("amp", "text-[var(--trend-wave)]")}
-                <span>×</span>
-                {renderToken("sin", "text-[var(--trend-wave)]")}
-                <span>(H −</span>
-                {renderToken("delay", "text-foreground")}
-                <span>))</span>
+              <span className="px-1 font-medium text-muted-foreground">= PL0 × 10</span>
+              <sup className="relative -top-1.5 ml-0.5 inline-flex flex-wrap items-center gap-1 leading-none">
+                <span className="text-sm font-semibold text-muted-foreground">(</span>
+                {renderToken("amp", "text-[var(--trend-wave)]", true)}
+                <span className="text-sm font-semibold text-muted-foreground">×</span>
+                {renderToken("sin", "text-[var(--trend-wave)]", true)}
+                <span className="text-sm font-semibold text-muted-foreground">(H −</span>
+                {renderToken("delay", "text-foreground", true)}
+                <span className="text-sm font-semibold text-muted-foreground">))</span>
               </sup>
             </span>
           </div>
@@ -230,7 +241,10 @@ export function LiveFormulaBar({
           <div className="mt-2.5 flex flex-wrap items-start justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm shadow-[var(--shadow-border)]">
             <div className="max-w-3xl space-y-1">
               <p className="font-semibold text-foreground">
-                {activeDetail.symbol} · {activeDetail.name}
+                {activeDetail.renderSymbol
+                  ? activeDetail.renderSymbol()
+                  : activeDetail.symbol}{" "}
+                · {activeDetail.name}
               </p>
               <p className="leading-6 text-muted-foreground">
                 {activeDetail.plainTranslation}

@@ -9,6 +9,7 @@ import {
   ShieldCheck,
 } from "lucide-react"
 
+import { InteractiveStandardAnatomy } from "@/components/sample-standard/InteractiveStandardAnatomy"
 import { Seo } from "@/components/Seo"
 import { Button } from "@/components/ui/button"
 import { samplePersonalBitcoinStandardRoute } from "@/content/clientRoutes"
@@ -536,6 +537,7 @@ export function SamplePersonalBitcoinStandard() {
         <SampleStandardHero />
         <div className="sample-proof-shell sample-proof-main">
           <SamplePagesShowcase />
+          <InteractiveStandardAnatomy />
           <DocumentPurposeSection />
           <PersonalizedVersionSection />
           <DocumentSecuritySection />

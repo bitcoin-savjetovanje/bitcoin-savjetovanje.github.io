@@ -5,8 +5,10 @@ import { CONVERSATION_PATH, SUPPORT_WORK_PATH } from "@/content/site"
 
 export function GuideStickyCta({
   readingProgress,
+  conversationHref = CONVERSATION_PATH,
 }: {
   readingProgress?: number
+  conversationHref?: string
 }) {
   return (
     <aside
@@ -24,7 +26,7 @@ export function GuideStickyCta({
         </p>
         <Button asChild size="lg" className="cta-primary mt-5 w-full rounded-full">
           <a
-            href={CONVERSATION_PATH}
+            href={conversationHref}
             className="justify-center text-center"
             data-cta="guide-sticky-sidebar"
           >

@@ -1085,3 +1085,59 @@
     translate: none;
   }
 }
+
+html.dark .founder-page {
+  --founder-surface: color-mix(in oklab, var(--card), var(--background) 25%);
+}
+
+html.dark .founder-hero {
+  background:
+    linear-gradient(
+      120deg,
+      color-mix(in oklab, var(--paper-warm), var(--background) 65%),
+      color-mix(in oklab, var(--olive-soft), var(--card) 70%) 72%
+    ),
+    var(--card);
+}
+
+html.dark .founder-portrait {
+  background: var(--card);
+  box-shadow:
+    var(--shadow-border),
+    0 1.2rem 3rem rgb(0 0 0 / 45%);
+}
+
+html.dark .founder-public-work__grid article:hover {
+  box-shadow:
+    var(--shadow-border-hover),
+    0 1.1rem 2.5rem rgb(0 0 0 / 38%);
+}
+
+html.dark .founder-public-work__visual[data-kind="community"] {
+  background: linear-gradient(
+    145deg,
+    color-mix(in oklab, var(--olive-soft), var(--card) 35%),
+    color-mix(in oklab, var(--paper-warm), var(--card) 45%)
+  );
+}
+
+html.dark .founder-public-work__visual[data-kind="community"] img {
+  width: min(10.5rem, 64%);
+  padding: 0.7rem 1rem;
+  border-radius: 0.75rem;
+  background: oklch(96% 0.008 90);
+}
+
+html.dark .founder-public-work__visual[data-kind="book"] {
+  background: color-mix(in oklab, var(--paper-warm), var(--card) 45%);
+}
+
+html.dark .founder-final {
+  background:
+    radial-gradient(
+      circle at 92% 110%,
+      color-mix(in oklab, var(--founder-orange), transparent 72%),
+      transparent 25rem
+    ),
+    var(--section-dark);
+}

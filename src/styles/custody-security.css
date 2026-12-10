@@ -276,6 +276,36 @@
   line-height: 1.7;
 }
 
+.custody-v3-hero__visual {
+  min-width: 0;
+  margin: 0;
+}
+
+.custody-v3-hero__visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 1.5rem;
+  outline: 1px solid var(--image-outline);
+  outline-offset: -1px;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 4%),
+    0 1.5rem 3.5rem rgb(66 52 31 / 12%);
+}
+
+.custody-v3-hero__visual figcaption {
+  margin: 0.75rem 0 0 0.2rem;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.custody-v3-hero__map-wrap {
+  margin-top: clamp(2.25rem, 4.5vw, 3.25rem);
+}
+
 .custody-v3-map {
   margin: 0;
   min-width: 0;
@@ -1504,6 +1534,10 @@
 }
 
 @media (min-width: 40rem) {
+  .custody-v3-hero__map-wrap .custody-v3-map__canvas {
+    height: 31rem;
+  }
+
   .custody-v3-map__canvas {
     border-radius: 2rem;
   }
@@ -1591,6 +1625,10 @@
 @media (min-width: 56rem) {
   .custody-v3-hero__grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(25rem, 0.95fr);
+  }
+
+  .custody-v3-hero__map-wrap .custody-v3-map__canvas {
+    height: 31rem;
   }
 
   .custody-v3-map__canvas {
@@ -1878,6 +1916,10 @@
     text-align: center;
   }
 
+  .custody-v3-hero__map-wrap .custody-v3-map__canvas {
+    height: 31rem;
+  }
+
   .custody-v3-map__canvas {
     padding: 0.75rem;
     gap: 0.6rem;
@@ -1939,6 +1981,10 @@
 
   .custody-v3-fact-strip li:not(:last-child)::after {
     margin-inline: 0.42rem;
+  }
+
+  .custody-v3-hero__map-wrap .custody-v3-map__canvas {
+    height: 31rem;
   }
 
   .custody-v3-map__canvas {

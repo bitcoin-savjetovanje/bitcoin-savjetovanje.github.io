@@ -9,7 +9,6 @@ import {
   useState,
   type ReactNode,
 } from "react"
-/* eslint-disable react-refresh/only-export-components */
 import { X } from "lucide-react"
 
 type LightboxImage = {
@@ -32,84 +31,134 @@ export function useGuideLightbox() {
 
 export function GuideLightboxProvider({ children }: { children: ReactNode }) {
   const [image, setImage] = useState<LightboxImage | null>(null)
-  const closeButtonRef = useRef<HTMLButtonElement>(null)
-  const previousFocusRef = useRef<HTMLElement | null>(null)
+  const [renderedImage, setRenderedImage] = useState<LightboxImage | null>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
 
   const openLightbox = useCallback((nextImage: LightboxImage) => {
-    if (typeof document !== "undefined") {
-      previousFocusRef.current =
-        document.activeElement instanceof HTMLElement
-          ? document.activeElement
-          : null
-    }
     setImage(nextImage)
+    setRenderedImage(nextImage)
   }, [])
 
   const closeLightbox = useCallback(() => {
-    setImage(null)
-    requestAnimationFrame(() => {
-      previousFocusRef.current?.focus()
-    })
+    dialogRef.current?.close()
   }, [])
 
   useEffect(() => {
-    if (!image) {
+    const dialog = dialogRef.current
+
+    if (!dialog) {
       return
     }
 
-    closeButtonRef.current?.focus()
+    if (image) {
+      if (!dialog.open) {
+        dialog.showModal()
+      }
+    } else if (dialog.open) {
+      dialog.close()
+    }
+  }, [image])
 
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        closeLightbox()
+  useEffect(() => {
+    const dialog = dialogRef.current
+
+    if (!image || !dialog || "closedBy" in HTMLDialogElement.prototype) {
+      return
+    }
+
+    let pressedOutside = false
+
+    function isOutside(event: PointerEvent, targetDialog: HTMLDialogElement) {
+      const rect = targetDialog.getBoundingClientRect()
+
+      return (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      )
+    }
+
+    function handlePointerDown(event: PointerEvent) {
+      if (dialog) {
+        pressedOutside = isOutside(event, dialog)
       }
     }
 
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = "hidden"
-    window.addEventListener("keydown", handleKeyDown)
+    function handlePointerUp(event: PointerEvent) {
+      if (dialog && pressedOutside && isOutside(event, dialog)) {
+        dialog.close()
+      }
+
+      pressedOutside = false
+    }
+
+    function handlePointerCancel() {
+      pressedOutside = false
+    }
+
+    dialog.addEventListener("pointerdown", handlePointerDown)
+    dialog.addEventListener("pointerup", handlePointerUp)
+    dialog.addEventListener("pointercancel", handlePointerCancel)
 
     return () => {
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener("keydown", handleKeyDown)
+      dialog.removeEventListener("pointerdown", handlePointerDown)
+      dialog.removeEventListener("pointerup", handlePointerUp)
+      dialog.removeEventListener("pointercancel", handlePointerCancel)
     }
-  }, [closeLightbox, image])
+  }, [image])
 
   const value = useMemo(() => ({ openLightbox }), [openLightbox])
+  const activeImage = image ?? renderedImage
 
   return (
     <GuideLightboxContext.Provider value={value}>
       {children}
-      {image ? (
-        <div
-          className="guide-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={image.alt || "Uvećani prikaz ilustracije"}
-          onClick={closeLightbox}
-        >
-          <div
-            className="guide-lightbox__dialog"
-            onClick={(event) => event.stopPropagation()}
-          >
+      <dialog
+        ref={dialogRef}
+        className="guide-lightbox-dialog"
+        {...({ closedby: "any" } as Record<string, string>)}
+        aria-label={activeImage?.alt || "Uvećani prikaz ilustracije"}
+        onClose={() => {
+          setImage(null)
+
+          if (
+            typeof window === "undefined" ||
+            !window.CSS?.supports?.("overlay", "auto") ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ) {
+            setRenderedImage(null)
+          }
+        }}
+        onTransitionEnd={(event) => {
+          if (
+            event.target === dialogRef.current &&
+            !dialogRef.current?.open
+          ) {
+            setRenderedImage(null)
+          }
+        }}
+      >
+        {activeImage ? (
+          <div className="guide-lightbox__content">
             <button
-              ref={closeButtonRef}
               type="button"
               className="guide-lightbox__close"
               onClick={closeLightbox}
               aria-label="Zatvorite uvećani prikaz"
+              autoFocus
             >
               <X className="size-5" aria-hidden="true" />
             </button>
             <figure className="guide-lightbox__figure">
-              <img src={image.src} alt={image.alt} />
-              {image.caption ? (
-                <figcaption>{image.caption}</figcaption>
+              <img src={activeImage.src} alt={activeImage.alt} />
+              {activeImage.caption ? (
+                <figcaption>{activeImage.caption}</figcaption>
               ) : null}
             </figure>
           </div>
-        </div>
-      ) : null}
+        ) : null}
+      </dialog>
     </GuideLightboxContext.Provider>
   )
 }

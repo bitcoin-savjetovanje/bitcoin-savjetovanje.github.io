@@ -1,4 +1,11 @@
-import { useId, type CSSProperties, type ReactNode } from "react"
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react"
 import {
   ArrowUp,
   Factory,
@@ -52,16 +59,98 @@ const {
   smeltingKwhPerKg,
 } = NETWORK_SECOND_ASSUMPTIONS
 
+const EFFICIENCY_PRESETS = [
+  MINING_ENERGY_ASSUMPTIONS.efficientFleetJoulesPerTerahash,
+  MINING_ENERGY_ASSUMPTIONS.referenceFleetJoulesPerTerahash,
+  MINING_ENERGY_ASSUMPTIONS.lessEfficientFleetJoulesPerTerahash,
+] as const
+
+type ComparisonScale = "second" | "block" | "day"
+
+const COMPARISON_SCALES: Record<
+  ComparisonScale,
+  {
+    label: string
+    shortLabel: string
+    seconds: number
+    heading: string
+    liveLabel: string
+    staleLabel: string
+    exampleLabel: string
+    phrase: string
+  }
+> = {
+  second: {
+    label: "1 sekunda",
+    shortLabel: "1 s",
+    seconds: 1,
+    heading: "Jedna sekunda rada mreže",
+    liveLabel: "Jedna sekunda mreže",
+    staleLabel: "Posljednja procjena · 1 s",
+    exampleLabel: "Primjer pri 1 GW · 1 s",
+    phrase: "U jednoj sekundi to je oko",
+  },
+  block: {
+    label: "1 blok",
+    shortLabel: "10 min",
+    seconds: MINING_ENERGY_ASSUMPTIONS.targetBlockIntervalSeconds,
+    heading: "Jedan blok rada mreže (10 min)",
+    liveLabel: "Jedan blok mreže (10 min)",
+    staleLabel: "Posljednja procjena · 1 blok",
+    exampleLabel: "Primjer pri 1 GW · 1 blok",
+    phrase: "U deset minuta ciljnog intervala jednog bloka to je oko",
+  },
+  day: {
+    label: "1 dan",
+    shortLabel: "24 h",
+    seconds: 86_400,
+    heading: "Jedan dan rada mreže (24 h)",
+    liveLabel: "Jedan dan mreže (24 h)",
+    staleLabel: "Posljednja procjena · 1 dan",
+    exampleLabel: "Primjer pri 1 GW · 1 dan",
+    phrase: "U jednom danu (24 sata) neprekidnog rada to je oko",
+  },
+}
+
 function formatComparisonCount(
   value: number,
   one: string,
   few: string,
   other: string
 ): string {
+  if (value >= 1_000_000) {
+    const millions = Number((value / 1_000_000).toPrecision(3))
+    const category = comparisonPluralRules.select(millions)
+    const millionWord =
+      category === "one"
+        ? "milijun"
+        : category === "few"
+          ? "milijuna"
+          : "milijuna"
+    return `${comparisonFormatter.format(millions)} ${millionWord} ${other}`
+  }
+
   const rounded = value >= 10 ? Math.round(value) : value
   const category = comparisonPluralRules.select(rounded)
   const word = category === "one" ? one : category === "few" ? few : other
   return `${comparisonFormatter.format(rounded)} ${word}`
+}
+
+function formatScaledEnergy(energyKwh: number): string {
+  if (energyKwh >= 10_000_000) {
+    return `${comparisonFormatter.format(energyKwh / 1_000_000)} GWh`
+  }
+  if (energyKwh >= 100_000) {
+    return `${comparisonFormatter.format(energyKwh / 1_000)} MWh`
+  }
+  return `${comparisonFormatter.format(energyKwh)} kWh`
+}
+
+function formatAluminiumAmount(kilograms: number): string {
+  if (kilograms >= 10_000) {
+    return `${comparisonFormatter.format(kilograms / 1_000)} t aluminija`
+  }
+  return `${comparisonFormatter.format(kilograms)} kg aluminija`
 }
 
 function NetworkSecondStory({
@@ -118,7 +207,7 @@ function NetworkSecondStory({
         <p className="bitcoin-energy-story__kicker">{category}</p>
         <h5>{title}</h5>
         <p className="bitcoin-energy-story__equation tabular-nums">
-          <span>{unit}</span>
+          <span>{unit}</span>{" "}
           <b>≈ {unitEnergy}</b>
         </p>
         <p className="bitcoin-energy-story__description">{children}</p>
@@ -141,9 +230,13 @@ function NetworkSecondStory({
 function NetworkSecondComparisons({
   powerGw,
   status,
+  scale,
+  onScaleChange,
 }: {
   powerGw: number | undefined
   status?: SnapshotStatus
+  scale: ComparisonScale
+  onScaleChange: (scale: ComparisonScale) => void
 }) {
   const headingId = useId()
   const hasPower = status !== "unavailable" && powerGw !== undefined
@@ -152,12 +245,19 @@ function NetworkSecondComparisons({
 
   if (!comparisons) return null
 
+  const scaleMeta = COMPARISON_SCALES[scale]
+  const multiplier = scaleMeta.seconds
+  const scaledEnergyKwh = comparisons.energyKwh * multiplier
+  const scaledHouseholdDays = comparisons.householdDays * multiplier
+  const scaledTruckTrips = comparisons.truckTrips * multiplier
+  const scaledAluminiumKg = comparisons.aluminiumKg * multiplier
+
   const sharedStoryProps = {
     estimateLabel: hasPower
       ? status === "stale"
-        ? "Posljednja procjena · 1 s"
-        : "Jedna sekunda mreže"
-      : "Primjer pri 1 GW · 1 s",
+        ? scaleMeta.staleLabel
+        : scaleMeta.liveLabel
+      : scaleMeta.exampleLabel,
     live: hasPower && status === "live",
   }
 
@@ -167,17 +267,38 @@ function NetworkSecondComparisons({
       className="bitcoin-energy-pulse__intuition scroll-mt-24"
       aria-labelledby={headingId}
     >
-      <header className="bitcoin-energy-pulse__intuition-header">
-        <h4 id={headingId}>Jedna sekunda rada mreže</h4>
-        <span>
-          {hasPower
-            ? `Prema ${status === "stale" ? "posljednjem dostupnom" : "trenutačnom"} hash rateu, procijenjena snaga mreže iznosi ${comparisonFormatter.format(activePowerGw)} GW.`
-            : "Dok procjena mreže nije dostupna, prikazan je primjer pri snazi od 1 GW."}{" "}
-          U jednoj sekundi to je oko{" "}
-          <strong>{comparisonFormatter.format(comparisons.energyKwh)} kWh</strong>
-          . Svaki prizor pokazuje koliko bi se moglo učiniti istom količinom
-          struje.
-        </span>
+      <header className="bitcoin-energy-pulse__intuition-header bitcoin-energy-pulse__intuition-header--with-toggle">
+        <div>
+          <h4 id={headingId}>{scaleMeta.heading}</h4>
+          <span>
+            {hasPower
+              ? `Prema ${status === "stale" ? "posljednjem dostupnom" : "trenutačnom"} hash rateu, procijenjena snaga mreže iznosi ${comparisonFormatter.format(activePowerGw)} GW.`
+              : "Dok procjena mreže nije dostupna, prikazan je primjer pri snazi od 1 GW."}{" "}
+            {scaleMeta.phrase}{" "}
+            <strong className="tabular-nums">
+              {formatScaledEnergy(scaledEnergyKwh)}
+            </strong>
+            . Svaki prizor pokazuje koliko bi se moglo učiniti istom količinom
+            struje.
+          </span>
+        </div>
+
+        <div
+          className="bitcoin-energy-pulse__scale-toggle"
+          role="group"
+          aria-label="Odabir vremenskog mjerila usporedbe"
+        >
+          {(Object.keys(COMPARISON_SCALES) as ComparisonScale[]).map((key) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={scale === key}
+              onClick={() => onScaleChange(key)}
+            >
+              {COMPARISON_SCALES[key].label}
+            </button>
+          ))}
+        </div>
       </header>
 
       <div className="bitcoin-energy-pulse__stories">
@@ -190,7 +311,7 @@ function NetworkSecondComparisons({
           alt="Obiteljske kuće u sumrak, s toplim svjetlom iza prozora."
           unit="1 dom"
           unitEnergy={`${householdKwhPerDay} kWh dnevno`}
-          equivalent={`${formatComparisonCount(comparisons.householdDays, "kućanstvo", "kućanstva", "kućanstava")} za cijeli dan`}
+          equivalent={`${formatComparisonCount(scaledHouseholdDays, "kućanstvo", "kućanstva", "kućanstava")} za cijeli dan`}
           source="HEP ODS · potrošnja kućanstava 2025."
           href="https://www.hep.hr/ods/UserDocsImages/dokumenti/Zakoni_i_propisi/Izvjesce_o_provedbi_djelatnosti_2025.pdf"
         >
@@ -208,7 +329,7 @@ function NetworkSecondComparisons({
           alt="Električni tegljač s poluprikolicom na autocesti pri izlasku sunca."
           unit={`${tripKm} km`}
           unitEnergy={`${comparisonFormatter.format(tripKm * truckKwhPerKm)} kWh`}
-          equivalent={`${formatComparisonCount(comparisons.truckTrips, "vožnja", "vožnje", "vožnji")} od ${tripKm} km`}
+          equivalent={`${formatComparisonCount(scaledTruckTrips, "vožnja", "vožnje", "vožnji")} od ${tripKm} km`}
           source="Volvo Trucks · cestovni test FH Electric"
           href="https://www.volvotrucks.com/en-en/news-stories/press-releases/2022/jan/volvos-heavy-duty-electric-truck-is-put-to-the-test-excels-in-both-range-and-energy-efficiency.html"
         >
@@ -226,7 +347,7 @@ function NetworkSecondComparisons({
           alt="Iz industrijskog lonca u kalup teče srebrnast mlaz tekućeg aluminija."
           unit="1 kg"
           unitEnergy={`${smeltingKwhPerKg} kWh`}
-          equivalent={`${comparisonFormatter.format(comparisons.aluminiumKg)} kg aluminija`}
+          equivalent={formatAluminiumAmount(scaledAluminiumKg)}
           source="International Aluminium Institute · energija u talionici"
           href="https://international-aluminium.org/wp-content/uploads/2022/09/Making-1.5-Aligned-Aluminium-possible.pdf"
         >
@@ -307,16 +428,65 @@ export function MiningEnergyPulse({
 }: MiningEnergyPulseProps) {
   const titleId = useId()
   const intuitionTitleId = useId()
+  const efficiencyInputId = useId()
+  const figureRef = useRef<HTMLElement>(null)
+  const [inView, setInView] = useState(false)
+  const [fleetEfficiency, setFleetEfficiency] = useState<number>(
+    MINING_ENERGY_ASSUMPTIONS.referenceFleetJoulesPerTerahash
+  )
+  const [comparisonScale, setComparisonScale] =
+    useState<ComparisonScale>("second")
+
+  useEffect(() => {
+    const node = figureRef.current
+    if (!node || typeof window === "undefined") return
+    if (typeof IntersectionObserver === "undefined") {
+      const id = window.requestAnimationFrame(() => setInView(true))
+      return () => window.cancelAnimationFrame(id)
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0]
+        if (entry) setInView(entry.isIntersecting)
+      },
+      { threshold: 0.02 }
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
   const emptyLabel = status === "unavailable" ? "Privremeno nije dostupno" : "—"
   const oneGigawatt = estimateGigawattIntuition(1)
-  const estimate =
+  const baseEstimate =
     typeof hashrateEh === "number" ? estimateMiningEnergy(hashrateEh) : null
-  const powerCells = estimate
-    ? buildPowerCells(estimate.referencePowerGw)
+  const activePowerGw = baseEstimate
+    ? baseEstimate.referencePowerGw *
+      (fleetEfficiency /
+        MINING_ENERGY_ASSUMPTIONS.referenceFleetJoulesPerTerahash)
     : null
+  const activeIntuition =
+    activePowerGw !== null ? estimateGigawattIntuition(activePowerGw) : null
+  const activeIntervalEnergyGwh =
+    activePowerGw !== null
+      ? activePowerGw *
+        (MINING_ENERGY_ASSUMPTIONS.targetBlockIntervalSeconds / (60 * 60))
+      : null
+  const powerCells =
+    activePowerGw !== null ? buildPowerCells(activePowerGw) : null
+  const isReferenceEfficiency =
+    fleetEfficiency ===
+    MINING_ENERGY_ASSUMPTIONS.referenceFleetJoulesPerTerahash
+  const liveEstimateCaption = isReferenceEfficiency
+    ? "Trenutačna referentna procjena"
+    : `Trenutačna procjena · ${fleetEfficiency} J/TH`
 
   return (
-    <figure className="bitcoin-energy-pulse" aria-labelledby={titleId}>
+    <figure
+      ref={figureRef}
+      className="bitcoin-energy-pulse"
+      data-in-view={inView ? "true" : "false"}
+      aria-labelledby={titleId}
+    >
       <header className="bitcoin-energy-pulse__header">
         <div>
           <p className="bitcoin-energy-pulse__eyebrow">
@@ -336,14 +506,62 @@ export function MiningEnergyPulse({
       <div className="bitcoin-energy-pulse__body">
         <div className="bitcoin-energy-pulse__visual">
           <div className="bitcoin-energy-pulse__reading">
-            <span>Referentna procjena pri 25 J/TH</span>
+            <span>
+              {isReferenceEfficiency
+                ? "Referentna procjena pri 25 J/TH"
+                : `Procjena pri odabranih ${fleetEfficiency} J/TH`}
+            </span>
             <strong
-              className={`tabular-nums${estimate ? "" : " bitcoin-energy-pulse__reading--empty"}`}
+              className={`tabular-nums${activePowerGw !== null ? "" : " bitcoin-energy-pulse__reading--empty"}`}
             >
-              {estimate
-                ? `≈ ${decimalFormatter.format(estimate.referencePowerGw)} GW`
+              {activePowerGw !== null
+                ? `≈ ${decimalFormatter.format(activePowerGw)} GW`
                 : emptyLabel}
             </strong>
+          </div>
+
+          <div className="bitcoin-energy-pulse__efficiency">
+            <div className="bitcoin-energy-pulse__efficiency-head">
+              <label htmlFor={efficiencyInputId}>
+                Pretpostavljena učinkovitost flote
+              </label>
+              <strong className="tabular-nums">{fleetEfficiency} J/TH</strong>
+            </div>
+            <input
+              id={efficiencyInputId}
+              type="range"
+              min={MINING_ENERGY_ASSUMPTIONS.efficientFleetJoulesPerTerahash}
+              max={
+                MINING_ENERGY_ASSUMPTIONS.lessEfficientFleetJoulesPerTerahash
+              }
+              step={1}
+              value={fleetEfficiency}
+              aria-valuetext={`${fleetEfficiency} džula po terahashu`}
+              onChange={(event) =>
+                setFleetEfficiency(event.currentTarget.valueAsNumber)
+              }
+            />
+            <div
+              className="bitcoin-energy-pulse__efficiency-presets"
+              role="group"
+              aria-label="Brzi odabir učinkovitosti ASIC flote"
+            >
+              {EFFICIENCY_PRESETS.map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  aria-pressed={fleetEfficiency === preset}
+                  onClick={() => setFleetEfficiency(preset)}
+                >
+                  {preset} J/TH
+                  {preset === 15
+                    ? " · nova"
+                    : preset === 25
+                      ? " · sredina"
+                      : " · starija"}
+                </button>
+              ))}
+            </div>
           </div>
 
           {powerCells ? (
@@ -384,8 +602,8 @@ export function MiningEnergyPulse({
               Raspon snage
             </dt>
             <dd className="tabular-nums">
-              {estimate
-                ? `${decimalFormatter.format(estimate.lowerPowerGw)}–${decimalFormatter.format(estimate.upperPowerGw)} GW`
+              {baseEstimate
+                ? `${decimalFormatter.format(baseEstimate.lowerPowerGw)}–${decimalFormatter.format(baseEstimate.upperPowerGw)} GW`
                 : emptyLabel}
             </dd>
             <dd className="bitcoin-energy-pulse__metric-note">
@@ -403,8 +621,8 @@ export function MiningEnergyPulse({
               Bazeni na 100 m
             </dt>
             <dd className="tabular-nums">
-              {estimate
-                ? `≈ ${decimalFormatter.format(estimate.poolLiftsPerSecondAt100m)} / s`
+              {activeIntuition
+                ? `≈ ${decimalFormatter.format(activeIntuition.poolLiftsPerSecond)} / s`
                 : emptyLabel}
             </dd>
             <dd className="bitcoin-energy-pulse__metric-note">
@@ -422,8 +640,8 @@ export function MiningEnergyPulse({
               Energija u 10 minuta
             </dt>
             <dd className="tabular-nums">
-              {estimate
-                ? `≈ ${decimalFormatter.format(estimate.targetIntervalEnergyGwh)} GWh`
+              {activeIntervalEnergyGwh !== null
+                ? `≈ ${decimalFormatter.format(activeIntervalEnergyGwh)} GWh`
                 : emptyLabel}
             </dd>
             <dd className="bitcoin-energy-pulse__metric-note">
@@ -486,7 +704,7 @@ export function MiningEnergyPulse({
               <p className="bitcoin-energy-story__kicker">Misaoni pokus</p>
               <h5>Bazen na vrhu zgrade</h5>
               <p className="bitcoin-energy-story__equation tabular-nums">
-                <span>1 GW</span>
+                <span>1 GW</span>{" "}
                 <b>
                   ≈{" "}
                   {oneGigawatt
@@ -501,11 +719,11 @@ export function MiningEnergyPulse({
               </p>
               <div className="bitcoin-energy-story__live">
                 <span>
-                  <i aria-hidden="true" /> Trenutačna referentna procjena
+                  <i aria-hidden="true" /> {liveEstimateCaption}
                 </span>
                 <strong className="tabular-nums">
-                  {estimate
-                    ? `≈ ${decimalFormatter.format(estimate.poolLiftsPerSecondAt100m)} bazena / s`
+                  {activeIntuition
+                    ? `≈ ${decimalFormatter.format(activeIntuition.poolLiftsPerSecond)} bazena / s`
                     : emptyLabel}
                 </strong>
               </div>
@@ -535,7 +753,7 @@ export function MiningEnergyPulse({
               <p className="bitcoin-energy-story__kicker">More svjetla</p>
               <h5>Sto milijuna žarulja</h5>
               <p className="bitcoin-energy-story__equation tabular-nums">
-                <span>1 GW</span>
+                <span>1 GW</span>{" "}
                 <b>= 100.000.000 LED žarulja</b>
               </p>
               <p className="bitcoin-energy-story__description">
@@ -544,11 +762,11 @@ export function MiningEnergyPulse({
               </p>
               <div className="bitcoin-energy-story__live">
                 <span>
-                  <i aria-hidden="true" /> Trenutačna referentna procjena
+                  <i aria-hidden="true" /> {liveEstimateCaption}
                 </span>
                 <strong className="tabular-nums">
-                  {estimate
-                    ? `≈ ${formatBulbScale(estimate.ledBulbsEquivalent)} žarulja`
+                  {activeIntuition
+                    ? `≈ ${formatBulbScale(activeIntuition.ledBulbs)} žarulja`
                     : emptyLabel}
                 </strong>
               </div>
@@ -580,7 +798,7 @@ export function MiningEnergyPulse({
               <p className="bitcoin-energy-story__kicker">Lokalno mjerilo</p>
               <h5>Snaga NE Krško</h5>
               <p className="bitcoin-energy-story__equation tabular-nums">
-                <span>1 GW</span>
+                <span>1 GW</span>{" "}
                 <b>
                   ≈{" "}
                   {oneGigawatt
@@ -597,11 +815,11 @@ export function MiningEnergyPulse({
               </p>
               <div className="bitcoin-energy-story__live">
                 <span>
-                  <i aria-hidden="true" /> Trenutačna referentna procjena
+                  <i aria-hidden="true" /> {liveEstimateCaption}
                 </span>
                 <strong className="tabular-nums">
-                  {estimate
-                    ? `≈ ${decimalFormatter.format(estimate.krskoNetPowerEquivalent)} × neto snage`
+                  {activeIntuition
+                    ? `≈ ${decimalFormatter.format(activeIntuition.krskoNetPowerEquivalent)} × neto snage`
                     : emptyLabel}
                 </strong>
               </div>
@@ -622,8 +840,10 @@ export function MiningEnergyPulse({
       </section>
 
       <NetworkSecondComparisons
-        powerGw={estimate?.referencePowerGw}
+        powerGw={activePowerGw ?? undefined}
         status={status}
+        scale={comparisonScale}
+        onScaleChange={setComparisonScale}
       />
 
       <div className="bitcoin-energy-pulse__formula">

@@ -18,6 +18,7 @@ import {
 } from "react"
 
 import { Seo } from "@/components/Seo"
+import { BOOK_PARTS, BookChapterNav } from "@/components/topic/BookChapterNav"
 import { Button } from "@/components/ui/button"
 import { bitcoinMoneyRoute } from "@/content/clientRoutes"
 import { findGuide, guideHref, type Guide } from "@/content/guides"
@@ -26,6 +27,7 @@ import {
   CONVERSATION_PATH,
   NET_WORTH_PATH,
   OPEN_MANUSCRIPT_URL,
+  PERSONAL_AUDIENCE_PATH,
   SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
 } from "@/content/site"
 import { trackFirstPartyInteraction } from "@/lib/ctaEvents"
@@ -52,6 +54,16 @@ const primaryMoneyFunctions = [
     copy: "Bitcoin se koristi za stvarni život, izravno ili preko operativnih eura.",
   },
 ] as const
+
+const bookPartEssences: Record<(typeof BOOK_PARTS)[number]["part"], string> = {
+  1: "Svakoj jedinici novca dajete jasnu namjenu prije trošenja i prepoznajete stvarni višak.",
+  2: "Popisujete obveze, vidite stvarnu cijenu duga i oslobađate budući prihod od prisile.",
+  3: "Uvodite redovito davanje kao pravilo koje vraća mjeru novcu i smirenost odlukama.",
+  4: "Osobni prihod pretvarate u primarni Bitcoin saldo iz kojeg planirate, mjerite i financirate život.",
+  5: "Promatrate bilancu kao cjelinu i usklađujete uloge novca, potrošnih dobara i proizvodne imovine.",
+  6: "Dugoročni trend koristite kao vremenski okvir, a cikluse dočekujete s pisanim pravilima.",
+  7: "Uređujete kontrolu, oporavak i obiteljski kontinuitet tako da sustav ne ovisi o jednoj osobi.",
+}
 
 const assetView = [
   "prihod dolazi i ostaje u eurima",
@@ -454,8 +466,77 @@ export function BitcoinMoney() {
           </div>
         </header>
 
+        <BookChapterNav currentPart={4} variant="top" />
+
+        <section
+          className="bitcoin-money-section book-overview-map"
+          id="sedam-dijelova"
+          aria-labelledby="sedam-dijelova-title"
+        >
+          <div className="bitcoin-money-shell">
+            <SectionHeading
+              id="sedam-dijelova-title"
+              eyebrow="CJELINA SUSTAVA"
+              title="Sedam dijelova knjige Bitcoin kao novac"
+              lead="Knjiga slaže osobne financije od svakodnevnog reda prema dugoročnom skrbništvu. Dio IV je središte iz kojeg se svi ostali dijelovi povezuju."
+            />
+
+            <div className="book-overview-map__grid">
+              {BOOK_PARTS.map((item) => {
+                const isCurrent = item.part === 4
+                const cardHref = isCurrent ? "#primarni-novac" : item.href
+
+                return (
+                  <a
+                    key={item.part}
+                    href={cardHref}
+                    className={
+                      isCurrent
+                        ? "book-overview-map__card book-overview-map__card--current"
+                        : "book-overview-map__card"
+                    }
+                    data-current={isCurrent ? "true" : undefined}
+                    data-link={`book-overview-part-${item.part}`}
+                  >
+                    <div className="book-overview-map__card-top">
+                      <span className="book-overview-map__roman">
+                        Dio {item.roman}
+                      </span>
+                      {isCurrent ? (
+                        <span className="book-overview-map__badge">
+                          Trenutni dio
+                        </span>
+                      ) : null}
+                    </div>
+                    <h3>{item.title}</h3>
+                    <p>{bookPartEssences[item.part]}</p>
+                    <span className="book-overview-map__action">
+                      {isCurrent ? "Nastavite čitati ispod" : "Otvorite dio"}
+                      <ArrowRight aria-hidden="true" />
+                    </span>
+                  </a>
+                )
+              })}
+            </div>
+
+            <p className="book-overview-map__note">
+              Knjiga daje javni okvir za donošenje odluka. Ako ga želite
+              primijeniti na vlastitu situaciju kroz individualni rad, pogledajte
+              i{" "}
+              <a
+                href={PERSONAL_AUDIENCE_PATH}
+                data-link="bitcoin-money-overview-personal"
+              >
+                stranicu za osobni rad
+              </a>
+              .
+            </p>
+          </div>
+        </section>
+
         <section
           className="bitcoin-money-section bitcoin-money-definition"
+          id="primarni-novac"
           aria-labelledby="primarni-novac-title"
           onPointerDown={(event) =>
             trackPointer("bitcoin-money-definition-engaged", event)
@@ -943,6 +1024,8 @@ export function BitcoinMoney() {
             </div>
           </div>
         </section>
+
+        <BookChapterNav currentPart={4} variant="bottom" />
 
         <section className="bitcoin-money-section bitcoin-money-next">
           <div className="bitcoin-money-shell">

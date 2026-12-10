@@ -510,6 +510,49 @@
   font-weight: 760;
 }
 
+.business-custody-accounting__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.business-custody-accounting__grid article {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--paper);
+  padding: clamp(1.3rem, 2.6vw, 2rem);
+  box-shadow: var(--business-surface-shadow);
+}
+
+.business-custody-accounting__grid span {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--clay), transparent 45%);
+  color: var(--clay);
+  font-size: 0.7rem;
+  font-weight: 760;
+  letter-spacing: 0.13em;
+}
+
+.business-custody-accounting__grid h3 {
+  margin-top: 0.9rem;
+  font-size: clamp(1.18rem, 1.7vw, 1.42rem);
+  font-weight: 660;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.business-custody-accounting__grid p {
+  margin-top: 0.6rem;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
 .business-summary {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(25rem, 1.2fr);
@@ -1036,6 +1079,27 @@
   color: color-mix(in oklab, white, transparent 22%);
 }
 
+.business-pricing__v4v-note {
+  margin-top: 1rem !important;
+  border-left: 2px solid var(--bitcoin-orange-soft);
+  padding-left: 0.9rem;
+  color: color-mix(in oklab, white, transparent 12%) !important;
+  font-family: inherit !important;
+  font-size: 0.91rem !important;
+  line-height: 1.55 !important;
+}
+
+.business-pricing__v4v-note a {
+  color: var(--bitcoin-orange-soft);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.business-pricing__v4v-note a:hover {
+  color: white;
+}
+
 .business-pricing .business-text-link {
   border-bottom-color: color-mix(in oklab, white, transparent 45%);
 }
@@ -1257,6 +1321,26 @@
   padding-block: clamp(4.5rem, 8vw, 7rem);
 }
 
+.business-one-pager-hero__meta {
+  padding-block: 1.5rem 2.25rem;
+}
+
+.business-one-pager-hero__meta aside {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 1rem 2.25rem;
+  align-items: center;
+}
+
+.business-one-pager-hero__meta aside > div {
+  border-top: 0;
+  padding-block: 0.25rem;
+}
+
+.business-one-pager-hero__meta aside > p {
+  margin-top: 0;
+}
+
 .business-one-pager-hero h1 {
   max-width: 14ch;
   margin-top: 0.7rem;
@@ -1273,6 +1357,29 @@
   font-family: Georgia, ui-serif, serif;
   font-size: clamp(1.08rem, 1.6vw, 1.25rem);
   line-height: 1.65;
+}
+
+.business-one-pager-hero__side {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.business-one-pager-hero__visual {
+  margin: 0;
+  min-width: 0;
+}
+
+.business-one-pager-hero__visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 1rem;
+  outline: 1px solid var(--image-outline);
+  outline-offset: -1px;
+  box-shadow: var(--shadow-border);
 }
 
 .business-one-pager-hero aside {
@@ -1416,7 +1523,7 @@
 }
 
 .business-one-pager-participants article {
-  padding: 1.2rem;
+  padding: 1.35rem 1.65rem;
 }
 
 .business-one-pager-participants article + article {
@@ -1472,7 +1579,8 @@
   .business-summary,
   .business-founder,
   .business-pricing,
-  .business-one-pager-hero__grid {
+  .business-one-pager-hero__grid,
+  .business-one-pager-hero__meta aside {
     grid-template-columns: 1fr;
   }
 
@@ -1498,6 +1606,10 @@
 
   .business-decision-map ol {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .business-custody-accounting__grid {
+    grid-template-columns: 1fr;
   }
 
   .business-decision-map li:nth-child(3) {
@@ -1776,6 +1888,7 @@
   .business-participants__grid,
   .business-outcome-list,
   .business-responsibilities__grid,
+  .business-custody-accounting__grid,
   .business-one-pager-participants {
     grid-template-columns: 1fr;
   }
@@ -1912,6 +2025,7 @@
     color: black;
   }
 
+  .business-one-pager-hero__visual,
   .business-one-pager-hero__actions,
   .business-one-pager-final .home-primary-button,
   .business-briefing-page nav,
@@ -1928,4 +2042,55 @@
     min-height: 0;
     padding-block: 2rem;
   }
+}
+
+html.dark .business-custody-accounting__grid article {
+  background: var(--card);
+}
+
+html.dark .business-download-link {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+html.dark .business-download-link:hover {
+  background: var(--cta-orange-hover);
+  color: var(--primary-foreground);
+}
+
+html.dark .business-pricing {
+  background: var(--section-dark);
+  color: var(--section-dark-foreground);
+}
+
+html.dark .business-pricing h2,
+html.dark .business-pricing .business-text-link {
+  color: var(--section-dark-foreground);
+}
+
+html.dark .business-pricing__copy > p {
+  color: color-mix(in oklab, var(--section-dark-foreground), transparent 20%);
+}
+
+html.dark .business-pricing__v4v-note {
+  color: color-mix(in oklab, var(--section-dark-foreground), transparent 12%) !important;
+}
+
+html.dark .business-pricing .home-primary-button {
+  background: var(--bitcoin-orange-soft) !important;
+  color: oklch(18% 0.03 250) !important;
+}
+
+html.dark .business-pricing__included {
+  background: var(--section-dark-soft);
+}
+
+html.dark .business-final-cta > div {
+  background:
+    radial-gradient(
+      circle at 92% 8%,
+      color-mix(in oklab, var(--brass-soft), transparent 30%),
+      transparent 18rem
+    ),
+    var(--card);
 }

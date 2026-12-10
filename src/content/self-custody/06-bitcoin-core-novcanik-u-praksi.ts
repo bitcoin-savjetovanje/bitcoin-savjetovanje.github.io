@@ -406,7 +406,7 @@ backupwallet "/putanja/do/izdvojene-mape/vjezbeni-nakon-promjene.dat"`,
   finalCtaTitle:
     "Želite provjeriti svoj plan lozinki, UTXO higijenu i prijelaz na siguran backup?",
   finalCtaPrompt:
-    "U besplatnom 15-minutnom uvodnom razgovoru možemo proći vašu pripremu vježbenog sustava, strategiju odvajanja lozinki i pravila prije stvarnih sredstava. Nikada ne šaljete privatne ključeve, backup datoteke, lozinke ni iznose.",
+    "U individualnom razgovoru (Value for Value, bez plaćanja unaprijed) možemo proći vašu pripremu vježbenog sustava, strategiju odvajanja lozinki i pravila prije stvarnih sredstava. Nikada ne šaljete privatne ključeve, backup datoteke, lozinke ni iznose.",
   finalCtaNote:
     "Savjetovanje radi po Value for Value principu i nikada ne preuzima kontrolu nad vašim sredstvima niti traži pristup uređajima.",
 }

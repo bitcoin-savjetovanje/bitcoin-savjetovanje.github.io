@@ -39,9 +39,10 @@
   padding-inline: clamp(1rem, 4vw, 2rem);
 }
 
-.bitcoin-today-hero {
+.bitcoin-today-hero,
+.bitcoin-today-hero-stage {
   position: relative;
-  padding-block: clamp(3.5rem, 8vw, 7rem) clamp(3.5rem, 7vw, 6rem);
+  padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2.5rem, 5vw, 4rem);
   border-bottom: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
   background:
     radial-gradient(
@@ -57,8 +58,42 @@
     var(--background);
 }
 
+.bitcoin-today-hero--metrics {
+  padding-block: 1.75rem clamp(3.5rem, 6.5vw, 5.5rem);
+  background: var(--background);
+}
+
+.bitcoin-today-hero--metrics .bitcoin-today-refresh-panel {
+  margin-top: 0;
+}
+
+.bitcoin-today-hero__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(1.75rem, 4.5vw, 3.75rem);
+  align-items: center;
+}
+
 .bitcoin-today-hero__copy {
-  max-width: 850px;
+  min-width: 0;
+  max-width: 680px;
+}
+
+.bitcoin-today-hero__visual {
+  min-width: 0;
+  margin: 0;
+}
+
+.bitcoin-today-hero__visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--bitcoin-today-panel-radius);
+  outline: 1px solid var(--image-outline);
+  outline-offset: -1px;
+  box-shadow: var(--shadow-border);
 }
 
 .bitcoin-today-eyebrow {
@@ -70,7 +105,8 @@
   line-height: 1.4;
 }
 
-.bitcoin-today-hero h1 {
+.bitcoin-today-hero h1,
+.bitcoin-today-hero-stage h1 {
   max-width: 13ch;
   margin: 0;
   font-size: clamp(3rem, 7vw, 5.5rem);
@@ -1233,6 +1269,12 @@
   }
 }
 
+@media (max-width: 960px) {
+  .bitcoin-today-hero__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 600px) {
   .bitcoin-today-hero {
     padding-top: 3.5rem;
@@ -1318,7 +1360,8 @@
     padding-inline: 0.85rem;
   }
 
-  .bitcoin-today-hero h1 {
+  .bitcoin-today-hero h1,
+  .bitcoin-today-hero-stage h1 {
     font-size: 2.65rem;
   }
 

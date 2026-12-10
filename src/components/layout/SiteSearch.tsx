@@ -11,6 +11,14 @@ import { Loader2, Search, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import type { SearchEntry } from "@/content/search"
+import {
+  BITCOIN_STANDARD_CHECK_PATH,
+  BUDGET_ZERO_PATH,
+  CONVERSATION_PATH,
+  HOW_BITCOIN_WORKS_PATH,
+  SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
+  SELF_CUSTODY_SERIES_PATH,
+} from "@/content/site"
 
 type LoadState = "idle" | "loading" | "ready" | "error"
 
@@ -29,6 +37,59 @@ type SiteSearchProps = {
 
 const EMPTY_QUERY_LIMIT = 6
 const QUERY_RESULT_LIMIT = 8
+const CURATED_QUICK_MENU_HREFS = [
+  BITCOIN_STANDARD_CHECK_PATH,
+  BUDGET_ZERO_PATH,
+  SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
+  SELF_CUSTODY_SERIES_PATH,
+  HOW_BITCOIN_WORKS_PATH,
+  CONVERSATION_PATH,
+] as const
+
+function normalizeHref(href: string) {
+  const clean = href.split("#")[0] || "/"
+
+  return clean.length > 1 && clean.endsWith("/") ? clean.slice(0, -1) : clean
+}
+
+function getCuratedQuickEntries(entries: IndexedSearchEntry[]) {
+  const byNormalizedHref = new Map<string, IndexedSearchEntry>()
+
+  for (const entry of entries) {
+    const key = normalizeHref(entry.href)
+
+    if (!byNormalizedHref.has(key)) {
+      byNormalizedHref.set(key, entry)
+    }
+  }
+
+  const curated: IndexedSearchEntry[] = []
+  const seenHrefs = new Set<string>()
+
+  for (const href of CURATED_QUICK_MENU_HREFS) {
+    const match = byNormalizedHref.get(normalizeHref(href))
+
+    if (match && !seenHrefs.has(match.href)) {
+      curated.push(match)
+      seenHrefs.add(match.href)
+    }
+  }
+
+  if (curated.length < EMPTY_QUERY_LIMIT) {
+    for (const entry of entries) {
+      if (curated.length >= EMPTY_QUERY_LIMIT) {
+        break
+      }
+
+      if (!seenHrefs.has(entry.href)) {
+        curated.push(entry)
+        seenHrefs.add(entry.href)
+      }
+    }
+  }
+
+  return curated
+}
 
 function normalizeSearchText(value: string) {
   return value
@@ -113,7 +174,7 @@ function searchEntries(entries: IndexedSearchEntry[], query: string) {
   const normalizedQuery = normalizeSearchText(query)
 
   if (!normalizedQuery) {
-    return entries.slice(0, EMPTY_QUERY_LIMIT)
+    return getCuratedQuickEntries(entries)
   }
 
   const tokens = normalizedQuery.split(" ").filter(Boolean)
@@ -166,7 +227,7 @@ export function SiteSearch({ onOpen }: SiteSearchProps) {
   const searchId = useId()
   const inputRef = useRef<HTMLInputElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
-  const panelRef = useRef<HTMLDivElement>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
   const loadPromiseRef = useRef<Promise<void> | null>(null)
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
@@ -200,7 +261,7 @@ export function SiteSearch({ onOpen }: SiteSearchProps) {
   }, [loadEntries, onOpen])
 
   const closeSearch = useCallback(() => {
-    setOpen(false)
+    dialogRef.current?.close()
   }, [])
 
   const indexedEntries = useMemo(
@@ -213,32 +274,40 @@ export function SiteSearch({ onOpen }: SiteSearchProps) {
   )
   const hasQuery = normalizeSearchText(deferredQuery).length > 0
   const panelId = `${searchId}-panel`
+  const searchTitleId = `${searchId}-title`
   const inputId = `${searchId}-input`
   const statusId = `${searchId}-status`
 
   useEffect(() => {
-    if (!open) {
+    const dialog = dialogRef.current
+
+    if (!dialog) {
       return
     }
 
-    const frame = window.requestAnimationFrame(() => {
-      inputRef.current?.focus()
-    })
+    if (open) {
+      if (!dialog.open) {
+        dialog.showModal()
+      }
 
-    return () => {
-      window.cancelAnimationFrame(frame)
+      inputRef.current?.focus()
+
+      const frame = window.requestAnimationFrame(() => {
+        inputRef.current?.focus()
+      })
+
+      return () => {
+        window.cancelAnimationFrame(frame)
+      }
+    }
+
+    if (dialog.open) {
+      dialog.close()
     }
   }, [open])
 
   useEffect(() => {
     function handleKeydown(event: KeyboardEvent) {
-      if (event.key === "Escape" && open) {
-        event.preventDefault()
-        closeSearch()
-        buttonRef.current?.focus()
-        return
-      }
-
       if (
         (event.metaKey || event.ctrlKey) &&
         event.key.toLocaleLowerCase("hr-HR") === "k"
@@ -259,36 +328,56 @@ export function SiteSearch({ onOpen }: SiteSearchProps) {
     return () => {
       window.removeEventListener("keydown", handleKeydown)
     }
-  }, [closeSearch, open, openSearch])
+  }, [openSearch])
 
   useEffect(() => {
-    if (!open) {
+    const dialog = dialogRef.current
+
+    if (!open || !dialog || "closedBy" in HTMLDialogElement.prototype) {
       return
     }
 
-    function handlePointerDown(event: PointerEvent) {
-      const target = event.target
+    let pressedOutside = false
 
-      if (!(target instanceof Node)) {
-        return
-      }
+    function isOutside(event: PointerEvent, targetDialog: HTMLDialogElement) {
+      const rect = targetDialog.getBoundingClientRect()
 
-      if (
-        panelRef.current?.contains(target) ||
-        buttonRef.current?.contains(target)
-      ) {
-        return
-      }
-
-      closeSearch()
+      return (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      )
     }
 
-    document.addEventListener("pointerdown", handlePointerDown)
+    function handlePointerDown(event: PointerEvent) {
+      if (dialog) {
+        pressedOutside = isOutside(event, dialog)
+      }
+    }
+
+    function handlePointerUp(event: PointerEvent) {
+      if (dialog && pressedOutside && isOutside(event, dialog)) {
+        dialog.close()
+      }
+
+      pressedOutside = false
+    }
+
+    function handlePointerCancel() {
+      pressedOutside = false
+    }
+
+    dialog.addEventListener("pointerdown", handlePointerDown)
+    dialog.addEventListener("pointerup", handlePointerUp)
+    dialog.addEventListener("pointercancel", handlePointerCancel)
 
     return () => {
-      document.removeEventListener("pointerdown", handlePointerDown)
+      dialog.removeEventListener("pointerdown", handlePointerDown)
+      dialog.removeEventListener("pointerup", handlePointerUp)
+      dialog.removeEventListener("pointercancel", handlePointerCancel)
     }
-  }, [closeSearch, open])
+  }, [open])
 
   useEffect(() => {
     setActiveIndex(0)
@@ -307,6 +396,12 @@ export function SiteSearch({ onOpen }: SiteSearchProps) {
   }
 
   function handleInputKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+    if (event.key === "Escape") {
+      event.preventDefault()
+      closeSearch()
+      return
+    }
+
     if (!results.length) {
       return
     }
@@ -326,9 +421,9 @@ export function SiteSearch({ onOpen }: SiteSearchProps) {
         ref={buttonRef}
         type="button"
         variant="outline"
-        size="icon"
         className="site-search__trigger"
         aria-label="Pretražite stranicu"
+        title="Pretražite stranicu (⌘K ili /)"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => {
@@ -340,17 +435,28 @@ export function SiteSearch({ onOpen }: SiteSearchProps) {
           openSearch()
         }}
       >
-        <Search className="size-4" />
+        <Search className="size-4" aria-hidden="true" />
+        <kbd className="site-search__shortcut" aria-hidden="true">
+          ⌘K
+        </kbd>
       </Button>
 
-      {open ? (
+      <dialog
+        ref={dialogRef}
+        id={panelId}
+        className="site-search__dialog"
+        {...({ closedby: "any" } as Record<string, string>)}
+        aria-labelledby={searchTitleId}
+        onClose={() => setOpen(false)}
+      >
         <div
-          ref={panelRef}
-          id={panelId}
           className="site-search__panel"
           role="search"
-          aria-label="Pretraga stranice"
+          aria-labelledby={searchTitleId}
         >
+          <h2 id={searchTitleId} className="sr-only">
+            Pretraga stranice
+          </h2>
           <form className="site-search__form" onSubmit={handleSubmit}>
             <label className="sr-only" htmlFor={inputId}>
               Pretražite vodiče i stranice
@@ -389,7 +495,7 @@ export function SiteSearch({ onOpen }: SiteSearchProps) {
           </form>
 
           <p id={statusId} className="site-search__status" aria-live="polite">
-            {hasQuery ? resultCountLabel(results.length) : "Preporučeno"}
+            {hasQuery ? resultCountLabel(results.length) : "Brzi izbornik"}
           </p>
 
           {loadState === "loading" && entries.length === 0 ? (
@@ -445,7 +551,7 @@ export function SiteSearch({ onOpen }: SiteSearchProps) {
             )
           ) : null}
         </div>
-      ) : null}
+      </dialog>
     </div>
   )
 }

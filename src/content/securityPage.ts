@@ -1,3 +1,10 @@
+import {
+  BITCOIN_STANDARD_CHECK_PATH,
+  CONVERSATION_PATH,
+} from "./site"
+
+const securityConversationPath = `${CONVERSATION_PATH}?tema=sigurnost`
+
 export const securitySituations = [
   {
     title: "Bitcoin je na burzi ili kod skrbnika",
@@ -76,142 +83,6 @@ export const securityRiskDimensions = [
   },
 ] as const
 
-export const custodyModels = [
-  {
-    id: "self-custody",
-    title: "Samostalno skrbništvo",
-    summary:
-      "Najviše neposredne kontrole, uz najveću osobnu operativnu odgovornost.",
-    gains: [
-      "neposrednu kontrolu",
-      "manju ovisnost o pružatelju",
-      "mogućnost vlastitog sigurnosnog dizajna",
-    ],
-    dependencies: [
-      "vlastitom znanju",
-      "disciplini",
-      "dokumentaciji",
-      "pravilnom oporavku",
-      "održavanju kroz vrijeme",
-    ],
-    risks: [
-      "korisnička pogreška",
-      "zaborav",
-      "jedna osoba koja zna sve",
-      "previše složen sustav",
-      "netestirani oporavak",
-    ],
-    fit: "Kada osoba razumije odgovornost, može održavati sustav i ima smislen plan kontinuiteta.",
-  },
-  {
-    id: "custodian",
-    title: "Skrbnik ili platforma",
-    summary:
-      "Manji tehnički teret, uz ovisnost o računu, pružatelju i njegovim pravilima.",
-    gains: [
-      "jednostavniji pristup",
-      "korisničku podršku",
-      "mogućnost institucionalnog oporavka računa",
-      "manji tehnički teret",
-    ],
-    dependencies: [
-      "pružatelju",
-      "njegovoj solventnosti",
-      "pravilima računa",
-      "identifikaciji",
-      "dostupnosti usluge",
-      "regulatornom i pravnom okruženju",
-    ],
-    risks: [
-      "gubitak pristupa računu",
-      "ograničenja povlačenja",
-      "propast ili kompromitacija pružatelja",
-      "manjak privatnosti",
-      "promjena pravila",
-    ],
-  },
-  {
-    id: "layered",
-    title: "Slojeviti ili hibridni model",
-    summary:
-      "Različite namjene imaju različite slojeve, ali cijeli sustav traži jasnu evidenciju.",
-    gains: [
-      "različite modele za različite namjene",
-      "smanjenje oslanjanja na jednu točku",
-      "postupni prijelaz prema većoj samostalnosti",
-      "odvajanje operativnog i dugoročnog sloja",
-    ],
-    dependencies: [
-      "jasnom razumijevanju svrhe svakog sloja",
-      "dobroj evidenciji",
-      "više postupaka",
-      "redovitoj reviziji",
-    ],
-    risks: [
-      "zbunjenost",
-      "neusklađena dokumentacija",
-      "zaboravljena sredstva",
-      "previše različitih postupaka",
-    ],
-  },
-  {
-    id: "collaborative",
-    title: "Suradnički ili profesionalno potpomognut model",
-    summary:
-      "Odgovornost se raspodjeljuje, uz veću potrebu za jasnim ulogama i koordinacijom.",
-    gains: [
-      "raspodjelu odgovornosti",
-      "mogućnost višestrukog odobravanja",
-      "stručnu podršku",
-      "smanjenu ovisnost o jednoj osobi",
-    ],
-    dependencies: [
-      "kvaliteti pružatelja",
-      "ugovorima",
-      "komunikaciji",
-      "razumijevanju uloga",
-      "dugoročnom kontinuitetu drugih strana",
-    ],
-    risks: [
-      "nejasne odgovornosti",
-      "ovisnost o drugim osobama",
-      "pogrešno razumijevanje modela",
-      "lažan osjećaj sigurnosti",
-      "regulatorni ili ugovorni rizici",
-    ],
-  },
-] as const
-
-export const exampleStartingPoint = [
-  "jedan signer wallet i jedna neprovjerena sigurnosna kopija",
-  "wallet passphrase koju pamti samo vlasnik",
-  "partner zna da Bitcoin postoji, ali ne zna prvi korak",
-  "nema neskrivene obiteljske upute",
-  "oporavak nikada nije testiran",
-  "nema datuma sigurnosne revizije",
-  "previše povezanih informacija nalazi se na jednom mjestu",
-] as const
-
-export const exampleRisks = [
-  "jedna ključna osoba",
-  "jedna lokacija",
-  "zaborav ili gubitak wallet passphrase",
-  "netestiran oporavak",
-  "partner bez sigurnog prvog koraka",
-  "dokumentacija koja ne razlikuje upute od tajni",
-] as const
-
-export const exampleAfterReview = [
-  "odabran model prikladan stvarnoj situaciji",
-  "razdvojene pojedinačne točke kvara",
-  "neskrivena uputa bez pristupnih tajni",
-  "jasno određena osoba od povjerenja",
-  "zapisan prvi korak oporavka",
-  "pravila što se nikada ne smije napraviti",
-  "testiran postupak bez otkrivanja ili premještanja sredstava",
-  "datum sljedeće sigurnosne revizije",
-] as const
-
 export const securityPlanParts = [
   {
     title: "Odabrani model",
@@ -267,35 +138,12 @@ export const securityPlanParts = [
   },
 ] as const
 
-export const trustedPersonShouldKnow = [
-  "da sustav postoji",
-  "koju ulogu Bitcoin ima",
-  "gdje se nalazi neskrivena uputa",
-  "koji je prvi siguran korak",
-  "koga kontaktirati",
-  "koje uređaje ili dokumente treba sačuvati",
-  "što nikada ne smiju napraviti",
-  "kada je sustav posljednji put provjeren",
-] as const
-
-export const trustedPersonDoesNotNeed = [
-  "privatne ključeve",
-  "Bitcoin Core wallet backup datoteke",
-  "wallet passphraseove",
-  "početne riječi drugih walleta",
-  "PIN-ove",
-  "dodatne pristupne lozinke",
-  "sve lokacije sigurnosnih kopija",
-  "neposredan pristup cijelom iznosu",
-  "mogućnost samostalnog improviziranja pod pritiskom",
-] as const
-
 export const securityTests = [
   {
     id: "understanding",
     title: "Razumijevanje",
     items: [
-      "zna li vlasnik objasniti model bez oslanjanja na pamćenje",
+      "znate li objasniti model bez oslanjanja na pamćenje",
       "razumije li partner svoju ulogu",
       "zna li osoba od povjerenja prvi korak",
     ],
@@ -313,7 +161,7 @@ export const securityTests = [
     id: "unavailability",
     title: "Nedostupnost",
     items: [
-      "može li partner sačuvati sustav ako je vlasnik privremeno nedostupan",
+      "može li partner sačuvati sustav ako ste privremeno nedostupni",
       "zna li koga kontaktirati",
       "zna li što ne treba dirati",
     ],
@@ -343,7 +191,7 @@ export const redLineItems = [
   "pristup novčaniku",
   "pristup uređajima",
   "udaljeni pristup računalu",
-  "Bitcoin ili potpisanu transakciju na zahtjev savjetnika",
+  "Bitcoin ili potpisanu transakciju na moj zahtjev",
   "dokument koji samostalno omogućuje pristup sredstvima",
 ] as const
 
@@ -370,42 +218,6 @@ export const notNeededToDescribe = [
   "detalje koji omogućuju povezivanje svih dijelova sustava",
 ] as const
 
-export const securityContexts = [
-  {
-    id: "personal",
-    title: "Osobni Bitcoin",
-    copy: "Fokus je na modelu skrbništva, sigurnosnim navikama, pojedinačnim točkama kvara, oporavku, dokumentaciji i osobi od povjerenja.",
-    href: "/osobno/",
-    linkLabel: "Pogledajte osobni Bitcoin sustav",
-    dataLink: "security-context-personal",
-  },
-  {
-    id: "family",
-    title: "Obiteljski Bitcoin",
-    copy: "Fokus je na zajedničkom razumijevanju, partnerovu prvom koraku, podjeli informacija, kontinuitetu te razlikovanju sigurnosnog i pravnog nasljeđivanja.",
-    href: "/obitelj/",
-    linkLabel: "Pogledajte Bitcoin u obitelji",
-    dataLink: "security-context-family",
-  },
-  {
-    id: "business",
-    title: "Poslovni Bitcoin",
-    copy: "Fokus je na evidenciji, ovlastima, odobravanju, razdvajanju privatnog i poslovnog Bitcoina, nedostupnosti ključne osobe te vanjskim stručnjacima.",
-    links: [
-      {
-        href: "/poduzetnici/",
-        label: "Pogledajte Bitcoin za poduzetnike",
-        dataLink: "security-context-entrepreneurs",
-      },
-      {
-        href: "/za-tvrtke/",
-        label: "Pogledajte Bitcoin briefing za upravu",
-        dataLink: "security-context-business",
-      },
-    ],
-  },
-] as const
-
 export const securityServicePaths = [
   {
     id: "assessment",
@@ -413,17 +225,17 @@ export const securityServicePaths = [
     title: "Besplatna provjera Bitcoin standarda",
     copy: "Deset pitanja u oko tri minute. Ne traži e-adresu, a odgovori ostaju samo u radnoj memoriji otvorene stranice.",
     meta: "10 pitanja · oko 3 minute · bez e-adrese",
-    href: "/provjera-bitcoin-standarda/",
+    href: BITCOIN_STANDARD_CHECK_PATH,
     linkLabel: "Napravite besplatnu provjeru",
     dataLink: "security-service-assessment",
   },
   {
     id: "consultation",
     kicker: "Imate jedno konkretno sigurnosno pitanje",
-    title: "Bitcoin konzultacija",
+    title: "Individualni Bitcoin razgovor",
     copy: "Za odabir tipa skrbništva, pojedinačne točke kvara, partnerov prvi korak, oporavak ili postupni prijelaz prema većoj samostalnosti.",
     meta: "Value for Value · bez cijene unaprijed",
-    href: "/razgovor/?tema=sigurnost",
+    href: securityConversationPath,
     linkLabel: "Rezervirajte razgovor",
     dataLink: "security-service-consultation",
   },
@@ -433,7 +245,7 @@ export const securityServicePaths = [
     title: "Povezivanje cijelog sustava",
     copy: "Za situacije u kojima su sigurnost, prihod, dug, partner, obitelj, neto imovina, nekretnine, posao i kontinuitet međusobno povezani.",
     meta: "Opseg prema situaciji · Value for Value",
-    href: "/razgovor/?tema=sigurnost",
+    href: securityConversationPath,
     linkLabel: "Razgovarajmo o vašoj situaciji",
     dataLink: "security-service-personal-standard",
   },
@@ -445,7 +257,7 @@ export const founderExperience = [
   "rad u Bitcoin industriji od 2020.",
   "puni Bitcoin standard od 10.2020.",
   "više od 10.000 sati rada i učenja",
-  "rad sa Saifedeanom Ammousom",
+  "bliski rad sa Saifedeanom Ammousom",
   "javni edukativni rad kroz DvadesetJedan",
-  "primjena sigurnosnih pitanja unutar osobnog Bitcoin standarda",
+  "primjena sigurnosnih pravila unutar vlastitog osobnog Bitcoin standarda",
 ] as const

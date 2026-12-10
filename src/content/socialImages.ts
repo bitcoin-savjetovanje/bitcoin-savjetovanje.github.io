@@ -36,9 +36,9 @@ export const socialImages = {
     height: 630,
   }),
   pavaoPahljina: socialImage({
-    path: "/pavao-pahljina.webp",
-    width: 800,
-    height: 800,
+    path: "/images/social/pavao-pahljina-og-2026.jpg",
+    width: 1200,
+    height: 630,
   }),
   guidesIndex: socialImage({
     path: "/images/social/vodici-og-20260623.jpg",
@@ -102,8 +102,8 @@ export const socialImages = {
   }),
   businessBitcoin: socialImage({
     path: "/images/guide-sections/bitcoin-etfovi-riznice-tri-odluke-20260701.webp",
-    width: 1672,
-    height: 941,
+    width: 1200,
+    height: 675,
   }),
   conversation: socialImage({
     path: "/images/razgovor-hero-20260601.jpg",
@@ -177,8 +177,14 @@ const guideCoverDimensionsByPath: Record<
     width: 1536,
     height: 1024,
   },
+  "/images/stvarni-visak-cover-20260625.jpg": { width: 1774, height: 887 },
   "/images/stvarni-visak-cover-20260625.png": { width: 1774, height: 887 },
+  "/images/dca-nije-dovoljan-cover-20260625.jpg": { width: 1774, height: 887 },
   "/images/dca-nije-dovoljan-cover-20260625.png": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/dug-je-buduci-novac-cover-20260625.jpg": {
     width: 1774,
     height: 887,
   },
@@ -186,7 +192,16 @@ const guideCoverDimensionsByPath: Record<
     width: 1774,
     height: 887,
   },
+  "/images/dug-ili-bitcoin-cover-20260625.jpg": { width: 1774, height: 887 },
+  "/images/ne-zaduzujte-se-za-bitcoin-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
   "/images/ne-zaduzujte-se-za-bitcoin-cover-20260625.png": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/prihod-nije-slobodan-novac-cover-20260625.jpg": {
     width: 1774,
     height: 887,
   },
@@ -194,7 +209,15 @@ const guideCoverDimensionsByPath: Record<
     width: 1774,
     height: 887,
   },
+  "/images/starost-novca-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
   "/images/starost-novca-cover-20260625.png": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/bitcoin-etfovi-i-riznicke-kompanije-cover-20260625.jpg": {
     width: 1774,
     height: 887,
   },
@@ -202,9 +225,116 @@ const guideCoverDimensionsByPath: Record<
     width: 1774,
     height: 887,
   },
+  "/images/od-duga-prema-vlasnistvu-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
   "/images/od-duga-prema-vlasnistvu-cover-20260625.png": {
     width: 1774,
     height: 887,
+  },
+  "/images/davanje-u-proracunu-nulte-osnove-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/davanje-bez-duga-cover-20260625.jpg": { width: 1774, height: 887 },
+  "/images/novac-dolazi-od-ljudi-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/niste-zakasnili-u-bitcoin-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/bitcoin-nije-kripto-portfelj-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/bitcoin-kao-novac-cover-20260625.jpg": { width: 1774, height: 887 },
+  "/images/pozitivni-neto-priljev-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/digitalni-kredit-nije-bitcoin-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/digitalni-kredit-bitcoin-saylor-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/prihvacanje-bitcoina-u-poslovanju-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/uskladivanje-kupovne-moci-bitcoina-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/cijena-kao-mjera-vremena-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/saylor-bitcoin-ciklus-ponuda-potraznja-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/novac-kapital-potrosnja-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/bitcoin-u-neto-imovini-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/pravilo-trecina-cover-20260625.jpg": { width: 1774, height: 887 },
+  "/images/bitcoin-kao-stopa-prepreke-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/sigurnost-ne-smije-ovisiti-samo-o-vama-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/samostalna-pohrana-ili-skrbnik-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/obiteljski-pristup-bitcoinu-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/poslovni-bitcoin-nije-privatni-bitcoin-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/zaba-bitcoin-etf-certifikat-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/zaba-bitcoin-etf-certifikat-cover-20260625.png": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/kada-bitcoin-postane-distrakcija-cover-20260625.jpg": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/kada-bitcoin-postane-distrakcija-cover-20260625.png": {
+    width: 1774,
+    height: 887,
+  },
+  "/images/bitcoin-core-standard-cover-20261208.jpg": {
+    width: 1600,
+    height: 800,
+  },
+  "/images/ne-cekajte-savrseno-dno-bitcoina-cover-20261208.jpg": {
+    width: 1600,
+    height: 800,
+  },
+  "/images/guide-kriptografija/01-naslovna-trezor.jpg": {
+    width: 1376,
+    height: 768,
   },
   "/images/stvarni-visak-hero.png": { width: 1774, height: 887 },
   "/images/dca-nije-dovoljan-hero.png": { width: 1774, height: 887 },
@@ -269,10 +399,11 @@ const guideCoverDimensionsByPath: Record<
 }
 
 export function guideCoverSocialImage(path: string): SocialImageMeta {
-  const dimensions = guideCoverDimensionsByPath[path] ?? {
-    width: 1200,
-    height: 630,
-  }
+  const dimensions =
+    guideCoverDimensionsByPath[path] ??
+    (/^\/images\/[^/]+-cover-20260625\.(jpg|png)$/i.test(path)
+      ? { width: 1774, height: 887 }
+      : { width: 1200, height: 630 })
 
   return socialImage({
     path,

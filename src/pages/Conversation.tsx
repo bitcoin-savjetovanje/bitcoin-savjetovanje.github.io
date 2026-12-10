@@ -29,23 +29,42 @@ export function Conversation() {
     <div className="open-practice op-booking-page">
       <Seo {...conversationRoute} />
       <header className="op-booking-hero">
-        <div className="op-shell op-booking-hero__grid">
-          <div className="op-booking-copy">
-            <p className="op-eyebrow">REZERVACIJA RAZGOVORA</p>
-            <h1>Dođite sa stvarnom situacijom.</h1>
-            <p className="op-booking-lead">
-              Ne morate unaprijed znati treba li vam jedan razgovor ili dulja
-              suradnja. Dovoljno je opisati pitanje, odluku ili dio svojeg
-              Bitcoin sustava koji želite provjeriti.
-            </p>
-            {activeTopic ? (
-              <div className="op-booking-topic" role="status">
-                <span>Odabrani fokus: {activeTopic.label}</span>
-                <p>{activeTopic.question}</p>
-              </div>
-            ) : null}
-          </div>
+        <div className="op-booking-hero-stage">
+          <div className="op-shell op-booking-hero__stage-grid">
+            <div className="op-booking-copy">
+              <p className="op-eyebrow">REZERVACIJA RAZGOVORA</p>
+              <h1>Dođite sa stvarnom situacijom.</h1>
+              <p className="op-booking-lead">
+                Ne morate unaprijed znati treba li vam jedan razgovor ili dulja
+                suradnja. Dovoljno je opisati pitanje, odluku ili dio svojeg
+                Bitcoin sustava koji želite provjeriti.
+              </p>
+              {activeTopic ? (
+                <div className="op-booking-topic" role="status">
+                  <span>Odabrani fokus: {activeTopic.label}</span>
+                  <p>{activeTopic.question}</p>
+                </div>
+              ) : null}
+            </div>
 
+            <figure className="op-booking-hero__visual">
+              <img
+                src="/images/consultation/bitcoin-konzultacija-hero-20260723.webp"
+                alt="Otvorena bilježnica sa šest klesanih kamenih oznaka, mjedeni kompas, olovka i maslinova grančica na mediteranskom stolu uz more."
+                width="1672"
+                height="941"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+              />
+              <figcaption>
+                Jedan miran razgovor o vašoj stvarnoj situaciji, bez šablone.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div className="op-shell op-booking-prep">
           <div className="op-booking-details">
             <div className="op-booking-value">
               <span>V4V</span>
@@ -84,6 +103,23 @@ export function Conversation() {
                 seed riječi, privatnih ključeva, passphraseova i fotografija
                 sigurnosnih kopija. Jedna ili dvije rečenice sasvim su dovoljne
                 za pripremu.
+              </p>
+            </aside>
+
+            <aside
+              className="op-peace-box op-peace-box--compact"
+              aria-labelledby="conversation-peace-box-title"
+            >
+              <p className="op-eyebrow">PSIHOLOŠKI MIR</p>
+              <h3 id="conversation-peace-box-title">
+                Kako točno izgleda kraj razgovora
+              </h3>
+              <p>
+                Na kraju našeg razgovora nikada ne otvaram temu plaćanja.
+                Pozdravimo se uz jasan sljedeći korak i bez ikakve financijske
+                rasprave na pozivu. Ako nakon razgovora osjetite stvarnu
+                vrijednost, sami naknadno odlučujete želite li, koliko i kada
+                uzvratiti.
               </p>
             </aside>
           </div>

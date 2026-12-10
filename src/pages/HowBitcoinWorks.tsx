@@ -204,6 +204,10 @@ export function HowBitcoinWorks() {
   const [viewMode, setViewMode] = useState<"course" | "all">("course")
   const [snapshot, setSnapshot] = useState<BitcoinSnapshot | null>(null)
   const [resetVersion, setResetVersion] = useState(0)
+  const [signedTxDraft, setSignedTxDraft] = useState<{
+    recipient: string
+    amountBtc: number
+  } | null>(null)
   const stageRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -218,6 +222,17 @@ export function HowBitcoinWorks() {
         if (idx >= 0) resolvedStep = idx
       }
       setProgress({ ...saved, activeStepIndex: resolvedStep })
+      if (saved.unlockedSeals.includes("signature")) {
+        const amountMatch = saved.signedTxSummary.match(/(\d+(?:[.,]\d+)?)\s*BTC/i)
+        const recipientMatch = saved.signedTxSummary.match(/(?:->|→)\s*([^·\n]+)$/)
+        const amountBtc = amountMatch
+          ? Number.parseFloat(amountMatch[1].replace(",", "."))
+          : 0.25
+        const recipient = recipientMatch?.[1]?.trim() || "Ana"
+        if (Number.isFinite(amountBtc) && amountBtc > 0) {
+          setSignedTxDraft({ recipient, amountBtc })
+        }
+      }
       setHydrated(true)
     })
     return () => window.cancelAnimationFrame(id)
@@ -311,6 +326,7 @@ export function HowBitcoinWorks() {
 
   const handleReset = () => {
     setProgress(resetProgressStorage())
+    setSignedTxDraft(null)
     setResetVersion((prev) => prev + 1)
     setViewMode("course")
   }
@@ -347,9 +363,18 @@ export function HowBitcoinWorks() {
     [viewMode]
   )
 
-  const handleValidSignedTx = useCallback((signedTxSummary: string) => {
-    setProgress((prev) => ({ ...prev, signedTxSummary }))
-  }, [])
+  const handleValidSignedTx = useCallback(
+    (
+      signedTxSummary: string,
+      details?: { recipient: string; amountBtc: number }
+    ) => {
+      if (details) {
+        setSignedTxDraft(details)
+      }
+      setProgress((prev) => ({ ...prev, signedTxSummary }))
+    },
+    []
+  )
 
   const handleUtxoConfigured = useCallback(
     ({
@@ -414,6 +439,8 @@ export function HowBitcoinWorks() {
         return (
           <UtxoLab
             unlocked={isUnlocked("utxo")}
+            recipient={signedTxDraft?.recipient}
+            amountBtc={signedTxDraft?.amountBtc}
             onTxConfigured={handleUtxoConfigured}
             onUnlock={() => unlockSeal("utxo")}
           />

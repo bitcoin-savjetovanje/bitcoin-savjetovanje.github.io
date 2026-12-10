@@ -31,6 +31,8 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --background: #fbfaf5;
   --foreground: #171612;
   --card: #fffdf8;
@@ -190,8 +192,9 @@
 }
 
 @theme inline {
-  --font-sans: "Geist Variable", sans-serif;
-  --font-display: "Geist Variable", sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -235,6 +238,8 @@
 @layer base {
   html {
     @apply font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
     scroll-behavior: smooth;
     text-size-adjust: 100%;
@@ -296,7 +301,7 @@
         [aria-hidden="true"] *
       )
     ) {
-    font-family: var(--font-sans) !important;
+    font-family: var(--font-sans);
   }
 
   @supports not (overflow: clip) {
@@ -344,6 +349,12 @@
     .advanced-guide-card p,
     .guide-roadmap-card p
   ) {
+    text-wrap: pretty;
+  }
+
+  article p,
+  .guide-prose p,
+  .long-form-copy p {
     text-wrap: pretty;
   }
 }
@@ -589,7 +600,6 @@
     max-width: 34rem;
     margin-top: 1rem;
     color: var(--ink-soft);
-    font-family: Georgia, ui-serif, serif;
     font-size: 1.02rem;
     line-height: 1.58;
   }
@@ -607,10 +617,10 @@
 
   .bitcoin-advice-hero .hero-title {
     max-width: 18ch !important;
-    font-family: Georgia, ui-serif, serif;
+    font-family: var(--font-serif);
     font-size: clamp(2.5rem, 3.35vw, 3.7rem) !important;
-    font-weight: 400;
-    line-height: 1.02 !important;
+    font-weight: 600;
+    line-height: 1.04 !important;
   }
 
   .bitcoin-advice-hero .hero-subtitle {
@@ -3223,7 +3233,7 @@
   border-radius: 999px;
   padding: 0.42rem 0.55rem 0.42rem 0.16rem;
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif !important;
+  font-family: var(--font-sans);
   font-size: 1.05rem;
   letter-spacing: 0;
   line-height: 1;
@@ -3245,7 +3255,7 @@
 }
 
 .site-header__brand span {
-  font-family: Georgia, ui-serif, serif !important;
+  font-family: var(--font-sans);
 }
 
 .site-header__logo {
@@ -3282,7 +3292,7 @@
   border-radius: 999px;
   padding: 0.46rem 0.78rem;
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-sans);
   font-size: 0.9rem;
   font-weight: 400;
   line-height: 1.4;
@@ -3324,9 +3334,9 @@
   min-height: 2.9rem;
   border-radius: 0.68rem !important;
   padding-inline: 1.45rem !important;
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-sans);
   font-size: 0.95rem !important;
-  font-weight: 700 !important;
+  font-weight: 600;
   letter-spacing: 0;
   box-shadow: 0 10px 22px rgba(33, 63, 49, 0.16);
 }
@@ -3569,7 +3579,7 @@
 .site-search__result-title {
   min-width: 0;
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-sans);
   font-size: 0.98rem;
   line-height: 1.24;
   overflow-wrap: anywhere;
@@ -3659,7 +3669,7 @@
   border-radius: 0.65rem;
   background: color-mix(in oklab, var(--paper), white 8%);
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-sans);
   box-shadow: var(--shadow-border);
   transition:
     background-color 160ms ease,
@@ -3704,9 +3714,9 @@
 .guide-hero h1 {
   margin-top: 0.95rem;
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
-  font-weight: 400;
-  letter-spacing: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.028em;
 }
 
 .guides-index-hero h1 {
@@ -3717,7 +3727,6 @@
   max-width: 43rem;
   margin-top: 1rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1.05rem;
   line-height: 1.56;
 }
@@ -4255,9 +4264,9 @@
 .guide-extra-cta-card h2,
 .guide-final-cta-card h2 {
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
-  font-weight: 400;
-  letter-spacing: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .guide-visual-card h2,
@@ -4413,9 +4422,9 @@
 
 .bip110-article__toc h2 {
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.42rem, 2vw, 1.8rem);
-  font-weight: 400;
+  font-weight: 600;
 }
 
 .bip110-article__body {
@@ -4427,11 +4436,14 @@
 .bip110-article__body h2,
 .bip110-article__body h3 {
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
-  font-weight: 400;
-  letter-spacing: 0;
   scroll-margin-top: 6rem;
   text-wrap: balance;
+}
+
+.bip110-article__body h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .bip110-article__body h2 {
@@ -4511,7 +4523,6 @@
 
 .bip110-article__closing p {
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
   font-size: clamp(1.1rem, 1.8vw, 1.35rem);
   line-height: 1.48;
 }
@@ -4666,7 +4677,6 @@
 .guide-callout p {
   margin: 0;
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
   font-size: clamp(1.2rem, 2vw, 1.55rem);
   line-height: 1.42;
 }
@@ -4720,9 +4730,9 @@
 .guide-data-card strong {
   display: block;
   color: color-mix(in oklab, var(--guide-theme), var(--ink) 28%);
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.35rem, 2vw, 1.9rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.1;
 }
 
@@ -4920,9 +4930,9 @@
 }
 
 .guide-related-card h3 {
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-sans);
   font-size: 1.05rem;
-  font-weight: 400;
+  font-weight: 650;
   line-height: 1.2;
 }
 
@@ -4938,9 +4948,9 @@
 
 .guide-faq-section h2 {
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.55rem, 2.2vw, 2.1rem);
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: 0;
   line-height: 1.16;
 }
@@ -5062,13 +5072,11 @@
 
 .home-editorial-page h1,
 .home-editorial-page h2,
-.home-editorial-page h3,
 .home-hero h1,
-.home-hero h2,
-.home-hero h3 {
-  font-family: Georgia, ui-serif, serif;
-  font-weight: 400;
-  letter-spacing: 0;
+.home-hero h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .editorial-section + .editorial-section {
@@ -5180,7 +5188,6 @@
   margin-top: 1.45rem;
   max-width: 36.5rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: clamp(1.08rem, 1.22vw, 1.24rem);
   line-height: 1.55;
 }
@@ -5195,7 +5202,6 @@
   width: auto;
   border-radius: 0.42rem !important;
   padding: 0.78rem 1.5rem !important;
-  font-family: Georgia, ui-serif, serif;
   font-size: 1rem !important;
   font-weight: 700 !important;
   letter-spacing: 0;
@@ -5232,7 +5238,6 @@
 .hero-trust-note p,
 .hero-trust-note ul {
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
   font-size: 0.9rem;
   line-height: 1.34;
 }
@@ -5385,7 +5390,7 @@
     1.1rem 1.25rem 2.2rem rgba(61, 45, 26, 0.16),
     inset -0.35rem 0 0 rgba(90, 69, 42, 0.08);
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-serif);
   text-align: center;
   transform: rotate(1.5deg);
 }
@@ -5440,7 +5445,6 @@
   background: linear-gradient(180deg, var(--linen), var(--stone));
   box-shadow: 0 0.8rem 1.4rem rgba(59, 43, 24, 0.14);
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   transform: perspective(500px) rotateX(58deg) rotateZ(-1deg);
   transform-origin: 50% 100%;
 }
@@ -5493,9 +5497,8 @@
   display: block;
   margin-top: 0.3rem;
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1.05rem;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.15;
 }
 
@@ -5516,7 +5519,6 @@
   background: rgba(255, 252, 246, 0.72);
   padding: 0.55rem 0.6rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 0.78rem;
   line-height: 1.2;
 }
@@ -5576,7 +5578,7 @@
   border-radius: 999px;
   background: var(--bitcoin-orange);
   color: white;
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-serif);
   font-size: 1.35rem;
   box-shadow: 0 0.85rem 1.8rem rgba(223, 123, 34, 0.24);
 }
@@ -5738,7 +5740,6 @@
 .recognition-section__copy p:not(.section-eyebrow),
 .recognition-section__cta p {
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   line-height: 1.52;
 }
 
@@ -5802,7 +5803,6 @@
 .recognition-card p {
   margin-top: 0.65rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 0.9rem;
   line-height: 1.44;
 }
@@ -5858,7 +5858,6 @@
   max-width: 50rem;
   margin-top: 1rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1.04rem;
   line-height: 1.58;
 }
@@ -5902,16 +5901,14 @@
   display: block;
   margin-top: 0.45rem;
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
   font-size: clamp(1.55rem, 2.35vw, 2.08rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.04;
 }
 
 .standard-check-teaser__panel p {
   margin-top: 1rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 0.98rem;
   line-height: 1.45;
 }
@@ -5959,7 +5956,6 @@
   max-width: 48rem;
   margin-top: 1rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1.04rem;
   line-height: 1.58;
 }
@@ -6003,9 +5999,8 @@
   display: block;
   margin-top: 0.45rem;
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
   font-size: clamp(1.45rem, 2.25vw, 2rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.05;
 }
 
@@ -6020,7 +6015,6 @@
 .sample-standard-teaser__panel p {
   margin-top: 1rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 0.98rem;
   line-height: 1.45;
 }
@@ -6109,7 +6103,6 @@
   max-width: 13rem;
   margin: 0 auto 0.6rem;
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
   font-size: clamp(1.18rem, 1.35vw, 1.45rem);
   line-height: 1.08;
 }
@@ -6118,7 +6111,6 @@
   max-width: 12rem;
   margin: 0 auto;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: clamp(0.94rem, 1vw, 1.05rem);
   line-height: 1.35;
 }
@@ -6197,7 +6189,7 @@
 
 .icon-medallion__bitcoin {
   color: currentColor;
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-serif);
   font-size: calc(var(--medallion-size) * 0.56);
   font-weight: 700;
   line-height: 1;
@@ -6278,6 +6270,13 @@
 .stone-symbol {
   --stone-symbol-size: 5rem;
   --stone-floor-shadow: rgba(91, 65, 35, 0.18);
+  --stone-seal-light: #f2eadc;
+  --stone-seal-mid: #e4d6c0;
+  --stone-seal-deep: #d2bfa3;
+  --stone-seal-edge: rgba(140, 114, 79, 0.28);
+  --stone-seal-highlight: rgba(255, 252, 245, 0.72);
+  --stone-seal-carve: #5c4328;
+  --stone-seal-carve-accent: #b85d19;
   position: relative;
   display: inline-flex;
   flex: 0 0 auto;
@@ -6286,6 +6285,18 @@
   width: var(--stone-symbol-size);
   height: var(--stone-symbol-size);
   isolation: isolate;
+}
+
+.dark .stone-symbol,
+html.dark .stone-symbol {
+  --stone-floor-shadow: rgba(0, 0, 0, 0.45);
+  --stone-seal-light: #35383d;
+  --stone-seal-mid: #2a2c31;
+  --stone-seal-deep: #1f2125;
+  --stone-seal-edge: rgba(255, 255, 255, 0.12);
+  --stone-seal-highlight: rgba(255, 255, 255, 0.08);
+  --stone-seal-carve: #e6dccb;
+  --stone-seal-carve-accent: #f0a15b;
 }
 
 .stone-symbol::before {
@@ -6306,6 +6317,24 @@
   filter: blur(2px);
   opacity: 0.78;
   transform: translateX(-50%);
+}
+
+.stone-symbol__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 12px 18px rgba(70, 48, 28, 0.14))
+    drop-shadow(0 2px 4px rgba(70, 48, 28, 0.08));
+  transition:
+    transform 180ms ease,
+    filter 180ms ease;
+}
+
+.dark .stone-symbol__svg,
+html.dark .stone-symbol__svg {
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.42))
+    drop-shadow(0 2px 5px rgba(0, 0, 0, 0.28));
 }
 
 .stone-symbol__image {
@@ -6384,7 +6413,7 @@
     ),
     linear-gradient(145deg, var(--stone-soft), var(--stone));
   color: var(--bitcoin-orange);
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-serif);
   font-size: 2.05rem;
   line-height: 1;
   box-shadow:
@@ -6428,7 +6457,6 @@
   max-width: 38.75rem;
   margin: 0.8rem auto 0;
   color: var(--ink-muted);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1rem;
   line-height: 1.52;
 }
@@ -6544,9 +6572,8 @@
 .editorial-level-item h3,
 .three-levels-label {
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1.1rem;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -6558,7 +6585,6 @@
 .three-levels-copy {
   margin-top: 0.36rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 0.98rem;
   line-height: 1.42;
 }
@@ -6601,7 +6627,6 @@
 .three-levels-cta p {
   max-width: 39rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1rem;
   line-height: 1.55;
 }
@@ -6618,7 +6643,6 @@
   border-radius: 0.42rem !important;
   background: color-mix(in oklab, var(--paper), white 8%) !important;
   color: var(--ink) !important;
-  font-family: Georgia, ui-serif, serif;
   font-weight: 700 !important;
 }
 
@@ -6677,7 +6701,6 @@
 .offers-editorial p {
   margin-top: 1.9rem;
   color: var(--ink-muted);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1rem;
   line-height: 1.5;
 }
@@ -6802,7 +6825,6 @@
   gap: 0.35rem;
   margin-top: 0.85rem;
   color: color-mix(in oklab, var(--service-accent), var(--ink) 20%);
-  font-family: Georgia, ui-serif, serif;
   font-size: 0.9rem;
   font-weight: 700;
   line-height: 1.4;
@@ -6843,9 +6865,9 @@
   display: block;
   margin-top: 0.1rem;
   color: color-mix(in oklab, var(--service-accent), var(--ink) 22%);
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-sans);
   font-size: clamp(1.55rem, 2.35vw, 1.9rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.05;
   white-space: nowrap;
 }
@@ -6864,7 +6886,6 @@
   margin-top: 0.8rem;
   margin-bottom: clamp(1.25rem, 1.8vw, 1.65rem);
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 0.88rem;
   line-height: 1.43;
 }
@@ -6932,9 +6953,8 @@
   border-radius: 0.32rem !important;
   background: color-mix(in oklab, var(--paper), var(--sea-mist) 16%) !important;
   color: var(--primary) !important;
-  font-family: Georgia, ui-serif, serif;
   font-size: 0.88rem !important;
-  font-weight: 400 !important;
+  font-weight: 500 !important;
   letter-spacing: 0;
   box-shadow: none !important;
 }
@@ -6995,9 +7015,8 @@
   position: relative;
   padding-bottom: 0.8rem;
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1.08rem;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -7029,7 +7048,6 @@
   max-width: 31rem;
   margin-top: 1.2rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1.08rem;
   line-height: 1.5;
 }
@@ -7090,7 +7108,6 @@
   align-items: flex-start;
   gap: 0.62rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1rem;
   line-height: 1.42;
 }
@@ -7144,7 +7161,7 @@
     0.85rem 1rem 1.8rem rgba(61, 45, 26, 0.14),
     inset -0.35rem 0 0 rgba(90, 69, 42, 0.08);
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-serif);
   text-align: center;
   padding: 1.65rem 0.8rem 0.8rem;
 }
@@ -7199,12 +7216,15 @@
 }
 
 .topic-page h1,
-.topic-page h2,
+.topic-page h2 {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
 .topic-page h3 {
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
-  font-weight: 400;
-  letter-spacing: 0;
 }
 
 .topic-hero {
@@ -7270,7 +7290,6 @@
   max-width: 34rem;
   margin-top: 1.2rem;
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
   font-size: clamp(1.4rem, 2vw, 1.95rem);
   line-height: 1.13;
 }
@@ -7279,7 +7298,6 @@
   max-width: 34rem;
   margin-top: 1.65rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1.02rem;
   line-height: 1.58;
 }
@@ -7440,7 +7458,6 @@
   max-width: 34rem;
   margin-top: 1rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1.02rem;
   line-height: 1.58;
 }
@@ -7667,7 +7684,7 @@
   box-shadow: 0 0.65rem 1.8rem rgba(45, 34, 20, 0.035);
 }
 
-.budget-outcome-card svg {
+.budget-outcome-card > svg {
   width: 2.7rem;
   height: 2.7rem;
   color: var(--bitcoin-orange);
@@ -7739,7 +7756,6 @@
   max-width: 10rem;
   margin-top: 0.7rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 0.92rem;
   line-height: 1.38;
 }
@@ -7778,7 +7794,6 @@
   gap: 0.8rem;
   align-items: start;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1rem;
   line-height: 1.45;
 }
@@ -7799,7 +7814,6 @@
 .budget-split-intro {
   margin-top: 1rem;
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1.06rem;
   line-height: 1.45;
 }
@@ -7807,9 +7821,8 @@
 .bitcoin-money-split h3 {
   margin-top: 1.25rem;
   color: color-mix(in oklab, var(--bitcoin-orange), var(--ink) 24%);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1.08rem;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.3;
 }
 
@@ -7895,7 +7908,6 @@
 .budget-guide-card p {
   margin-top: 0.75rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 0.9rem;
   line-height: 1.45;
 }
@@ -7941,7 +7953,6 @@
 .budget-principle-strip__copy p {
   margin-top: 0.35rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1.05rem;
   line-height: 1.45;
 }
@@ -7957,7 +7968,6 @@
 
 .budget-principle-strip li {
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 0.92rem;
   line-height: 1.35;
 }
@@ -8006,7 +8016,6 @@
   max-width: 45rem;
   margin-top: 1rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1rem;
   line-height: 1.55;
 }
@@ -8062,7 +8071,6 @@
 .custody-final-panel p {
   margin-top: 0.35rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1.05rem;
   line-height: 1.45;
 }
@@ -8991,22 +8999,15 @@
 }
 
 .service-page h1,
-.service-page h2,
-.service-page h3 {
+.service-page h2 {
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
-  font-weight: 400;
-  letter-spacing: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
-.service-page p,
-.service-page li,
-.service-page summary,
-.service-page a,
-.service-page span,
-.service-page em,
-.service-page strong {
-  font-family: Georgia, ui-serif, serif;
+.service-page h3 {
+  color: var(--ink);
 }
 
 .service-page a:focus-visible,
@@ -9264,9 +9265,8 @@
   background: color-mix(in oklab, var(--forest-soft), var(--paper) 58%);
   padding: 1.15rem;
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.55;
 }
 
@@ -9916,14 +9916,13 @@
 .service-faq-list .faq-item summary {
   border-radius: 0;
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
-  font-weight: 400;
+  font-family: var(--font-serif);
+  font-weight: 500;
 }
 
 .service-faq-list .faq-item p {
   max-width: 54rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
 }
 
 .standard-check-page {
@@ -9955,16 +9954,15 @@
 
 .standard-check-hero .hero-title {
   max-width: 12ch;
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-serif);
   font-size: clamp(3rem, 5.2vw, 5.8rem);
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 0.99;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.04;
 }
 
 .standard-check-hero .hero-subtitle {
   max-width: 45rem;
-  font-family: Georgia, ui-serif, serif;
   font-size: clamp(1.08rem, 1.35vw, 1.32rem);
   line-height: 1.56;
 }
@@ -10077,7 +10075,6 @@
 .standard-check-card p {
   margin-top: 0.55rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   font-size: 0.92rem;
   line-height: 1.48;
 }
@@ -10141,17 +10138,16 @@
 
 .topic-standard-check-cta h2 {
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.45rem, 2.2vw, 2.05rem);
-  font-weight: 400;
-  line-height: 1.12;
+  font-weight: 600;
+  line-height: 1.14;
 }
 
 .topic-standard-check-cta p {
   max-width: 40rem;
   margin-top: 0.45rem;
   color: var(--ink-soft);
-  font-family: Georgia, ui-serif, serif;
   line-height: 1.58;
 }
 
@@ -10177,16 +10173,15 @@
 
 .sample-standard-hero .hero-title {
   max-width: 12ch;
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-serif);
   font-size: clamp(3rem, 5.2vw, 5.8rem);
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 0.99;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.04;
 }
 
 .sample-standard-hero .hero-subtitle {
   max-width: 42rem;
-  font-family: Georgia, ui-serif, serif;
   font-size: clamp(1.08rem, 1.35vw, 1.32rem);
   line-height: 1.56;
 }
@@ -11286,9 +11281,9 @@
 
 .guide-security-alert h2 {
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.35rem, 2.4vw, 1.85rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.18;
   text-wrap: balance;
 }
@@ -11539,7 +11534,6 @@
   align-items: flex-start;
   margin-top: 1.15rem;
   color: var(--ink-muted);
-  font-family: Georgia, ui-serif, serif;
   font-size: 0.9rem;
   line-height: 1.45;
 }
@@ -11601,10 +11595,10 @@
   max-width: 17ch;
   margin-top: 0.35rem;
   color: white;
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.55rem, 2.6vw, 2.2rem);
-  font-weight: 400;
-  line-height: 1.08;
+  font-weight: 600;
+  line-height: 1.12;
 }
 
 .standard-assessment-hero-card__facts {
@@ -11637,7 +11631,7 @@
   order: 1;
   margin: 0;
   color: white;
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.35rem, 2.3vw, 2rem);
   font-variant-numeric: tabular-nums;
 }
@@ -11834,7 +11828,6 @@
   width: 100%;
   margin-bottom: 1rem;
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
   line-height: 1.5;
 }
 
@@ -11944,7 +11937,7 @@
 
 .standard-assessment__score strong {
   color: white;
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-serif);
   font-size: clamp(3.2rem, 7vw, 5.3rem);
   font-weight: 400;
   line-height: 0.9;
@@ -12287,6 +12280,16 @@
   transform: scale(0.96);
 }
 
+html.dark .standard-assessment__quick-primary {
+  background: oklch(94% 0.01 90) !important;
+  color: oklch(18% 0.015 72) !important;
+}
+
+html.dark .standard-assessment__quick-primary:hover {
+  background: oklch(98% 0.005 90) !important;
+  color: oklch(18% 0.015 72) !important;
+}
+
 .standard-assessment__quick-reset {
   display: inline-flex;
   padding: 0.65rem 0.8rem;
@@ -12494,11 +12497,16 @@
   align-items: end;
 }
 
-.home-redesign :where(h1, h2, h3) {
+.home-redesign :where(h1, h2) {
   color: var(--ink);
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  letter-spacing: -0.035em;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.home-redesign :where(h3) {
+  color: var(--ink);
   text-wrap: balance;
 }
 
@@ -12597,6 +12605,21 @@
 .home-v2-primary-button:hover {
   background: color-mix(in oklab, var(--forest), black 10%) !important;
   color: white !important;
+}
+
+html.dark .home-v2-primary-button,
+html.dark .home-v2-service-button {
+  background: var(--btcp-navy) !important;
+  color: var(--foreground) !important;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 14%),
+    0 0.7rem 1.5rem rgb(0 0 0 / 35%) !important;
+}
+
+html.dark .home-v2-primary-button:hover,
+html.dark .home-v2-service-button:hover {
+  background: var(--btcp-navy-soft) !important;
+  color: var(--foreground) !important;
 }
 
 .home-v2-hero {
@@ -12925,6 +12948,18 @@
   color: var(--cypress) !important;
 }
 
+html.dark .home-v2-assessment .home-v2-primary-button,
+html.dark .home-v2-final-button {
+  background: oklch(94% 0.01 90) !important;
+  color: oklch(18% 0.015 72) !important;
+}
+
+html.dark .home-v2-assessment .home-v2-primary-button:hover,
+html.dark .home-v2-final-button:hover {
+  background: oklch(98% 0.005 90) !important;
+  color: oklch(18% 0.015 72) !important;
+}
+
 .home-v2-assessment__privacy {
   display: flex;
   margin-top: 1rem !important;
@@ -13126,7 +13161,7 @@
 .home-v2-document-preview__back p {
   margin: 0 0 0.7rem;
   color: #403a30;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif);
   font-size: 1.1rem;
 }
 
@@ -13287,8 +13322,9 @@
 .home-v2-service-grid__price {
   margin-top: 0.65rem !important;
   color: var(--ink) !important;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-sans);
   font-size: clamp(2.5rem, 4vw, 3.7rem);
+  font-weight: 650;
   line-height: 1;
 }
 
@@ -13388,7 +13424,7 @@
 
 .home-v2-founder__facts dt {
   color: var(--ink);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.55rem, 2.6vw, 2.25rem);
   line-height: 1;
 }
@@ -13499,6 +13535,17 @@
   transform: scale(0.96);
 }
 
+html.dark .home-v2-guide-grid__arrow {
+  background: var(--btcp-navy);
+  color: var(--foreground);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 14%);
+}
+
+html.dark .home-v2-guide-grid__arrow:hover {
+  background: var(--bitcoin-orange);
+  color: #171612;
+}
+
 .home-v2-guides__links {
   display: flex;
   margin-top: 1.7rem;
@@ -13541,7 +13588,7 @@
   border-radius: 0.35rem;
   color: var(--ink);
   cursor: pointer;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.08rem, 1.8vw, 1.35rem);
   line-height: 1.3;
   list-style: none;
@@ -13667,6 +13714,21 @@
 .sticky-mobile-cta[data-variant="bitcoin-money"] a:focus-visible {
   color: white !important;
   box-shadow: 0 0.9rem 1.6rem rgba(24, 56, 42, 0.32);
+}
+
+html.dark .sticky-mobile-cta[data-variant="assessment"],
+html.dark .sticky-mobile-cta[data-variant="bitcoin-money"] {
+  background: color-mix(in oklab, var(--section-dark), var(--card) 22%);
+}
+
+html.dark .sticky-mobile-cta[data-variant="assessment"] a,
+html.dark .sticky-mobile-cta[data-variant="bitcoin-money"] a {
+  background: linear-gradient(
+    180deg,
+    var(--btcp-navy-soft),
+    var(--btcp-navy)
+  ) !important;
+  color: var(--foreground) !important;
 }
 
 @media (max-width: 1080px) {
@@ -14059,18 +14121,12 @@
 }
 
 .service-page--personal-program h1,
-.service-page--personal-program h2,
-.service-page--personal-program h3,
-.service-page--personal-program p,
-.service-page--personal-program li,
-.service-page--personal-program a,
-.service-page--personal-program span,
-.service-page--personal-program strong,
-.service-page--personal-program summary,
-.service-page--personal-program blockquote,
-.service-page--personal-program dt,
-.service-page--personal-program dd {
-  font-family: Georgia, ui-serif, serif;
+.service-page--personal-program h2 {
+  font-family: var(--font-serif);
+}
+
+.service-page--personal-program blockquote {
+  font-family: var(--font-serif);
 }
 
 .program-shell,
@@ -14726,6 +14782,26 @@
   line-height: 1.6;
 }
 
+html.dark .program-process,
+html.dark .program-process__path li > span {
+  background: var(--section-dark);
+  color: var(--section-dark-foreground);
+}
+
+html.dark .program-process .program-section-heading h2,
+html.dark .program-process__path h3 {
+  color: var(--section-dark-foreground);
+}
+
+html.dark .program-process__path p,
+html.dark .program-process__note {
+  color: color-mix(in oklab, var(--section-dark-foreground), transparent 20%);
+}
+
+html.dark .program-process__path::before {
+  background: color-mix(in oklab, var(--section-dark-foreground), transparent 72%);
+}
+
 .program-included__layout {
   display: grid;
   grid-template-columns: minmax(0, 0.72fr) minmax(24rem, 1fr);
@@ -15022,6 +15098,37 @@
 .program-pricing__next .program-pricing__assurance {
   color: color-mix(in oklab, var(--paper), transparent 30%);
   font-size: 0.84rem;
+}
+
+html.dark .program-pricing {
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      color-mix(in oklab, var(--olive), transparent 82%),
+      transparent 18rem
+    ),
+    var(--section-dark);
+  color: var(--section-dark-foreground);
+}
+
+html.dark .program-pricing h2,
+html.dark .program-pricing__facts strong,
+html.dark .program-pricing__next h3,
+html.dark .program-pricing__next .program-text-link {
+  color: var(--section-dark-foreground);
+}
+
+html.dark .program-pricing__facts span,
+html.dark .program-pricing__main > p:not(.program-eyebrow),
+html.dark .program-pricing__next > p,
+html.dark .program-pricing__next .program-pricing__assurance,
+html.dark .program-boundaries p {
+  color: color-mix(in oklab, var(--section-dark-foreground), transparent 22%);
+}
+
+html.dark .program-pricing__next {
+  border-color: var(--border);
+  background: var(--section-dark-soft);
 }
 
 .program-boundaries {
@@ -15891,10 +15998,13 @@
 }
 
 .security-v2 h1,
-.security-v2 h2,
+.security-v2 h2 {
+  font-family: var(--font-serif);
+  text-wrap: balance;
+}
+
 .security-v2 h3,
 .security-v2 h4 {
-  font-family: Georgia, ui-serif, serif;
   text-wrap: balance;
 }
 
@@ -16230,7 +16340,7 @@
   background: color-mix(in oklab, var(--stone-soft), var(--paper) 45%);
   padding: clamp(1.25rem, 3vw, 2rem);
   color: var(--ink);
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.15rem, 2.1vw, 1.6rem);
   line-height: 1.52;
 }
@@ -16411,6 +16521,18 @@
   color: var(--bitcoin-orange-soft);
 }
 
+html.dark .security-v2-balance-note,
+html.dark .security-v2-testing__note,
+html.dark .security-v2-redline__panel {
+  border: 1px solid var(--border);
+  background: var(--section-dark);
+  color: var(--section-dark-foreground);
+}
+
+html.dark .security-v2-redline .security-v2-heading h2 {
+  color: var(--section-dark-foreground);
+}
+
 .security-v2-models {
   background: var(--paper);
 }
@@ -16532,7 +16654,7 @@
 }
 
 .security-v2-example__disclosure > summary strong {
-  font-family: Georgia, ui-serif, serif;
+  font-family: var(--font-serif);
   font-size: 1rem;
   font-weight: 500;
 }

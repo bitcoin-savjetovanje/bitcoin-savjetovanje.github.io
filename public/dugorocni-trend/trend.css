@@ -95,7 +95,9 @@ html.dark:has(.trend-page),
   color: var(--foreground);
 }
 
-html.dark:has(.trend-page) {
+html.dark:has(.trend-page),
+html.dark .trend-page,
+.dark .trend-page {
   --foreground: var(--trend-ink);
   --muted-foreground: var(--trend-muted);
   --border: var(--trend-rule);
@@ -109,6 +111,11 @@ html.dark:has(.trend-page) {
   --input: #647169;
   --card-foreground: var(--trend-ink);
   --primary-foreground: #221e17;
+}
+
+html.dark .trend-page .trend-hero-stage,
+.dark .trend-page .trend-hero-stage {
+  background: #191e1c;
 }
 
 .trend-page .lucide {
@@ -131,6 +138,104 @@ html.dark:has(.trend-page) {
 }
 .trend-page .trend-hero-image img {
   display: block;
+}
+
+@media (min-width: 961px) {
+  .trend-page .trend-hero-stage {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: flex;
+    align-items: center;
+    min-height: calc(100svh - 4.55rem);
+  }
+
+  .trend-page .trend-hero-stage > div {
+    position: static;
+    padding-block: clamp(3.5rem, 6vw, 5.75rem);
+  }
+
+  .trend-page .trend-hero-topbar {
+    position: relative;
+    z-index: 2;
+  }
+
+  .trend-page .trend-hero-stage .grid {
+    position: static;
+    grid-template-columns: minmax(0, 42rem);
+  }
+
+  .trend-page .trend-hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 42rem;
+  }
+
+  .trend-page .trend-hero-stage .trend-hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 20%,
+      rgb(0 0 0 / 12%) 42%,
+      #000 72%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 20%,
+      rgb(0 0 0 / 12%) 42%,
+      #000 72%
+    );
+  }
+
+  .trend-page .trend-hero-stage .trend-hero-image img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: 68% center;
+    outline: 0;
+  }
+
+  html.dark .trend-page .trend-hero-stage .trend-hero-image {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 40%,
+      rgb(0 0 0 / 12%) 56%,
+      #000 84%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 40%,
+      rgb(0 0 0 / 12%) 56%,
+      #000 84%
+    );
+  }
+
+  html.dark .trend-page .trend-hero-stage .trend-hero-image img {
+    filter: brightness(0.82) contrast(1.04);
+  }
+}
+
+@media (max-width: 960px) {
+  .trend-page .trend-hero-stage .trend-hero-image {
+    width: 100vw;
+    max-width: none;
+    margin-inline: calc(50% - 50vw);
+    border-radius: 0;
+  }
+
+  .trend-page .trend-hero-stage .trend-hero-image img {
+    min-height: 15.5rem;
+    aspect-ratio: 16 / 10;
+    outline: 0;
+  }
 }
 .trend-page .trend-main-action,
 .trend-page .trend-main-action:hover {

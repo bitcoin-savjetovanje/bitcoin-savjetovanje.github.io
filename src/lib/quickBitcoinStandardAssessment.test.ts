@@ -2,10 +2,17 @@ import assert from "node:assert/strict"
 import test from "node:test"
 
 import {
+  BUDGET_ZERO_PATH,
+  CONVERSATION_PATH,
+  SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
+} from "../content/site.ts"
+import {
   quickAssessmentQuestions,
+  quickAssessmentResultContent,
   scoreQuickAssessment,
   type QuickAssessmentAnswers,
   type QuickAssessmentQuestionId,
+  type QuickAssessmentResultKey,
 } from "./quickBitcoinStandardAssessment.ts"
 
 function answersByScore(score: 0 | 1 | 2): QuickAssessmentAnswers {
@@ -157,5 +164,36 @@ test("nepotpuni ili nepoznati odgovori se odbijaju", () => {
   assert.throws(
     () => scoreQuickAssessment({ ...answersByScore(2), budget: "nepoznato" }),
     /Nedostaje valjan odgovor/
+  )
+})
+
+test("svih pet ishoda imaju kontekstualni CTA za razgovor", () => {
+  const expectedTeme: Record<QuickAssessmentResultKey, string> = {
+    understanding: `${CONVERSATION_PATH}?tema=osobno`,
+    financial: `${CONVERSATION_PATH}?tema=dug`,
+    living: `${CONVERSATION_PATH}?tema=obitelj`,
+    security: `${CONVERSATION_PATH}?tema=sigurnost`,
+    ready: `${CONVERSATION_PATH}?tema=osobno`,
+  }
+
+  for (const [key, expectedHref] of Object.entries(expectedTeme) as [
+    QuickAssessmentResultKey,
+    string,
+  ][]) {
+    const content = quickAssessmentResultContent[key]
+    assert.equal(content.conversationCta.href, expectedHref)
+    assert.equal(content.conversationCta.analyticsId, "assessment-book-call")
+    assert.ok(content.conversationCta.title.length > 0)
+    assert.ok(content.conversationCta.label.length > 0)
+  }
+
+  assert.equal(quickAssessmentResultContent.financial.toolCta?.href, BUDGET_ZERO_PATH)
+  assert.equal(
+    quickAssessmentResultContent.ready.recommendation.href,
+    `${CONVERSATION_PATH}?tema=osobno`
+  )
+  assert.equal(
+    quickAssessmentResultContent.ready.secondaryLink?.href,
+    SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH
   )
 })

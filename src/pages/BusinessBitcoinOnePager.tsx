@@ -44,35 +44,52 @@ export function BusinessBitcoinOnePager() {
       <Seo {...businessBitcoinOnePagerRoute} />
       <article className="business-briefing-page business-one-pager-page">
         <header className="business-one-pager-hero">
-          <div className="business-shell business-one-pager-hero__grid">
-            <div>
-              <p className="business-eyebrow">SAŽETAK ZA INTERNO DIJELJENJE</p>
-              <h1>Bitcoin briefing za upravu</h1>
-              <p className="business-one-pager-hero__lead">
-                Zatvoreni, pripremljeni radni sastanak za vlasnika, direktora,
-                upravu i financijski tim koji trebaju razdvojiti poslovna
-                pitanja prije bilo kakvog operativnog koraka.
-              </p>
-              <div className="business-one-pager-hero__actions">
-                <Button asChild className="cta-primary home-primary-button">
+          <div className="business-one-pager-hero-stage">
+            <div className="business-shell business-one-pager-hero__grid">
+              <div className="business-one-pager-hero__copy">
+                <p className="business-eyebrow">SAŽETAK ZA INTERNO DIJELJENJE</p>
+                <h1>Bitcoin briefing za upravu</h1>
+                <p className="business-one-pager-hero__lead">
+                  Zatvoreni, pripremljeni radni sastanak za vlasnika, direktora,
+                  upravu i financijski tim koji trebaju razdvojiti poslovna
+                  pitanja prije bilo kakvog operativnog koraka.
+                </p>
+                <div className="business-one-pager-hero__actions">
+                  <Button asChild className="cta-primary home-primary-button">
+                    <a
+                      href={BUSINESS_CONVERSATION_PATH}
+                      data-cta="business-one-pager-conversation"
+                    >
+                      <CalendarDays aria-hidden="true" />
+                      Rezervirajte poslovni razgovor
+                    </a>
+                  </Button>
                   <a
-                    href={BUSINESS_CONVERSATION_PATH}
-                    data-cta="business-one-pager-conversation"
+                    href={BUSINESS_BITCOIN_PATH}
+                    className="business-text-link"
+                    data-link="business-one-pager-main-page"
                   >
-                    <CalendarDays aria-hidden="true" />
-                    Rezervirajte poslovni razgovor
+                    Otvorite punu stranicu briefinga
+                    <ArrowUpRight aria-hidden="true" />
                   </a>
-                </Button>
-                <a
-                  href={BUSINESS_BITCOIN_PATH}
-                  className="business-text-link"
-                  data-link="business-one-pager-main-page"
-                >
-                  Otvorite punu stranicu briefinga
-                  <ArrowUpRight aria-hidden="true" />
-                </a>
+                </div>
               </div>
+
+              <figure className="business-one-pager-hero__visual">
+                <img
+                  src="/images/za-tvrtke-one-pager-hero-20261210.webp"
+                  alt="Lanena mapa za upravu, mjedeno nalivpero, drveno-kameni model zgrade, starinski ključ i dvije prazne kartice na kamenoj terasi uz more."
+                  width="1536"
+                  height="1024"
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                />
+              </figure>
             </div>
+          </div>
+
+          <div className="business-shell business-one-pager-hero__meta">
             <aside aria-label="Ključne činjenice o briefingu">
               <div>
                 <Clock3 aria-hidden="true" />
@@ -86,8 +103,7 @@ export function BusinessBitcoinOnePager() {
               </div>
               <p>
                 Standardno 90 minuta; do 120 minuta kada sudjeluje veći
-                upravljački tim ili je potrebno razdvojiti više poslovnih
-                tokova.
+                upravljački tim ili je potrebno razdvojiti više poslovnih tokova.
               </p>
             </aside>
           </div>

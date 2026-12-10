@@ -12,8 +12,34 @@ import {
 type SignatureLabProps = {
   unlocked: boolean
   initialTxSummary: string
-  onValidSignedTx: (txSummary: string) => void
+  onValidSignedTx: (
+    txSummary: string,
+    details: { recipient: string; amountBtc: number }
+  ) => void
   onUnlock: () => void
+}
+
+function parseTxSummary(summary: string): {
+  recipient: string
+  amountBtc: number
+} {
+  const amountMatch = summary.match(/(\d+(?:[.,]\d+)?)\s*BTC/i)
+  const recipientMatch = summary.match(/(?:->|→)\s*([^·\n]+)$/)
+  const parsedAmount = amountMatch
+    ? Number.parseFloat(amountMatch[1].replace(",", "."))
+    : 0.25
+  const amountBtc =
+    Number.isFinite(parsedAmount) && parsedAmount > 0 ? parsedAmount : 0.25
+  const recipient = recipientMatch?.[1]?.trim() || "Ana"
+  return { recipient, amountBtc }
+}
+
+function formatTxMessage(amountBtc: number, recipient: string): string {
+  const formattedAmount = amountBtc.toLocaleString("hr-HR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })
+  return `Šaljem ${formattedAmount} BTC -> ${recipient.trim() || "Ana"}`
 }
 
 export function SignatureLab({
@@ -22,7 +48,10 @@ export function SignatureLab({
   onValidSignedTx,
   onUnlock,
 }: SignatureLabProps) {
+  const initialParsed = parseTxSummary(initialTxSummary)
   const [identity, setIdentity] = useState<SigningIdentity | null>(null)
+  const [recipient, setRecipient] = useState(initialParsed.recipient)
+  const [amountBtc, setAmountBtc] = useState(initialParsed.amountBtc)
   const [draftMessage, setDraftMessage] = useState(initialTxSummary)
   const [signatureHex, setSignatureHex] = useState("")
   const [signedOriginalMessage, setSignedOriginalMessage] = useState("")
@@ -79,21 +108,49 @@ export function SignatureLab({
   const handleSign = async () => {
     if (!identity) return
     const sig = await signTransactionText(identity, draftMessage)
+    const parsed = parseTxSummary(draftMessage)
     setSignatureHex(sig)
     setSignedOriginalMessage(draftMessage)
     setNetworkReceivedMessage(draftMessage)
-    onValidSignedTx(draftMessage)
+    onValidSignedTx(draftMessage, {
+      recipient: recipient.trim() || parsed.recipient,
+      amountBtc: Number.isFinite(amountBtc) && amountBtc > 0 ? amountBtc : parsed.amountBtc,
+    })
+  }
+
+  const handleRecipientChange = (nextRecipient: string) => {
+    setRecipient(nextRecipient)
+    setDraftMessage(formatTxMessage(amountBtc, nextRecipient))
+  }
+
+  const handleAmountChange = (nextAmount: number) => {
+    const safeAmount =
+      Number.isFinite(nextAmount) && nextAmount > 0
+        ? Math.min(1.25, Math.max(0.05, Math.round(nextAmount * 100) / 100))
+        : 0.25
+    setAmountBtc(safeAmount)
+    setDraftMessage(formatTxMessage(safeAmount, recipient))
+  }
+
+  const handleDraftMessageChange = (nextMessage: string) => {
+    setDraftMessage(nextMessage)
+    const parsed = parseTxSummary(nextMessage)
+    setRecipient(parsed.recipient)
+    setAmountBtc(parsed.amountBtc)
   }
 
   const simulateTamper = () => {
     if (!signatureHex) return
-    setNetworkReceivedMessage((prev) =>
-      prev.includes("Ana")
-        ? prev.replace("Ana", "Ivan")
-        : prev.includes("0,25")
-          ? prev.replace("0,25", "2,50")
-          : `${prev} (izmijenjeno)`
-    )
+    setNetworkReceivedMessage((prev) => {
+      const parsed = parseTxSummary(prev)
+      if (parsed.recipient !== "Ivan") {
+        return prev.replace(parsed.recipient, "Ivan")
+      }
+      if (!prev.includes("9,99")) {
+        return prev.replace(/(\d+(?:[.,]\d+)?)\s*BTC/i, "9,99 BTC")
+      }
+      return `${prev} (izmijenjeno)`
+    })
   }
 
   const displayedValid = !identity || !signatureHex ? null : isValid
@@ -200,14 +257,46 @@ export function SignatureLab({
         </div>
 
         <div className="rounded-xl border border-border bg-muted/35 p-4">
-          <label className="block">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="block">
+              <span className="text-xs font-semibold text-muted-foreground">
+                Primatelj
+              </span>
+              <input
+                type="text"
+                value={recipient}
+                maxLength={28}
+                onChange={(event) => handleRecipientChange(event.currentTarget.value)}
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            </label>
+            <label className="block">
+              <span className="text-xs font-semibold text-muted-foreground">
+                Iznos (BTC)
+              </span>
+              <input
+                type="number"
+                min={0.05}
+                max={1.25}
+                step={0.05}
+                value={amountBtc}
+                onChange={(event) =>
+                  handleAmountChange(event.currentTarget.valueAsNumber)
+                }
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm tabular-nums text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            </label>
+          </div>
+          <label className="mt-3 block">
             <span className="text-sm font-semibold text-foreground">
               1. Poruka transakcije koju potpisujete
             </span>
             <input
               type="text"
               value={draftMessage}
-              onChange={(event) => setDraftMessage(event.currentTarget.value)}
+              onChange={(event) =>
+                handleDraftMessageChange(event.currentTarget.value)
+              }
               className="mt-2 min-h-11 w-full rounded-xl border border-input bg-background px-3.5 py-2 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             />
           </label>

@@ -34,6 +34,7 @@ import {
   type QuickAssessmentDimension,
   type QuickAssessmentQuestion,
   type QuickAssessmentResult,
+  type QuickAssessmentResultContent,
 } from "@/lib/quickBitcoinStandardAssessment"
 
 type AssessmentPhase = "intro" | "questions" | "result"
@@ -254,6 +255,8 @@ function AssessmentDimensionSummary({
     <div className="bitcoin-check__dimension-summary">
       {QUICK_ASSESSMENT_DIMENSION_IDS.map((dimension) => {
         const status = dimensionStatus(result, dimension)
+        const dimensionScore = result.dimensionScores[dimension]
+        const percent = Math.round(dimensionScore.normalizedScore * 100)
 
         return (
           <div
@@ -264,7 +267,17 @@ function AssessmentDimensionSummary({
             <span className="bitcoin-check__dimension-icon">
               {dimensionIcons[dimension]}
             </span>
-            <strong>{quickAssessmentDimensions[dimension].label}</strong>
+            <div className="bitcoin-check__dimension-main">
+              <div className="bitcoin-check__dimension-head">
+                <strong>{quickAssessmentDimensions[dimension].label}</strong>
+                <span className="bitcoin-check__dimension-score">
+                  {dimensionScore.score} / {dimensionScore.maximumScore}
+                </span>
+              </div>
+              <div className="bitcoin-check__dimension-bar" aria-hidden="true">
+                <span style={{ width: `${percent}%` }} />
+              </div>
+            </div>
             <span className="bitcoin-check__dimension-status">
               {status.tone === "organized" ? (
                 <Check aria-hidden="true" />
@@ -303,14 +316,17 @@ function resultSummaryText(result: QuickAssessmentResult, date: string) {
 function AssessmentResult({
   result,
   onRestart,
+  onOpenDeepAssessment,
 }: {
   result: QuickAssessmentResult
   onRestart: () => void
+  onOpenDeepAssessment?: () => void
 }) {
   const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle")
   const copyTimerRef = useRef<number | null>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
-  const content = quickAssessmentResultContent[result.key]
+  const content: QuickAssessmentResultContent =
+    quickAssessmentResultContent[result.key]
   const date = formatDate(new Date(), "Europe/Zagreb") ?? "—"
   const organizedDimensions = QUICK_ASSESSMENT_DIMENSION_IDS.filter(
     (dimension) =>
@@ -419,29 +435,111 @@ function AssessmentResult({
         </section>
       </div>
 
-      <aside className="bitcoin-check__recommendation">
-        <div>
-          <p className="bitcoin-check__result-kicker">
-            {content.recommendation.eyebrow}
-          </p>
-          <h3>{content.recommendation.title}</h3>
-        </div>
-        <Button asChild className="bitcoin-check__recommendation-button">
-          <a
-            href={content.recommendation.href}
-            {...(content.recommendation.kind === "conversation"
-              ? { "data-cta": content.recommendation.analyticsId }
-              : { "data-link": content.recommendation.analyticsId })}
+      {content.recommendation.kind === "guide" ? (
+        <>
+          <aside className="bitcoin-check__recommendation">
+            <div>
+              <p className="bitcoin-check__result-kicker">
+                {content.recommendation.eyebrow}
+              </p>
+              <h3>{content.recommendation.title}</h3>
+              {content.toolCta ? (
+                <a
+                  href={content.toolCta.href}
+                  className="bitcoin-check__tool-link"
+                >
+                  {content.toolCta.label}
+                  <ArrowRight aria-hidden="true" />
+                </a>
+              ) : null}
+            </div>
+            <Button asChild className="bitcoin-check__recommendation-button">
+              <a
+                href={content.recommendation.href}
+                data-link={content.recommendation.analyticsId}
+              >
+                <BookOpen aria-hidden="true" />
+                {content.recommendation.label}
+              </a>
+            </Button>
+          </aside>
+
+          <aside className="bitcoin-check__conversation-cta">
+            <div>
+              <p className="bitcoin-check__result-kicker">Individualni rad</p>
+              <h3>{content.conversationCta.title}</h3>
+              <p className="bitcoin-check__conversation-note">
+                Value for Value · bez plaćanja unaprijed · bez dijeljenja tajni
+              </p>
+            </div>
+            <Button asChild className="bitcoin-check__conversation-button">
+              <a
+                href={content.conversationCta.href}
+                data-cta={content.conversationCta.analyticsId}
+              >
+                <CalendarDays aria-hidden="true" />
+                {content.conversationCta.label}
+              </a>
+            </Button>
+          </aside>
+        </>
+      ) : (
+        <aside className="bitcoin-check__conversation-cta bitcoin-check__conversation-cta--primary">
+          <div>
+            <p className="bitcoin-check__result-kicker">
+              {content.recommendation.eyebrow}
+            </p>
+            <h3>{content.conversationCta.title}</h3>
+            <p className="bitcoin-check__conversation-note">
+              Value for Value · bez plaćanja unaprijed · bez dijeljenja tajni
+            </p>
+          </div>
+          <div className="bitcoin-check__conversation-actions">
+            <Button asChild className="bitcoin-check__conversation-button">
+              <a
+                href={content.conversationCta.href}
+                data-cta={content.conversationCta.analyticsId}
+              >
+                <CalendarDays aria-hidden="true" />
+                {content.conversationCta.label}
+              </a>
+            </Button>
+            {content.secondaryLink ? (
+              <a
+                href={content.secondaryLink.href}
+                className="bitcoin-check__secondary-link"
+              >
+                {content.secondaryLink.label}
+                <ArrowRight aria-hidden="true" />
+              </a>
+            ) : null}
+          </div>
+        </aside>
+      )}
+
+      {onOpenDeepAssessment ? (
+        <aside className="bitcoin-check__deep-bridge">
+          <div>
+            <p className="bitcoin-check__result-kicker">
+              Razina 2 · Dubinska dijagnoza
+            </p>
+            <h3>Provjerite svih 7 dijelova sustava kroz 21 tvrdnju</h3>
+            <p>
+              Brza provjera daje prvi fokus. Dubinska dijagnoza mjeri svako od
+              7 područja sustava i dopunjuje vaš lokalni nacrt.
+            </p>
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            className="bitcoin-check__deep-bridge-button"
+            onClick={onOpenDeepAssessment}
           >
-            {content.recommendation.kind === "conversation" ? (
-              <CalendarDays aria-hidden="true" />
-            ) : (
-              <BookOpen aria-hidden="true" />
-            )}
-            {content.recommendation.label}
-          </a>
-        </Button>
-      </aside>
+            Otvorite Razinu 2 (21 tvrdnja)
+            <ArrowRight aria-hidden="true" />
+          </Button>
+        </aside>
+      ) : null}
 
       <div
         className="bitcoin-check__result-actions"
@@ -480,7 +578,13 @@ function AssessmentResult({
   )
 }
 
-function AssessmentIntro({ onStart }: { onStart: () => void }) {
+function AssessmentIntro({
+  onStart,
+  onOpenDeepAssessment,
+}: {
+  onStart: () => void
+  onOpenDeepAssessment?: () => void
+}) {
   return (
     <header className="bitcoin-check__intro">
       <div className="bitcoin-check__intro-copy">
@@ -498,15 +602,27 @@ function AssessmentIntro({ onStart }: { onStart: () => void }) {
           <span>oko 3 minute</span>
           <span>bez e-adrese</span>
         </p>
-        <Button
-          type="button"
-          className="bitcoin-check__start"
-          data-cta="assessment-start"
-          onClick={onStart}
-        >
-          Započnite samoprovjeru
-          <ArrowRight aria-hidden="true" />
-        </Button>
+        <div className="bitcoin-check__intro-actions">
+          <Button
+            type="button"
+            className="bitcoin-check__start"
+            data-cta="assessment-start"
+            onClick={onStart}
+          >
+            Započnite samoprovjeru
+            <ArrowRight aria-hidden="true" />
+          </Button>
+          {onOpenDeepAssessment ? (
+            <button
+              type="button"
+              className="bitcoin-check__deep-switch-link"
+              onClick={onOpenDeepAssessment}
+            >
+              Ili otvorite Razinu 2: dubinska dijagnoza (21 tvrdnja)
+              <ArrowRight aria-hidden="true" />
+            </button>
+          ) : null}
+        </div>
         <p className="bitcoin-check__intro-privacy">
           <LockKeyhole aria-hidden="true" />
           <span>
@@ -565,8 +681,15 @@ function AssessmentCompactHeading({ embedded }: { embedded: boolean }) {
 
 export function QuickBitcoinStandardAssessment({
   embedded = false,
+  onComplete,
+  onOpenDeepAssessment,
 }: {
   embedded?: boolean
+  onComplete?: (
+    result: QuickAssessmentResult,
+    answers: QuickAssessmentAnswers
+  ) => void
+  onOpenDeepAssessment?: () => void
 }) {
   const [phase, setPhase] = useState<AssessmentPhase>(
     embedded ? "questions" : "intro"
@@ -578,8 +701,20 @@ export function QuickBitcoinStandardAssessment({
   const legendRef = useRef<HTMLLegendElement>(null)
   const shouldAlignAssessmentRef = useRef(false)
   const didTrackEmbeddedStartRef = useRef(false)
+  const autoAdvanceTimerRef = useRef<number | null>(null)
   const currentQuestion = quickAssessmentQuestions[questionIndex]
   const selectedAnswer = answers[currentQuestion.id]
+
+  function clearAutoAdvanceTimer() {
+    if (autoAdvanceTimerRef.current !== null) {
+      window.clearTimeout(autoAdvanceTimerRef.current)
+      autoAdvanceTimerRef.current = null
+    }
+  }
+
+  useEffect(() => {
+    return () => clearAutoAdvanceTimer()
+  }, [])
 
   useEffect(() => {
     if (!embedded || didTrackEmbeddedStartRef.current) {
@@ -623,6 +758,7 @@ export function QuickBitcoinStandardAssessment({
   }, [phase, questionIndex])
 
   function startAssessment() {
+    clearAutoAdvanceTimer()
     setAnswers({})
     setResult(null)
     setQuestionIndex(0)
@@ -634,13 +770,36 @@ export function QuickBitcoinStandardAssessment({
   }
 
   function selectAnswer(answerId: string) {
+    const isFirstSelection = answers[currentQuestion.id] === undefined
     setAnswers((current) => ({
       ...current,
       [currentQuestion.id]: answerId,
     }))
+
+    clearAutoAdvanceTimer()
+
+    if (
+      isFirstSelection &&
+      questionIndex < quickAssessmentQuestions.length - 1
+    ) {
+      const targetQuestionIndex = questionIndex
+      const nextQuestionNumber = targetQuestionIndex + 2
+      autoAdvanceTimerRef.current = window.setTimeout(() => {
+        autoAdvanceTimerRef.current = null
+        setQuestionIndex((current) =>
+          current === targetQuestionIndex ? current + 1 : current
+        )
+        trackFirstPartyInteraction("assessment-next", {
+          questionNumber: nextQuestionNumber,
+          questionCount: quickAssessmentQuestions.length,
+        })
+      }, 240)
+    }
   }
 
   function continueAssessment() {
+    clearAutoAdvanceTimer()
+
     if (!selectedAnswer) {
       return
     }
@@ -662,18 +821,26 @@ export function QuickBitcoinStandardAssessment({
     const nextResult = scoreQuickAssessment(answers)
     setResult(nextResult)
     setPhase("result")
+    onComplete?.(nextResult, answers)
     trackFirstPartyInteraction("assessment-complete", {
       questionCount: quickAssessmentQuestions.length,
     })
   }
 
   function goBack() {
+    clearAutoAdvanceTimer()
     if (questionIndex > 0) {
       setQuestionIndex((current) => current - 1)
     }
   }
 
+  function jumpToQuestion(index: number) {
+    clearAutoAdvanceTimer()
+    setQuestionIndex(index)
+  }
+
   function restartAssessment() {
+    clearAutoAdvanceTimer()
     setAnswers({})
     setResult(null)
     setQuestionIndex(0)
@@ -681,6 +848,68 @@ export function QuickBitcoinStandardAssessment({
     setPhase("questions")
     trackFirstPartyInteraction("assessment-restart")
   }
+
+  useEffect(() => {
+    if (phase !== "questions") {
+      return
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey
+      ) {
+        return
+      }
+
+      const target = event.target
+      if (
+        target instanceof HTMLElement &&
+        target.closest(
+          'input:not([type="radio"]):not([type="checkbox"]), textarea, select, [contenteditable="true"]'
+        )
+      ) {
+        return
+      }
+
+      const shortcutIndexMap: Record<string, number> = {
+        "1": 0,
+        "2": 1,
+        "3": 2,
+        "4": 3,
+        a: 0,
+        b: 1,
+        c: 2,
+        d: 3,
+      }
+      const key = event.key.toLowerCase()
+
+      if (key in shortcutIndexMap) {
+        const option = currentQuestion.answers[shortcutIndexMap[key]]
+        if (option) {
+          event.preventDefault()
+          selectAnswer(option.id)
+        }
+        return
+      }
+
+      if (event.key === "Enter") {
+        if (target instanceof HTMLElement && target.closest("button, a")) {
+          return
+        }
+        if (selectedAnswer) {
+          event.preventDefault()
+          continueAssessment()
+        }
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  })
 
   return (
     <section
@@ -692,7 +921,10 @@ export function QuickBitcoinStandardAssessment({
     >
       <div className="bitcoin-check__shell">
         {phase === "intro" ? (
-          <AssessmentIntro onStart={startAssessment} />
+          <AssessmentIntro
+            onStart={startAssessment}
+            onOpenDeepAssessment={onOpenDeepAssessment}
+          />
         ) : (
           <AssessmentCompactHeading embedded={embedded} />
         )}
@@ -702,7 +934,7 @@ export function QuickBitcoinStandardAssessment({
             <AssessmentProgress
               currentIndex={questionIndex}
               answers={answers}
-              onJumpTo={(index) => setQuestionIndex(index)}
+              onJumpTo={jumpToQuestion}
             />
             <AssessmentQuestion
               key={currentQuestion.id}
@@ -722,7 +954,11 @@ export function QuickBitcoinStandardAssessment({
         ) : null}
 
         {phase === "result" && result ? (
-          <AssessmentResult result={result} onRestart={restartAssessment} />
+          <AssessmentResult
+            result={result}
+            onRestart={restartAssessment}
+            onOpenDeepAssessment={onOpenDeepAssessment}
+          />
         ) : null}
       </div>
     </section>

@@ -10,6 +10,7 @@ import {
 import { Seo } from "@/components/Seo"
 import { GuideCardCover } from "@/components/guides/GuideCardCover"
 import { StoneSymbol } from "@/components/home/StoneSymbol"
+import { BookChapterNav } from "@/components/topic/BookChapterNav"
 import { StandardCheckCta } from "@/components/topic/StandardCheckCta"
 import { TopicHero } from "@/components/topic/TopicHero"
 import { Button } from "@/components/ui/button"
@@ -140,6 +141,8 @@ export function Debt() {
           ]}
         />
 
+        <BookChapterNav currentPart={2} variant="top" />
+
         <section className="topic-section budget-outcomes-section">
           <h2>Što uređujete kroz dug</h2>
           <div className="budget-outcomes-grid">
@@ -234,7 +237,7 @@ export function Debt() {
             />
           </div>
           <div className="budget-principle-strip__copy">
-            <h2>Razduživanje je prvi korak.</h2>
+            <h2>Oslobađanje od duga otvara budućnost.</h2>
             <p>Bitcoin ne uklanja potrebu za redom — pojačava je.</p>
           </div>
           <ul>
@@ -284,6 +287,7 @@ export function Debt() {
             </div>
           </div>
         </section>
+        <BookChapterNav currentPart={2} variant="bottom" />
         <StandardCheckCta dataCta="debt-standard-check" />
       </div>
     </>

@@ -1,5 +1,15 @@
 import { useState } from "react"
-import { ArrowLeft, Award, Check, Download, Share2, Shield } from "lucide-react"
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  CalendarDays,
+  Check,
+  Compass,
+  Download,
+  Share2,
+  Shield,
+} from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import type { BitcoinSnapshot } from "@/lib/bitcoinSnapshot"
@@ -17,11 +27,14 @@ type CompletionCardProps = {
   onJumpToStep?: (index: number) => void
 }
 
-function drawCertificatePng(
+async function drawCertificatePng(
   progress: HowBitcoinWorksProgress,
   liveHeight: number | null
-): string | null {
+): Promise<string | null> {
   if (typeof document === "undefined") return null
+  if ("fonts" in document) {
+    await document.fonts.ready
+  }
   const canvas = document.createElement("canvas")
   canvas.width = 1200
   canvas.height = 630
@@ -118,8 +131,8 @@ export function CompletionCard({
     progress.completedQuizzes
   )
 
-  const handleDownloadPng = () => {
-    const dataUrl = drawCertificatePng(progress, liveHeight)
+  const handleDownloadPng = async () => {
+    const dataUrl = await drawCertificatePng(progress, liveHeight)
     if (!dataUrl) return
     const link = document.createElement("a")
     link.download = `kako-bitcoin-radi-${completedCount}-od-${totalCount}.png`
@@ -314,6 +327,36 @@ export function CompletionCard({
                   </div>
                 ) : null}
               </dl>
+            </div>
+          </div>
+
+          <div className="mt-8 border-t border-border/80 pt-6">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="max-w-xl">
+                <p className="text-sm font-semibold text-foreground">
+                  Sljedeći korak za vašu osobnu situaciju
+                </p>
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                  Provjerite gdje vam u praksi nedostaje proračunski red, pravilo
+                  odluke ili sigurnosni kontinuitet — ili zakažite individualni
+                  uvodni razgovor.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Button asChild className="min-h-11 gap-2">
+                  <a href="/provjera-bitcoin-standarda/">
+                    <Compass className="size-4" aria-hidden="true" />
+                    Provjera Bitcoin standarda
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </a>
+                </Button>
+                <Button asChild variant="outline" className="min-h-11 gap-2">
+                  <a href="/razgovor/?tema=osobno">
+                    <CalendarDays className="size-4" aria-hidden="true" />
+                    Individualni razgovor
+                  </a>
+                </Button>
+              </div>
             </div>
           </div>
         </div>

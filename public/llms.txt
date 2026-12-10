@@ -1,0 +1,59 @@
+# Bitcoin Savjetovanje
+
+> Individualno Bitcoin savjetovanje po Value for Value principu, interaktivni alati i otvoreni vodiči Pavla Pahljine za pojedince, obitelji i poduzetnike. Cilj je povezati prihod, proračun, dug, neto imovinu, vrijeme i samostalno skrbništvo u jasan osobni Bitcoin standard — bez unaprijed određene cijene i bez predaje kontrole nad ključevima.
+
+## Tko je Pavao Pahljina
+
+- **Autor i Bitcoin savjetnik**: U Bitcoinu od 2014., a na osobnom Bitcoin standardu od 2020. godine. Autor knjige *Bitcoin kao novac*.
+- **Iskustvo u industriji**: Radio u Bitcoin industriji i surađivao sa Saifedeanom Ammousom (The Bitcoin Standard Podcast, The Saif House), te na projektima TwentyOne i DvadesetJedan.
+- **Kontakt i profil**: `https://bitcoin-savjetovanje.com/pavao-pahljina/` · `pavao@hey.com`
+
+## Osobni Bitcoin standard (7 dijelova knjige *Bitcoin kao novac*)
+
+1. **Proračun**: Osobni proračun nulte osnove — svaki euro dobiva namjenu prije Bitcoin odluke kako bi se vidio stvarni višak.
+2. **Dug**: Život bez duga — dug je budući novac koji ste već potrošili; izlazak iz duga oslobađa budući novčani tok.
+3. **Davanje**: Otvorena ruka i zahvalnost u proračunu nulte osnove kao pravilo odnosa prema novcu.
+4. **Bitcoin kao novac**: Bitcoin u ulozi primarnog novca uz jasan operativni saldo u eurima za svakodnevna plaćanja.
+5. **Neto imovina**: Novac, potrošna dobra i proizvodna imovina kao jedna cjelina uz Pravilo trećina i praćenje likvidnosti.
+6. **Vrijeme i volatilnost**: Dugoročni trend i jasna pravila kroz tržišne cikluse umjesto prognoza cijene i impulzivnih odluka.
+7. **Sigurnost i obitelj**: Samostalno skrbništvo, zaštita od pojedinačne točke kvara, plan oporavka i obiteljski kontinuitet.
+
+## Bitcoin Core Standard (samostalna pohrana)
+
+- **Načelo**: Za dugoročnu štednju sustav se temelji na otvorenom, provjerljivom općem softveru i čistom operativnom sustavu, a ne na zatvorenim specijaliziranim uređajima kao trajnom osloncu.
+- **Okruženje**: Čisti Debian Linux na namjenskom računalu, uz obveznu PGP i SHA-256 provjeru **Bitcoin Core** binarnih datoteka prije prvog pokretanja.
+- **Sigurnosne kopije**: Izvorni Bitcoin Core `wallet.dat` zaštićen jakom lozinkom i omotan simetričnim AES-256 **GPG** šifriranjem u tri neovisna dijela te provjeren stvarnom obnovom (bez oslanjanja na BIP39 24 riječi).
+- **Potpisivanje**: Odvajanje uloga na dva računala — online *watch-only* **Node** za praćenje stanja i sastavljanje transakcija te offline računalo (**Vault** / offline potpisnik) za potpisivanje preko **PSBT** datoteka.
+
+## Value for Value načelo i granice rada
+
+- **Value for Value**: Otvoreni vodiči, alati i uvodni individualni razgovor dostupni su bez plaćanja unaprijed. Nakon razgovora ili rada sami odlučujete koliku vam je vrijednost donio i želite li je vratiti.
+- **Opseg rada**: Savjetovanje služi za jasnoću okvira odluka i arhitekture skrbništva. Nije regulirano financijsko, investicijsko, porezno, pravno ni računovodstveno savjetovanje, ne uključuje upravljanje imovinom, skrbništvo nad vašim Bitcoinom ni izvršavanje transakcija.
+
+## Crvena linija povjerljivosti
+
+- Savjetovanje, obrasci i alati na ovoj stranici **nikada** ne traže, ne primaju i ne čuvaju privatne ključeve, *wallet passphraseove*, `wallet.dat` backup datoteke, početne riječi (*seed phrase*), lozinke, snimke zaslona novčanika, točne iznose ni pristup uređaju ili burzi.
+
+## Ključne rute i alati
+
+- [Početna — Bitcoin Savjetovanje](https://bitcoin-savjetovanje.com/): Pregled osobnog Bitcoin standarda, Value for Value pristupa i prvih koraka.
+- [Rezervirajte individualni razgovor](https://bitcoin-savjetovanje.com/razgovor/): Priprema i dogovor uvodnog razgovora bez plaćanja unaprijed.
+- [Podržite rad (Value for Value)](https://bitcoin-savjetovanje.com/podrzite-rad/): Načini dobrovoljne podrške za javne vodiče i otvorene alate.
+- [Pavao Pahljina](https://bitcoin-savjetovanje.com/pavao-pahljina/): Biografija, iskustvo i javni profili autora.
+- [Provjera osobnog Bitcoin standarda](https://bitcoin-savjetovanje.com/provjera-bitcoin-standarda/): Interaktivna samoprocjena kroz 10 pitanja za otkrivanje uskog grla.
+- [Primjer osobnog Bitcoin standarda](https://bitcoin-savjetovanje.com/primjer-osobnog-bitcoin-standarda/): Ogledni pisani dokument s 18 stranica sadržaja.
+- [Proračun nulte razine](https://bitcoin-savjetovanje.com/proracun/nulta-razina/): Interaktivni alat za popis računa i dodjelu namjene svakom euru.
+- [Kako Bitcoin radi](https://bitcoin-savjetovanje.com/kako-bitcoin-radi/): Interaktivni tečaj u 9 modula (SHA-256, digitalni potpisi, UTXO, mempool, PoW rudarenje, 3D lanac, težina, puni čvorovi).
+- [Dugoročni trend Bitcoina](https://bitcoin-savjetovanje.com/dugorocni-trend/): Interaktivni graf povijesne cijene i power-law modela na korijenskoj skali.
+- [Od zbrajanja do dugoročnog trenda](https://bitcoin-savjetovanje.com/dugorocni-trend/vodic/): Interaktivni matematički vodič kroz 11 stanica za čitanje power-law trenda.
+- [Bitcoin danas](https://bitcoin-savjetovanje.com/bitcoin-danas/): Cijena, blokovi, naknade, mempool, hash rate, energetski puls mreže i sentiment.
+- [Bitcoin skrbništvo i oporavak](https://bitcoin-savjetovanje.com/skrbnistvo-i-sigurnost/): Usporedba modela skrbništva, rizika i obiteljskog kontinuiteta.
+- [Bitcoin za tvrtke](https://bitcoin-savjetovanje.com/za-tvrtke/): Zatvoreni briefing za upravu, vlasnike i financijske timove.
+- [Vodiči i istraživačke bilješke](https://bitcoin-savjetovanje.com/vodici/): Cjelovita zbirka vodiča za svih 7 područja standarda i aktualnih tehničkih tema.
+- [Bitcoin Core Standard za dugoročnu štednju](https://bitcoin-savjetovanje.com/vodici/bitcoin-core-standard/): Temeljni vodič za offline potpisivanje, watch-only koordinaciju, PSBT i oporavak.
+- [Serijal: Bitcoin Core samostalna pohrana (12 dijelova)](https://bitcoin-savjetovanje.com/vodici/bitcoin-core-samostalna-pohrana/): Strukturirani tečaj od modela prijetnji do čistog Debiana, GPG backupa, PSBT-a, Vault/Node sustava i multisiga.
+- [Privatnost i podaci](https://bitcoin-savjetovanje.com/privatnost/): Pravila povjerljivosti i popis osjetljivih podataka koje nikada ne treba slati.
+
+## Potpuni indeks za jezične modele
+
+- [llms-full.txt](https://bitcoin-savjetovanje.com/llms-full.txt): Strukturirani ispis svih javnih ruta, svih vodiča i svih 12 dijelova Bitcoin Core serijala s opisima i kanonskim URL-ovima.

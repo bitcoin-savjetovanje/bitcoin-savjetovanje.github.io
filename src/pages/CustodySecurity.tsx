@@ -23,6 +23,7 @@ import { useState, type SyntheticEvent } from "react"
 
 import { Seo } from "@/components/Seo"
 import { GuideCardCover } from "@/components/guides/GuideCardCover"
+import { BookChapterNav } from "@/components/topic/BookChapterNav"
 import { Button } from "@/components/ui/button"
 import {
   custodyComparisonCriteria,
@@ -77,7 +78,8 @@ function SectionHeading({
 function CustodyHero() {
   return (
     <header className="custody-v3-hero">
-      <div className="custody-v3-shell custody-v3-hero__grid">
+      <div className="custody-v3-hero-stage">
+        <div className="custody-v3-shell custody-v3-hero__grid">
         <div className="custody-v3-hero__copy">
           <p className="custody-v3-eyebrow">
             DIO VII · SKRBNIŠTVO, OPORAVAK I KONTINUITET
@@ -127,6 +129,25 @@ function CustodyHero() {
           </p>
         </div>
 
+        <figure className="custody-v3-hero__visual">
+          <img
+            src="/images/skrbnistvo-i-sigurnost-hero-20261210.webp"
+            alt="Središnja drvena figura povezana užetom s uređajem, zapečaćenom kamenom posudom, kamenim paviljonom i pisanim planom na mediteranskom stolu."
+            width="1536"
+            height="1024"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+          />
+          <figcaption>
+            Kontrola, sigurnosna kopija, pisani plan i ljudi od povjerenja kao
+            jedna cjelina.
+          </figcaption>
+        </figure>
+        </div>
+      </div>
+
+      <div className="custody-v3-shell custody-v3-hero__map-wrap">
         <figure className="custody-v3-map">
           <div
             className="custody-v3-map__canvas"
@@ -744,6 +765,17 @@ function CustodyInheritanceBoundary() {
           Mogu pokazati koja pitanja treba urediti s odvjetnikom, javnim
           bilježnikom ili drugim stručnjakom.
         </p>
+
+        <p className="custody-v3-boundary__link-row">
+          <a
+            href="/sigurnost/"
+            className="custody-v3-text-link"
+            data-link="custody-boundary-security-protocol"
+          >
+            Protokol povjerljivosti i što nikada ne dijelite prije razgovora
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+        </p>
       </div>
     </section>
   )
@@ -958,6 +990,7 @@ export function CustodySecurity() {
       <Seo {...custodySecurityRoute} />
       <article className="custody-v3">
         <CustodyHero />
+        <BookChapterNav currentPart={7} variant="top" />
         <CustodyDefinitions />
         <CustodySituations />
         <CustodyModels />
@@ -970,6 +1003,7 @@ export function CustodySecurity() {
         <CustodyInheritanceBoundary />
         <CustodyContexts />
         <CustodyGuidePath />
+        <BookChapterNav currentPart={7} variant="bottom" />
         <CustodyNextSteps />
       </article>
     </>

@@ -466,10 +466,14 @@ const guideEntries: Guide[] = [
     publishedAt: "2026-06-18",
     updatedAt: "2026-06-18",
     practicalQuestion: "",
-    relatedSlugs: [],
+    relatedSlugs: [
+      "bitcoin-etfovi-i-riznicke-kompanije",
+      "samostalna-pohrana-ili-skrbnik",
+      "bitcoin-u-neto-imovini",
+    ],
     cover: {
       webpSrc: "/images/zaba-bitcoin-etf-certifikat-cover-20260625.webp",
-      src: "/images/zaba-bitcoin-etf-certifikat-cover-20260625.png",
+      src: "/images/zaba-bitcoin-etf-certifikat-cover-20260625.jpg",
       alt: "Mediteranska kamena scena sa strukturiranim certifikatom, zaštitom glavnice i odvojenim Bitcoin simbolom",
       position: "50% 50%",
       caption:
@@ -1907,7 +1911,7 @@ const guideEntries: Guide[] = [
     ],
     cover: {
       webpSrc: "/images/kada-bitcoin-postane-distrakcija-cover-20260625.webp",
-      src: "/images/kada-bitcoin-postane-distrakcija-cover-20260625.png",
+      src: "/images/kada-bitcoin-postane-distrakcija-cover-20260625.jpg",
       alt: "Mediteranska radna scena s jasnim Bitcoin planom i tehničkim distrakcijama odmaknutima u stranu",
       position: "56% 52%",
       caption:
@@ -5887,6 +5891,70 @@ export function findGuide(slug: string | undefined) {
   return guides.find(
     (guide) => guide.slug === slug || guide.previousSlugs?.includes(slug ?? "")
   )
+}
+
+export function resolveAdjacentGuides(guide: Guide): {
+  previousGuide?: Guide
+  nextGuide?: Guide
+} {
+  if (guide.series) {
+    return {
+      previousGuide: guide.series.prevSlug
+        ? findGuide(guide.series.prevSlug)
+        : undefined,
+      nextGuide: guide.series.nextSlug
+        ? findGuide(guide.series.nextSlug)
+        : undefined,
+    }
+  }
+
+  const foundationalIndex = (foundationalGuideSlugs as readonly string[]).indexOf(
+    guide.slug
+  )
+
+  if (foundationalIndex >= 0) {
+    return {
+      previousGuide:
+        foundationalIndex > 0
+          ? findGuide(foundationalGuideSlugs[foundationalIndex - 1])
+          : undefined,
+      nextGuide:
+        foundationalIndex < foundationalGuideSlugs.length - 1
+          ? findGuide(foundationalGuideSlugs[foundationalIndex + 1])
+          : undefined,
+    }
+  }
+
+  const researchIndex = (researchGuideSlugs as readonly string[]).indexOf(
+    guide.slug
+  )
+
+  if (researchIndex >= 0) {
+    return {
+      previousGuide:
+        researchIndex > 0
+          ? findGuide(researchGuideSlugs[researchIndex - 1])
+          : undefined,
+      nextGuide:
+        researchIndex < researchGuideSlugs.length - 1
+          ? findGuide(researchGuideSlugs[researchIndex + 1])
+          : undefined,
+    }
+  }
+
+  const nonSeriesGuides = guides.filter((item) => !item.series)
+  const fallbackIndex = nonSeriesGuides.findIndex(
+    (item) => item.slug === guide.slug
+  )
+
+  return {
+    previousGuide:
+      fallbackIndex > 0 ? nonSeriesGuides[fallbackIndex - 1] : undefined,
+    nextGuide:
+      fallbackIndex >= 0 && fallbackIndex < nonSeriesGuides.length - 1
+        ? nonSeriesGuides[fallbackIndex + 1]
+        : undefined,
+  }
 }
 
 export function guidesByCategory(category: GuideCategory) {

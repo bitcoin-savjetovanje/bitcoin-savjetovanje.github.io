@@ -1,0 +1,448 @@
+.bitcoin-gold-page {
+  --bg-gold-accent: var(--brass);
+  --bg-series-line: #1d63b8;
+  --bg-model-line: #15803d;
+  --bg-grid-line: color-mix(in srgb, var(--border) 78%, transparent);
+  --bg-halving-line: color-mix(in srgb, var(--foreground) 22%, transparent);
+  --bg-panel-radius: 20px;
+  color: var(--foreground);
+  background: var(--background);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.dark .bitcoin-gold-page {
+  --bg-series-line: #6cb4ff;
+  --bg-model-line: #5bd389;
+  --bg-grid-line: color-mix(in srgb, var(--border) 85%, transparent);
+  --bg-halving-line: color-mix(in srgb, var(--foreground) 26%, transparent);
+}
+
+.bitcoin-gold-shell {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+.bitcoin-gold-hero,
+.bitcoin-gold-hero-stage {
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 4.5vw, 3.5rem);
+  background:
+    radial-gradient(
+      circle at 86% 12%,
+      color-mix(in srgb, var(--brass-soft) 72%, transparent),
+      transparent 28rem
+    ),
+    radial-gradient(
+      circle at 12% 28%,
+      color-mix(in srgb, var(--sea-soft) 68%, transparent),
+      transparent 24rem
+    ),
+    var(--background);
+}
+
+html.dark .bitcoin-gold-hero,
+html.dark .bitcoin-gold-hero-stage {
+  background:
+    radial-gradient(
+      circle at 86% 12%,
+      color-mix(in srgb, var(--brass) 14%, transparent),
+      transparent 28rem
+    ),
+    radial-gradient(
+      circle at 12% 28%,
+      color-mix(in srgb, var(--sea-deep) 16%, transparent),
+      transparent 24rem
+    ),
+    var(--background);
+}
+
+.bitcoin-gold-kpis {
+  padding-block: 1.75rem 2.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+}
+
+.bitcoin-gold-kpis .bitcoin-gold-status-bar {
+  margin-top: 0;
+}
+
+.bitcoin-gold-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.75rem, 4.5vw, 3.5rem);
+  align-items: center;
+}
+
+.bitcoin-gold-hero__copy {
+  min-width: 0;
+}
+
+.bitcoin-gold-hero__visual {
+  min-width: 0;
+  margin: 0;
+}
+
+.bitcoin-gold-hero__visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--bg-panel-radius);
+  outline: 1px solid var(--image-outline);
+  outline-offset: -1px;
+  box-shadow: var(--shadow-border);
+}
+
+.bitcoin-gold-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.bitcoin-gold-breadcrumb:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.bitcoin-gold-eyebrow {
+  margin: 0.75rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.bitcoin-gold-hero h1,
+.bitcoin-gold-hero-stage h1 {
+  margin: 0.65rem 0 0;
+  max-width: 24ch;
+  font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+  font-weight: 650;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.bitcoin-gold-lead {
+  margin: 1.25rem 0 0;
+  max-width: 68ch;
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  line-height: 1.7;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+
+.bitcoin-gold-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  margin-top: 1.75rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  box-shadow: var(--shadow-border);
+}
+
+.bitcoin-gold-status-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.bitcoin-gold-status-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-model-line);
+  flex-shrink: 0;
+}
+
+.bitcoin-gold-status-dot[data-mode="fallback"] {
+  background: var(--bg-gold-accent);
+}
+
+.bitcoin-gold-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.bitcoin-gold-kpi-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.35rem 1.6rem;
+  border-radius: var(--bg-panel-radius);
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow-border);
+}
+
+.bitcoin-gold-kpi-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+
+.bitcoin-gold-kpi-value {
+  margin-top: 0.6rem;
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.bitcoin-gold-kpi-meta {
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.bitcoin-gold-section {
+  padding-block: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+.bitcoin-gold-charts-stack {
+  display: grid;
+  gap: 2rem;
+}
+
+.bitcoin-gold-chart-card {
+  border-radius: var(--bg-panel-radius);
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: clamp(1.15rem, 3vw, 1.85rem);
+  box-shadow: var(--shadow-border);
+}
+
+.bitcoin-gold-chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+}
+
+.bitcoin-gold-chart-header h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.bitcoin-gold-chart-subtitle {
+  margin: 0.4rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.bitcoin-gold-fullscreen-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--foreground);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.bitcoin-gold-fullscreen-link:hover {
+  background: var(--muted);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+}
+
+.bitcoin-gold-chart-stage {
+  position: relative;
+  margin-top: 1.15rem;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  background: var(--paper);
+  padding: 0.75rem 0.5rem 0.5rem;
+  outline: none;
+}
+
+.bitcoin-gold-chart-stage:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.bitcoin-gold-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 290px;
+  max-height: 460px;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.bitcoin-gold-axis-text {
+  fill: var(--muted-foreground);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bitcoin-gold-halving-label {
+  fill: var(--muted-foreground);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.bitcoin-gold-tooltip {
+  margin-top: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--muted) 55%, var(--card));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1.5rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.bitcoin-gold-tooltip strong {
+  color: var(--foreground);
+}
+
+.bitcoin-gold-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  color: var(--muted-foreground);
+}
+
+.bitcoin-gold-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.bitcoin-gold-legend-swatch {
+  width: 1.5rem;
+  height: 0;
+  border-top: 3px solid;
+}
+
+.bitcoin-gold-legend-swatch--series {
+  border-color: var(--bg-series-line);
+}
+
+.bitcoin-gold-legend-swatch--model {
+  border-color: var(--bg-model-line);
+}
+
+.bitcoin-gold-bridge {
+  margin-top: 2.5rem;
+  padding: clamp(1.35rem, 3.5vw, 2.25rem);
+  border-radius: var(--bg-panel-radius);
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--accent) 70%, var(--card));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.bitcoin-gold-bridge h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.bitcoin-gold-bridge p {
+  margin: 0.55rem 0 0;
+  max-width: 60ch;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+
+.bitcoin-gold-method {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+
+.bitcoin-gold-method a {
+  color: var(--foreground);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 4px;
+}
+
+.bitcoin-gold-method a:hover {
+  color: var(--primary);
+}
+
+@media (max-width: 960px) {
+  .bitcoin-gold-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .bitcoin-gold-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .bitcoin-gold-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bitcoin-gold-page *,
+  .bitcoin-gold-page *::before,
+  .bitcoin-gold-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

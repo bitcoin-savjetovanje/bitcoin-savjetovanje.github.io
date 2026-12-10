@@ -460,7 +460,7 @@ echo '57986619b80e490311e770a23fe761f8193f41fafc2a8f875620c2b826804f58  bitcoin-
   finalCtaTitle:
     "Želite proći odabir između čistog Debiana i Vault/Node sustava prije prvih koraka?",
   finalCtaPrompt:
-    "U besplatnom 15-minutnom uvodnom razgovoru možemo zajedno provjeriti vaš hardver, granice povjerenja i plan neovisne provjere prije nego što uopće napravite prvi stvarni novčanik. Nikada ne šaljete privatne ključeve, wallet datoteke, lozinke ni iznose.",
+    "U individualnom razgovoru (Value for Value, bez plaćanja unaprijed) možemo zajedno provjeriti vaš hardver, granice povjerenja i plan neovisne provjere prije nego što uopće napravite prvi stvarni novčanik. Nikada ne šaljete privatne ključeve, wallet datoteke, lozinke ni iznose.",
   finalCtaNote:
     "Savjetovanje radi po Value for Value načelu i nikada ne traži pristup uređajima niti prima vaše tajne.",
 }

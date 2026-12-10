@@ -98,7 +98,20 @@ function conversationHref(theme: StandardAssessmentThemeKey) {
   return `${CONVERSATION_PATH}?tema=${conversationTopicByAssessmentTheme[theme]}`
 }
 
-export function BitcoinStandardAssessment() {
+export interface DeepAssessmentCompletionPayload {
+  readonly result: AssessmentResult
+  readonly answers: AssessmentAnswers
+  readonly focusAreaId: StandardAreaId
+  readonly themeKey: StandardAssessmentThemeKey
+}
+
+export interface BitcoinStandardAssessmentProps {
+  onComplete?: (payload: DeepAssessmentCompletionPayload) => void
+}
+
+export function BitcoinStandardAssessment({
+  onComplete,
+}: BitcoinStandardAssessmentProps = {}) {
   const [phase, setPhase] = useState<AssessmentPhase>("intro")
   const [currentStep, setCurrentStep] = useState(0)
   const [answers, setAnswers] = useState<AssessmentAnswers>({})
@@ -108,6 +121,43 @@ export function BitcoinStandardAssessment() {
   )
   const headingRef = useRef<HTMLHeadingElement>(null)
   const shouldMoveFocusRef = useRef(false)
+  const onCompleteRef = useRef(onComplete)
+  const lastReportedResultRef = useRef<AssessmentResult | null>(null)
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete
+  }, [onComplete])
+
+  useEffect(() => {
+    if (phase !== "result" || !result || lastReportedResultRef.current === result) {
+      return
+    }
+
+    const focusAreaId =
+      priorityChoice && priorityChoice !== "not-sure"
+        ? priorityChoice
+        : result.lowestAreaIds[0]
+
+    if (!focusAreaId) {
+      return
+    }
+
+    const focusArea = areaById(focusAreaId)
+    const themeKey: StandardAssessmentThemeKey =
+      result.recommendationKind === "maintenance" ||
+      priorityChoice === "not-sure" ||
+      (!priorityChoice && result.lowestAreaIds.length > 1)
+        ? "vise-podrucja"
+        : focusArea.themeKey
+
+    lastReportedResultRef.current = result
+    onCompleteRef.current?.({
+      result,
+      answers,
+      focusAreaId,
+      themeKey,
+    })
+  }, [answers, phase, priorityChoice, result])
 
   useEffect(() => {
     if (!shouldMoveFocusRef.current) {

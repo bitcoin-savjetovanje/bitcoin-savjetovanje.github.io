@@ -1,10 +1,14 @@
-import { useEffect, useState } from "react"
-import { Menu, Moon, Sun, X } from "lucide-react"
+import { useEffect, useId, useRef, useState } from "react"
+import { ChevronDown, Menu, Moon, Sun, X } from "lucide-react"
 
 import { SiteSearch } from "@/components/layout/SiteSearch"
 import { useTheme } from "@/components/theme-provider"
 import { Button } from "@/components/ui/button"
-import { navLinks } from "@/content/navigation"
+import {
+  directNavLinks,
+  navGroups,
+  type NavGroup,
+} from "@/content/navigation"
 import { CONVERSATION_PATH } from "@/content/site"
 
 function normalizePath(pathname: string) {
@@ -25,63 +29,56 @@ function hashFromHref(href: string) {
   return hash ? `#${hash}` : ""
 }
 
-function routeActiveHref(pathname: string) {
-  const normalizedPath = normalizePath(pathname)
-
-  return (
-    navLinks.find((link) => {
-      if (hashFromHref(link.href)) {
-        return false
-      }
-
-      const linkPath = pathFromHref(link.href)
-
-      if (linkPath === "/vodici") {
-        return (
-          normalizedPath === "/vodici" || normalizedPath.startsWith("/vodici/")
-        )
-      }
-
-      return linkPath === normalizedPath
-    })?.href ?? ""
-  )
+type ActiveNavState = {
+  activeGroupId: NavGroup["id"] | null
+  activeHref: string
 }
 
-function currentActiveHref(fallbackPath: string) {
-  if (typeof window === "undefined") {
-    return routeActiveHref(fallbackPath)
+function resolveActiveNavState(pathname: string, hash: string): ActiveNavState {
+  const normalizedPath = normalizePath(pathname)
+
+  const directMatch = directNavLinks.find(
+    (link) => pathFromHref(link.href) === normalizedPath
+  )
+
+  if (directMatch) {
+    return { activeGroupId: null, activeHref: directMatch.href }
   }
 
-  const pathname = normalizePath(window.location.pathname)
+  if (hash) {
+    for (const group of navGroups) {
+      const hashMatch = group.items.find(
+        (item) =>
+          pathFromHref(item.href) === normalizedPath &&
+          hashFromHref(item.href) === hash
+      )
 
-  if (pathname !== "/") {
-    return routeActiveHref(pathname)
-  }
-
-  const sectionLine = Math.min(180, window.innerHeight * 0.28)
-  let activeHref = ""
-
-  for (const link of navLinks) {
-    const hash = hashFromHref(link.href)
-
-    if (!hash || pathFromHref(link.href) !== "/") {
-      continue
-    }
-
-    const section = document.getElementById(hash.slice(1))
-
-    if (!section) {
-      continue
-    }
-
-    const rect = section.getBoundingClientRect()
-
-    if (rect.top <= sectionLine && rect.bottom >= sectionLine) {
-      activeHref = link.href
+      if (hashMatch) {
+        return { activeGroupId: group.id, activeHref: hashMatch.href }
+      }
     }
   }
 
-  return activeHref
+  for (const group of navGroups) {
+    const exactMatch = group.items.find(
+      (item) =>
+        !hashFromHref(item.href) && pathFromHref(item.href) === normalizedPath
+    )
+
+    if (exactMatch) {
+      return { activeGroupId: group.id, activeHref: exactMatch.href }
+    }
+  }
+
+  if (normalizedPath.startsWith("/za-tvrtke/")) {
+    return { activeGroupId: "savjetovanje", activeHref: "/za-tvrtke/" }
+  }
+
+  if (normalizedPath.startsWith("/vodici/")) {
+    return { activeGroupId: "vodici", activeHref: "/vodici/" }
+  }
+
+  return { activeGroupId: null, activeHref: "" }
 }
 
 type HeaderProps = {
@@ -89,49 +86,78 @@ type HeaderProps = {
 }
 
 export function Header({ currentPath }: HeaderProps) {
+  const navId = useId()
+  const navRef = useRef<HTMLElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const triggerRefs = useRef<
+    Partial<Record<NavGroup["id"], HTMLButtonElement | null>>
+  >({})
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [activeHref, setActiveHref] = useState(() =>
-    routeActiveHref(currentPath)
+  const [openGroupId, setOpenGroupId] = useState<NavGroup["id"] | null>(null)
+  const [activeState, setActiveState] = useState<ActiveNavState>(() =>
+    resolveActiveNavState(currentPath, "")
   )
+  const [openMobileGroups, setOpenMobileGroups] = useState<
+    Partial<Record<NavGroup["id"], boolean>>
+  >(() => {
+    const initial = resolveActiveNavState(currentPath, "")
+
+    return initial.activeGroupId
+      ? { [initial.activeGroupId]: true }
+      : { savjetovanje: true }
+  })
+
   const { resolvedTheme, toggleTheme } = useTheme()
   const isDark = resolvedTheme === "dark"
   const onConversationPage = currentPath === "/razgovor"
   const onHomePage = currentPath === "/"
 
   useEffect(() => {
-    let frame = 0
+    function syncActiveState() {
+      const pathname =
+        typeof window !== "undefined" ? window.location.pathname : currentPath
+      const hash = typeof window !== "undefined" ? window.location.hash : ""
+      const next = resolveActiveNavState(pathname, hash)
 
-    function updateActiveHref() {
-      window.cancelAnimationFrame(frame)
-      frame = window.requestAnimationFrame(() => {
-        setActiveHref(currentActiveHref(currentPath))
-      })
+      setActiveState(next)
     }
 
-    updateActiveHref()
-
-    window.addEventListener("scroll", updateActiveHref, { passive: true })
-    window.addEventListener("resize", updateActiveHref)
-    window.addEventListener("hashchange", updateActiveHref)
+    syncActiveState()
+    window.addEventListener("hashchange", syncActiveState)
 
     return () => {
-      window.cancelAnimationFrame(frame)
-      window.removeEventListener("scroll", updateActiveHref)
-      window.removeEventListener("resize", updateActiveHref)
-      window.removeEventListener("hashchange", updateActiveHref)
+      window.removeEventListener("hashchange", syncActiveState)
     }
   }, [currentPath])
 
   useEffect(() => {
     function handleKeydown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
+      if (event.key !== "Escape") {
+        return
+      }
+
+      if (openGroupId) {
+        event.preventDefault()
+        const triggerToFocus = triggerRefs.current[openGroupId]
+
+        setOpenGroupId(null)
+        triggerToFocus?.focus()
+        return
+      }
+
+      if (mobileMenuOpen) {
+        event.preventDefault()
         setMobileMenuOpen(false)
+        menuButtonRef.current?.focus()
       }
     }
 
     function handleResize() {
       if (window.innerWidth >= 1024) {
         setMobileMenuOpen(false)
+      } else {
+        setOpenGroupId(null)
       }
     }
 
@@ -142,7 +168,48 @@ export function Header({ currentPath }: HeaderProps) {
       window.removeEventListener("keydown", handleKeydown)
       window.removeEventListener("resize", handleResize)
     }
-  }, [])
+  }, [mobileMenuOpen, openGroupId])
+
+  useEffect(() => {
+    if (!openGroupId) {
+      return
+    }
+
+    function handlePointerDown(event: PointerEvent) {
+      const target = event.target
+
+      if (!(target instanceof Node)) {
+        return
+      }
+
+      if (navRef.current?.contains(target)) {
+        return
+      }
+
+      setOpenGroupId(null)
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown)
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown)
+    }
+  }, [openGroupId])
+
+  function handleMobileMenuToggle() {
+    setOpenGroupId(null)
+    setMobileMenuOpen((open) => {
+      const nextOpen = !open
+
+      if (nextOpen) {
+        const targetGroup = activeState.activeGroupId ?? "savjetovanje"
+
+        setOpenMobileGroups({ [targetGroup]: true })
+      }
+
+      return nextOpen
+    })
+  }
 
   return (
     <header className={`site-header ${onHomePage ? "site-header--home" : ""}`}>
@@ -163,24 +230,117 @@ export function Header({ currentPath }: HeaderProps) {
             <span>BITCOIN SAVJETOVANJE</span>
           </a>
 
-          <nav className="site-header__nav" aria-label="Glavna navigacija">
-            <ul>
-              {navLinks.map((link) => {
-                const active = activeHref === link.href
+          <nav
+            ref={navRef}
+            className="site-header__nav"
+            aria-label="Glavna navigacija"
+          >
+            <ul className="site-header__nav-list">
+              {navGroups.map((group) => {
+                const isOpen = openGroupId === group.id
+                const groupActive = activeState.activeGroupId === group.id
+                const triggerId = `${navId}-desktop-trigger-${group.id}`
+                const panelId = `${navId}-desktop-panel-${group.id}`
 
                 return (
-                  <li key={link.href}>
+                  <li
+                    key={group.id}
+                    className="site-nav-item"
+                    onBlur={(event) => {
+                      if (
+                        isOpen &&
+                        event.relatedTarget instanceof Node &&
+                        !event.currentTarget.contains(event.relatedTarget)
+                      ) {
+                        setOpenGroupId(null)
+                      }
+                    }}
+                  >
+                    <button
+                      ref={(element) => {
+                        triggerRefs.current[group.id] = element
+                      }}
+                      id={triggerId}
+                      type="button"
+                      className="site-nav-link site-nav-trigger"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      data-active={groupActive ? "true" : undefined}
+                      onClick={() =>
+                        setOpenGroupId((current) =>
+                          current === group.id ? null : group.id
+                        )
+                      }
+                    >
+                      <span>{group.label}</span>
+                      <ChevronDown
+                        className="site-nav-trigger__chevron size-3.5"
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    {isOpen ? (
+                      <div
+                        id={panelId}
+                        className={`site-nav-dropdown ${
+                          group.showDescriptions
+                            ? "site-nav-dropdown--detailed"
+                            : "site-nav-dropdown--compact"
+                        }`}
+                        role="region"
+                        aria-labelledby={triggerId}
+                      >
+                        <ul className="site-nav-dropdown__list">
+                          {group.items.map((item) => {
+                            const itemActive =
+                              activeState.activeHref === item.href
+
+                            return (
+                              <li key={item.href}>
+                                <a
+                                  href={item.href}
+                                  className="site-nav-dropdown__link"
+                                  data-active={itemActive ? "true" : undefined}
+                                  aria-current={
+                                    itemActive
+                                      ? hashFromHref(item.href)
+                                        ? "location"
+                                        : "page"
+                                      : undefined
+                                  }
+                                  onClick={() => setOpenGroupId(null)}
+                                >
+                                  <span className="site-nav-dropdown__title">
+                                    {item.label}
+                                  </span>
+                                  {group.showDescriptions &&
+                                  item.description ? (
+                                    <span className="site-nav-dropdown__description">
+                                      {item.description}
+                                    </span>
+                                  ) : null}
+                                </a>
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      </div>
+                    ) : null}
+                  </li>
+                )
+              })}
+
+              {directNavLinks.map((link) => {
+                const active = activeState.activeHref === link.href
+
+                return (
+                  <li key={link.href} className="site-nav-item">
                     <a
                       href={link.href}
                       className="site-nav-link"
                       data-active={active ? "true" : undefined}
-                      aria-current={
-                        active
-                          ? hashFromHref(link.href)
-                            ? "location"
-                            : "page"
-                          : undefined
-                      }
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setOpenGroupId(null)}
                     >
                       {link.label}
                     </a>
@@ -191,7 +351,12 @@ export function Header({ currentPath }: HeaderProps) {
           </nav>
 
           <div className="site-header__actions">
-            <SiteSearch onOpen={() => setMobileMenuOpen(false)} />
+            <SiteSearch
+              onOpen={() => {
+                setMobileMenuOpen(false)
+                setOpenGroupId(null)
+              }}
+            />
             <Button
               type="button"
               variant="outline"
@@ -233,10 +398,11 @@ export function Header({ currentPath }: HeaderProps) {
               </Button>
             ) : null}
             <Button
+              ref={menuButtonRef}
               variant="outline"
               size="icon"
               className="site-header__menu-button"
-              onClick={() => setMobileMenuOpen((open) => !open)}
+              onClick={handleMobileMenuToggle}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav"
               aria-label={
@@ -264,28 +430,96 @@ export function Header({ currentPath }: HeaderProps) {
           aria-label="Mobilna navigacija"
           className="mobile-nav-panel"
         >
-          {navLinks.map((link) => {
-            const active = activeHref === link.href
+          <div className="mobile-nav-groups">
+            {navGroups.map((group) => {
+              const expanded = Boolean(openMobileGroups[group.id])
+              const groupActive = activeState.activeGroupId === group.id
+              const mobilePanelId = `${navId}-mobile-panel-${group.id}`
 
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                className="mobile-nav-link"
-                data-active={active ? "true" : undefined}
-                aria-current={
-                  active
-                    ? hashFromHref(link.href)
-                      ? "location"
-                      : "page"
-                    : undefined
-                }
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {link.label}
-              </a>
-            )
-          })}
+              return (
+                <div key={group.id} className="mobile-nav-group">
+                  <button
+                    type="button"
+                    className="mobile-nav-group__trigger"
+                    aria-expanded={expanded}
+                    aria-controls={mobilePanelId}
+                    data-active={groupActive ? "true" : undefined}
+                    onClick={() =>
+                      setOpenMobileGroups((current) => ({
+                        ...current,
+                        [group.id]: !current[group.id],
+                      }))
+                    }
+                  >
+                    <span>{group.mobileLabel ?? group.label}</span>
+                    <ChevronDown
+                      className="mobile-nav-group__chevron size-4"
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  <div
+                    id={mobilePanelId}
+                    className="mobile-nav-group__panel"
+                    hidden={!expanded}
+                  >
+                    <ul className="mobile-nav-group__list">
+                      {group.items.map((item) => {
+                        const itemActive = activeState.activeHref === item.href
+
+                        return (
+                          <li key={item.href}>
+                            <a
+                              href={item.href}
+                              className="mobile-nav-group__link"
+                              data-active={itemActive ? "true" : undefined}
+                              aria-current={
+                                itemActive
+                                  ? hashFromHref(item.href)
+                                    ? "location"
+                                    : "page"
+                                  : undefined
+                              }
+                              onClick={() => setMobileMenuOpen(false)}
+                            >
+                              <span className="mobile-nav-group__title">
+                                {item.label}
+                              </span>
+                              {group.showDescriptions && item.description ? (
+                                <span className="mobile-nav-group__description">
+                                  {item.description}
+                                </span>
+                              ) : null}
+                            </a>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+
+          <div className="mobile-nav-direct">
+            {directNavLinks.map((link) => {
+              const active = activeState.activeHref === link.href
+
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="mobile-nav-link"
+                  data-active={active ? "true" : undefined}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {link.label}
+                </a>
+              )
+            })}
+          </div>
+
           {!onConversationPage ? (
             <a
               href={CONVERSATION_PATH}

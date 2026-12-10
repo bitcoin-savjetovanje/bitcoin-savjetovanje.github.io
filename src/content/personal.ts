@@ -1,15 +1,17 @@
 import {
-  BITCOIN_CONSULTATION_PATH,
   BITCOIN_MONEY_PATH,
   BITCOIN_STANDARD_CHECK_PATH,
   BUDGET_PATH,
+  BUDGET_ZERO_PATH,
   CONVERSATION_PATH,
   CUSTODY_SECURITY_PATH,
   DEBT_PATH,
   GIVING_PATH,
+  LONG_TERM_TREND_PATH,
   NET_WORTH_PATH,
   PAVAO_PAHLJINA_PATH,
   SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
+  SUPPORT_WORK_PATH,
   TIME_VOLATILITY_PATH,
 } from "./site"
 
@@ -55,19 +57,57 @@ export const personalHeroFlow = [
   },
 ] as const
 
+export const personalPhases = [
+  {
+    id: "phase-1",
+    phase: "Faza 1",
+    title: "Red u postojećem Bitcoinu",
+    summary:
+      "Polazimo od onoga što već imate, bez pritiska da odmah mijenjate način na koji zarađujete.",
+    points: [
+      "Uređujete proračun nulte osnove i jasno vidite mjesečne obveze dok prihod i dalje stiže u eurima.",
+      "Određujete operativnu fiat pričuvu tako da vas svakodnevni računi ne tjeraju na prodaju u lošem trenutku.",
+      "Provjeravate skrbništvo, sigurnosne kopije i zapisujete konkretan plan kako izdržati pad cijene od 50 % bez panike.",
+    ],
+  },
+  {
+    id: "phase-2",
+    phase: "Faza 2",
+    title: "Pravilo stvarnog viška i izlaz iz duga",
+    summary:
+      "Uvodite jasna pravila za svaki novi euro, svaku ratu duga i svaku veću imovinsku odluku.",
+    points: [
+      "Razdvajate stvarni mjesečni višak od prividnog novca koji već ima buduću obvezu.",
+      "Postavljate redoslijed razduživanja kako kredit ili minus ne bi upravljali vašim odlukama.",
+      "Određujete točnu ulogu Bitcoina u ukupnoj neto imovini uz nekretnine, posao i ostale stavke.",
+    ],
+  },
+  {
+    id: "phase-3",
+    phase: "Faza 3",
+    title: "Puni Bitcoin standard",
+    summary:
+      "Bitcoin postaje vaš primarni novčani saldo iz kojeg smireno financirate stvarni život.",
+    points: [
+      "Prihod se prema unaprijed zapisanom pravilu pretvara u Bitcoin, a u eurima držite samo operativni iznos za bliska plaćanja.",
+      "Redovita i veća potrošnja te davanje prate proračun i životne potrebe, a ne kratkoročnu cijenu.",
+      "Imate pisanu stranicu pravila, plan kontinuiteta za bliske osobe i određen datum godišnje revizije.",
+    ],
+  },
+] as const
+
 export const personalStates = [
   {
     id: "asset",
     number: "01",
     title: "Bitcoin je još uvijek imovina sa strane",
     intro:
-      "Bitcoin postoji u bilanci, ali euro i dalje vodi gotovo sve svakodnevne odluke.",
+      "Bitcoin postoji u vašoj bilanci, ali euro i dalje vodi gotovo sve svakodnevne odluke.",
     items: [
-      "prihod ostaje u eurima",
-      "redoviti troškovi financiraju se samo iz eura",
-      "Bitcoin se kupuje povremeno ili iz ostatka",
-      "prodaja ili trošenje Bitcoina doživljavaju se kao neuspjeh",
-      "euro i dalje upravlja svakodnevnim odlukama",
+      "Prihod ostaje u eurima i iz njih se financiraju svi redoviti troškovi.",
+      "Bitcoin se kupuje povremeno ili samo iz onoga što slučajno ostane na kraju mjeseca.",
+      "Svaku prodaju ili trošenje Bitcoina doživljavate kao osobni neuspjeh.",
+      "Kada cijena padne ili naraste, iznova se pitate što učiniti jer nema zapisanog pravila.",
     ],
   },
   {
@@ -75,13 +115,11 @@ export const personalStates = [
     number: "02",
     title: "Veći dio novca držite u Bitcoinu, ali nemate sustav",
     intro:
-      "Bitcoin je važan, ali svaka veća obveza ili promjena cijene ponovno otvara iste odluke.",
+      "Bitcoin vam je postao važan, ali svaka veća obveza ili promjena cijene ponovno otvara iste dvojbe.",
     items: [
-      "često pretvarate eure u Bitcoin",
-      "ponekad trošite iz Bitcoina",
-      "nemate jasan operativni saldo u eurima",
-      "dug, davanje i veliki troškovi nemaju pisana pravila",
-      "svaka veća promjena cijene ponovno otvara iste odluke",
+      "Često pretvarate eure u Bitcoin i povremeno trošite iz njega, ali bez jasnog operativnog salda u eurima.",
+      "Dug, davanje i veći budući troškovi nemaju zajednička pravila ni redoslijed.",
+      "Svaka veća promjena cijene iznova otvara ista pitanja o prodaji, zadržavanju i likvidnosti.",
     ],
   },
   {
@@ -89,13 +127,11 @@ export const personalStates = [
     number: "03",
     title: "Bitcoin je postao značajan dio vaše imovine i odgovornosti",
     intro:
-      "Sustav više ne utječe samo na vas i mora ostati razumljiv kada se okolnosti promijene.",
+      "Sustav više ne utječe samo na vas i mora ostati razumljiv i siguran kada se okolnosti promijene.",
     items: [
-      "odluke utječu na partnera ili obitelj",
-      "sigurnost ovisi o jednoj osobi",
-      "nekretnine, posao ili dug kompliciraju bilancu",
-      "nema pisanog sustava koji druga osoba može razumjeti",
-      "potrebni su stres-test i plan kontinuiteta",
+      "Vaše odluke izravno utječu na partnera, obitelj ili ljude koji ovise o vama.",
+      "Sigurnost i pristup još uvijek ovise o jednoj osobi, a nekretnine, posao ili dug dodatno kompliciraju sliku.",
+      "Nemate pisani dokument koji druga osoba može mirno razumjeti, pa su potrebni stres-test i jasan plan kontinuiteta.",
     ],
   },
 ] as const
@@ -104,23 +140,17 @@ export const bitcoinMoneyTransition = {
   asset: {
     title: "Bitcoin kao izdvojena imovina",
     items: [
-      "prihod dolazi i ostaje u eurima",
-      "Bitcoin se kupuje iz ostatka",
-      "troškovi se ne promatraju u Bitcoinu",
-      "Bitcoin se pokušava nikada ne dirati",
-      "cijena određuje osjećaj sigurnosti",
-      "osobna bilanca ostaje eurska s dodanom Bitcoin pozicijom",
+      "Prihod dolazi i ostaje u eurima, dok se Bitcoin kupuje povremeno iz ostatka.",
+      "Troškovi se ne promatraju iz Bitcoin bilance, a sam Bitcoin pokušavate nikada ne dirati.",
+      "Osjećaj sigurnosti prati kretanje cijene, pa osobna bilanca ostaje eurska s dodanom pozicijom.",
     ],
   },
   money: {
     title: "Bitcoin kao primarni novac",
     items: [
-      "prihod se prema pravilu pretvara u Bitcoin",
-      "proračun određuje namjenu novca",
-      "u eurima ostaje samo operativni iznos",
-      "Bitcoin se redovito koristi za stvarne troškove",
-      "dug, davanje i imovina uređuju se iz iste novčane pozicije",
-      "pravila vrijede i kada cijena raste i kada pada",
+      "Prihod se prema unaprijed zapisanom pravilu pretvara u Bitcoin, dok u eurima ostaje samo operativni iznos.",
+      "Proračun određuje namjenu novca, pa se Bitcoin redovito koristi za stvarne troškove.",
+      "Dug, davanje i imovina uređuju se iz iste novčane pozicije, a pravila vrijede i kada cijena raste i kada pada.",
     ],
   },
 } as const
@@ -129,18 +159,17 @@ export const personalAreaGroups = [
   {
     id: "timeless",
     title: "Bezvremenski red u novcu",
-    copy: "Temelj koji treba raditi neovisno o cijeni Bitcoina.",
+    copy: "Temelj koji vam treba raditi mirno i neovisno o cijeni Bitcoina.",
     areas: [
       {
         id: "budget",
         number: "01",
         title: "Proračun nulte osnove",
-        summary: "Svaki dio novca dobiva namjenu prije nego što bude potrošen.",
+        summary:
+          "Svaki dio novca dobiva jasnu namjenu prije nego što bude potrošen.",
         items: [
-          "prihod i obveze",
-          "redoviti i veći budući troškovi",
-          "davanje i dug",
-          "kapitalne odluke",
+          "Usklađujemo prihod i obveze kako biste vidjeli stvarni mjesečni prostor.",
+          "Unaprijed raspoređujemo redovite i veće buduće troškove, dug, davanje i kapitalne odluke.",
         ],
         href: BUDGET_PATH,
         linkLabel: "Otvorite područje proračuna",
@@ -150,12 +179,11 @@ export const personalAreaGroups = [
         id: "debt",
         number: "02",
         title: "Dug",
-        summary: "Dug je negativni dio bilance i zahtjev na budući prihod.",
+        summary:
+          "Dug je negativni dio bilance i izravan zahtjev na vaš budući prihod.",
         items: [
-          "popis svih dugova",
-          "redoslijed uklanjanja",
-          "odnos duga i druge imovine",
-          "prijelaz prema bilanci bez duga",
+          "Popisujemo sve obveze i određujemo smislen redoslijed njihova uklanjanja.",
+          "Promatramo odnos duga i druge imovine kako biste postupno prešli prema bilanci bez duga.",
         ],
         href: DEBT_PATH,
         linkLabel: "Otvorite područje duga",
@@ -168,10 +196,8 @@ export const personalAreaGroups = [
         summary:
           "Davanje je sastavni dio uređenog novčanog sustava, a ne ono što eventualno ostane.",
         items: [
-          "odabrano pravilo",
-          "prijelaz prema ciljanom udjelu",
-          "način provedbe",
-          "odnos davanja i ukupnog novca",
+          "Postavljamo odabrano pravilo davanja i jasan prijelaz prema ciljanom udjelu.",
+          "Određujemo način provedbe i odnos davanja prema vašem ukupnom novcu.",
         ],
         href: GIVING_PATH,
         linkLabel: "Otvorite područje davanja",
@@ -191,10 +217,8 @@ export const personalAreaGroups = [
         summary:
           "Prihod se prema jasnim pravilima pretvara u Bitcoin, euri se drže za bliska plaćanja, a stvarni život financira se iz Bitcoin salda.",
         items: [
-          "pretvaranje prihoda",
-          "operativni saldo u eurima",
-          "redovita potrošnja i veći troškovi",
-          "prijelaz s postojećeg sustava",
+          "Definiramo pravilo pretvaranja prihoda, visinu operativnog salda u eurima i ritam redovite potrošnje.",
+          "Planiramo konkretan prijelaz s postojećeg sustava bez naglih i nepromišljenih rezova.",
         ],
         href: BITCOIN_MONEY_PATH,
         linkLabel: "Otvorite područje Bitcoina kao novca",
@@ -207,10 +231,8 @@ export const personalAreaGroups = [
         summary:
           "Bitcoin, nekretnine, posao, druga imovina i dug promatraju se u jednoj bilanci.",
         items: [
-          "novac",
-          "potrošnja",
-          "kapital",
-          "različite uloge bez automatske prodaje imovine",
+          "Razdvajamo novac, potrošnju i kapital kako svaka stavka imala svoju jasnu ulogu.",
+          "Donosite odluke o imovini bez potrebe za automatskom prodajom u nepovoljnom trenutku.",
         ],
         href: NET_WORTH_PATH,
         linkLabel: "Otvorite područje neto imovine",
@@ -222,10 +244,8 @@ export const personalAreaGroups = [
         title: "Vrijeme i volatilnost",
         summary: "Dugoročni trend daje kontekst, ali ne izdaje naloge.",
         items: [
-          "pravila prije euforije i straha",
-          "veći troškovi u različitim tržišnim razdobljima",
-          "datum revizije",
-          "situacije u kojima se pravilo smije promijeniti",
+          "Pravila zapisujemo prije euforije i straha kako biste znali kako financirati veće troškove u svakoj fazi tržišta.",
+          "Unaprijed određujemo datum revizije i situacije u kojima se pravilo smije mijenjati.",
         ],
         href: TIME_VOLATILITY_PATH,
         linkLabel: "Otvorite područje vremena i volatilnosti",
@@ -238,10 +258,8 @@ export const personalAreaGroups = [
         summary:
           "Sigurnost mora odgovarati stvarnim rizicima i uključivati ljude koji ovise o vama.",
         items: [
-          "model skrbništva i sigurnosne kopije",
-          "osoba od povjerenja i prvi korak oporavka",
-          "dokumentacija bez tajni",
-          "godišnja provjera i plan za nedostupnost",
+          "Usklađujemo model skrbništva, sigurnosne kopije, osobu od povjerenja i prvi korak oporavka.",
+          "Pripremamo dokumentaciju bez tajni i godišnju provjeru za slučaj vaše nedostupnosti.",
         ],
         href: CUSTODY_SECURITY_PATH,
         linkLabel: "Otvorite područje sigurnosti",
@@ -257,7 +275,9 @@ export const monthlyMoneyFlow = [
     number: "01",
     title: "Prihod stigne",
     summary: "Plaća, poslovni prihod ili drugi priljev ulazi u sustav.",
-    details: ["priljev postaje vidljiv", "ne troši se prije raspodjele"],
+    details: [
+      "Priljev postaje odmah vidljiv i ne troši se prije jasne raspodjele.",
+    ],
   },
   {
     id: "income-to-bitcoin",
@@ -265,7 +285,9 @@ export const monthlyMoneyFlow = [
     title: "Prihod se prema pravilu pretvara u Bitcoin",
     summary:
       "Odmah ili kroz jasno definiran prijelazni plan koji ima rok i razlog.",
-    details: ["pravilo je unaprijed zapisano", "prijelaz ima jasan završetak"],
+    details: [
+      "Pravilo je unaprijed zapisano, a postupni prijelaz ima jasan završetak.",
+    ],
   },
   {
     id: "budget-assigns",
@@ -273,15 +295,19 @@ export const monthlyMoneyFlow = [
     title: "Proračun određuje namjenu",
     summary:
       "Bliske obveze, redovita potrošnja, dug, davanje, veći troškovi i dugoročne odluke dobivaju mjesto.",
-    details: ["svaki dio novca dobiva namjenu", "odluke se vide kao cjelina"],
+    details: [
+      "Svaki dio novca dobiva konkretnu namjenu pa odluke vidite kao jednu cjelinu.",
+    ],
   },
   {
     id: "operating-euros",
     number: "04",
     title: "Euri ostaju samo operativno",
     summary:
-      "Drži se iznos potreban za najbliža plaćanja u eurima, a ne zaseban dugoročni eurski novčani saldo.",
-    details: ["saldo ima svrhu", "iznos prati bliska plaćanja"],
+      "Držite iznos potreban za najbliža plaćanja u eurima, a ne zaseban dugoročni eurski novčani saldo.",
+    details: [
+      "Operativni saldo ima jasnu svrhu i prati isključivo bliska plaćanja.",
+    ],
   },
   {
     id: "real-life",
@@ -289,8 +315,7 @@ export const monthlyMoneyFlow = [
     title: "Stvarni život financira se iz Bitcoin salda",
     summary: "Bitcoin se prema potrebi izravno troši ili razmjenjuje u eure.",
     details: [
-      "trošenje nije neuspjeh standarda",
-      "trošak slijedi proračun, ne cijenu",
+      "Trošenje nije neuspjeh standarda jer trošak prati proračun, a ne cijenu.",
     ],
   },
   {
@@ -299,7 +324,39 @@ export const monthlyMoneyFlow = [
     title: "Sustav se ponovno provjerava",
     summary:
       "Pri promjeni prihoda, duga, obitelji, imovine, većih troškova ili sigurnosnih okolnosti.",
-    details: ["pravila imaju datum revizije", "promjena ima stvaran razlog"],
+    details: [
+      "Pravila imaju datum revizije, pa svaka promjena ima stvaran životni razlog.",
+    ],
+  },
+] as const
+
+export const personalVignettes = [
+  {
+    id: "mortgage-and-bitcoin",
+    number: "01",
+    title: "Stambeni kredit i postojeći Bitcoin bez redoslijeda",
+    situation:
+      "Imate stambeni kredit, redovitu plaću u eurima i Bitcoin koji kupujete kad god ostane viška, ali svaki put iznova dvojite trebate li najprije prijevremeno otplaćivati dug ili povećavati saldo.",
+    focus:
+      "U prvih 60 minuta razdvajamo obveznu ratu od stvarnog mjesečnog viška, određujemo kolika vam fiat pričuva daje mir i postavljamo pisano pravilo za odnos razduživanja i štednje.",
+  },
+  {
+    id: "exchange-and-old-devices",
+    number: "02",
+    title: "Značajan iznos na mjenjačnici i starim uređajima bez obiteljskog plana",
+    situation:
+      "Vrijednost Bitcoina vam je kroz godine narasla, dio je još na mjenjačnici, dio na starijem uređaju, a nitko u obitelji ne zna što postoji niti koji bi bio prvi siguran korak ako vi budete nedostupni.",
+    focus:
+      "Na samom pozivu ne diramo uređaje ni tajne podatke. Prolazimo model prijetnji, razdvajamo uloge, planiramo čist prijelaz prema sigurnom skrbništvu i nacrt netajne upute za obitelj.",
+  },
+  {
+    id: "rising-income-no-rules",
+    number: "03",
+    title: "Prihod raste, ali nedostaju pravila za velike troškove i rebalansiranje",
+    situation:
+      "Osobni ili poslovni prihod vam je porastao, imate nekretninu ili plan za veći obiteljski trošak, a ne želite da svaka promjena cijene Bitcoina otvara pitanje što prodati, a što zadržati.",
+    focus:
+      "Povezujemo sve stavke u jednu sliku neto imovine, određujemo kako se unaprijed pripremaju veliki troškovi i postavljamo jasne kriterije kada se pravilo mijenja, a kada ostaje mirno.",
   },
 ] as const
 
@@ -309,26 +366,26 @@ export const fictionalPersonalExample = {
   situation:
     "Ana prima plaću u eurima, povremeno kupuje Bitcoin iz ostatka i želi ga idealno nikada ne dirati. Ima stambeni dug, osnovnu sigurnosnu kopiju i nekoliko važnih odluka koje svaki put ponovno rješava.",
   before: [
-    "prihod ostaje u eurima, a Bitcoin je izdvojena pozicija",
-    "dug zauzima dio budućeg prihoda bez jasnog redoslijeda izlaska",
-    "operativni saldo i veliki troškovi nisu unaprijed određeni",
-    "davanje nema vlastito pravilo",
-    "neto imovina ne promatra se kao jedna cjelina",
-    "odluke se mijenjaju s cijenom",
-    "sigurnost i kontinuitet ovise samo o Ani",
-    "datum revizije ne postoji",
+    "Prihod ostaje u eurima, a Bitcoin je izdvojena pozicija.",
+    "Dug zauzima dio budućeg prihoda bez jasnog redoslijeda izlaska.",
+    "Operativni saldo i veliki troškovi nisu unaprijed određeni.",
+    "Davanje nema vlastito pravilo.",
+    "Neto imovina ne promatra se kao jedna cjelina.",
+    "Odluke se mijenjaju s cijenom.",
+    "Sigurnost i kontinuitet ovise samo o Ani.",
+    "Datum revizije ne postoji.",
   ],
   after: [
-    "definirano pretvaranje prihoda u Bitcoin",
-    "proračun nulte osnove",
-    "određen operativni saldo u eurima",
-    "redoslijed uklanjanja duga",
-    "uređeno davanje",
-    "pravila redovite i velike potrošnje",
-    "jedinstveni pregled neto imovine",
-    "pravila za različita tržišna razdoblja",
-    "sigurnosni smjer i prvi korak za osobu od povjerenja",
-    "datum sljedeće revizije",
+    "Definirano je pravilo pretvaranja prihoda u Bitcoin.",
+    "Uspostavljen je proračun nulte osnove.",
+    "Određen je operativni saldo u eurima.",
+    "Postavljen je redoslijed uklanjanja duga.",
+    "Davanje ima jasno mjesto u sustavu.",
+    "Zapisana su pravila redovite i velike potrošnje.",
+    "Složena je jedinstvena slika neto imovine.",
+    "Uređena su pravila za različita tržišna razdoblja.",
+    "Definirani su sigurnosni smjer i prvi korak za osobu od povjerenja.",
+    "Određen je datum sljedeće revizije.",
   ],
 } as const
 
@@ -367,38 +424,36 @@ export const personalStressScenarios = [
     id: "price-drop",
     title: "Velik pad cijene",
     items: [
-      "nastaju li panične odluke",
-      "postoji li način financiranja redovitih troškova",
-      "mijenjaju li se pravila bez stvarne promjene životnih okolnosti",
+      "Nastaju li panične odluke kada cijena padne za 50 % ili više?",
+      "Postoji li jasan način financiranja redovitih troškova bez prisilne prodaje?",
+      "Mijenjaju li se pravila bez stvarne promjene životnih okolnosti?",
     ],
   },
   {
     id: "price-rise",
     title: "Nagli rast cijene",
     items: [
-      "nastaje li euforija",
-      "povećavaju li se troškovi bez pravila",
-      "treba li unaprijed financirati neki veliki trošak",
-      "postoji li razlog za reviziju ili samo emocionalni pritisak",
+      "Nastaje li euforija koja gura potrošnju izvan plana?",
+      "Treba li unaprijed financirati neki planirani veliki trošak?",
+      "Postoji li stvarni razlog za reviziju ili samo emocionalni pritisak?",
     ],
   },
   {
     id: "income-change",
     title: "Promjena prihoda",
     items: [
-      "kako se prilagođava proračun",
-      "koliko eura ostaje operativno",
-      "kako se nastavlja plan duga i davanja",
-      "koji se troškovi prvi mijenjaju",
+      "Kako se prilagođava proračun i koliko eura ostaje operativno?",
+      "Kako se nastavlja plan izlaska iz duga i pravilo davanja?",
+      "Koji se troškovi prvi mijenjaju ako prihod privremeno padne?",
     ],
   },
   {
     id: "cost-or-unavailability",
     title: "Veliki trošak ili nedostupnost",
     items: [
-      "kako se financira nekretnina, automobil, zdravlje ili drugi veliki trošak",
-      "zna li osoba od povjerenja prvi korak",
-      "može li se sustav razumjeti bez improvizacije",
+      "Kako se financira nekretnina, automobil, zdravlje ili drugi veliki trošak?",
+      "Zna li osoba od povjerenja prvi siguran korak bez improvizacije?",
+      "Može li se cijeli sustav razumjeti iz vaše pisane upute bez vašeg objašnjavanja?",
     ],
   },
 ] as const
@@ -413,9 +468,9 @@ export const personalServicePaths = [
       "bez cijene unaprijed",
       "jedno konkretno pitanje",
     ],
-    copy: "Za operativni saldo u eurima, dug, Bitcoin u neto imovini, veliki trošak ili sigurnosni smjer koji se mogu ozbiljno obraditi u jednom pripremljenom razgovoru.",
+    copy: "Kada imate jedno konkretno pitanje — operativni saldo u eurima, dug, Bitcoin u neto imovini, veliki trošak ili sigurnosni smjer — koje možemo ozbiljno obraditi u jednom pripremljenom razgovoru.",
     label: "Rezervirajte razgovor",
-    href: BITCOIN_CONSULTATION_PATH,
+    href: `${CONVERSATION_PATH}?tema=osobno`,
     kind: "primary",
   },
   {
@@ -423,12 +478,52 @@ export const personalServicePaths = [
     eyebrow: "Trebate povezati cijeli sustav",
     title: "Povezivanje cijelog sustava",
     facts: ["opseg prema situaciji", "Value for Value", "povezane odluke"],
-    copy: "Za situacije u kojima su prihod, proračun, dug, davanje, Bitcoin kao novac, neto imovina, vrijeme, sigurnost i obitelj međusobno povezani.",
+    copy: "Kada trebate povezati cijeli sustav u kojem su prihod, proračun, dug, davanje, Bitcoin kao novac, neto imovina, vrijeme, sigurnost i obitelj međusobno isprepleteni.",
     label: "Razgovarajmo o vašoj situaciji",
     href: `${CONVERSATION_PATH}?tema=osobno`,
     kind: "secondary",
   },
 ] as const
+
+export const personalValuePeace = {
+  eyebrow: "VALUE FOR VALUE · POTPUNI MIR",
+  title: "Na samom pozivu nikada ne pitam za novac, uplatu ni nastavak suradnje",
+  paragraphs: [
+    "Moj je jedini zadatak u razgovoru pomoći vam da jasno sagledate svoju bilancu, rizike i sljedeći razuman korak — bez prodajnog pritiska i bez skrivenog cjenika.",
+    "Nakon poziva šaljem vam kratak pisani sažetak onoga što smo prošli. Tek tada, u vlastitom miru i bez ikakve obveze, sami procjenjujete koliku vam je vrijednost razgovor donio i želite li uzvratiti.",
+  ],
+  linkLabel: "Pročitajte kako funkcionira Value for Value",
+  linkHref: SUPPORT_WORK_PATH,
+} as const
+
+export const personalTools = {
+  eyebrow: "SAMOSTALNI ALATI",
+  title: "Još istražujete prije razgovora?",
+  copy: "Ako želite najprije sami provjeriti vlastitu situaciju, pripremio sam tri besplatna alata koji rade izravno u vašem pregledniku bez registracije i ostavljanja podataka.",
+  items: [
+    {
+      id: "standard-check",
+      title: "Provjera Bitcoin standarda",
+      copy: "Deset kratkih pitanja za procjenu gdje vaš sustav stoji čvrsto, a gdje postoje pukotine u proračunu, pravilima ili sigurnosti.",
+      href: BITCOIN_STANDARD_CHECK_PATH,
+      label: "Pokrenite provjeru",
+    },
+    {
+      id: "budget-zero",
+      title: "Proračun nulte razine",
+      copy: "Interaktivni alat za popis stvarnih računa i raspodjelu svakog raspoloživog eura prije nego što krene potrošnja.",
+      href: BUDGET_ZERO_PATH,
+      label: "Otvorite proračun",
+    },
+    {
+      id: "long-term-trend",
+      title: "Dugoročni trend Bitcoina",
+      copy: "Povijesna putanja cijene i halving ciklusi na korijenskoj skali kako biste dugoročni okvir odvojili od svakodnevne buke.",
+      href: LONG_TERM_TREND_PATH,
+      label: "Pogledajte graf trenda",
+    },
+  ],
+} as const
 
 export const personalFounderFacts = [
   "Bitcoin od 07.2014.",
@@ -443,16 +538,16 @@ export const personalFounderFacts = [
 ] as const
 
 export const personalBoundaries = [
-  "sredstva i skrbništvo ostaju u potpunosti pod vašom kontrolom",
-  "privatni ključevi, sigurnosne kopije i lozinke nikada se ne dijele",
-  "savjetovanje je edukativno — bez investicijskih naloga i obećanja prinosa",
-  "porezna, pravna i računovodstvena pitanja jasno odvajamo za odgovarajuće stručnjake",
-  "svaka konačna odluka ostaje isključivo vaša",
+  "Sva sredstva i skrbništvo ostaju u potpunosti pod vašom kontrolom.",
+  "Privatne ključeve, sigurnosne kopije, lozinke i iznose nikada ne tražim niti dijelite sa mnom.",
+  "Moj rad je edukativan i praktičan — bez investicijskih naloga i bez obećanja prinosa.",
+  "Porezna, pravna i računovodstvena pitanja jasno odvajam za odgovarajuće ovlaštene stručnjake.",
+  "Svaku konačnu financijsku i sigurnosnu odluku donosite isključivo vi.",
 ] as const
 
 export const personalLinks = {
   assessment: BITCOIN_STANDARD_CHECK_PATH,
-  consultation: BITCOIN_CONSULTATION_PATH,
+  consultation: `${CONVERSATION_PATH}?tema=osobno`,
   sample: SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
   samplePdf: "/downloads/sample-osobni-bitcoin-standard.pdf",
   founder: PAVAO_PAHLJINA_PATH,

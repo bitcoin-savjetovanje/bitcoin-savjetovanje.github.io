@@ -22,6 +22,8 @@ export const NET_WORTH_PATH = "/bitcoin-i-neto-imovina/"
 export const TIME_VOLATILITY_PATH = "/bitcoin-vrijeme-i-volatilnost/"
 export const LONG_TERM_TREND_PATH = "/dugorocni-trend/"
 export const LONG_TERM_TREND_GUIDE_PATH = "/dugorocni-trend/vodic/"
+export const BITCOIN_GOLD_PATH = "/dugorocni-trend/zlato/"
+export const CANON_PATH = "/kanon/"
 export const HOW_BITCOIN_WORKS_PATH = "/kako-bitcoin-radi/"
 export const BITCOIN_TODAY_PATH = "/bitcoin-danas/"
 export const CUSTODY_SECURITY_PATH = "/skrbnistvo-i-sigurnost/"
@@ -249,6 +251,21 @@ export const privacySeo = {
   description:
     "Što trebate podijeliti za uvodni Bitcoin razgovor, što nikada ne šaljete i kako se čuvaju povjerljivost i sigurnosna pravila.",
   canonical: `${SITE_URL}${PRIVACY_PATH}`,
+}
+
+export const bitcoinGoldSeo = {
+  title:
+    "Bitcoin i zlato: dugoročni trend demonetizacije | Bitcoin Savjetovanje",
+  description:
+    "Dugoročni odnos Bitcoina i zlata u gramima zlata i satoshijima s modelom zakona potencije (power-law) na logaritamskoj skali do H12.",
+  canonical: `${SITE_URL}${BITCOIN_GOLD_PATH}`,
+}
+
+export const canonSiteSeo = {
+  title: "Javni dnevnik provjere i inženjerski kanon | Bitcoin Savjetovanje",
+  description:
+    "Provjereni stog za Bitcoin Core v32.1 na Debianu 13, dokazni vodiči, dnevnik promjena mišljenja i kriptografska disciplina bez sponzora.",
+  canonical: `${SITE_URL}${CANON_PATH}`,
 }
 
 export const heroOutcomes = [

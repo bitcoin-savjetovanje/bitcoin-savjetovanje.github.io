@@ -10,6 +10,7 @@ import {
 import { Seo } from "@/components/Seo"
 import { GuideCardCover } from "@/components/guides/GuideCardCover"
 import { StoneSymbol } from "@/components/home/StoneSymbol"
+import { BookChapterNav } from "@/components/topic/BookChapterNav"
 import { StandardCheckCta } from "@/components/topic/StandardCheckCta"
 import { TopicHero } from "@/components/topic/TopicHero"
 import { Button } from "@/components/ui/button"
@@ -136,6 +137,8 @@ export function Budget() {
             },
           ]}
         />
+
+        <BookChapterNav currentPart={1} variant="top" />
 
         <section className="topic-section budget-outcomes-section">
           <h2>Što uređujete kroz proračun</h2>
@@ -278,6 +281,7 @@ export function Budget() {
             </div>
           </div>
         </section>
+        <BookChapterNav currentPart={1} variant="bottom" />
         <StandardCheckCta dataCta="budget-standard-check" />
       </div>
     </>

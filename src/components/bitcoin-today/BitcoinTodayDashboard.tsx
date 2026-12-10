@@ -30,6 +30,8 @@ import {
   type BitcoinSnapshot,
 } from "@/lib/bitcoinSnapshot"
 import {
+  BITS_PER_BTC,
+  SATS_PER_BIT,
   convertBitsToEuros,
   convertEurosToBits,
   getBitsPerEuro,
@@ -76,10 +78,96 @@ const calculatorEurFormatter = new Intl.NumberFormat("hr-HR", {
   useGrouping: false,
   maximumFractionDigits: 2,
 })
+const calculatorSatFormatter = new Intl.NumberFormat("hr-HR", {
+  useGrouping: false,
+  maximumFractionDigits: 0,
+})
 const calculatorBitFormatter = new Intl.NumberFormat("hr-HR", {
   useGrouping: false,
   maximumFractionDigits: 2,
 })
+const calculatorBtcFormatter = new Intl.NumberFormat("hr-HR", {
+  useGrouping: false,
+  maximumFractionDigits: 8,
+})
+const feeActionEurFormatter = new Intl.NumberFormat("hr-HR", {
+  style: "currency",
+  currency: "EUR",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+})
+
+type ConverterUnit = "sats" | "bits" | "btc"
+
+const CONVERTER_UNIT_META: Record<
+  ConverterUnit,
+  {
+    toggleLabel: string
+    fieldLabel: string
+    suffix: string
+    titleSuffix: string
+    formatter: Intl.NumberFormat
+  }
+> = {
+  sats: {
+    toggleLabel: "sats",
+    fieldLabel: "Satoshiji",
+    suffix: "sats",
+    titleSuffix: "satoshiji",
+    formatter: calculatorSatFormatter,
+  },
+  bits: {
+    toggleLabel: "bitovi",
+    fieldLabel: "Bitovi",
+    suffix: "bitova",
+    titleSuffix: "bitovi",
+    formatter: calculatorBitFormatter,
+  },
+  btc: {
+    toggleLabel: "BTC",
+    fieldLabel: "Bitcoin (BTC)",
+    suffix: "BTC",
+    titleSuffix: "BTC",
+    formatter: calculatorBtcFormatter,
+  },
+}
+
+const FEE_ACTION_ESTIMATES = [
+  {
+    id: "standard-send",
+    label: "Standardno slanje",
+    vbytes: 140,
+  },
+  {
+    id: "lightning-open",
+    label: "Otvaranje Lightning kanala",
+    vbytes: 165,
+  },
+  {
+    id: "utxo-consolidation",
+    label: "Konsolidacija 5 UTXO-a u trezor",
+    vbytes: 450,
+  },
+] as const
+
+const SATS_PER_BTC = BITS_PER_BTC * SATS_PER_BIT
+
+function bitsToCryptoUnit(bits: number, unit: ConverterUnit) {
+  if (unit === "sats") return bits * SATS_PER_BIT
+  if (unit === "btc") return bits / BITS_PER_BTC
+  return bits
+}
+
+function cryptoUnitToBits(amount: number, unit: ConverterUnit) {
+  if (unit === "sats") return amount / SATS_PER_BIT
+  if (unit === "btc") return amount * BITS_PER_BTC
+  return amount
+}
+
+function formatFeeActionEur(eur: number) {
+  if (eur > 0 && eur < 0.005) return "< 0,01 €"
+  return feeActionEurFormatter.format(eur)
+}
 const btcFormatter = new Intl.NumberFormat("hr-HR", {
   minimumFractionDigits: 0,
   maximumFractionDigits: 3,
@@ -274,18 +362,26 @@ export function BitcoinTodayDashboard() {
         )
       )
     : null
+  const [cryptoUnit, setCryptoUnit] = useState<ConverterUnit>("bits")
   const [converterInput, setConverterInput] = useState<{
-    source: "eur" | "bits"
+    source: "eur" | "crypto"
     value: string
   }>({ source: "eur", value: "100" })
+  const activeUnitMeta = CONVERTER_UNIT_META[cryptoUnit]
   const converterNumber = parseLocalizedBitcoinAmount(converterInput.value)
   const converterHasError =
     converterInput.value !== "" && converterNumber === null
   const convertedNumber =
     price && converterNumber !== null
       ? converterInput.source === "eur"
-        ? convertEurosToBits(converterNumber, price.eur)
-        : convertBitsToEuros(converterNumber, price.eur)
+        ? bitsToCryptoUnit(
+            convertEurosToBits(converterNumber, price.eur) ?? 0,
+            cryptoUnit
+          )
+        : convertBitsToEuros(
+            cryptoUnitToBits(converterNumber, cryptoUnit),
+            price.eur
+          )
       : null
   const eurInputValue =
     converterInput.source === "eur"
@@ -293,12 +389,24 @@ export function BitcoinTodayDashboard() {
       : convertedNumber === null
         ? ""
         : calculatorEurFormatter.format(convertedNumber)
-  const bitInputValue =
-    converterInput.source === "bits"
+  const cryptoInputValue =
+    converterInput.source === "crypto"
       ? converterInput.value
       : convertedNumber === null
         ? ""
-        : calculatorBitFormatter.format(convertedNumber)
+        : activeUnitMeta.formatter.format(convertedNumber)
+  const handleUnitChange = (nextUnit: ConverterUnit) => {
+    if (nextUnit === cryptoUnit) return
+    if (converterInput.source === "crypto" && converterNumber !== null) {
+      const asBits = cryptoUnitToBits(converterNumber, cryptoUnit)
+      const nextValue = bitsToCryptoUnit(asBits, nextUnit)
+      setConverterInput({
+        source: "crypto",
+        value: CONVERTER_UNIT_META[nextUnit].formatter.format(nextValue),
+      })
+    }
+    setCryptoUnit(nextUnit)
+  }
   const bitsPerEuro = price ? getBitsPerEuro(price.eur) : null
   const halvingCountdown =
     chain && now !== null
@@ -315,8 +423,8 @@ export function BitcoinTodayDashboard() {
 
   return (
     <div className="bitcoin-today-page">
-      <section className="bitcoin-today-hero">
-        <div className="bitcoin-today-shell">
+      <header className="bitcoin-today-hero-stage">
+        <div className="bitcoin-today-shell bitcoin-today-hero__layout">
           <div className="bitcoin-today-hero__copy">
             <p className="bitcoin-today-eyebrow">MREŽA · NOVAC · KONTEKST</p>
             <h1>Bitcoin danas</h1>
@@ -326,6 +434,23 @@ export function BitcoinTodayDashboard() {
               dugoročnom okviru.
             </p>
           </div>
+
+          <figure className="bitcoin-today-hero__visual">
+            <img
+              src="/images/bitcoin-danas-hero-20261210.webp"
+              alt="Mjedeni sunčani sat, džepni kronometar, otvorena bilježnica i klesana kamena kocka na osunčanoj mediteranskoj terasi uz more."
+              width="1536"
+              height="1024"
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+            />
+          </figure>
+        </div>
+      </header>
+
+      <section className="bitcoin-today-hero bitcoin-today-hero--metrics">
+        <div className="bitcoin-today-shell">
 
           <div className="bitcoin-today-refresh-panel" aria-live="polite">
             <div>
@@ -477,6 +602,89 @@ export function BitcoinTodayDashboard() {
             />
           </div>
 
+          <section
+            className="mt-4 rounded-3xl border border-border/75 bg-card p-5 shadow-xs sm:p-6"
+            aria-labelledby="bitcoin-today-fee-actions-title"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <p className="bitcoin-today-converter__eyebrow">
+                  Trošak transakcije u praksi
+                </p>
+                <h2
+                  id="bitcoin-today-fee-actions-title"
+                  className="mt-1 text-lg font-semibold tracking-tight text-foreground sm:text-xl"
+                >
+                  Koliko trenutačne naknade koštaju u eurima?
+                </h2>
+              </div>
+              <p className="text-xs text-muted-foreground tabular-nums">
+                {fees
+                  ? `Prema preporučenoj naknadi: ${feeFormatter.format(fees.halfHour)} sat/vB (~30 min)`
+                  : "Čekam podatke o naknadama"}
+              </p>
+            </div>
+
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              {FEE_ACTION_ESTIMATES.map((action) => {
+                const sats =
+                  fees !== null ? Math.round(fees.halfHour * action.vbytes) : null
+                const eur =
+                  fees !== null && price !== null
+                    ? ((fees.halfHour * action.vbytes) / SATS_PER_BTC) * price.eur
+                    : null
+
+                return (
+                  <article
+                    key={action.id}
+                    className="rounded-2xl border border-border/70 bg-muted/35 p-4"
+                  >
+                    <p className="text-sm font-medium text-foreground">
+                      {action.label}{" "}
+                      <span className="text-xs font-normal text-muted-foreground">
+                        (~{action.vbytes} vB)
+                      </span>
+                    </p>
+                    <p className="mt-2 text-2xl font-semibold tracking-tight text-foreground tabular-nums">
+                      {eur !== null ? formatFeeActionEur(eur) : "—"}
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground tabular-nums">
+                      {sats !== null
+                        ? `${integerFormatter.format(sats)} sats`
+                        : "Izračun uz aktualnu cijenu i naknade"}
+                    </p>
+                  </article>
+                )
+              })}
+            </div>
+
+            {fees && fees.halfHour <= 10 ? (
+              <div
+                className="mt-4 flex flex-col gap-3 rounded-2xl border border-primary/25 bg-accent/65 p-4 sm:flex-row sm:items-center sm:justify-between"
+                role="status"
+              >
+                <p className="m-0 text-sm leading-6 text-foreground">
+                  Naknade su trenutačno niske — povoljan trenutak za
+                  konsolidaciju UTXO-a u vašem samostalnom trezoru.
+                </p>
+                <div className="flex flex-wrap items-center gap-3 text-sm font-semibold">
+                  <a
+                    href="/vodici/bitcoin-core-standard/"
+                    className="inline-flex min-h-10 items-center text-primary underline underline-offset-4 hover:text-foreground"
+                  >
+                    Bitcoin Core standard
+                  </a>
+                  <a
+                    href="/razgovor/?tema=sigurnost"
+                    className="inline-flex min-h-10 items-center text-primary underline underline-offset-4 hover:text-foreground"
+                  >
+                    Razgovor o sigurnosti
+                  </a>
+                </div>
+              </div>
+            ) : null}
+          </section>
+
           <div className="bitcoin-today-market-tools">
             <section
               className="bitcoin-today-converter"
@@ -493,11 +701,38 @@ export function BitcoinTodayDashboard() {
                   <p className="bitcoin-today-converter__eyebrow">
                     Brzi pretvarač
                   </p>
-                  <h2 id="bitcoin-today-converter-title">Euri i bitovi</h2>
+                  <h2 id="bitcoin-today-converter-title">
+                    Euri i {activeUnitMeta.titleSuffix}
+                  </h2>
                   <p>
                     Unesite iznos u bilo koje polje. Računamo prema trenutačnom
                     BTC/EUR tečaju.
                   </p>
+                  <div
+                    className="mt-3 inline-flex items-center rounded-xl border border-border/75 bg-muted/60 p-1"
+                    role="group"
+                    aria-label="Jedinica za pretvarač"
+                  >
+                    {(["sats", "bits", "btc"] as const).map((unitOption) => {
+                      const active = cryptoUnit === unitOption
+                      return (
+                        <button
+                          key={unitOption}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => handleUnitChange(unitOption)}
+                          className={
+                            "min-h-9 rounded-lg px-3 text-xs font-semibold transition-colors " +
+                            (active
+                              ? "bg-card text-foreground shadow-xs"
+                              : "text-muted-foreground hover:text-foreground")
+                          }
+                        >
+                          {CONVERTER_UNIT_META[unitOption].toggleLabel}
+                        </button>
+                      )
+                    })}
+                  </div>
                 </div>
               </div>
 
@@ -546,40 +781,40 @@ export function BitcoinTodayDashboard() {
                 />
 
                 <label>
-                  <span>Bitovi</span>
+                  <span>{activeUnitMeta.fieldLabel}</span>
                   <span className="bitcoin-today-converter__input-wrap">
                     <input
                       type="text"
                       inputMode="decimal"
                       autoComplete="off"
                       spellCheck={false}
-                      value={bitInputValue}
+                      value={cryptoInputValue}
                       placeholder={price ? "0" : "Čekam cijenu"}
                       aria-describedby="bitcoin-today-converter-help"
                       aria-invalid={
-                        converterInput.source === "bits" && converterHasError
+                        converterInput.source === "crypto" && converterHasError
                       }
                       aria-errormessage={
-                        converterInput.source === "bits" && converterHasError
+                        converterInput.source === "crypto" && converterHasError
                           ? "bitcoin-today-converter-error"
                           : undefined
                       }
                       onFocus={() => {
-                        if (converterInput.source !== "bits" && price) {
+                        if (converterInput.source !== "crypto" && price) {
                           setConverterInput({
-                            source: "bits",
-                            value: bitInputValue,
+                            source: "crypto",
+                            value: cryptoInputValue,
                           })
                         }
                       }}
                       onChange={(event) =>
                         setConverterInput({
-                          source: "bits",
+                          source: "crypto",
                           value: event.target.value,
                         })
                       }
                     />
-                    <span aria-hidden="true">bitova</span>
+                    <span aria-hidden="true">{activeUnitMeta.suffix}</span>
                   </span>
                 </label>
               </div>

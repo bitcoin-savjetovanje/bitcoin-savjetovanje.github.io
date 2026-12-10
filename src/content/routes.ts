@@ -26,9 +26,12 @@ import {
 import {
   SITE_UPDATED_AT,
   SITE_URL,
+  BITCOIN_GOLD_PATH,
   BITCOIN_TODAY_PATH,
   BUDGET_ZERO_PATH,
+  CANON_PATH,
   SELF_CUSTODY_SERIES_PATH,
+  bitcoinGoldSeo,
   budgetSeo,
   budgetZeroSeo,
   bitcoinMoneySeo,
@@ -36,6 +39,7 @@ import {
   bitcoinTodaySeo,
   businessBitcoinSeo,
   businessBitcoinOnePagerSeo,
+  canonSiteSeo,
   conversationSeo,
   custodySecuritySeo,
   debtSeo,
@@ -73,6 +77,8 @@ export type RouteType =
   | "time-volatility"
   | "long-term-trend"
   | "long-term-trend-guide"
+  | "bitcoin-gold"
+  | "canon"
   | "how-bitcoin-works"
   | "bitcoin-today"
   | "custody-security"
@@ -106,6 +112,10 @@ export type RouteMeta = {
   ogImage: string
   ogImageWidth: number
   ogImageHeight: number
+  ogImageAlt?: string
+  publishedAt?: string
+  modifiedAt?: string
+  articleSection?: string
   includeInSitemap?: boolean
 }
 
@@ -741,37 +751,50 @@ export const audienceRouteMetas: RouteMeta[] = audiencePages.map((page) => ({
   ...socialImages.audiences[page.slug],
 }))
 
-export const guideRouteMetas: RouteMeta[] = guides.map((guide) => ({
-  path: `/vodici/${guide.slug}`,
-  title: `${guide.seoTitle ?? guide.title} | Bitcoin Savjetovanje`,
-  description: guide.metaDescription,
-  canonical: `${SITE_URL}${guideHref(guide.slug)}`,
-  ogTitle: guide.ogTitle ?? guide.title,
-  ogDescription: guide.ogDescription ?? guide.metaDescription,
-  schema: guideSchema(guide),
-  type: "guide",
-  lastmod:
-    guide.updatedAt > SITE_UPDATED_AT ? guide.updatedAt : SITE_UPDATED_AT,
-  ogType: "article",
-  ...guideCoverSocialImage(resolveGuideCover(guide).src),
-}))
+export const guideRouteMetas: RouteMeta[] = guides.map((guide) => {
+  const cover = resolveGuideCover(guide)
+  return {
+    path: `/vodici/${guide.slug}`,
+    title: `${guide.seoTitle ?? guide.title} | Bitcoin Savjetovanje`,
+    description: guide.metaDescription,
+    canonical: `${SITE_URL}${guideHref(guide.slug)}`,
+    ogTitle: guide.ogTitle ?? guide.title,
+    ogDescription: guide.ogDescription ?? guide.metaDescription,
+    ogImageAlt: cover.alt || guide.title,
+    publishedAt: guide.publishedAt,
+    modifiedAt: guide.updatedAt || guide.publishedAt,
+    articleSection: guide.category,
+    schema: guideSchema(guide),
+    type: "guide",
+    lastmod:
+      guide.updatedAt > SITE_UPDATED_AT ? guide.updatedAt : SITE_UPDATED_AT,
+    ogType: "article",
+    ...guideCoverSocialImage(cover.src),
+  }
+})
 
-export const guideAliasRouteMetas: RouteMeta[] = guides.flatMap((guide) =>
-  (guide.previousSlugs ?? []).map((previousSlug) => ({
+export const guideAliasRouteMetas: RouteMeta[] = guides.flatMap((guide) => {
+  const cover = resolveGuideCover(guide)
+  const coverSocialImage = guideCoverSocialImage(cover.src)
+  return (guide.previousSlugs ?? []).map((previousSlug) => ({
     path: `/vodici/${previousSlug}`,
     title: `${guide.seoTitle ?? guide.title} | Bitcoin Savjetovanje`,
     description: guide.metaDescription,
     canonical: `${SITE_URL}${guideHref(guide.slug)}`,
     ogTitle: guide.ogTitle ?? guide.title,
     ogDescription: guide.ogDescription ?? guide.metaDescription,
+    ogImageAlt: cover.alt || guide.title,
+    publishedAt: guide.publishedAt,
+    modifiedAt: guide.updatedAt || guide.publishedAt,
+    articleSection: guide.category,
     schema: guideSchema(guide),
     type: "guide" as const,
     lastmod: guide.updatedAt,
     ogType: "article" as const,
-    ...guideCoverSocialImage(resolveGuideCover(guide).src),
+    ...coverSocialImage,
     includeInSitemap: false,
   }))
-)
+})
 
 export const selfCustodySeriesRoute: RouteMeta = {
   path: SELF_CUSTODY_SERIES_PATH,
@@ -809,6 +832,88 @@ export const privacyRoute: RouteMeta = {
   ...socialImages.privacy,
 }
 
+export const bitcoinGoldRoute: RouteMeta = {
+  path: BITCOIN_GOLD_PATH,
+  title: bitcoinGoldSeo.title,
+  description: bitcoinGoldSeo.description,
+  canonical: bitcoinGoldSeo.canonical,
+  schema: {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        name: "Bitcoin i zlato: dugoročni trend demonetizacije",
+        description: bitcoinGoldSeo.description,
+        url: bitcoinGoldSeo.canonical,
+        inLanguage: "hr-HR",
+        isAccessibleForFree: true,
+        isPartOf: {
+          "@type": "WebSite",
+          "@id": `${SITE_URL}/#website`,
+          name: "Bitcoin Savjetovanje",
+        },
+        about: [
+          "Bitcoin i zlato",
+          "grami zlata po Bitcoinu",
+          "demonetizacija zlata",
+          "zakon potencije",
+          "power-law model",
+        ],
+      },
+      breadcrumbSchema([
+        { name: "Početna", item: `${SITE_URL}/` },
+        { name: "Dugoročni trend Bitcoina", item: longTermTrendSeo.canonical },
+        { name: "Bitcoin i zlato", item: bitcoinGoldSeo.canonical },
+      ]),
+    ],
+  },
+  type: "bitcoin-gold",
+  lastmod: "2026-12-10",
+  ogType: "website",
+  ...socialImages.timeVolatility,
+}
+
+export const canonRoute: RouteMeta = {
+  path: CANON_PATH,
+  title: canonSiteSeo.title,
+  description: canonSiteSeo.description,
+  canonical: canonSiteSeo.canonical,
+  schema: {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        name: "Javni dnevnik provjere i inženjerski kanon",
+        description: canonSiteSeo.description,
+        url: canonSiteSeo.canonical,
+        inLanguage: "hr-HR",
+        isAccessibleForFree: true,
+        isPartOf: {
+          "@type": "WebSite",
+          "@id": `${SITE_URL}/#website`,
+          name: "Bitcoin Savjetovanje",
+        },
+        about: [
+          "Bitcoin Core v32.1",
+          "Debian 13 Stable",
+          "GnuPG AES-256",
+          "offline PSBT",
+          "dnevnik provjere",
+          "Value for Value",
+        ],
+      },
+      breadcrumbSchema([
+        { name: "Početna", item: `${SITE_URL}/` },
+        { name: "Inženjerski kanon", item: canonSiteSeo.canonical },
+      ]),
+    ],
+  },
+  type: "canon",
+  lastmod: "2026-12-10",
+  ogType: "website",
+  ...socialImages.custodySecurity,
+}
+
 export const notFoundRoute: RouteMeta = {
   path: "/404",
   title: "Stranica nije pronađena | Bitcoin Savjetovanje",
@@ -839,6 +944,7 @@ export const prerenderRoutes: RouteMeta[] = [
   timeVolatilityRoute,
   longTermTrendRoute,
   longTermTrendGuideRoute,
+  bitcoinGoldRoute,
   howBitcoinWorksRoute,
   bitcoinTodayRoute,
   custodySecurityRoute,
@@ -854,6 +960,7 @@ export const prerenderRoutes: RouteMeta[] = [
   selfCustodySeriesRoute,
   ...guideRouteMetas,
   ...guideAliasRouteMetas,
+  canonRoute,
   securityRoute,
   privacyRoute,
 ]

@@ -58,6 +58,7 @@
 .bitcoin-check {
   position: relative;
   isolation: isolate;
+  overflow: clip;
   border-bottom: 1px solid
     color-mix(in oklab, var(--line-warm), transparent 24%);
   background:
@@ -209,6 +210,9 @@
 .bitcoin-check__start:active,
 .bitcoin-check__continue:active:not(:disabled),
 .bitcoin-check__recommendation-button:active,
+.bitcoin-check__conversation-button:active,
+.bitcoin-check__tool-link:active,
+.bitcoin-check__secondary-link:active,
 .bitcoin-check__result-actions button:active,
 .bitcoin-check__back:active:not(:disabled),
 .bitcoin-check-info--business a:active {
@@ -264,7 +268,7 @@
 .bitcoin-check__hero-visual img {
   aspect-ratio: 2 / 1;
   object-fit: cover;
-  outline: 1px solid rgba(0, 0, 0, 0.1);
+  outline: 1px solid var(--image-outline);
   outline-offset: -1px;
 }
 
@@ -381,6 +385,33 @@
     bottom: clamp(1.25rem, 3vw, 2.5rem);
     left: auto;
     width: min(38rem, calc(100% - 4rem));
+  }
+
+  html.dark
+    .bitcoin-check[data-phase="intro"]
+    .bitcoin-check__hero-visual
+    picture {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 40%,
+      rgb(0 0 0 / 12%) 56%,
+      #000 84%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 40%,
+      rgb(0 0 0 / 12%) 56%,
+      #000 84%
+    );
+  }
+
+  html.dark
+    .bitcoin-check[data-phase="intro"]
+    .bitcoin-check__hero-visual
+    img {
+    filter: brightness(0.82) contrast(1.04);
   }
 }
 
@@ -803,11 +834,68 @@
   height: 1rem;
 }
 
+.bitcoin-check__dimension-main {
+  min-width: 0;
+}
+
+.bitcoin-check__dimension-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
 .bitcoin-check__dimension-row strong {
   min-width: 0;
   color: var(--ink);
   font-size: 0.92rem;
   line-height: 1.4;
+}
+
+.bitcoin-check__dimension-score {
+  flex: 0 0 auto;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bitcoin-check__dimension-bar {
+  width: 100%;
+  height: 0.34rem;
+  margin-top: 0.45rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--stone), transparent 45%);
+}
+
+.bitcoin-check__dimension-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ink-muted);
+  transition-property: width, background-color;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.bitcoin-check__dimension-row[data-tone="organized"]
+  .bitcoin-check__dimension-bar
+  span {
+  background: var(--forest);
+}
+
+.bitcoin-check__dimension-row[data-tone="partial"]
+  .bitcoin-check__dimension-bar
+  span {
+  background: color-mix(in oklab, var(--ink-muted), transparent 15%);
+}
+
+.bitcoin-check__dimension-row[data-tone="priority"]
+  .bitcoin-check__dimension-bar
+  span {
+  background: var(--clay);
 }
 
 .bitcoin-check__dimension-status {
@@ -940,6 +1028,107 @@
 
 .bitcoin-check__recommendation-button {
   padding: 0.78rem 1.1rem !important;
+}
+
+html.dark .bitcoin-check__recommendation-button {
+  color: var(--cypress) !important;
+}
+
+html.dark .bitcoin-check__recommendation-button:hover {
+  color: var(--ink) !important;
+}
+
+.bitcoin-check__tool-link,
+.bitcoin-check__secondary-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--forest);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--forest), transparent 60%);
+  text-underline-offset: 0.25rem;
+  transition-property: color, text-decoration-color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.bitcoin-check__tool-link {
+  margin-top: 0.55rem;
+}
+
+.bitcoin-check__tool-link:hover,
+.bitcoin-check__secondary-link:hover {
+  color: var(--clay);
+  text-decoration-color: currentColor;
+}
+
+.bitcoin-check__tool-link svg,
+.bitcoin-check__secondary-link svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: 0 0 auto;
+}
+
+.bitcoin-check__conversation-cta {
+  display: grid;
+  margin-top: 1rem;
+  padding: clamp(1.15rem, 3vw, 1.75rem);
+  align-items: center;
+  gap: 1.25rem;
+  border-radius: 0.85rem;
+  background: color-mix(in oklab, var(--clay-soft), var(--paper) 42%);
+  box-shadow: var(--shadow-border);
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.bitcoin-check__conversation-cta h3 {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  line-height: 1.3;
+}
+
+.bitcoin-check__conversation-note {
+  margin: 0.55rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.bitcoin-check__conversation-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.55rem;
+}
+
+.bitcoin-check__conversation-button {
+  min-height: 3.25rem;
+  height: auto !important;
+  padding: 0.78rem 1.25rem !important;
+  border-radius: 999px !important;
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  white-space: normal !important;
+  box-shadow: var(--shadow-border);
+  line-height: 1.3 !important;
+  text-align: center;
+  transition-property: background-color, box-shadow, scale;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.bitcoin-check__conversation-button:hover {
+  background: var(--cta-orange-hover) !important;
+  color: var(--primary-foreground) !important;
+}
+
+.bitcoin-check__conversation-button svg {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
 }
 
 .bitcoin-check__result-actions {
@@ -1282,13 +1471,28 @@
     grid-column: auto;
   }
 
-  .bitcoin-check__recommendation {
+  .bitcoin-check__recommendation,
+  .bitcoin-check__conversation-cta {
     align-items: stretch;
     grid-template-columns: 1fr;
   }
 
-  .bitcoin-check__recommendation-button {
+  .bitcoin-check-level-bar,
+  .standard-draft-composer__actions {
+    display: none !important;
+  }
+
+  .bitcoin-check__recommendation-button,
+  .bitcoin-check__conversation-button {
     width: 100%;
+    justify-content: center;
+  }
+
+  .bitcoin-check__conversation-actions {
+    align-items: stretch;
+  }
+
+  .bitcoin-check__secondary-link {
     justify-content: center;
   }
 
@@ -1353,6 +1557,664 @@
   .bitcoin-check__continue {
     padding-inline: 0.55rem !important;
     font-size: 0.82rem;
+  }
+}
+
+.bitcoin-check-level-bar {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid color-mix(in oklab, var(--line-warm), transparent 22%);
+  background: color-mix(in oklab, var(--paper), var(--linen) 35%);
+  scroll-margin-top: 5rem;
+}
+
+.bitcoin-check-level-bar__shell {
+  display: flex;
+  width: min(100%, 76rem);
+  margin-inline: auto;
+  padding: 0.75rem clamp(1rem, 3vw, 2rem);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.bitcoin-check-level-bar__label {
+  color: var(--clay);
+  font-family: "Geist Variable", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bitcoin-check-level-bar__tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.45rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bitcoin-check-level-bar__tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.bitcoin-check-level-bar__tab {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.65rem;
+  padding: 0.45rem 0.95rem;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid color-mix(in oklab, var(--line-warm), transparent 10%);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 680;
+  white-space: nowrap;
+  transition-property: background-color, border-color, color;
+  transition-duration: 150ms;
+}
+
+.bitcoin-check-level-bar__tab svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+}
+
+.bitcoin-check-level-bar__tab:hover {
+  border-color: color-mix(in oklab, var(--forest), transparent 45%);
+  color: var(--ink);
+}
+
+.bitcoin-check-level-bar__tab[aria-selected="true"] {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: #fff;
+}
+
+.bitcoin-check__intro-actions {
+  display: flex;
+  margin-top: 1.55rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.bitcoin-check__intro-actions .bitcoin-check__start {
+  margin-top: 0;
+}
+
+.bitcoin-check__deep-switch-link {
+  display: inline-flex;
+  min-height: 2.5rem;
+  padding: 0.25rem 0;
+  align-items: center;
+  gap: 0.4rem;
+  border: 0;
+  background: transparent;
+  color: var(--forest);
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 720;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--forest), transparent 55%);
+  text-underline-offset: 0.24rem;
+}
+
+.bitcoin-check__deep-switch-link:hover {
+  color: var(--clay);
+  text-decoration-color: currentColor;
+}
+
+.bitcoin-check__deep-switch-link svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+}
+
+.bitcoin-check__deep-bridge {
+  display: grid;
+  margin-top: 1rem;
+  padding: clamp(1.1rem, 3vw, 1.65rem);
+  align-items: center;
+  gap: 1.2rem;
+  border-radius: 0.85rem;
+  background: color-mix(in oklab, var(--olive-soft), var(--paper) 40%);
+  box-shadow: var(--shadow-border);
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.bitcoin-check__deep-bridge h3 {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.2rem, 2.2vw, 1.52rem);
+  line-height: 1.28;
+}
+
+.bitcoin-check__deep-bridge > div > p:last-child {
+  margin: 0.45rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.58;
+}
+
+.bitcoin-check__deep-bridge-button {
+  min-height: 3rem;
+  border-radius: 999px !important;
+  white-space: nowrap;
+}
+
+.bitcoin-check-deep-shell {
+  width: min(100%, 76rem);
+  margin-inline: auto;
+  padding: clamp(2.25rem, 5vw, 4rem) clamp(1rem, 3vw, 2rem) 0;
+}
+
+.bitcoin-check-deep-shell__header {
+  max-width: 52rem;
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+.bitcoin-check-deep-shell__header h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+  line-height: 1.06;
+}
+
+.bitcoin-check-deep-shell__header > p:last-child {
+  margin: 1rem 0 0;
+  color: var(--ink-soft);
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  line-height: 1.65;
+}
+
+/* Standard Draft Composer v0.1 */
+
+.standard-draft-composer {
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+  padding: clamp(1.35rem, 4vw, 2.75rem);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(
+      circle at 96% 4%,
+      color-mix(in oklab, var(--bitcoin-orange), transparent 88%),
+      transparent 22rem
+    ),
+    var(--paper);
+  box-shadow:
+    var(--shadow-border),
+    0 1.35rem 3.4rem rgba(72, 53, 30, 0.08);
+}
+
+.standard-draft-composer__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1rem 2rem;
+}
+
+.standard-draft-composer__header h2 {
+  max-width: 24ch;
+  margin: 0;
+  font-size: clamp(1.75rem, 3.3vw, 2.75rem);
+  line-height: 1.08;
+}
+
+.standard-draft-composer__lead {
+  max-width: 48rem;
+  margin: 0.85rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.standard-draft-composer__privacy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  background: var(--olive-soft);
+  padding: 0.5rem 0.9rem;
+  color: var(--forest);
+  font-size: 0.78rem;
+  font-weight: 720;
+  white-space: nowrap;
+}
+
+.standard-draft-composer__privacy-badge svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+}
+
+.standard-draft-composer__sources {
+  display: grid;
+  margin-top: 1.6rem;
+  gap: 0.85rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.standard-draft-composer__source-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid color-mix(in oklab, var(--line-warm), transparent 15%);
+  border-radius: 0.9rem;
+  background: color-mix(in oklab, var(--linen), var(--paper) 45%);
+}
+
+.standard-draft-composer__source-card > span {
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: 720;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.standard-draft-composer__source-card > strong {
+  color: var(--ink);
+  font-size: 0.96rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.standard-draft-composer__inline-link {
+  width: fit-content;
+  margin-top: 0.15rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--forest);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 720;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.22rem;
+}
+
+.standard-draft-composer__inline-link:hover {
+  color: var(--clay);
+}
+
+.standard-draft-composer__budget-invite {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-top: 1.15rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: 0.85rem;
+  background: color-mix(in oklab, var(--sea-soft), var(--paper) 35%);
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.58;
+}
+
+.standard-draft-composer__budget-invite svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.16rem;
+  flex: none;
+  color: var(--sea-deep);
+}
+
+.standard-draft-composer__budget-invite a {
+  color: var(--forest);
+  font-weight: 720;
+  text-decoration: underline;
+}
+
+.standard-draft-composer__grid {
+  display: grid;
+  margin-top: 1.4rem;
+  gap: 1.15rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.standard-draft-composer__panel {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid color-mix(in oklab, var(--line-warm), transparent 15%);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--paper), var(--linen) 24%);
+}
+
+.standard-draft-composer__panel h3 {
+  margin: 0.4rem 0 0;
+  font-size: clamp(1.22rem, 2.2vw, 1.55rem);
+  line-height: 1.22;
+}
+
+.standard-draft-composer__panel > p:not(.bitcoin-check__result-kicker) {
+  margin: 0.65rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.standard-draft-composer__structure {
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid color-mix(in oklab, var(--line-warm), transparent 20%);
+}
+
+.standard-draft-composer__structure h4 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 740;
+}
+
+.standard-draft-composer__stacked-bar {
+  display: flex;
+  width: 100%;
+  height: 0.72rem;
+  overflow: hidden;
+  margin-top: 0.65rem;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--paper-strong);
+}
+
+.standard-draft-composer__stacked-bar span {
+  display: block;
+  height: 100%;
+  min-width: 3px;
+}
+
+.standard-draft-composer__percent-list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.standard-draft-composer__percent-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.standard-draft-composer__percent-list li > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+}
+
+.standard-draft-composer__percent-list i {
+  display: inline-block;
+  width: 0.62rem;
+  height: 0.62rem;
+  flex: none;
+  border-radius: 50%;
+}
+
+.standard-draft-composer__percent-list strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.standard-draft-composer__rule-box {
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid color-mix(in oklab, var(--line-warm), transparent 20%);
+}
+
+.standard-draft-composer__rule-box label {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 720;
+}
+
+.standard-draft-composer__rule-box textarea {
+  width: 100%;
+  min-height: 5.2rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--input);
+  border-radius: 0.65rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.standard-draft-composer__rule-box textarea:focus-visible {
+  border-color: var(--forest);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--forest) 16%, transparent);
+  outline: none;
+}
+
+.standard-draft-composer__rule-box > span {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.standard-draft-composer__questions {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0.95rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.standard-draft-composer__questions li {
+  border: 1px solid color-mix(in oklab, var(--line-warm), transparent 15%);
+  border-radius: 0.8rem;
+  background: var(--paper);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.standard-draft-composer__questions li[data-checked="true"] {
+  border-color: color-mix(in oklab, var(--forest) 45%, var(--line-warm));
+  background: color-mix(in oklab, var(--forest-soft), var(--paper) 55%);
+}
+
+.standard-draft-composer__questions label {
+  display: grid;
+  grid-template-columns: 1.15rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.68rem;
+  padding: 0.85rem 0.95rem;
+  cursor: pointer;
+}
+
+.standard-draft-composer__questions input {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.2rem;
+  accent-color: var(--forest);
+}
+
+.standard-draft-composer__questions label > div {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.standard-draft-composer__questions label > div > span {
+  color: var(--clay);
+  font-size: 0.71rem;
+  font-weight: 780;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.standard-draft-composer__questions label > div > strong {
+  color: var(--ink);
+  font-size: 0.88rem;
+  line-height: 1.42;
+}
+
+.standard-draft-composer__questions label > div > small {
+  color: var(--ink-muted);
+  font-size: 0.79rem;
+  line-height: 1.48;
+}
+
+.standard-draft-composer__empty-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.95rem;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.standard-draft-composer__empty-hint svg {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.14rem;
+  flex: none;
+  color: var(--clay);
+}
+
+.standard-draft-composer__actions {
+  display: flex;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.25rem;
+  border-top: 1px solid color-mix(in oklab, var(--line-warm), transparent 20%);
+}
+
+.standard-draft-composer__utility-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.standard-draft-composer__tool-btn,
+.standard-draft-composer__danger-btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.95rem;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid color-mix(in oklab, var(--line-warm), transparent 8%);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--forest);
+  cursor: pointer;
+  font-size: 0.81rem;
+  font-weight: 700;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.standard-draft-composer__tool-btn:hover {
+  border-color: var(--forest);
+  background: var(--forest-soft);
+}
+
+.standard-draft-composer__danger-btn {
+  color: var(--negative-red);
+}
+
+.standard-draft-composer__danger-btn:hover {
+  border-color: var(--negative-red);
+  background: var(--negative-red-muted);
+}
+
+.standard-draft-composer__tool-btn svg,
+.standard-draft-composer__danger-btn svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+}
+
+.standard-draft-composer__status {
+  min-height: 1.35rem;
+  margin: 0.65rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+html.dark .bitcoin-check-level-bar {
+  background: var(--card);
+}
+
+html.dark .bitcoin-check-level-bar__tab {
+  background: var(--background);
+  color: var(--muted-foreground);
+}
+
+html.dark .bitcoin-check-level-bar__tab[aria-selected="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+html.dark .standard-draft-composer__privacy-badge {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+html.dark .standard-draft-composer__source-card,
+html.dark .standard-draft-composer__panel,
+html.dark .standard-draft-composer__questions li {
+  background: var(--card);
+}
+
+html.dark .standard-draft-composer__tool-btn,
+html.dark .standard-draft-composer__danger-btn {
+  background: var(--secondary);
+}
+
+html.dark .standard-draft-composer__tool-btn {
+  color: var(--foreground);
+}
+
+@media (max-width: 900px) {
+  .standard-draft-composer__header,
+  .standard-draft-composer__sources,
+  .standard-draft-composer__grid,
+  .bitcoin-check__deep-bridge {
+    grid-template-columns: 1fr;
+  }
+
+  .standard-draft-composer__privacy-badge {
+    width: fit-content;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 720px) {
+  .standard-draft-composer {
+    padding: 1.15rem;
+    border-radius: 1.15rem;
+  }
+
+  .standard-draft-composer__actions,
+  .standard-draft-composer__utility-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .standard-draft-composer__tool-btn,
+  .standard-draft-composer__danger-btn,
+  .bitcoin-check__deep-bridge-button {
+    width: 100%;
+    justify-content: center;
   }
 }
 
@@ -1497,18 +2359,33 @@
 
   .bitcoin-check__dimension-row,
   .bitcoin-check__result-sections section,
-  .bitcoin-check__recommendation {
+  .bitcoin-check__recommendation,
+  .bitcoin-check__conversation-cta {
     break-inside: avoid;
   }
 
   .bitcoin-check__result-sections section,
-  .bitcoin-check__recommendation {
+  .bitcoin-check__recommendation,
+  .bitcoin-check__conversation-cta {
     border: 1px solid #ddd2c2;
     background: white !important;
     box-shadow: none;
   }
 
-  .bitcoin-check__recommendation-button {
+  .bitcoin-check__dimension-bar {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bitcoin-check-level-bar,
+  .standard-draft-composer__actions {
+    display: none !important;
+  }
+
+  .bitcoin-check__recommendation-button,
+  .bitcoin-check__conversation-button,
+  .bitcoin-check__tool-link,
+  .bitcoin-check__secondary-link {
     display: none !important;
   }
 }

@@ -331,9 +331,9 @@ export function LongTermTrendGuide() {
 
       <div className="trend-page trend-tutorial">
         {/* Hero */}
-        <section className="border-b border-border/70 bg-background">
+        <section className="trend-hero-stage relative border-b border-border/70 bg-background">
           <div className="mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="trend-hero-topbar flex flex-wrap items-center justify-between gap-3">
               <a
                 href={LONG_TERM_TREND_PATH}
                 className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 hover:text-foreground"
@@ -356,7 +356,7 @@ export function LongTermTrendGuide() {
             </div>
 
             <div className="mt-6 grid items-center gap-8 xl:grid-cols-[minmax(0,0.36fr)_minmax(0,0.64fr)] xl:gap-12">
-              <div className="max-w-3xl min-w-0">
+              <div className="trend-hero-copy max-w-3xl min-w-0">
                 <p className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
                   <GraduationCap className="size-4" aria-hidden="true" />
                   Interaktivni vodič od potpune nule

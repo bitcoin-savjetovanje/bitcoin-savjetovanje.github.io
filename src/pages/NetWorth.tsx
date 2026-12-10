@@ -10,6 +10,7 @@ import {
 import { Seo } from "@/components/Seo"
 import { GuideCardCover } from "@/components/guides/GuideCardCover"
 import { StoneSymbol } from "@/components/home/StoneSymbol"
+import { BookChapterNav } from "@/components/topic/BookChapterNav"
 import { StandardCheckCta } from "@/components/topic/StandardCheckCta"
 import { TopicHero } from "@/components/topic/TopicHero"
 import { Button } from "@/components/ui/button"
@@ -84,24 +85,25 @@ const audienceItems = [
 const guideCards = [
   {
     slug: "bitcoin-u-neto-imovini",
-    title: "Neto imovina kao jedna cjelina",
-    copy: "Kako promatrati cjelokupnu sliku i donositi bolje odluke za dugoročnu slobodu.",
+    copy: "Kako promatrati cjelokupnu sliku imovine, duga i životnog konteksta prije postotaka.",
   },
   {
     slug: "pravilo-trecina",
-    title: "Pravilo trećina",
-    copy: "Jednostavno pravilo za ravnotežu između Bitcoina, produktivne imovine i likvidnog novca.",
+    copy: "Jednostavno ogledalo za ravnotežu između novca, potrošnih dobara i proizvodne imovine.",
   },
   {
-    slug: "pozitivni-neto-priljev",
-    title: "Produktivna imovina",
-    copy: "Što je to, kako je odabrati i kako je koristiti za izgradnju budućih prilika.",
+    slug: "novac-kapital-potrosnja",
+    copy: "Zašto ne služi svaka imovina istoj svrsi i zašto Bitcoin pripada ulozi novca.",
+  },
+  {
+    slug: "bitcoin-kao-stopa-prepreke",
+    copy: "Zašto svaka velika odluka o potrošnji, poslu ili imovini treba odgovoriti je li bolja od držanja Bitcoina.",
   },
 ]
 
 const netWorthPrinciples = [
   "Jasan cilj vodi odluke.",
-  "Diverzifikacija smanjuje rizik.",
+  "Svaki sloj imovine ima jasnu ulogu.",
   "Rebalansiranje čuva ravnotežu.",
   "Vrijednosti daju smjer.",
 ]
@@ -143,6 +145,8 @@ export function NetWorth() {
             },
           ]}
         />
+
+        <BookChapterNav currentPart={5} variant="top" />
 
         <section className="topic-section budget-outcomes-section">
           <h2>Što ćete urediti kroz Bitcoin i neto imovinu</h2>
@@ -207,10 +211,10 @@ export function NetWorth() {
               }
 
               return (
-                <article className="budget-guide-card" key={card.title}>
+                <article className="budget-guide-card" key={guide.slug}>
                   <GuideCardCover guide={guide} />
                   <div>
-                    <h3>{card.title}</h3>
+                    <h3>{guide.title}</h3>
                     <p>{card.copy}</p>
                     <Button
                       asChild
@@ -242,7 +246,7 @@ export function NetWorth() {
             />
           </div>
           <div className="budget-principle-strip__copy">
-            <h2>Bitcoin je prvi korak.</h2>
+            <h2>Bilanca se gleda kao cjelina.</h2>
             <p>Neto imovina je put prema slobodi.</p>
           </div>
           <ul>
@@ -292,6 +296,7 @@ export function NetWorth() {
             </div>
           </div>
         </section>
+        <BookChapterNav currentPart={5} variant="bottom" />
         <StandardCheckCta dataCta="net-worth-standard-check" />
       </div>
     </>

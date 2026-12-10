@@ -1,0 +1,380 @@
+/* Stripe Press editorial reading experience: sticky TOC, mobile TOC, and focus mode (Tipka F). */
+
+/* ---------- Desktop Sidebar Rail & Sticky TOC ---------- */
+.guide-sidebar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .guide-sidebar {
+    position: sticky;
+    top: 5.5rem;
+    align-self: start;
+    display: grid;
+    gap: 1.25rem;
+    max-height: calc(100vh - 6.5rem);
+  }
+
+  .guide-sidebar .guide-sticky-cta {
+    position: static;
+    display: block;
+  }
+}
+
+.guide-toc {
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  background: var(--card);
+  padding: 1.15rem 1.05rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.guide-toc__title {
+  margin: 0 0 0.7rem;
+  padding-inline: 0.45rem;
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.guide-toc__list {
+  position: relative;
+  display: grid;
+  gap: 0.16rem;
+  max-height: min(42vh, 24rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 0 0.25rem 0 0;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--border), var(--muted-foreground) 32%)
+    transparent;
+}
+
+.guide-toc__list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.guide-toc__list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--border), var(--muted-foreground) 32%);
+}
+
+.guide-toc__link {
+  display: grid;
+  grid-template-columns: 1.45rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.45rem;
+  border-left: 2px solid transparent;
+  border-radius: 0.5rem;
+  padding: 0.42rem 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.83rem;
+  line-height: 1.42;
+  text-decoration: none;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.guide-toc__link:hover {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--primary), transparent 94%);
+}
+
+.guide-toc__link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.guide-toc__link[aria-current="true"] {
+  border-left-color: var(--primary);
+  background: color-mix(in oklab, var(--primary), transparent 90%);
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.guide-toc__num {
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.guide-toc__link[aria-current="true"] .guide-toc__num {
+  color: var(--primary);
+  opacity: 1;
+}
+
+.guide-toc__label {
+  min-width: 0;
+}
+
+html.dark .guide-toc {
+  background: var(--card);
+  border-color: var(--border);
+}
+
+html.dark .guide-toc__link[aria-current="true"] {
+  background: color-mix(in oklab, var(--primary), transparent 84%);
+}
+
+/* ---------- Mobile Compact TOC (< lg) ---------- */
+.guide-mobile-toc {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+
+@media (min-width: 1024px) {
+  .guide-mobile-toc {
+    display: none;
+  }
+}
+
+/* BIP-110 uses the unified GuideTocSidebar + GuideTocMobile instead of an inline open TOC box. */
+.bip110-article__toc {
+  display: none;
+}
+
+.guide-mobile-toc__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--foreground);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.guide-mobile-toc__summary::-webkit-details-marker {
+  display: none;
+}
+
+.guide-mobile-toc__summary:focus-visible {
+  border-radius: 1rem;
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.guide-mobile-toc__summary-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.guide-mobile-toc__summary-label svg {
+  color: var(--primary);
+}
+
+.guide-mobile-toc__chevron {
+  color: var(--muted-foreground);
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.guide-mobile-toc[open] .guide-mobile-toc__chevron {
+  transform: rotate(180deg);
+}
+
+.guide-mobile-toc__list {
+  display: grid;
+  gap: 0.2rem;
+  max-height: 55vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.55rem 0.75rem 0.85rem;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.guide-mobile-toc__link {
+  display: grid;
+  grid-template-columns: 1.65rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  border-radius: 0.55rem;
+  padding: 0.45rem 0.55rem;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  line-height: 1.42;
+  text-decoration: none;
+}
+
+.guide-mobile-toc__link:hover,
+.guide-mobile-toc__link:focus-visible {
+  background: color-mix(in oklab, var(--primary), transparent 92%);
+  color: var(--foreground);
+}
+
+.guide-mobile-toc__link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.guide-mobile-toc__num {
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+/* ---------- Header Reading Mode Toggle & Floating Exit ---------- */
+.guide-hero__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  margin-top: 1.15rem;
+}
+
+.guide-hero__meta-row .guide-hero__reading-time {
+  margin-top: 0;
+}
+
+.guide-focus-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  padding: 0.35rem 0.85rem;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.guide-focus-toggle:hover {
+  border-color: color-mix(in oklab, var(--primary), var(--border) 45%);
+  background: color-mix(in oklab, var(--primary), var(--card) 94%);
+}
+
+.guide-focus-toggle[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: color-mix(in oklab, var(--primary), var(--card) 88%);
+}
+
+.guide-focus-toggle:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.guide-focus-exit {
+  position: fixed;
+  right: clamp(1rem, 3vw, 1.75rem);
+  bottom: clamp(1rem, 3vw, 1.75rem);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--card), transparent 4%);
+  padding: 0.5rem 1rem;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-border-hover);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.guide-focus-exit:hover {
+  border-color: var(--primary);
+  background: var(--card);
+}
+
+.guide-focus-exit:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Book Reading Mode ([data-reading-mode="focus"]) ---------- */
+html[data-reading-mode="focus"] .site-header,
+html[data-reading-mode="focus"] .guide-sidebar,
+html[data-reading-mode="focus"] .guide-mobile-toc,
+html[data-reading-mode="focus"] .guide-series-banner,
+html[data-reading-mode="focus"] .guide-breadcrumb,
+html[data-reading-mode="focus"] .guide-back-link,
+html[data-reading-mode="focus"] .guide-hero .guide-cover-figure,
+html[data-reading-mode="focus"] .guide-hero__actions,
+html[data-reading-mode="focus"] .v4v-reader,
+html[data-reading-mode="focus"] .sticky-mobile-cta,
+html[data-reading-mode="focus"] .back-to-top-button,
+html[data-reading-mode="focus"] .site-footer {
+  display: none;
+}
+
+html[data-reading-mode="focus"] body,
+html[data-reading-mode="focus"] .guide-editorial-page {
+  background: var(--paper);
+}
+
+html[data-reading-mode="focus"] .guide-hero {
+  min-height: 0;
+  padding-block: clamp(2rem, 5vw, 3.25rem) clamp(1.4rem, 3vw, 2rem);
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+
+html[data-reading-mode="focus"] .guide-hero__shell {
+  display: block;
+  max-width: 68ch;
+  margin-inline: auto;
+}
+
+html[data-reading-mode="focus"] .guide-hero__copy,
+html[data-reading-mode="focus"] .guide-hero h1 {
+  max-width: 68ch;
+}
+
+html[data-reading-mode="focus"] .guide-content-shell {
+  max-width: 74ch;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+html[data-reading-mode="focus"] .guide-layout {
+  display: block;
+  max-width: 68ch;
+  margin-inline: auto;
+}
+
+html[data-reading-mode="focus"] .guide-layout > .min-w-0 {
+  max-width: 68ch;
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-toc__link,
+  .guide-mobile-toc__chevron,
+  .guide-focus-toggle,
+  .guide-focus-exit {
+    transition: none;
+  }
+}

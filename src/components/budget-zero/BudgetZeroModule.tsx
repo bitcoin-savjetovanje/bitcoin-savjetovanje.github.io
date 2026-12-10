@@ -28,10 +28,16 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { MoneyInput } from "@/components/budget-zero/MoneyInput"
 import { Button } from "@/components/ui/button"
 import {
+  BITCOIN_STANDARD_CHECK_PATH,
+  CONVERSATION_PATH,
+  SUPPORT_WORK_PATH,
+} from "@/content/site"
+import {
   MAX_ACCOUNTS,
   MAX_CUSTOM_CATEGORIES,
   MAX_FREE_TEXT_LENGTH,
   MAX_LABEL_LENGTH,
+  MAX_MONEY_EUROS,
   budgetAreas,
   calculateAreaPercent,
   calculateAssignments,
@@ -78,6 +84,34 @@ const areaIcons: Readonly<Record<BudgetAreaId, LucideIcon>> = {
   "bitcoin-savings": Bitcoin,
   other: MoreHorizontal,
 }
+
+const areaColors: Readonly<Record<BudgetAreaId, string>> = {
+  "monthly-expenses": "var(--area-budget)",
+  debt: "var(--area-debt)",
+  "future-obligations": "var(--area-worth)",
+  reserve: "var(--area-security)",
+  giving: "var(--area-giving)",
+  "bitcoin-savings": "var(--area-bitcoin)",
+  other: "var(--area-time)",
+}
+
+const personalRuleExamples = [
+  {
+    id: "reserve-debt",
+    label: "Pričuva + rate duga",
+    text: "pokrijem tekuće troškove, izdvojim 3 mjeseca pričuve u eurima i podmirim mjesečne rate duga.",
+  },
+  {
+    id: "debt-bitcoin-ratio",
+    label: "Omjer duga i Bitcoina",
+    text: "zatvorim potrošačke dugove, a preostali višak rasporedim 50 % u dodatnu otplatu duga i 50 % u Bitcoin.",
+  },
+  {
+    id: "full-standard-ratio",
+    label: "Pričuva + davanje + Bitcoin",
+    text: "su pokriveni osnovni troškovi, pričuva od 6 mjeseci, 10 % za davanje i planirana mjesečna štednja u Bitcoinu.",
+  },
+] as const
 
 const accountExamples = [
   "Gotovina",
@@ -895,21 +929,51 @@ function AllocationStep({
                             <span>{category.label}</span>
                           </div>
                         )}
-                        <MoneyInput
-                          id={"category-amount-" + category.id}
-                          label={"Iznos za " + category.label}
-                          valueEuros={category.assignedEuros}
-                          onValueChange={(assignedEuros) =>
-                            updateCategory(category.id, { assignedEuros }, true)
-                          }
-                          onValidityChange={(isValid) =>
-                            setAmountValidity((current) => ({
-                              ...current,
-                              [category.id]: isValid,
-                            }))
-                          }
-                          emptyIsZero
-                        />
+                        <div className="budget-zero-category-amount">
+                          <MoneyInput
+                            id={"category-amount-" + category.id}
+                            label={"Iznos za " + category.label}
+                            valueEuros={category.assignedEuros}
+                            onValueChange={(assignedEuros) =>
+                              updateCategory(
+                                category.id,
+                                { assignedEuros },
+                                true
+                              )
+                            }
+                            onValidityChange={(isValid) =>
+                              setAmountValidity((current) => ({
+                                ...current,
+                                [category.id]: isValid,
+                              }))
+                            }
+                            emptyIsZero
+                          />
+                          {summary.remainingEuros > 0 &&
+                          category.assignedEuros + summary.remainingEuros <=
+                            MAX_MONEY_EUROS ? (
+                            <button
+                              type="button"
+                              className="budget-zero-assign-remaining"
+                              onClick={() =>
+                                updateCategory(
+                                  category.id,
+                                  {
+                                    assignedEuros:
+                                      category.assignedEuros +
+                                      summary.remainingEuros,
+                                  },
+                                  true
+                                )
+                              }
+                              aria-label={`Dodijeli preostalih ${summary.remainingEuros.toLocaleString("hr-HR")} EUR kategoriji ${category.label}`}
+                            >
+                              + Dodijeli preostalih{" "}
+                              {summary.remainingEuros.toLocaleString("hr-HR")}{" "}
+                              EUR
+                            </button>
+                          ) : null}
+                        </div>
                         {category.source === "custom" ? (
                           confirmingCategoryId === category.id ? (
                             <div
@@ -1253,6 +1317,43 @@ function RuleStep({
           <span>
             {draft.personalRule.length}/{MAX_FREE_TEXT_LENGTH}
           </span>
+          <div className="budget-zero-rule-examples">
+            <p>Brzi primjeri za popunjavanje ili nadopunu:</p>
+            <div>
+              {personalRuleExamples.map((example) => (
+                <button
+                  key={example.id}
+                  type="button"
+                  onClick={() => {
+                    const current = draft.personalRule.trim()
+                    const isEmptyOrPreset =
+                      current.length === 0 ||
+                      personalRuleExamples.some(
+                        (candidate) => candidate.text === current
+                      )
+
+                    if (isEmptyOrPreset) {
+                      onChange({ ...draft, personalRule: example.text })
+                      return
+                    }
+
+                    if (current.includes(example.text)) {
+                      return
+                    }
+
+                    const separator = current.endsWith(".") ? " " : "; "
+                    const combined = `${current}${separator}${example.text}`.slice(
+                      0,
+                      MAX_FREE_TEXT_LENGTH
+                    )
+                    onChange({ ...draft, personalRule: combined })
+                  }}
+                >
+                  {example.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
         <aside className="budget-zero-rule-context">
@@ -1547,6 +1648,125 @@ function ResultStep({
           </Button>
         </div>
       </div>
+
+      {summary.availableEuros > 0 ? (
+        <section
+          className="budget-zero-result-section budget-zero-result-breakdown"
+          aria-labelledby="budget-zero-breakdown-title"
+        >
+          <header>
+            <div>
+              <HandCoins aria-hidden="true" />
+              <h3 id="budget-zero-breakdown-title">
+                Udio po područjima u ukupnom proračunu
+              </h3>
+            </div>
+          </header>
+          <div className="budget-zero-breakdown-body">
+            <div
+              className="budget-zero-stacked-bar"
+              role="img"
+              aria-label="Vodoravni graf udjela po područjima proračuna"
+            >
+              {budgetAreas.map((area) => {
+                const areaTotal = summary.areaTotalsEuros[area.id]
+                if (areaTotal <= 0) {
+                  return null
+                }
+
+                const widthPercent =
+                  (areaTotal / summary.availableEuros) * 100
+                const percentLabel = calculateAreaPercent(
+                  areaTotal,
+                  summary.availableEuros
+                ).toLocaleString("hr-HR")
+
+                return (
+                  <span
+                    key={area.id}
+                    style={{
+                      width: `${widthPercent}%`,
+                      background: areaColors[area.id],
+                    }}
+                    title={`${area.label}: ${percentLabel} %`}
+                  />
+                )
+              })}
+              {summary.remainingEuros > 0 ? (
+                <span
+                  style={{
+                    width: `${(summary.remainingEuros / summary.availableEuros) * 100}%`,
+                    background: "var(--stone)",
+                  }}
+                  title={`Neraspoređeno: ${calculateAreaPercent(summary.remainingEuros, summary.availableEuros).toLocaleString("hr-HR")} %`}
+                />
+              ) : null}
+            </div>
+
+            <ul className="budget-zero-stacked-legend">
+              {budgetAreas.map((area) => {
+                const areaTotal = summary.areaTotalsEuros[area.id]
+                const percent = calculateAreaPercent(
+                  areaTotal,
+                  summary.availableEuros
+                )
+
+                return (
+                  <li
+                    key={area.id}
+                    data-zero={areaTotal === 0 ? "true" : undefined}
+                  >
+                    <span className="budget-zero-stacked-legend__label">
+                      <i
+                        style={{ background: areaColors[area.id] }}
+                        aria-hidden="true"
+                      />
+                      {area.label}
+                    </span>
+                    <span className="budget-zero-stacked-legend__values">
+                      <strong>{percent.toLocaleString("hr-HR")} %</strong>
+                      <small>{formatEuroFromEuros(areaTotal)}</small>
+                    </span>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      <aside
+        className="budget-zero-next-steps"
+        aria-labelledby="budget-zero-next-steps-title"
+      >
+        <div className="budget-zero-next-steps__copy">
+          <p className="budget-zero-eyebrow">Sljedeći korak</p>
+          <h3 id="budget-zero-next-steps-title">
+            Što možete napraviti nakon proračuna
+          </h3>
+          <p>
+            Poveznice u nastavku potpuno su statičke i ne prenose nikakve
+            unesene podatke iz vašeg proračuna.
+          </p>
+        </div>
+        <div className="budget-zero-next-steps__links">
+          <a
+            href={`${CONVERSATION_PATH}?tema=osobno`}
+            className="budget-zero-next-steps__primary"
+          >
+            Rezervirajte razgovor
+            <ArrowRight aria-hidden="true" />
+          </a>
+          <a href={BITCOIN_STANDARD_CHECK_PATH}>
+            Provjera Bitcoin standarda
+            <ArrowRight aria-hidden="true" />
+          </a>
+          <a href={SUPPORT_WORK_PATH}>
+            Podržite otvoreni rad
+            <ArrowRight aria-hidden="true" />
+          </a>
+        </div>
+      </aside>
     </section>
   )
 }

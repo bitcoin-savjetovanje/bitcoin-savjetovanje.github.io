@@ -10,6 +10,7 @@ import {
   LineChart,
   LockKeyhole,
   MousePointer2,
+  Scale,
 } from "lucide-react"
 
 import { Seo } from "@/components/Seo"
@@ -132,6 +133,24 @@ export function LongTermTrend() {
   const [chartInteractive, setChartInteractive] = useState(false)
   const chartFrame = useRef<HTMLIFrameElement>(null)
 
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      typeof window.matchMedia !== "function"
+    ) {
+      return
+    }
+    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)")
+    const syncPointerMode = () => {
+      if (mediaQuery.matches) {
+        setChartInteractive(true)
+      }
+    }
+    syncPointerMode()
+    mediaQuery.addEventListener("change", syncPointerMode)
+    return () => mediaQuery.removeEventListener("change", syncPointerMode)
+  }, [])
+
   return (
     <>
       <Seo {...longTermTrendRoute} />
@@ -142,14 +161,14 @@ export function LongTermTrend() {
         precedence="trend"
       />
       <div className="trend-page group/trend">
-        <section className="relative border-b border-border/70 bg-background">
+        <section className="trend-hero-stage relative border-b border-border/70 bg-background">
           <div
             className={
               trendSectionWidth +
               " relative grid items-center gap-8 py-10 sm:py-12 xl:grid-cols-[minmax(0,0.36fr)_minmax(0,0.64fr)] xl:gap-12"
             }
           >
-            <div className="max-w-3xl min-w-0">
+            <div className="trend-hero-copy max-w-3xl min-w-0">
               <h1 className="max-w-4xl text-4xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-foreground sm:text-5xl lg:text-6xl">
                 Dugoročni trend Bitcoina
               </h1>
@@ -264,7 +283,14 @@ export function LongTermTrend() {
               className="trend-frame"
               data-interactive={chartInteractive ? "true" : "false"}
             >
-              <div className="relative flex flex-col">
+              <div
+                className="relative flex flex-col"
+                onPointerEnter={(event) => {
+                  if (event.pointerType !== "touch") {
+                    setChartInteractive(true)
+                  }
+                }}
+              >
                 <iframe
                   id="trend-chart-frame"
                   ref={chartFrame}
@@ -365,6 +391,38 @@ export function LongTermTrend() {
                 </p>
               </figcaption>
             </figure>
+
+            <a
+              href="/dugorocni-trend/zlato/"
+              className="trend-surface-card mt-8 flex flex-col gap-5 rounded-2xl border border-border/75 bg-card p-6 transition-colors hover:border-primary/45 sm:flex-row sm:items-center sm:justify-between sm:p-7"
+            >
+              <div className="flex items-start gap-4">
+                <span
+                  className="mt-0.5 inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-border/70 bg-muted/50 text-primary"
+                  aria-hidden="true"
+                >
+                  <Scale className="size-5" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+                    Usporedba s fizičkim zlatom
+                  </p>
+                  <h3 className="mt-1 text-lg font-semibold text-foreground sm:text-xl">
+                    Bitcoin vs. Zlato — dugoročni odnos kroz grame zlata i zakon
+                    potencije
+                  </h3>
+                  <p className="mt-1.5 max-w-3xl text-sm leading-6 text-muted-foreground">
+                    Pogledajte kako se vrijednost jednog Bitcoina u gramima
+                    zlata (i grama zlata u satoshijima) kreće kroz cikluse sve
+                    do H12 bez šuma fiat valuta.
+                  </p>
+                </div>
+              </div>
+              <span className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-primary">
+                Istražite graf
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </span>
+            </a>
           </div>
         </section>
 
@@ -464,6 +522,37 @@ export function LongTermTrend() {
         </section>
 
         <ReadingEssay />
+
+        <section className="border-t border-border/70 bg-background">
+          <div className={trendSectionWidth + " py-12 sm:py-16"}>
+            <div className="trend-surface-card flex flex-col gap-6 rounded-2xl border border-border/75 bg-card p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-2xl">
+                <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+                  Osobni kontekst
+                </p>
+                <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-balance text-foreground sm:text-3xl">
+                  Što današnja PL zona znači za vaša pisana pravila?
+                </h2>
+                <p className="mt-3 text-base leading-7 text-pretty text-muted-foreground">
+                  Power-law model opisuje dugoročni ritam mreže, ali ne poznaje
+                  vaš novčani tok, obveze ni vremenski horizont. Ako želite
+                  povezati tržišnu fazu s osobnim imovinskim pravilima, možemo
+                  to mirno proći u razgovoru.
+                </p>
+              </div>
+              <Button
+                asChild
+                size="lg"
+                className="trend-main-action min-h-11 shrink-0 px-5 transition-transform duration-150 active:scale-[0.96]"
+              >
+                <a href="/razgovor/?tema=imovina">
+                  Razgovarajte o svojoj imovini
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </a>
+              </Button>
+            </div>
+          </div>
+        </section>
 
         <section className="border-t border-border/70 bg-muted/30">
           <div className={trendSectionWidth + " py-10"}>

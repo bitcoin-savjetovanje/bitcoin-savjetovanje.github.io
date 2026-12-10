@@ -18,6 +18,7 @@ import {
   briefingParticipants,
   briefingProcess,
   businessBitcoinFaqs,
+  businessKeysAndAccounting,
   businessNextSteps,
   businessTriggers,
   executiveSummarySections,
@@ -228,7 +229,9 @@ export function BusinessBitcoin() {
                 className="business-text-link business-hero__entrepreneur-link"
                 data-link="business-entrepreneurs"
               >
-                Samostalno vodite posao? Pogledajte stranicu za poduzetnike.
+                Samostalno vodite posao ili tražite 1-na-1 konzultaciju bez
+                cijene unaprijed (Value for Value)? Pogledajte stranicu za
+                poduzetnike.
                 <ArrowUpRight aria-hidden="true" />
               </a>
             </div>
@@ -292,9 +295,9 @@ export function BusinessBitcoin() {
                 Cilj briefinga nije odluka o kupnji
               </h2>
               <p>
-                Ne počinjemo pitanjem treba li tvrtka kupiti Bitcoin. Počinjemo
-                pitanjem koje odluke postoje, tko je za njih odgovoran i koja
-                stručna mišljenja nedostaju prije bilo kakvog operativnog
+                Sastanak ne počinjem pitanjem treba li tvrtka kupiti Bitcoin.
+                Počinjem pitanjem koje odluke postoje, tko je za njih odgovoran i
+                koja stručna mišljenja nedostaju prije bilo kakvog operativnog
                 koraka.
               </p>
             </div>
@@ -312,7 +315,7 @@ export function BusinessBitcoin() {
             <div className="business-section-heading">
               <p className="business-eyebrow">Dnevni red</p>
               <h2 id="business-agenda-title">
-                Što prolazimo tijekom briefinga?
+                Što prolazim s vašom upravom tijekom briefinga?
               </h2>
             </div>
             <ol className="business-agenda__list">
@@ -334,6 +337,30 @@ export function BusinessBitcoin() {
               Pogledajte poslovni kontekst skrbništva i ovlasti
               <ArrowUpRight aria-hidden="true" />
             </a>
+          </section>
+
+          <section
+            className="business-section business-custody-accounting"
+            aria-labelledby="business-custody-accounting-title"
+          >
+            <div className="business-section-heading">
+              <p className="business-eyebrow">
+                {businessKeysAndAccounting.eyebrow}
+              </p>
+              <h2 id="business-custody-accounting-title">
+                {businessKeysAndAccounting.title}
+              </h2>
+              <p>{businessKeysAndAccounting.copy}</p>
+            </div>
+            <div className="business-custody-accounting__grid">
+              {businessKeysAndAccounting.pillars.map((pillar) => (
+                <article key={pillar.number}>
+                  <span aria-hidden="true">{pillar.number}</span>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.copy}</p>
+                </article>
+              ))}
+            </div>
           </section>
 
           <section
@@ -570,38 +597,40 @@ export function BusinessBitcoin() {
               <span>Bitcoin Savjetovanje</span>
             </div>
             <div>
-              <p className="business-eyebrow">Tko vodi sastanak</p>
+              <p className="business-eyebrow">Tko vas vodi</p>
               <h2 id="business-founder-title">Pavao Pahljina</h2>
               <p className="business-founder__lead">
-                Pavao povezuje dugogodišnji rad s Bitcoinom, iskustvo vođenja
-                tvrtke, obrazovanje i praktičnu primjenu Bitcoin standarda.
+                Ja sam Pavao Pahljina. Povezujem dugogodišnji rad s Bitcoinom,
+                iskustvo vođenja tvrtke, obrazovanje i praktičnu primjenu
+                Bitcoin standarda.
               </p>
               <ul className="business-founder__facts">
                 <li>
-                  Suosnivač i bivši direktor STEMI-ja, s iskustvom izgradnje
-                  tvrtke te upravljanja ljudima, proizvodima i novčanim tokom.
+                  Suosnivač sam i bivši direktor STEMI-ja, s izravnim iskustvom
+                  izgradnje tvrtke te upravljanja ljudima, proizvodima i
+                  novčanim tokom.
                 </li>
                 <li>
                   {renderSaifedeanAmmousReference(
-                    "U Bitcoin industriji od 2020.; blisko je radio sa Saifedeanom Ammousom na obrazovanju, podcastima, izdavaštvu, internetskoj trgovini i operativnim procesima."
+                    "U Bitcoin industriji sam od 2020.; blisko sam radio sa Saifedeanom Ammousom na obrazovanju, podcastima, izdavaštvu, internetskoj trgovini i operativnim procesima."
                   )}
                 </li>
                 <li>
-                  Više od 10.000 sati rada i učenja, puni Bitcoin standard od
-                  10.2020. i javni edukativni rad kroz DvadesetJedan od
-                  2022.
+                  Iza sebe imam više od 10.000 sati rada i učenja, živim na punom
+                  Bitcoin standardu od 10.2020. i od 2022. vodim javni
+                  edukativni rad kroz DvadesetJedan.
                 </li>
               </ul>
               <p>
-                U poslovnom briefingu privatno uvjerenje vlasnika ostaje
-                odvojeno od odgovornosti, novčanog toka i odluke pravne osobe.
+                U poslovnom briefingu jasno odvajam privatno uvjerenje vlasnika
+                od odgovornosti, novčanog toka i odluke pravne osobe.
               </p>
               <a
                 href={PAVAO_PAHLJINA_PATH}
                 className="business-text-link"
                 data-link="business-founder"
               >
-                Više o Pavlu
+                Više o meni
                 <ArrowUpRight aria-hidden="true" />
               </a>
             </div>
@@ -618,8 +647,20 @@ export function BusinessBitcoin() {
                 Pisanu ponudu dobivate nakon kratkog poslovnog razgovora
               </h2>
               <p>
-                Na cijenu utječu broj sudionika, potrebna priprema, trajanje,
-                mrežni ili fizički format, putovanje i opseg završnog dokumenta.
+                Briefing za upravu strukturirani je poslovni radni sastanak za
+                više sudionika — nakon kratkog uvodnog razgovora tvrtka dobiva
+                pisanu poslovnu ponudu. Na cijenu utječu broj sudionika,
+                potrebna priprema, trajanje, mrežni ili fizički format, putovanje
+                i opseg završnog dokumenta.
+              </p>
+              <p className="business-pricing__v4v-note">
+                Tražite individualni razgovor kao samostalni poduzetnik? 1-na-1
+                konzultacije za poduzetnike funkcioniraju po Value for Value
+                modelu bez cijene unaprijed —{" "}
+                <a href="/poduzetnici/" data-link="business-pricing-entrepreneurs">
+                  pogledajte stranicu za poduzetnike
+                </a>
+                .
               </p>
               <div className="business-pricing__actions">
                 <Button asChild className="cta-primary home-primary-button">
@@ -672,8 +713,9 @@ export function BusinessBitcoin() {
                 pitanje.
               </h2>
               <p>
-                U kratkom poslovnom razgovoru utvrđujemo što je otvorilo temu,
-                tko treba sudjelovati i je li briefing pravi sljedeći korak.
+                U kratkom poslovnom razgovoru sa mnom utvrđujemo što je otvorilo
+                temu, tko treba sudjelovati i je li briefing pravi sljedeći
+                korak.
               </p>
               <div className="business-final-cta__actions">
                 <Button asChild className="cta-primary home-primary-button">

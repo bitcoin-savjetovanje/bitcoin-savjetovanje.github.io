@@ -1,4 +1,5 @@
 import {
+  BITCOIN_GOLD_PATH,
   BITCOIN_MONEY_PATH,
   BITCOIN_STANDARD_CHECK_PATH,
   BITCOIN_TODAY_PATH,
@@ -6,6 +7,7 @@ import {
   BUDGET_ZERO_PATH,
   BUSINESS_BITCOIN_PATH,
   BUSINESS_BITCOIN_ONE_PAGER_PATH,
+  CANON_PATH,
   CONVERSATION_PATH,
   CUSTODY_SECURITY_PATH,
   DEBT_PATH,
@@ -23,6 +25,7 @@ import {
   LONG_TERM_TREND_PATH,
   LONG_TERM_TREND_GUIDE_PATH,
   HOW_BITCOIN_WORKS_PATH,
+  bitcoinGoldSeo,
   bitcoinMoneySeo,
   bitcoinStandardCheckSeo,
   bitcoinTodaySeo,
@@ -30,6 +33,7 @@ import {
   budgetZeroSeo,
   businessBitcoinSeo,
   businessBitcoinOnePagerSeo,
+  canonSiteSeo,
   conversationSeo,
   custodySecuritySeo,
   debtSeo,
@@ -63,6 +67,8 @@ export type ClientRouteType =
   | "time-volatility"
   | "long-term-trend"
   | "long-term-trend-guide"
+  | "bitcoin-gold"
+  | "canon"
   | "how-bitcoin-works"
   | "bitcoin-today"
   | "custody-security"
@@ -346,6 +352,24 @@ export const privacyRoute = clientRoute({
   canonical: privacySeo.canonical,
   type: "privacy",
   ...socialImages.privacy,
+})
+
+export const bitcoinGoldRoute = clientRoute({
+  path: BITCOIN_GOLD_PATH,
+  title: bitcoinGoldSeo.title,
+  description: bitcoinGoldSeo.description,
+  canonical: bitcoinGoldSeo.canonical,
+  type: "bitcoin-gold",
+  ...socialImages.timeVolatility,
+})
+
+export const canonRoute = clientRoute({
+  path: CANON_PATH,
+  title: canonSiteSeo.title,
+  description: canonSiteSeo.description,
+  canonical: canonSiteSeo.canonical,
+  type: "canon",
+  ...socialImages.custodySecurity,
 })
 
 export const notFoundRoute = clientRoute({

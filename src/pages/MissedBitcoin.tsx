@@ -8,6 +8,7 @@ import {
   ShieldCheck,
 } from "lucide-react"
 
+import { HindsightRealitySimulator } from "@/components/missed-bitcoin/HindsightRealitySimulator"
 import { Seo } from "@/components/Seo"
 import { Button } from "@/components/ui/button"
 import { missedBitcoinRoute } from "@/content/clientRoutes"
@@ -261,6 +262,8 @@ export function MissedBitcoin() {
               ))}
             </ol>
           </section>
+
+          <HindsightRealitySimulator />
 
           <section
             id="povijesni-graf"

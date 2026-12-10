@@ -335,7 +335,7 @@ export function conversationPageSchema() {
     "@graph": [
       {
         "@type": "WebPage",
-        name: "Besplatni uvodni Bitcoin razgovor",
+        name: "Individualni uvodni Bitcoin razgovor",
         description: conversationSeo.description,
         url: conversationSeo.canonical,
         inLanguage: "hr-HR",
@@ -494,6 +494,133 @@ export function audiencePageSchema(page: AudiencePage) {
   }
 }
 
+function resolveGuideTopics(guide: Guide): string[] {
+  switch (guide.slug) {
+    case "zasto-ne-podrzavam-bip-110-prostor-u-bloku-i-buducnost-bitcoina-kao-novca":
+    case "bip-110-vodic":
+      return [
+        "Bitcoin",
+        "BIP-110",
+        "prostor u bloku",
+        "Bitcoin protokol",
+        "OP_RETURN",
+        "Lightning Network",
+        "samostalno skrbništvo",
+      ]
+    case "nadogradnja-bitcoin-kriptografije":
+      return [
+        "Bitcoin",
+        "Bitcoin kriptografija",
+        "kvantna otpornost",
+        "sigurnost protokola",
+        "Taproot",
+        "Bitcoin kao novac",
+      ]
+    case "zaba-bitcoin-etf-certifikat":
+      return [
+        "Bitcoin ETF",
+        "UniCredit certifikat",
+        "Zagrebačka banka",
+        "strukturirani certifikat",
+        "zaštita glavnice",
+        "rizik izdavatelja",
+        "samostalno skrbništvo",
+      ]
+    case "bitcoin-core-standard":
+      return [
+        "Bitcoin Core Standard",
+        "Bitcoin Core",
+        "offline potpisivanje",
+        "watch-only wallet",
+        "PSBT",
+        "Bitcoin Core wallet backup",
+        "obiteljski Bitcoin trezor",
+      ]
+  }
+
+  if (guide.series?.id === "bitcoin-core-self-custody") {
+    return [
+      "Bitcoin Core",
+      "samostalna pohrana",
+      "Debian Linux",
+      "GPG backup",
+      "offline potpisivanje",
+      "PSBT",
+      "model prijetnji",
+      "vlastiti čvor",
+    ]
+  }
+
+  switch (guide.category) {
+    case "Osobni proračun nulte osnove":
+      return [
+        "osobni proračun nulte osnove",
+        "proračun",
+        "stvarni višak",
+        "upravljanje novcem",
+        "osobni Bitcoin standard",
+      ]
+    case "Život bez duga":
+      return [
+        "život bez duga",
+        "razduživanje",
+        "osobni dug",
+        "stvarni višak",
+        "osobni Bitcoin standard",
+      ]
+    case "Davanje":
+      return [
+        "davanje",
+        "zahvalnost",
+        "osobni proračun nulte osnove",
+        "osobni Bitcoin standard",
+      ]
+    case "Bitcoin kao novac":
+      return [
+        "Bitcoin",
+        "Bitcoin kao novac",
+        "kupovna moć",
+        "monetarna ekonomija",
+        "osobni Bitcoin standard",
+      ]
+    case "Neto imovina":
+      return [
+        "neto imovina",
+        "Bitcoin u neto imovini",
+        "Pravilo trećina",
+        "likvidnost",
+        "alokacija imovine",
+        "osobni Bitcoin standard",
+      ]
+    case "Vrijeme i volatilnost":
+      return [
+        "Bitcoin volatilnost",
+        "dugoročni trend",
+        "ciklusi",
+        "kupovna moć",
+        "osobni Bitcoin standard",
+      ]
+    case "Sigurnost i obitelj":
+      return [
+        "Bitcoin sigurnost",
+        "samostalno skrbništvo",
+        "obiteljski kontinuitet",
+        "plan oporavka",
+        "Bitcoin Core",
+      ]
+    case "Poslovanje":
+      return [
+        "Bitcoin u poslovanju",
+        "poslovna riznica",
+        "Bitcoin plaćanja",
+        "novčani tok",
+        "upravljanje poslovnim rizicima",
+      ]
+    default:
+      return ["Bitcoin", "osobni Bitcoin standard", "Bitcoin Savjetovanje"]
+  }
+}
+
 export function guideSchema(guide: Guide) {
   const guideUrl = `${SITE_URL}${guideHref(guide.slug)}`
   const guideImageUrl = guide.cover?.src
@@ -514,27 +641,7 @@ export function guideSchema(guide: Guide) {
         },
       ]
     : []
-  const guideTopics =
-    guide.slug === "bitcoin-core-standard"
-      ? [
-          "Bitcoin Core Standard",
-          "Bitcoin Core",
-          "offline potpisivanje",
-          "watch-only wallet",
-          "PSBT",
-          "Bitcoin Core wallet backup",
-          "obiteljski Bitcoin trezor",
-        ]
-      : [
-          "Bitcoin",
-          "proračun nulte osnove",
-          "dug",
-          "davanje",
-          "kupovna moć",
-          "neto imovina",
-          "skrbništvo",
-          "osobni Bitcoin standard",
-        ]
+  const guideTopics = resolveGuideTopics(guide)
 
   return {
     "@context": "https://schema.org",

@@ -35,18 +35,34 @@ export function BudgetZero() {
 
       <article className="budget-zero-page">
         <header className="budget-zero-page__header">
-          <div className="budget-zero-shell budget-zero-page__header-inner">
-            <div className="budget-zero-page__heading">
-              <p className="budget-zero-eyebrow">
-                INTERAKTIVNI MODUL · BEZ REGISTRACIJE
-              </p>
-              <h1>Proračun nulte razine</h1>
-              <p>
-                Popišite gdje je vaš novac, zbrojite ga na jednom mjestu i
-                svakom euru dajte jasnu namjenu.
-              </p>
-            </div>
+          <div className="budget-zero-hero-stage">
+            <div className="budget-zero-shell budget-zero-page__header-inner">
+              <div className="budget-zero-page__heading">
+                <p className="budget-zero-eyebrow">
+                  INTERAKTIVNI MODUL · BEZ REGISTRACIJE
+                </p>
+                <h1>Proračun nulte razine</h1>
+                <p>
+                  Popišite gdje je vaš novac, zbrojite ga na jednom mjestu i
+                  svakom euru dajte jasnu namjenu.
+                </p>
+              </div>
 
+              <figure className="budget-zero-page__hero-visual">
+                <img
+                  src="/images/proracun-nulta-razina-hero-20261210.webp"
+                  alt="Pet uredno posloženih lanenih omotnica, otvorena bilježnica, posuda s razvrstanim kamenčićima i diskretan kameni znak Bitcoina na terasi uz more."
+                  width="1536"
+                  height="1024"
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                />
+              </figure>
+            </div>
+          </div>
+
+          <div className="budget-zero-shell budget-zero-page__header-meta">
             <ol className="budget-zero-model" aria-label="Kako modul radi">
               {modelSteps.map(({ Icon, label, detail }, index) => (
                 <li key={label}>

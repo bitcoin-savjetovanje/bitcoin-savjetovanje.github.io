@@ -2,20 +2,24 @@ import { Copyright, Rss } from "lucide-react"
 
 import {
   BITCOIN_ADVICE_PATH,
+  BITCOIN_GOLD_PATH,
   BITCOIN_STANDARD_CHECK_PATH,
   BITCOIN_TODAY_PATH,
   BUDGET_ZERO_PATH,
   BUSINESS_BITCOIN_PATH,
   BUSINESS_AUDIENCE_PATH,
+  CANON_PATH,
   CONVERSATION_PATH,
   FAMILY_AUDIENCE_PATH,
   HOW_BITCOIN_WORKS_PATH,
+  LONG_TERM_TREND_GUIDE_PATH,
   LONG_TERM_TREND_PATH,
   MISSED_BITCOIN_PATH,
   PERSONAL_AUDIENCE_PATH,
   PAVAO_PAHLJINA_PATH,
   PRACTICAL_BITCOIN_STANDARD_URL,
   PRIVACY_PATH,
+  SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
   SUPPORT_WORK_PATH,
 } from "@/content/site"
 
@@ -91,6 +95,14 @@ export function Footer({
               </li>
               <li>
                 <a
+                  href={SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH}
+                  data-link="footer-sample-standard"
+                >
+                  Ogledni Bitcoin standard
+                </a>
+              </li>
+              <li>
+                <a
                   href={BITCOIN_STANDARD_CHECK_PATH}
                   data-link="footer-standard-check"
                 >
@@ -105,6 +117,22 @@ export function Footer({
               <li>
                 <a href={LONG_TERM_TREND_PATH} data-link="footer-long-term-trend">
                   Dugoročni trend
+                </a>
+              </li>
+              <li>
+                <a
+                  href={LONG_TERM_TREND_GUIDE_PATH}
+                  data-link="footer-long-term-trend-guide"
+                >
+                  Vodič za dugoročni trend
+                </a>
+              </li>
+              <li>
+                <a
+                  href={BITCOIN_GOLD_PATH}
+                  data-link="footer-bitcoin-gold"
+                >
+                  Bitcoin vs. Zlato
                 </a>
               </li>
               <li>
@@ -144,6 +172,11 @@ export function Footer({
               <li>
                 <a href="/sigurnost/" data-link="footer-security">
                   Sigurnost
+                </a>
+              </li>
+              <li>
+                <a href={CANON_PATH} data-link="footer-canon">
+                  Kanon i provjere
                 </a>
               </li>
               <li>

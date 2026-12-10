@@ -372,7 +372,7 @@ export const vlastitiBitcoinCoreNodeProvjeraGuide: Guide = {
   finalCtaTitle:
     "Niste sigurni kako posložiti čvor, koordinator i offline potpisnik?",
   finalCtaPrompt:
-    "U besplatnom 15-minutnom uvodnom razgovoru možemo proći vašu opremu, plan za archival ili pruned čvor i podjelu uloga prije nego krenete u postavljanje. Nikada ne šaljete privatne ključeve, backup datoteke, lozinke ni iznose.",
+    "U individualnom razgovoru (Value for Value, bez plaćanja unaprijed) možemo proći vašu opremu, plan za archival ili pruned čvor i podjelu uloga prije nego što krenete u postavljanje. Nikada ne šaljete privatne ključeve, backup datoteke, lozinke ni iznose.",
   finalCtaNote:
     "Savjetovanje radi po Value for Value principu i nikada ne preuzima kontrolu nad vašim sredstvima niti traži pristup uređajima.",
 }

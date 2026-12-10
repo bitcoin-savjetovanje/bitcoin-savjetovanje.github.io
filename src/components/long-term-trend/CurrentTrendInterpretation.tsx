@@ -1,5 +1,6 @@
 import { formatDate } from "@/lib/formatDate"
-import { useState } from "react"
+import { fetchBitcoinSnapshot } from "@/lib/bitcoinSnapshot"
+import { useEffect, useState } from "react"
 import { Layers, CalendarDays } from "lucide-react"
 import { Needle, RatioGauge } from "./RatioGauge"
 import { wavePrice } from "../../../public/dugorocni-trend/graf/model.mjs"
@@ -37,11 +38,36 @@ const zoneShareFormatter = new Intl.NumberFormat("hr-HR", {
   maximumFractionDigits: 2,
 })
 
-const priceFormatter = new Intl.NumberFormat("hr-HR", {
+const usdFormatter = new Intl.NumberFormat("hr-HR", {
   style: "currency",
   currency: "USD",
   maximumFractionDigits: 0,
 })
+
+const eurFormatter = new Intl.NumberFormat("hr-HR", {
+  style: "currency",
+  currency: "EUR",
+  maximumFractionDigits: 0,
+})
+
+const fxRateFormatter = new Intl.NumberFormat("hr-HR", {
+  minimumFractionDigits: 4,
+  maximumFractionDigits: 4,
+})
+
+type DisplayCurrency = "EUR" | "USD"
+
+type FxRateState = {
+  usdPerEur: number
+  sourceLabel: string
+}
+
+function formatMoney(usdValue: number, currency: DisplayCurrency, fx: FxRateState | null) {
+  if (currency === "EUR" && fx && fx.usdPerEur > 0) {
+    return eurFormatter.format(usdValue / fx.usdPerEur)
+  }
+  return usdFormatter.format(usdValue)
+}
 
 type CurrentTrendInterpretationProps = {
   onOpenChart: () => void
@@ -189,6 +215,68 @@ export function CurrentTrendInterpretation({
   onOpenChart,
 }: CurrentTrendInterpretationProps) {
   const [selected, setSelected] = useState<PeriodGroup | null>(null)
+  const [currency, setCurrency] = useState<DisplayCurrency>("USD")
+  const [fxState, setFxState] = useState<FxRateState | null>(null)
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    async function loadFxRate() {
+      try {
+        const snapshot = await fetchBitcoinSnapshot(controller.signal)
+        const snapPrice = snapshot.price.value
+        if (snapPrice && snapPrice.eur > 0 && snapPrice.usd > 0) {
+          const usdPerEur = snapPrice.usd / snapPrice.eur
+          if (!controller.signal.aborted) {
+            setFxState({
+              usdPerEur,
+              sourceLabel: `Tečaj uživo (1 EUR = ${fxRateFormatter.format(usdPerEur)} USD · /api/bitcoin-snapshot)`,
+            })
+          }
+          return
+        }
+      } catch {
+        if (controller.signal.aborted) return
+      }
+
+      try {
+        const response = await fetch("/dugorocni-trend/zlato/eur-usd.json", {
+          headers: { Accept: "application/json" },
+          signal: controller.signal,
+        })
+        if (!response.ok) return
+        const payload = (await response.json()) as {
+          rates?: Record<string, number>
+        }
+        if (!payload?.rates) return
+        const rateDates = Object.keys(payload.rates).sort()
+        const latestDate =
+          [...rateDates].reverse().find((d) => d <= date) ??
+          rateDates[rateDates.length - 1]
+        const usdPerEur = latestDate ? payload.rates[latestDate] : undefined
+        if (
+          latestDate &&
+          typeof usdPerEur === "number" &&
+          Number.isFinite(usdPerEur) &&
+          usdPerEur > 0 &&
+          !controller.signal.aborted
+        ) {
+          setFxState({
+            usdPerEur,
+            sourceLabel: `Referentni tečaj ESB-a (1 EUR = ${fxRateFormatter.format(usdPerEur)} USD · ${formatDate(latestDate)})`,
+          })
+        }
+      } catch {
+        // EUR toggle remains disabled when FX rate is unavailable.
+      }
+    }
+
+    void loadFxRate()
+    return () => controller.abort()
+  }, [date])
+
+  const activeCurrency: DisplayCurrency =
+    currency === "EUR" && fxState ? "EUR" : "USD"
   const h = hForBlock(block)
   const pl0 = powerLawBandPrice(h, 0)
   const w0 = wavePrice(h, 0)
@@ -279,12 +367,48 @@ export function CurrentTrendInterpretation({
 
   return (
     <section id="trenutna-interpretacija" className="scroll-mt-32">
-      <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-        Trenutačna cijena prema PL0 i W0
-      </h3>
-      <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          Trenutačna cijena prema PL0 i W0
+        </h3>
+
+        <div
+          className="inline-flex items-center rounded-xl border border-border/75 bg-muted/50 p-1"
+          role="group"
+          aria-label="Valuta prikaza cijene i PL0 trenda"
+        >
+          {(["EUR", "USD"] as const).map((option) => {
+            const isSelected = activeCurrency === option
+            const isDisabled = option === "EUR" && !fxState
+            return (
+              <button
+                key={option}
+                type="button"
+                aria-pressed={isSelected}
+                disabled={isDisabled}
+                title={
+                  isDisabled
+                    ? "EUR/USD tečaj trenutačno nije dostupan"
+                    : `Prikaži u ${option}`
+                }
+                onClick={() => setCurrency(option)}
+                className={
+                  "min-h-9 rounded-lg px-3.5 text-xs font-semibold transition-colors " +
+                  (isSelected
+                    ? "bg-card text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50")
+                }
+              >
+                {option}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-2">
         <strong className="text-3xl font-semibold tracking-tight text-[var(--trend-btc)] tabular-nums">
-          {priceFormatter.format(price)}
+          {formatMoney(price, activeCurrency, fxState)}
         </strong>
         <span className="text-sm text-muted-foreground">
           {priceIsLive
@@ -292,6 +416,24 @@ export function CurrentTrendInterpretation({
             : "Posljednja dostupna cijena BTC-a"}{" "}
           · {formatDate(date)}
         </span>
+      </div>
+
+      <p className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-muted-foreground tabular-nums">
+        <span>
+          <strong className="font-semibold text-foreground">
+            PL0 trend danas: {formatMoney(pl0, activeCurrency, fxState)}
+          </strong>{" "}
+          (tržište{" "}
+          {price === pl0
+            ? "na razini PL0"
+            : `${formatPercent(price / pl0 - 1)} ${price < pl0 ? "ispod" : "iznad"} PL0`}
+          )
+        </span>
+        {fxState ? (
+          <span className="text-xs text-muted-foreground">
+            · {fxState.sourceLabel}
+          </span>
+        ) : null}
       </p>
       <div id="trenutni-omjer-pl0" className="mt-7 scroll-mt-24">
         <h4 className="text-xl font-semibold">
@@ -339,8 +481,8 @@ export function CurrentTrendInterpretation({
         </h4>
         <p className="mt-2 max-w-3xl text-base leading-7">
           Cijena je <strong>{zoneLabel(zone)}</strong>. Donji pojas{" "}
-          {minBandLabel} iznosi {priceFormatter.format(lowerBand)}. Tržišna
-          cijena je{" "}
+          {minBandLabel} iznosi{" "}
+          {formatMoney(lowerBand, activeCurrency, fxState)}. Tržišna cijena je{" "}
           {price === lowerBand
             ? "na toj razini"
             : formatPercent(price / lowerBand - 1) +

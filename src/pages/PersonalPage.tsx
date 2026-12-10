@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   Check,
   ChevronDown,
+  Compass,
   FileCheck2,
   HeartHandshake,
   ShieldCheck,
@@ -23,9 +24,13 @@ import {
   personalHeroFacts,
   personalHeroFlow,
   personalLinks,
+  personalPhases,
   personalServicePaths,
   personalStates,
   personalStressScenarios,
+  personalTools,
+  personalValuePeace,
+  personalVignettes,
   writtenStandardPages,
 } from "@/content/personal"
 import { SITE_URL, SUPPORT_WORK_PATH } from "@/content/site"
@@ -68,16 +73,17 @@ function SectionHeading({
 function PersonalHero() {
   return (
     <header className="personal-v2-hero">
-      <div className="personal-v2-shell personal-v2-hero__layout">
+      <div className="personal-v2-hero-stage">
+        <div className="personal-v2-shell personal-v2-hero__layout">
         <div className="personal-v2-hero__copy">
           <p className="personal-v2-eyebrow">
             ZA POJEDINCE KOJI VEĆ IMAJU BITCOIN
           </p>
           <h1>Bitcoin imate. Sada uredite kako iz njega živite.</h1>
           <p className="personal-v2-hero__lead">
-            Za osobu koja želi prijeći s povremenog kupovanja i držanja Bitcoina
-            na sustav u kojem su prihod, proračun, dug, davanje, trošenje,
-            imovina i sigurnost uređeni iz Bitcoin pozicije.
+            Pomažem vam prijeći s povremenog kupovanja i držanja Bitcoina na
+            sustav u kojem su prihod, proračun, dug, davanje, trošenje, imovina
+            i sigurnost uređeni iz vaše stvarne pozicije.
           </p>
 
           <ul
@@ -111,12 +117,30 @@ function PersonalHero() {
 
           <p className="personal-v2-trust-note">
             <ShieldCheck aria-hidden="true" />
-            Bez upravljanja sredstvima, preuzimanja skrbništva i pristupa vašem
-            novčaniku.
+            Radimo isključivo na odlukama, pravilima i odgovornostima — bez
+            pristupa vašem novčaniku.
           </p>
         </div>
 
-        <figure className="personal-v2-hero-flow">
+        <figure className="personal-v2-hero__visual">
+          <img
+            src="/images/osobno-standard-hero-20261210.webp"
+            alt="Otvorena bilježnica, mjedena olovka, tri odvojena kamena pladnja s oznakom Bitcoina, omotnicama i ključevima te šalica na kamenoj terasi uz more."
+            width="1536"
+            height="1024"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+          />
+          <figcaption>
+            Osobni sustav povezuje prihod, proračun, dug, davanje i sigurnost.
+          </figcaption>
+        </figure>
+        </div>
+      </div>
+
+      <div className="personal-v2-shell">
+        <figure className="personal-v2-hero-flow personal-v2-hero-flow--strip">
           <figcaption>
             <span>Mjesečni sustav</span>
             <strong>Od prihoda do stvarnog života</strong>
@@ -146,16 +170,50 @@ function PersonalHero() {
             <span>kapital</span>
           </div>
         </figure>
-      </div>
 
-      <div className="personal-v2-shell">
         <blockquote className="personal-v2-positioning">
-          Osobni Bitcoin standard ne počinje pitanjem koliko eura vam ostaje za
-          Bitcoin. Počinje odlukom da je Bitcoin vaš primarni novac, a zatim
-          uređuje kako iz te pozicije financirate stvarni život.
+          Puni Bitcoin standard jasan je dugoročni smjer, ali ne kreću svi od
+          prvog dana sa stopostotnim prelaskom. Polazimo od vaše stvarne
+          bilance, duga, prihoda i obveza — i gradimo red korak po korak.
         </blockquote>
       </div>
     </header>
+  )
+}
+
+function PersonalPhases() {
+  return (
+    <section
+      className="personal-v2-section personal-v2-phases"
+      aria-labelledby="personal-phases-title"
+    >
+      <div className="personal-v2-shell">
+        <SectionHeading
+          eyebrow="STUPNJEVITI PRIJELAZ"
+          title="Tri faze — ne kreću svi od 100 %"
+          copy="Svaka faza ima jasan cilj i pisana pravila. Ne morate preskočiti na kraj da biste već danas uveli mir i red u svoj novac."
+          id="personal-phases-title"
+        />
+
+        <div className="personal-v2-phases__grid">
+          {personalPhases.map((phase) => (
+            <article key={phase.id} className="personal-v2-phase-card">
+              <p className="personal-v2-comparison-label">{phase.phase}</p>
+              <h3>{phase.title}</h3>
+              <p className="personal-v2-phase-card__summary">{phase.summary}</p>
+              <ul>
+                {phase.points.map((point) => (
+                  <li key={point}>
+                    <Check aria-hidden="true" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -172,23 +230,14 @@ function PersonalStates() {
           id="personal-states-title"
         />
 
-        <div className="personal-v2-states__list">
+        <div className="personal-v2-states__grid">
           {personalStates.map((state) => (
-            <details
-              key={state.id}
-              className="personal-v2-disclosure personal-v2-state"
-              onToggle={(event) =>
-                trackDisclosure(event, "personal-state-open", "state", state.id)
-              }
-            >
-              <summary>
+            <article key={state.id} className="personal-v2-state-card">
+              <header className="personal-v2-state-card__header">
                 <span>{state.number}</span>
-                <div>
-                  <h3>{state.title}</h3>
-                  <p>{state.intro}</p>
-                </div>
-                <ChevronDown aria-hidden="true" />
-              </summary>
+                <h3>{state.title}</h3>
+                <p>{state.intro}</p>
+              </header>
               <ul>
                 {state.items.map((item) => (
                   <li key={item}>
@@ -197,7 +246,7 @@ function PersonalStates() {
                   </li>
                 ))}
               </ul>
-            </details>
+            </article>
           ))}
         </div>
 
@@ -270,7 +319,7 @@ function PersonalStandardAreas() {
         <SectionHeading
           eyebrow="CIJELI SUSTAV"
           title="Sedam područja koja moraju raditi zajedno"
-          copy="Besplatna provjera sažima ih u 10 pitanja i četiri skupine: razumijevanje, osobne financije, život s Bitcoinom te sigurnost i kontinuitet."
+          copy="Svako područje obrađujemo prema vašoj stvarnoj situaciji. Ako želite najprije provjeriti gdje ste danas, besplatna provjera sažima svih sedam područja u 10 pitanja."
           id="personal-areas-title"
         />
 
@@ -283,45 +332,33 @@ function PersonalStandardAreas() {
               </div>
               <div className="personal-v2-area-group__list">
                 {group.areas.map((area) => (
-                  <details
-                    key={area.id}
-                    className="personal-v2-disclosure personal-v2-area"
-                    onToggle={(event) =>
-                      trackDisclosure(
-                        event,
-                        "personal-area-open",
-                        "area",
-                        area.id
-                      )
-                    }
-                  >
-                    <summary>
+                  <article key={area.id} className="personal-v2-area-card">
+                    <div className="personal-v2-area-card__top">
                       <span>{area.number}</span>
                       <div>
+                        <p className="personal-v2-area-card__group">
+                          U provjeri: {area.assessmentGroup}
+                        </p>
                         <h4>{area.title}</h4>
-                        <p>{area.summary}</p>
                       </div>
-                      <ChevronDown aria-hidden="true" />
-                    </summary>
-                    <div className="personal-v2-area__details">
-                      <p>
-                        U provjeri: <strong>{area.assessmentGroup}</strong>
-                      </p>
-                      <ul>
-                        {area.items.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                      <a
-                        href={area.href}
-                        data-link="personal-area-guide"
-                        className="personal-v2-text-link"
-                      >
-                        {area.linkLabel}
-                        <ArrowUpRight aria-hidden="true" />
-                      </a>
                     </div>
-                  </details>
+                    <p className="personal-v2-area-card__summary">
+                      {area.summary}
+                    </p>
+                    <ul>
+                      {area.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                    <a
+                      href={area.href}
+                      data-link="personal-area-guide"
+                      className="personal-v2-text-link"
+                    >
+                      {area.linkLabel}
+                      <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  </article>
                 ))}
               </div>
             </div>
@@ -342,38 +379,25 @@ function MonthlyMoneyFlow() {
         <SectionHeading
           eyebrow="U PRAKSI"
           title="Kako novac prolazi kroz osobni Bitcoin standard?"
-          copy="Otvorite svaki korak za kratku provjeru njegove uloge u svakodnevnom novčanom toku."
+          copy="Svaki korak ima unaprijed zapisano pravilo kako ne biste svaku odluku donosili pod dojmom tržišta."
           id="personal-monthly-flow-title"
         />
 
         <ol className="personal-v2-monthly-flow__list">
           {monthlyMoneyFlow.map((step) => (
             <li key={step.id}>
-              <details
-                className="personal-v2-disclosure personal-v2-flow-step"
-                onToggle={(event) =>
-                  trackDisclosure(
-                    event,
-                    "personal-money-flow-open",
-                    "step",
-                    step.id
-                  )
-                }
-              >
-                <summary>
-                  <span>{step.number}</span>
-                  <div>
-                    <h3>{step.title}</h3>
-                    <p>{step.summary}</p>
-                  </div>
-                  <ChevronDown aria-hidden="true" />
-                </summary>
+              <article className="personal-v2-flow-card">
+                <span className="personal-v2-flow-card__number">
+                  {step.number}
+                </span>
+                <h3>{step.title}</h3>
+                <p>{step.summary}</p>
                 <ul>
                   {step.details.map((detail) => (
                     <li key={detail}>{detail}</li>
                   ))}
                 </ul>
-              </details>
+              </article>
             </li>
           ))}
         </ol>
@@ -382,6 +406,45 @@ function MonthlyMoneyFlow() {
           Bitcoin standard nije jednokratna kupnja. To je ponavljajući tok
           prihoda, namjene, potrošnje i provjere.
         </blockquote>
+      </div>
+    </section>
+  )
+}
+
+function PersonalVignettes() {
+  return (
+    <section
+      className="personal-v2-section personal-v2-vignettes"
+      aria-labelledby="personal-vignettes-title"
+    >
+      <div className="personal-v2-shell">
+        <SectionHeading
+          eyebrow="KAKO RADIMO"
+          title="Kako u praksi izgleda naših prvih 60 minuta"
+          copy="Tri izmišljene, ali tipične situacije koje pokazuju o čemu konkretno razgovaramo kada otvorimo vaše pitanje. Ne prikazuju stvarne klijente ni njihove podatke."
+          id="personal-vignettes-title"
+        />
+
+        <div className="personal-v2-vignettes__grid">
+          {personalVignettes.map((vignette) => (
+            <article key={vignette.id} className="personal-v2-vignette-card">
+              <span className="personal-v2-vignette-card__number">
+                {vignette.number}
+              </span>
+              <h3>{vignette.title}</h3>
+              <div className="personal-v2-vignette-card__block">
+                <p className="personal-v2-comparison-label">Polazište</p>
+                <p>{vignette.situation}</p>
+              </div>
+              <div className="personal-v2-vignette-card__block personal-v2-vignette-card__block--focus">
+                <p className="personal-v2-comparison-label">
+                  Što rješavamo u 60 minuta
+                </p>
+                <p>{vignette.focus}</p>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -509,8 +572,8 @@ function WrittenStandardPreview() {
             <ArrowUpRight aria-hidden="true" />
           </a>
           <p>
-            Ogledni dokument pokazuje oblik rezultata. Privatna verzija nastaje
-            iz stvarne situacije i ne kopira zaključke iz primjera.
+            Ogledni dokument pokazuje oblik rezultata. Vaša verzija nastaje iz
+            stvarne situacije i ne kopira zaključke iz primjera.
           </p>
         </div>
       </div>
@@ -566,6 +629,45 @@ function PersonalStressTest() {
           Stres-test ne predviđa cijenu. On provjerava ponašanje sustava kada se
           promijene okolnosti.
         </blockquote>
+      </div>
+    </section>
+  )
+}
+
+function PersonalSelfTools() {
+  return (
+    <section
+      className="personal-v2-section personal-v2-tools"
+      aria-labelledby="personal-tools-title"
+    >
+      <div className="personal-v2-shell">
+        <SectionHeading
+          eyebrow={personalTools.eyebrow}
+          title={personalTools.title}
+          copy={personalTools.copy}
+          id="personal-tools-title"
+        />
+
+        <div className="personal-v2-tools__grid">
+          {personalTools.items.map((tool) => (
+            <article key={tool.id} className="personal-v2-tool-card">
+              <Compass
+                className="personal-v2-tool-card__icon"
+                aria-hidden="true"
+              />
+              <h3>{tool.title}</h3>
+              <p>{tool.copy}</p>
+              <a
+                href={tool.href}
+                className="personal-v2-text-link"
+                data-link={`personal-tool-${tool.id}`}
+              >
+                {tool.label}
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -635,8 +737,32 @@ function PersonalServicePaths() {
 
         <p className="personal-v2-services__note">
           Ne morate unaprijed znati koji vam opseg rada treba. Dovoljno je
-          rezervirati razgovor i opisati stvarnu situaciju.
+          rezervirati razgovor i opisati mi svoju stvarnu situaciju.
         </p>
+
+        <aside
+          className="personal-v2-peace-box"
+          aria-labelledby="personal-peace-title"
+        >
+          <div className="personal-v2-peace-box__icon" aria-hidden="true">
+            <HeartHandshake />
+          </div>
+          <div>
+            <p className="personal-v2-eyebrow">{personalValuePeace.eyebrow}</p>
+            <h3 id="personal-peace-title">{personalValuePeace.title}</h3>
+            {personalValuePeace.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <a
+              href={personalValuePeace.linkHref}
+              className="personal-v2-text-link"
+              data-link="personal-peace-value-for-value"
+            >
+              {personalValuePeace.linkLabel}
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+        </aside>
       </div>
     </section>
   )
@@ -669,13 +795,13 @@ function PersonalFounder() {
         </figure>
 
         <div>
-          <p className="personal-v2-eyebrow">TKO VODI PROCES</p>
+          <p className="personal-v2-eyebrow">TKO RADI S VAMA</p>
           <h2 id="personal-founder-title">Pavao Pahljina</h2>
           <p className="personal-v2-founder__lead">
-            Pavao je Bitcoin prvi put kupio u 07.2014., a na puni Bitcoin
-            standard prešao je u 10.2020. Više od 10.000 sati proveo je
-            proučavajući Bitcoin, novac i njihovu primjenu u osobnom,
-            obiteljskom i poslovnom životu.
+            Bitcoin sam prvi put kupio 07.2014., a na puni Bitcoin standard
+            prešao 10.2020. Više od 10.000 sati posvetio sam proučavanju
+            Bitcoina, novca i njihove primjene u osobnom, obiteljskom i
+            poslovnom životu.
           </p>
           <ul>
             {personalFounderFacts.map((fact) => (
@@ -686,16 +812,16 @@ function PersonalFounder() {
             ))}
           </ul>
           <blockquote>
-            Okvir koji objašnjava nije zamišljen samo kao teorija. Pavao ga
-            primjenjuje na vlastiti prihod, proračun, potrošnju, sigurnost i
-            imovinu.
+            Okvir koji vam pomažem izgraditi nije zamišljen samo kao teorija.
+            Sam ga primjenjujem na vlastiti prihod, proračun, potrošnju,
+            sigurnost i imovinu.
           </blockquote>
           <a
             href={personalLinks.founder}
             className="personal-v2-text-link"
             data-link="personal-founder"
           >
-            Više o Pavlu
+            Više o meni
             <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
@@ -713,11 +839,14 @@ function PersonalBoundaries() {
       <div className="personal-v2-shell personal-v2-boundaries__panel">
         <div>
           <ShieldCheck aria-hidden="true" />
-          <p className="personal-v2-eyebrow">SIGURNOSNI OKVIR</p>
-          <h2 id="personal-boundaries-title">Granice rada</h2>
+          <p className="personal-v2-eyebrow">OKVIR SUVERENOSTI</p>
+          <h2 id="personal-boundaries-title">
+            Vaša imovina, ključevi i odluke ostaju samo vaši
+          </h2>
           <p>
-            Bitcoin Savjetovanje pomaže urediti razumijevanje, pitanja, pravila,
-            odgovornosti i postupak. Ne preuzima upravljanje vašim novcem.
+            Pomažem vam urediti razumijevanje, pitanja, pravila, odgovornosti i
+            postupak. Ne upravljam vašim novcem, ne preuzimam skrbništvo i
+            nikada ne tražim pristup vašim uređajima ili ključevima.
           </p>
         </div>
         <ul>
@@ -746,8 +875,9 @@ function PersonalFinalCta() {
           danas stvarno.
         </h2>
         <p>
-          Razgovor može završiti jednim odgovorom ili pokazati da povezana
-          pitanja traže širi rad. Nastavak dogovaramo samo ako ima smisla.
+          Razgovor može završiti jednim jasnim odgovorom ili pokazati da
+          povezana pitanja traže širi zajednički rad. Nastavak dogovaramo samo
+          ako vama ima smisla.
         </p>
         <div className="personal-v2-final__actions">
           <Button asChild size="lg" className="personal-v2-final__button">
@@ -769,11 +899,6 @@ function PersonalFinalCta() {
             <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
-        <p className="personal-v2-final__privacy">
-          <ShieldCheck aria-hidden="true" />
-          Nema plaćanja unaprijed ni obveze nastavka. Ne šaljete osjetljive
-          podatke.
-        </p>
       </div>
     </section>
   )
@@ -795,13 +920,16 @@ export function PersonalPage() {
       />
       <article className="personal-v2-page">
         <PersonalHero />
+        <PersonalPhases />
         <PersonalStates />
         <BitcoinMoneyTransition />
         <PersonalStandardAreas />
         <MonthlyMoneyFlow />
+        <PersonalVignettes />
         <PersonalExample />
         <WrittenStandardPreview />
         <PersonalStressTest />
+        <PersonalSelfTools />
         <PersonalServicePaths />
         <PersonalFounder />
         <PersonalBoundaries />

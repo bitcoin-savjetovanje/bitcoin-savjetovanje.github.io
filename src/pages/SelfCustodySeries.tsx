@@ -33,8 +33,9 @@ export function SelfCustodySeries() {
       <Seo {...selfCustodySeriesRoute} />
       <article className="self-custody-hub">
         <header className="self-custody-hub__hero">
-          <div className="self-custody-hub__shell self-custody-hub__hero-grid">
-            <div>
+          <div className="self-custody-hub__hero-stage">
+            <div className="self-custody-hub__shell self-custody-hub__hero-grid">
+              <div className="self-custody-hub__hero-copy">
               <p className="self-custody-hub__eyebrow">
                 Serijal · Bitcoin Core v32.1 samostalna pohrana
               </p>
@@ -82,20 +83,40 @@ export function SelfCustodySeries() {
               </div>
             </div>
 
+            <figure className="self-custody-hub__hero-visual">
+              <img
+                src="/images/bitcoin-core-serijal-hero-20261210.webp"
+                alt="Zatvoreno prijenosno računalo, tamna metalna kocka čvora, mjedena kutija, čelične pločice i terenski priručnik na kamenom stolu uz more."
+                width="1536"
+                height="1024"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+              />
+              <figcaption>
+                Dvanaest koraka od čistog Linuxa do testiranog oporavka.
+              </figcaption>
+            </figure>
+            </div>
+          </div>
+
+          <div className="self-custody-hub__shell self-custody-hub__foundation-wrap">
             <aside
               className="self-custody-hub__foundation-box"
               aria-label="Polazište i krovni okvir"
             >
-              <p className="self-custody-hub__box-kicker">
-                Prije nego krenete u tehniku
-              </p>
-              <h2>Samostalna pohrana počinje redom, ne uređajem.</h2>
-              <p>
-                Ako tek provjeravate trebate li uopće odmah preuzeti punu
-                odgovornost za ključeve, krenite od nultog koraka. Ako želite
-                sažeti pregled cijele arhitekture u jednom tekstu, otvorite
-                krovni manifest.
-              </p>
+              <div className="self-custody-hub__foundation-copy">
+                <p className="self-custody-hub__box-kicker">
+                  Prije nego krenete u tehniku
+                </p>
+                <h2>Samostalna pohrana počinje redom, ne uređajem.</h2>
+                <p>
+                  Ako tek provjeravate trebate li uopće odmah preuzeti punu
+                  odgovornost za ključeve, krenite od nultog koraka. Ako želite
+                  sažeti pregled cijele arhitekture u jednom tekstu, otvorite
+                  krovni manifest.
+                </p>
+              </div>
               <div className="self-custody-hub__anchor-cards">
                 {zeroStepGuide ? (
                   <a

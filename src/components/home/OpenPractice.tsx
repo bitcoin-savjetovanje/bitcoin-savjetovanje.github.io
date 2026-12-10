@@ -19,11 +19,14 @@ import {
 
 import { Button } from "@/components/ui/button"
 import {
+  BITCOIN_STANDARD_CHECK_PATH,
+  BUDGET_ZERO_PATH,
   CONVERSATION_PATH,
   DVADESET_JEDAN_URL,
   HOW_BITCOIN_WORKS_PATH,
   PAVAO_PAHLJINA_LINKEDIN_URL,
   PAVAO_PAHLJINA_PATH,
+  SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
   STEMI_URL,
   SUPPORT_WORK_PATH,
 } from "@/content/site"
@@ -308,6 +311,36 @@ export function OpenPractice() {
               </li>
             ))}
           </ol>
+          <article className="op-sample-feature">
+            <div className="op-sample-feature__media">
+              <img
+                src="/images/sample-standard/ogledni-standard-cover.webp"
+                alt="Naslovnica oglednog osobnog Bitcoin standarda"
+                width="1191"
+                height="1684"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div className="op-sample-feature__copy">
+              <p className="op-eyebrow">OGLEDNI REZULTAT INDIVIDUALNOG RADA</p>
+              <h3>Pogledajte kako izgleda pisani osobni Bitcoin standard</h3>
+              <p>
+                Devetnaest PDF stranica na izmišljenom primjeru obitelji — bez
+                e-adrese i bez tajni. Pogledajte strukturu u kojoj se povezuju
+                proračun, dug, pravila korištenja, skrbništvo i obiteljski
+                oporavak.
+              </p>
+              <a
+                href={SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH}
+                className="op-sample-feature__link"
+                data-link="open-practice-sample-standard"
+              >
+                Pogledajte ogledni osobni Bitcoin standard
+                <ArrowRight aria-hidden="true" />
+              </a>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -392,32 +425,61 @@ export function OpenPractice() {
               </article>
             ))}
           </div>
-          <article className="op-interactive-feature">
-            <div className="op-interactive-feature__copy">
-              <p className="op-eyebrow">INTERAKTIVNA EDUKACIJA</p>
-              <h3>
-                <a href={HOW_BITCOIN_WORKS_PATH}>
-                  Kako Bitcoin radi: od kriptografije do mreže
-                </a>
-              </h3>
-              <p>
-                Devet kratkih interaktivnih koraka s pravom kriptografijom, 3D
-                lancem blokova i živim podacima mreže — za početnike i one koji
-                žele osvježiti temelje.
-              </p>
-            </div>
-            <a
-              href={HOW_BITCOIN_WORKS_PATH}
-              className="op-interactive-feature__link"
-              data-link="home-how-bitcoin-works"
-            >
-              Otvorite interaktivni vodič
-              <ArrowRight aria-hidden="true" />
-            </a>
-          </article>
+          <div className="op-interactive-grid">
+            <article className="op-interactive-feature">
+              <div className="op-interactive-feature__copy">
+                <p className="op-eyebrow">INTERAKTIVNA EDUKACIJA</p>
+                <h3>
+                  <a href={HOW_BITCOIN_WORKS_PATH}>
+                    Kako Bitcoin radi: od kriptografije do mreže
+                  </a>
+                </h3>
+                <p>
+                  Devet kratkih interaktivnih koraka s pravom kriptografijom, 3D
+                  lancem blokova i živim podacima mreže — za početnike i one
+                  koji žele osvježiti temelje.
+                </p>
+              </div>
+              <a
+                href={HOW_BITCOIN_WORKS_PATH}
+                className="op-interactive-feature__link"
+                data-link="home-how-bitcoin-works"
+              >
+                Otvorite interaktivni vodič
+                <ArrowRight aria-hidden="true" />
+              </a>
+            </article>
+
+            <article className="op-interactive-feature">
+              <div className="op-interactive-feature__copy">
+                <p className="op-eyebrow">BESPLATNA SAMOPROVJERA</p>
+                <h3>
+                  <a href={BITCOIN_STANDARD_CHECK_PATH}>
+                    Provjera osobnog Bitcoin standarda
+                  </a>
+                </h3>
+                <p>
+                  10 pitanja · oko 3 minute · bez e-adrese · trenutačni
+                  prioritet — prepoznajte nedostaje li vam razumijevanje,
+                  financije, pravila ili sigurnosni plan.
+                </p>
+              </div>
+              <a
+                href={BITCOIN_STANDARD_CHECK_PATH}
+                className="op-interactive-feature__link"
+                data-link="home-bitcoin-standard-check"
+              >
+                Započnite provjeru
+                <ArrowRight aria-hidden="true" />
+              </a>
+            </article>
+          </div>
           <div className="op-knowledge__actions">
             <a href="/vodici/" className="op-text-link op-all-guides">
               Pogledajte sve vodiče <ArrowRight aria-hidden="true" />
+            </a>
+            <a href={BUDGET_ZERO_PATH} className="op-text-link op-all-guides">
+              Proračun nulte razine <ArrowRight aria-hidden="true" />
             </a>
             <a href={SUPPORT_WORK_PATH} className="op-text-link op-all-guides">
               Podržite otvoreni rad <ArrowRight aria-hidden="true" />
@@ -462,14 +524,21 @@ export function OpenPractice() {
       <section className="op-section op-about" id="o-meni">
         <div className="op-shell op-about__grid">
           <figure>
-            <img
-              src="/pavao-pahljina.jpg"
-              alt="Pavao Pahljina"
-              width="800"
-              height="800"
-              loading="lazy"
-              decoding="async"
-            />
+            <picture>
+              <source
+                type="image/webp"
+                srcSet="/pavao-pahljina-480.webp 480w, /pavao-pahljina.webp 800w"
+                sizes="(max-width: 900px) min(28rem, calc(100vw - 2rem)), 34vw"
+              />
+              <img
+                src="/pavao-pahljina.jpg"
+                alt="Pavao Pahljina"
+                width="800"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
             <figcaption>Pavao Pahljina · Bitcoin savjetnik</figcaption>
           </figure>
           <div>

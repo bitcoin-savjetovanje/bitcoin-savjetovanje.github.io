@@ -406,7 +406,7 @@ shasum -a 256 --ignore-missing --check SHA256SUMS`,
   finalCtaTitle:
     "Želite provjeriti svoj hardver i plan prije instalacije Debiana?",
   finalCtaPrompt:
-    "U besplatnom 15-minutnom uvodnom razgovoru možemo proći izbor postojećeg ili rabljenog računala, dilemu između čistog Debiana i Vault/Node sustava te plan za prvu sigurnu vježbu. Nikada ne šaljete privatne ključeve, lozinke, datoteke novčanika ni iznose.",
+    "U individualnom razgovoru (Value for Value, bez plaćanja unaprijed) možemo proći izbor postojećeg ili rabljenog računala, dilemu između čistog Debiana i Vault/Node sustava te plan za prvu sigurnu vježbu. Nikada ne šaljete privatne ključeve, lozinke, datoteke novčanika ni iznose.",
   finalCtaNote:
     "Savjetovanje radi po Value for Value principu i nikada ne preuzima kontrolu nad vašim uređajima niti traži pristup tajnama.",
 }

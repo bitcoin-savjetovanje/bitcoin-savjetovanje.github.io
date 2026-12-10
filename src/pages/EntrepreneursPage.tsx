@@ -13,10 +13,12 @@ import { audiencePagesBySlug } from "@/content/audiences"
 import {
   businessMoneyLayers,
   businessSecurityQuestions,
+  croatianLegalFormsComparison,
   entrepreneurConversationPath,
   entrepreneurFitContexts,
   entrepreneurFounderFacts,
   entrepreneurGuides,
+  entrepreneurPracticeVignettes,
   entrepreneurResponsibilities,
   entrepreneurServicePaths,
   entrepreneurTriggers,
@@ -55,9 +57,9 @@ function EntrepreneursHero() {
           <p className="entrepreneurs-eyebrow">BITCOIN ZA PODUZETNIKE</p>
           <h1>Najprije razdvojite novac posla od novca vlasnika.</h1>
           <p className="entrepreneurs-hero__lead">
-            Za poduzetnike kod kojih se privatne i poslovne odluke susreću u
-            istoj osobi, ali ne smiju završiti u istoj bilanci, novčaniku ili
-            sigurnosnom postupku.
+            Radim s poduzetnicima kod kojih se privatne i poslovne odluke
+            susreću u istoj osobi, ali ne smiju završiti u istoj bilanci,
+            novčaniku ili sigurnosnom postupku.
           </p>
 
           <ul className="entrepreneurs-hero__facts" aria-label="Teme stranice">
@@ -88,8 +90,8 @@ function EntrepreneursHero() {
           </div>
 
           <p className="entrepreneurs-hero__note">
-            Organizacijski i Bitcoin okvir, bez upravljanja poslovnim
-            sredstvima, skrbništva i izvršenja transakcija.
+            Organizacijski i Bitcoin okvir za vlasnike i direktore — Value for
+            Value za 1-na-1 rad, pisana ponuda za briefing uprave.
           </p>
         </div>
 
@@ -129,7 +131,7 @@ function EntrepreneurFitSection() {
       <SectionHeading
         id="entrepreneurs-fit-title"
         title="Koja situacija najbolje opisuje vas?"
-        copy="Granica prema stranici za tvrtke ovisi o tome donosi li odluku jedna osoba ili organizacija s više formalnih odgovornosti."
+        copy="Način na koji surađujemo ovisi o tome donosite li odluke sami ili vodite organizaciju s više formalnih odgovornosti."
       />
       <ol className="entrepreneurs-fit__list">
         {entrepreneurFitContexts.map((context) => (
@@ -176,7 +178,7 @@ function BusinessMoneyLayers() {
         eyebrow="TEMELJNA GRANICA"
         id="entrepreneurs-money-layers-title"
         title="Tri sloja koja ista osoba može kontrolirati, ali ne smije miješati"
-        copy="Ista osoba može kontrolirati poslovni račun, privatnu imovinu i poslovne odluke. To ih ne pretvara u isti novac, istu bilancu ili isti sigurnosni sustav."
+        copy="Možete istodobno kontrolirati poslovni račun, privatnu imovinu i poslovne odluke. To ih ne pretvara u isti novac, istu bilancu ili isti sigurnosni sustav."
       />
 
       <nav
@@ -234,6 +236,82 @@ function BusinessMoneyLayers() {
         Ista osoba može kontrolirati sva tri sloja. To ih ne pretvara u isti
         novac.
       </p>
+    </section>
+  )
+}
+
+function EntrepreneurLegalForms() {
+  return (
+    <section
+      className="entrepreneurs-section entrepreneurs-legal-forms"
+      aria-labelledby="entrepreneurs-legal-forms-title"
+    >
+      <SectionHeading
+        eyebrow={croatianLegalFormsComparison.eyebrow}
+        id="entrepreneurs-legal-forms-title"
+        title={croatianLegalFormsComparison.title}
+        copy={croatianLegalFormsComparison.copy}
+      />
+
+      <div className="entrepreneurs-legal-forms__grid">
+        {croatianLegalFormsComparison.forms.map((form) => (
+          <article key={form.title} className="entrepreneurs-legal-forms__card">
+            <span className="entrepreneurs-legal-forms__badge">
+              {form.badge}
+            </span>
+            <h3>{form.title}</h3>
+            <p className="entrepreneurs-legal-forms__summary">{form.summary}</p>
+            <dl>
+              {form.points.map((point) => (
+                <div key={point.label}>
+                  <dt>{point.label}</dt>
+                  <dd>{point.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))}
+      </div>
+
+      <p className="entrepreneurs-legal-forms__note">
+        {croatianLegalFormsComparison.taxNote}
+      </p>
+    </section>
+  )
+}
+
+function EntrepreneurVignettes() {
+  return (
+    <section
+      className="entrepreneurs-section entrepreneurs-vignettes"
+      aria-labelledby="entrepreneurs-vignettes-title"
+    >
+      <SectionHeading
+        eyebrow="IZ PRAKSE"
+        id="entrepreneurs-vignettes-title"
+        title="Tipične situacije poduzetnika u praksi"
+        copy="Tri stvarna poslovna konteksta s kojima se hrvatski poduzetnici najčešće javljaju — i što u njima najprije dovodimo u red."
+      />
+
+      <div className="entrepreneurs-vignettes__grid">
+        {entrepreneurPracticeVignettes.map((vignette) => (
+          <article key={vignette.number} className="entrepreneurs-vignette">
+            <div className="entrepreneurs-vignette__header">
+              <span>{vignette.number}</span>
+              <p>{vignette.context}</p>
+            </div>
+            <h3>{vignette.title}</h3>
+            <div className="entrepreneurs-vignette__block">
+              <span>Situacija</span>
+              <p>{vignette.situation}</p>
+            </div>
+            <div className="entrepreneurs-vignette__block">
+              <span>Što rješavamo</span>
+              <p>{vignette.approach}</p>
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
   )
 }
@@ -368,7 +446,7 @@ function BusinessSecurityRoles() {
       <p className="entrepreneurs-security__role-note">
         U maloj tvrtki iste osobe mogu obavljati više uloga. Uloge ipak trebaju
         biti jasno prepoznate kako bi se znalo kada osoba predlaže, odobrava,
-        izvršava ili nadzire.
+        izvršava, evidentira putem watch-only uvida ili nadzire.
       </p>
 
       <aside className="entrepreneurs-security__notice">
@@ -401,10 +479,10 @@ function EntrepreneurServicePaths() {
       aria-labelledby="entrepreneurs-services-title"
     >
       <SectionHeading
-        eyebrow="SLJEDEĆI KORAK"
+        eyebrow="SLJEDEĆI KORAK I MODEL RADA"
         id="entrepreneurs-services-title"
         title="Ne treba svakom poduzetniku isti oblik rada"
-        copy="Pitanje se prvo kvalificira prema tome pripada li jednoj odluci, vlasnikovu osobnom sustavu ili organizacijskom sustavu tvrtke."
+        copy="U razgovoru sa mnom najprije razvrstavamo pripada li vaše pitanje jednoj konkretnoj odluci, vašem osobnom sustavu ili organizacijskom sustavu tvrtke. Individualni 1-na-1 rad funkcionira po Value for Value modelu bez cijene unaprijed, dok za formalni briefing uprave tvrtka dobiva pisanu poslovnu ponudu."
       />
 
       <div className="entrepreneurs-services__list">
@@ -441,8 +519,8 @@ function EntrepreneurServicePaths() {
       </div>
 
       <p className="entrepreneurs-services__assurance">
-        Ne morate unaprijed znati koji vam oblik rada treba. Individualni
-        razgovor služi upravo tome.
+        Ne morate unaprijed znati koji vam oblik rada treba. Prvi individualni
+        razgovor sa mnom služi upravo tome da to zajedno utvrdimo.
       </p>
     </section>
   )
@@ -456,7 +534,7 @@ function EntrepreneurGuides() {
     >
       <SectionHeading
         id="entrepreneurs-guides-title"
-        title="Za početak pročitajte ova dva vodiča"
+        title="Za početak pročitajte ova tri vodiča"
       />
       <div className="entrepreneurs-guides__list">
         {entrepreneurGuides.map((guide, index) => (
@@ -521,11 +599,12 @@ function EntrepreneurFounder() {
         <figcaption>Pavao Pahljina · Bitcoin Savjetovanje</figcaption>
       </figure>
       <div>
-        <p className="entrepreneurs-eyebrow">Tko vodi rad</p>
+        <p className="entrepreneurs-eyebrow">Tko vas vodi</p>
         <h2 id="entrepreneurs-founder-title">Pavao Pahljina</h2>
         <p className="entrepreneurs-founder__lead">
-          Razgovor vodi poduzetnik koji poznaje obje strane bilance: poslovne
-          obveze i osobni Bitcoin standard.
+          Ja sam Pavao Pahljina. Kao poduzetnik koji je vodio tvrtku poznajem
+          obje strane bilance: svakodnevne poslovne obveze i osobni Bitcoin
+          standard.
         </p>
         <ul>
           {entrepreneurFounderFacts.map((fact) => (
@@ -533,15 +612,15 @@ function EntrepreneurFounder() {
           ))}
         </ul>
         <blockquote>
-          Osobno uvjerenje vlasnika postaje drukčija vrsta odluke kada se
-          prenese u poslovanje.
+          Osobno uvjerenje vlasnika postaje drukčija vrsta odluke u trenutku kada
+          se prenese u poslovanje.
         </blockquote>
         <a
           href="/pavao-pahljina/"
           className="entrepreneurs-text-link"
           data-link="entrepreneurs-founder"
         >
-          Više o Pavlu
+          Više o meni
           <ArrowUpRight aria-hidden="true" />
         </a>
       </div>
@@ -558,10 +637,12 @@ function EntrepreneurBoundaries() {
       <SectionHeading
         id="entrepreneurs-boundaries-title"
         title="Tko radi što?"
+        copy="Jasna podjela uloga štedi vrijeme vama, vašem računovođi i našem razgovoru."
       />
       <div className="entrepreneurs-boundaries__columns">
         <article>
-          <h3>Bitcoin Savjetovanje</h3>
+          <p className="entrepreneurs-eyebrow">SAVJETOVANJE</p>
+          <h3>Što rješavamo u savjetovanju</h3>
           <ul>
             {entrepreneurResponsibilities.advisory.map((item) => (
               <li key={item}>{item}</li>
@@ -569,7 +650,10 @@ function EntrepreneurBoundaries() {
           </ul>
         </article>
         <article>
-          <h3>Drugi stručnjaci i pružatelji</h3>
+          <p className="entrepreneurs-eyebrow">VANJSKA STRUKA I PRUŽATELJI</p>
+          <h3>
+            Što pripada vašem računovođi, pravniku ili reguliranom pružatelju
+          </h3>
           <ul>
             {entrepreneurResponsibilities.external.map((item) => (
               <li key={item}>{item}</li>
@@ -578,8 +662,9 @@ function EntrepreneurBoundaries() {
         </article>
       </div>
       <p className="entrepreneurs-boundaries__note">
-        Bitcoin Savjetovanje ne upravlja poslovnim sredstvima, ne preuzima
-        skrbništvo i ne donosi odluke umjesto vas.
+        Ne upravljam vašim poslovnim sredstvima, ne preuzimam skrbništvo, ne
+        izvršavam transakcije i ne donosim odluke umjesto vas ili vaših
+        stručnjaka.
       </p>
     </section>
   )
@@ -597,9 +682,9 @@ function EntrepreneurFinalCta() {
           Najprije razjasnite pripada li pitanje vama ili poslovanju.
         </h2>
         <p>
-          U uvodnom razgovoru utvrđujemo postoji li jedno konkretno pitanje,
-          osobna odluka vlasnika ili potreba da se u razgovor uključe uprava,
-          financije i vanjski stručnjaci.
+          U uvodnom razgovoru sa mnom utvrđujemo postoji li jedno konkretno
+          pitanje, vaša osobna odluka kao vlasnika ili potreba da se u proces
+          uključe uprava, financije i vanjski stručnjaci.
         </p>
       </div>
       <div>
@@ -621,9 +706,9 @@ function EntrepreneurFinalCta() {
           <ArrowUpRight aria-hidden="true" />
         </a>
         <p className="entrepreneurs-final-cta__note">
-          Nema plaćanja unaprijed. Ne šaljete iznose, poslovne dokumente,
-          privatne ključeve, wallet backup datoteke, wallet passphraseove,
-          početne riječi drugih walleta ni pristup računima ili sustavima.
+          1-na-1 rad funkcionira po Value for Value modelu bez plaćanja
+          unaprijed. Ne šaljete mi iznose, poslovne dokumente ni pristup
+          računima ili novčanicima.
         </p>
       </div>
     </section>
@@ -651,6 +736,8 @@ export function EntrepreneursPage() {
         <div className="entrepreneurs-shell">
           <EntrepreneurFitSection />
           <BusinessMoneyLayers />
+          <EntrepreneurLegalForms />
+          <EntrepreneurVignettes />
           <EntrepreneurTriggers />
           <EntrepreneurExample />
           <BusinessSecurityRoles />

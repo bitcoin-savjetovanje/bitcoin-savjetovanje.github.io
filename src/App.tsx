@@ -20,6 +20,8 @@ export type RouteComponents = {
   TimeVolatility: ComponentType
   LongTermTrend: ComponentType
   LongTermTrendGuide: ComponentType
+  BitcoinGold: ComponentType
+  CanonLedger: ComponentType
   HowBitcoinWorks: ComponentType
   BitcoinToday: ComponentType
   CustodySecurity: ComponentType
@@ -87,6 +89,16 @@ const lazyRouteComponents = {
   LongTermTrendGuide: lazy(() =>
     import("@/pages/LongTermTrendGuide").then((module) => ({
       default: module.LongTermTrendGuide,
+    }))
+  ),
+  BitcoinGold: lazy(() =>
+    import("@/pages/BitcoinGold").then((module) => ({
+      default: module.BitcoinGold,
+    }))
+  ),
+  CanonLedger: lazy(() =>
+    import("@/pages/CanonLedger").then((module) => ({
+      default: module.CanonLedger,
     }))
   ),
   HowBitcoinWorks: lazy(() =>
@@ -232,6 +244,14 @@ export async function loadHydrationRouteComponents(pathname: string) {
     routeComponents.LongTermTrendGuide = (
       await import("@/pages/LongTermTrendGuide")
     ).LongTermTrendGuide
+  } else if (path === "/dugorocni-trend/zlato") {
+    routeComponents.BitcoinGold = (
+      await import("@/pages/BitcoinGold")
+    ).BitcoinGold
+  } else if (path === "/kanon") {
+    routeComponents.CanonLedger = (
+      await import("@/pages/CanonLedger")
+    ).CanonLedger
   } else if (path === "/kako-bitcoin-radi") {
     routeComponents.HowBitcoinWorks = (
       await import("@/pages/HowBitcoinWorks")
@@ -329,6 +349,8 @@ function Route({
     TimeVolatility,
     LongTermTrend,
     LongTermTrendGuide,
+    BitcoinGold,
+    CanonLedger,
     HowBitcoinWorks,
     BitcoinToday,
     CustodySecurity,
@@ -400,6 +422,14 @@ function Route({
 
   if (path === "/dugorocni-trend/vodic") {
     return <LongTermTrendGuide />
+  }
+
+  if (path === "/dugorocni-trend/zlato") {
+    return <BitcoinGold />
+  }
+
+  if (path === "/kanon") {
+    return <CanonLedger />
   }
 
   if (path === "/kako-bitcoin-radi") {
@@ -498,10 +528,10 @@ export function App({
     currentPath !== "/provjera-bitcoin-standarda" &&
     currentPath !== "/dugorocni-trend" &&
     currentPath !== "/dugorocni-trend/vodic" &&
+    currentPath !== "/dugorocni-trend/zlato" &&
     currentPath !== "/kako-bitcoin-radi" &&
     currentPath !== "/bitcoin-danas" &&
     currentPath !== "/mogao-sam-kupiti-bitcoin-ranije" &&
-    currentPath !== "/poduzetnici" &&
     currentPath !== "/proracun/nulta-razina"
   const hasBackToTop = currentPath !== "/proracun/nulta-razina"
   const stickyMobileCtaVisible =

@@ -14,12 +14,18 @@ import { CONVERSATION_PATH, SUPPORT_WORK_PATH } from "@/content/site"
 const LONG_FORM_PATHS = new Set([
   "/bitcoin-kao-novac",
   "/proracun",
+  "/proracun/nulta-razina",
   "/dug",
   "/davanje",
   "/bitcoin-i-neto-imovina",
   "/bitcoin-vrijeme-i-volatilnost",
+  "/dugorocni-trend",
+  "/dugorocni-trend/zlato",
+  "/kako-bitcoin-radi",
   "/skrbnistvo-i-sigurnost",
   "/mogao-sam-kupiti-bitcoin-ranije",
+  "/primjer-osobnog-bitcoin-standarda",
+  "/kanon",
   "/pavao-pahljina",
   "/sigurnost",
 ])

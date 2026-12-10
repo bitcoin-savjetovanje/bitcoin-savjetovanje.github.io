@@ -75,7 +75,8 @@ export function ProgressRail({
             </div>
 
             <span className="text-xs font-semibold text-foreground tabular-nums sm:text-sm">
-              {count} / {total} pečata · {rank.scorePct} %
+              {count} / {total} lab. · {completedQuizzes.length} / {total} kviz ·{" "}
+              {rank.scorePct} %
             </span>
 
             <span
@@ -180,16 +181,43 @@ export function ProgressRail({
                 onClick={() => onSelectStep(index)}
                 data-unlocked={unlocked ? "true" : partial ? "partial" : "false"}
                 aria-current={current ? "step" : undefined}
+                aria-label={`${chapter.number} ${chapter.shortTitle}: laboratorij ${sealDone ? "dovršen" : "nije dovršen"}, kviz ${quizDone ? "dovršen" : "nije dovršen"}`}
+                title={`Laboratorij: ${sealDone ? "dovršen" : "u tijeku"} · Kviz: ${quizDone ? "dovršen" : "u tijeku"}`}
                 className="hbw-seal-pill"
               >
                 <span className="hbw-seal-pill__num">
-                  {sealDone ? (
+                  {unlocked ? (
                     <Check className="size-3" aria-hidden="true" />
                   ) : (
                     chapter.number
                   )}
                 </span>
                 <span>{chapter.shortTitle}</span>
+                <span
+                  className="inline-flex items-center gap-0.5"
+                  aria-hidden="true"
+                >
+                  <span
+                    className={`inline-grid size-3.5 place-items-center rounded-full text-[9px] font-bold leading-none ${
+                      sealDone
+                        ? "bg-[var(--hbw-valid)] text-white dark:text-[#102019]"
+                        : "border border-current/25 text-muted-foreground/75"
+                    }`}
+                  >
+                    L
+                  </span>
+                  <span
+                    className={`inline-grid size-3.5 place-items-center rounded-full text-[9px] font-bold leading-none ${
+                      quizDone
+                        ? unlocked
+                          ? "bg-[var(--hbw-valid)] text-white dark:text-[#102019]"
+                          : "bg-[var(--hbw-copper)] text-white dark:text-[#102019]"
+                        : "border border-current/25 text-muted-foreground/75"
+                    }`}
+                  >
+                    K
+                  </span>
+                </span>
               </button>
             )
           })}
@@ -197,7 +225,13 @@ export function ProgressRail({
           <button
             type="button"
             onClick={() => onSelectStep(HOW_BITCOIN_CHAPTERS.length)}
-            data-unlocked={count === total ? "true" : "false"}
+            data-unlocked={
+              count === total && completedQuizzes.length === total
+                ? "true"
+                : count === total
+                  ? "partial"
+                  : "false"
+            }
             aria-current={
               activeStepIndex === HOW_BITCOIN_CHAPTERS.length
                 ? "step"

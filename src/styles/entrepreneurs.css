@@ -528,6 +528,159 @@
   line-height: 1.5;
 }
 
+/* Edukativna usporedba hrvatskih pravnih oblika: Obrt vs. d.o.o. */
+.entrepreneurs-legal-forms__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.8rem;
+}
+
+.entrepreneurs-legal-forms__card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--paper);
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  box-shadow: var(--shadow-border);
+}
+
+.entrepreneurs-legal-forms__badge {
+  align-self: flex-start;
+  background: var(--olive-soft);
+  padding: 0.32rem 0.55rem;
+  color: var(--clay);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.entrepreneurs-legal-forms__card h3 {
+  margin-top: 0.9rem;
+  font-family: Georgia, ui-serif, serif;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.entrepreneurs-legal-forms__summary {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.58;
+}
+
+.entrepreneurs-legal-forms__card dl {
+  margin: 1.35rem 0 0;
+}
+
+.entrepreneurs-legal-forms__card dl > div {
+  border-top: 1px solid var(--entrepreneurs-rule);
+  padding-block: 0.9rem;
+}
+
+.entrepreneurs-legal-forms__card dt {
+  color: var(--clay);
+  font-size: 0.72rem;
+  font-weight: 780;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.entrepreneurs-legal-forms__card dd {
+  margin: 0.35rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.91rem;
+  line-height: 1.55;
+}
+
+.entrepreneurs-legal-forms__note {
+  max-width: 58rem;
+  margin-top: 1.75rem;
+  border-left: 3px solid var(--clay);
+  padding: 0.2rem 0 0.2rem 1rem;
+  color: var(--ink);
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.58;
+}
+
+/* Tri hrvatske B2B vinjete iz prakse */
+.entrepreneurs-vignettes {
+  margin-inline: calc((100vw - var(--entrepreneurs-shell)) / -2);
+  padding-inline: max(1.5rem, calc((100vw - 78rem) / 2));
+  background: var(--entrepreneurs-limestone);
+}
+
+.entrepreneurs-vignettes__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.8rem;
+}
+
+.entrepreneurs-vignette {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  background: var(--paper);
+  padding: clamp(1.3rem, 2.5vw, 1.85rem);
+  box-shadow: var(--shadow-border);
+}
+
+.entrepreneurs-vignette__header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  border-bottom: 1px solid var(--entrepreneurs-rule);
+  padding-bottom: 0.75rem;
+}
+
+.entrepreneurs-vignette__header span {
+  color: var(--clay);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.entrepreneurs-vignette__header p {
+  color: var(--ink-muted);
+  font-size: 0.67rem;
+  font-weight: 760;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.entrepreneurs-vignette h3 {
+  font-family: Georgia, ui-serif, serif;
+  font-size: clamp(1.22rem, 1.8vw, 1.48rem);
+  font-weight: 400;
+  line-height: 1.22;
+}
+
+.entrepreneurs-vignette__block {
+  border-top: 1px solid var(--entrepreneurs-rule);
+  padding-top: 0.85rem;
+}
+
+.entrepreneurs-vignette__block span {
+  display: block;
+  color: var(--clay);
+  font-size: 0.69rem;
+  font-weight: 780;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.entrepreneurs-vignette__block p {
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.56;
+}
+
 .entrepreneurs-triggers {
   display: grid;
   grid-template-columns: minmax(16rem, 0.42fr) minmax(0, 0.58fr);
@@ -1110,9 +1263,11 @@
 }
 
 .entrepreneurs-boundaries__columns h3 {
+  margin-top: 0.55rem;
   font-family: Georgia, ui-serif, serif;
-  font-size: clamp(1.4rem, 2.3vw, 2rem);
+  font-size: clamp(1.35rem, 2.1vw, 1.85rem);
   font-weight: 400;
+  line-height: 1.2;
 }
 
 .entrepreneurs-boundaries__columns ul {
@@ -1123,10 +1278,10 @@
 
 .entrepreneurs-boundaries__columns li {
   border-top: 1px solid var(--entrepreneurs-rule);
-  padding-block: 0.65rem;
+  padding-block: 0.85rem;
   color: var(--ink-soft);
-  font-size: 0.9rem;
-  line-height: 1.45;
+  font-size: 0.93rem;
+  line-height: 1.56;
 }
 
 .entrepreneurs-boundaries__note {
@@ -1201,6 +1356,10 @@
   .entrepreneurs-triggers {
     grid-template-columns: minmax(14rem, 0.36fr) minmax(0, 0.64fr);
     gap: 3rem;
+  }
+
+  .entrepreneurs-vignettes__grid {
+    grid-template-columns: 1fr;
   }
 
   .entrepreneurs-security__roles {
@@ -1296,11 +1455,17 @@
   }
 
   .entrepreneurs-money-layers,
+  .entrepreneurs-vignettes,
   .entrepreneurs-example,
   .entrepreneurs-services,
   .entrepreneurs-boundaries {
     margin-inline: -1rem;
     padding-inline: 1rem;
+  }
+
+  .entrepreneurs-legal-forms__grid,
+  .entrepreneurs-vignettes__grid {
+    grid-template-columns: 1fr;
   }
 
   .entrepreneurs-money-map {
@@ -1442,6 +1607,7 @@
   }
 
   .entrepreneurs-money-layers,
+  .entrepreneurs-vignettes,
   .entrepreneurs-example,
   .entrepreneurs-services,
   .entrepreneurs-boundaries {
@@ -1483,4 +1649,93 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+html.dark .entrepreneurs-money-layers {
+  background: var(--section-dark);
+  color: var(--section-dark-foreground);
+}
+
+html.dark .entrepreneurs-money-layers .entrepreneurs-section-heading h2 {
+  color: var(--section-dark-foreground);
+}
+
+html.dark .entrepreneurs-money-layers .entrepreneurs-section-heading > p {
+  color: color-mix(in oklab, var(--section-dark-foreground), transparent 22%);
+}
+
+html.dark .entrepreneurs-money-map {
+  background: color-mix(in oklab, var(--section-dark-foreground), transparent 72%);
+}
+
+html.dark .entrepreneurs-money-map a {
+  background: var(--section-dark-soft);
+  color: var(--section-dark-foreground);
+}
+
+html.dark .entrepreneurs-money-map a:hover,
+html.dark .entrepreneurs-money-map a:focus-visible {
+  background: color-mix(in oklab, var(--section-dark-soft), white 8%);
+  color: var(--section-dark-foreground);
+}
+
+html.dark .entrepreneurs-money-layers__list article + article {
+  border-top-color: color-mix(in oklab, var(--section-dark-foreground), transparent 78%);
+}
+
+html.dark .entrepreneurs-money-layers__number small {
+  color: color-mix(in oklab, var(--section-dark-foreground), transparent 28%);
+}
+
+html.dark .entrepreneurs-money-layers__list h3,
+html.dark .entrepreneurs-money-layers__prompt,
+html.dark .entrepreneurs-money-layers__list blockquote,
+html.dark .entrepreneurs-money-layers__principle {
+  color: var(--section-dark-foreground) !important;
+}
+
+html.dark .entrepreneurs-money-layers__list article > div:last-child > p,
+html.dark .entrepreneurs-money-layers__list li {
+  color: color-mix(in oklab, var(--section-dark-foreground), transparent 18%);
+}
+
+html.dark .entrepreneurs-money-layers__principle {
+  border-top-color: color-mix(in oklab, var(--section-dark-foreground), transparent 76%);
+}
+
+html.dark .entrepreneurs-example__boundary li span {
+  background: var(--clay);
+  color: var(--paper);
+}
+
+html.dark .entrepreneurs-security__notice svg {
+  color: var(--clay);
+}
+
+html.dark .entrepreneurs-services__facts {
+  color: var(--clay);
+}
+
+html.dark .entrepreneurs-legal-forms__badge {
+  background: color-mix(in oklab, var(--clay), transparent 82%);
+  color: var(--bitcoin-orange-soft);
+}
+
+html.dark .entrepreneurs-legal-forms__card,
+html.dark .entrepreneurs-vignette {
+  background: var(--card);
+}
+
+html.dark .entrepreneurs-boundaries__columns article {
+  background: var(--card);
+}
+
+html.dark .entrepreneurs-final-cta {
+  background:
+    radial-gradient(
+      circle at 94% 5%,
+      color-mix(in oklab, var(--brass-soft), transparent 25%),
+      transparent 20rem
+    ),
+    var(--card);
 }

@@ -1,6 +1,10 @@
 import { guideHref } from "../content/guideLinks.ts"
 
-import { CONVERSATION_PATH } from "../content/site.ts"
+import {
+  BUDGET_ZERO_PATH,
+  CONVERSATION_PATH,
+  SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
+} from "../content/site.ts"
 
 export const QUICK_ASSESSMENT_DIMENSION_IDS = [
   "understanding",
@@ -73,12 +77,27 @@ export type QuickAssessmentRecommendation = {
   readonly analyticsId: "assessment-relevant-guide" | "assessment-book-call"
 }
 
+export type QuickAssessmentConversationCta = {
+  readonly title: string
+  readonly label: string
+  readonly href: string
+  readonly analyticsId: "assessment-book-call"
+}
+
+export type QuickAssessmentSecondaryLink = {
+  readonly label: string
+  readonly href: string
+}
+
 export type QuickAssessmentResultContent = {
   readonly title: string
   readonly explanation: string
   readonly whatNow: string
   readonly firstTask: string
   readonly recommendation: QuickAssessmentRecommendation
+  readonly conversationCta: QuickAssessmentConversationCta
+  readonly toolCta?: QuickAssessmentSecondaryLink
+  readonly secondaryLink?: QuickAssessmentSecondaryLink
 }
 
 export const quickAssessmentDimensions = {
@@ -358,6 +377,12 @@ export const quickAssessmentResultContent = {
       href: guideHref("niste-zakasnili-u-bitcoin"),
       analyticsId: "assessment-relevant-guide",
     },
+    conversationCta: {
+      title: "Želite razjasniti ulogu Bitcoina u vlastitoj situaciji?",
+      label: "Rezervirajte razgovor",
+      href: `${CONVERSATION_PATH}?tema=osobno`,
+      analyticsId: "assessment-book-call",
+    },
   },
   financial: {
     title: "Najprije uredite financijsku osnovu",
@@ -374,6 +399,16 @@ export const quickAssessmentResultContent = {
       label: "Uredite financijsku osnovu",
       href: guideHref("svaki-euro-ima-namjenu"),
       analyticsId: "assessment-relevant-guide",
+    },
+    toolCta: {
+      label: "Otvorite Proračun nulte razine",
+      href: BUDGET_ZERO_PATH,
+    },
+    conversationCta: {
+      title: "Povežimo proračun, dug i stvarni višak u jasan redoslijed",
+      label: "Rezervirajte razgovor",
+      href: `${CONVERSATION_PATH}?tema=dug`,
+      analyticsId: "assessment-book-call",
     },
   },
   living: {
@@ -392,6 +427,13 @@ export const quickAssessmentResultContent = {
       href: guideHref("bitcoin-kao-novac"),
       analyticsId: "assessment-relevant-guide",
     },
+    conversationCta: {
+      title:
+        "Pretvorimo neformalne namjere u jasna osobna i obiteljska pravila",
+      label: "Rezervirajte razgovor",
+      href: `${CONVERSATION_PATH}?tema=obitelj`,
+      analyticsId: "assessment-book-call",
+    },
   },
   security: {
     title: "Uredite sigurnost i kontinuitet",
@@ -409,6 +451,13 @@ export const quickAssessmentResultContent = {
       href: guideHref("bitcoin-core-standard"),
       analyticsId: "assessment-relevant-guide",
     },
+    conversationCta: {
+      title:
+        "Provjerite model skrbništva i obiteljski plan oporavka bez dijeljenja tajni",
+      label: "Rezervirajte sigurnosni razgovor",
+      href: `${CONVERSATION_PATH}?tema=sigurnost`,
+      analyticsId: "assessment-book-call",
+    },
   },
   ready: {
     title: "Spremni ste povezati sve u osobni Bitcoin standard",
@@ -423,8 +472,18 @@ export const quickAssessmentResultContent = {
       eyebrow: "Mogući sljedeći korak",
       title: "Provjerite djeluju li svi dijelovi kao jedan sustav",
       label: "Rezervirajte razgovor",
-      href: CONVERSATION_PATH,
+      href: `${CONVERSATION_PATH}?tema=osobno`,
       analyticsId: "assessment-book-call",
+    },
+    conversationCta: {
+      title: "Provjerite djeluju li svi dijelovi kao jedan sustav",
+      label: "Rezervirajte razgovor",
+      href: `${CONVERSATION_PATH}?tema=osobno`,
+      analyticsId: "assessment-book-call",
+    },
+    secondaryLink: {
+      label: "Pogledajte ogledni osobni Bitcoin standard",
+      href: SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
     },
   },
 } as const satisfies Record<

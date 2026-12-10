@@ -10,7 +10,6 @@ import {
   Map,
   Minus,
   ShieldCheck,
-  UserRound,
   UsersRound,
 } from "lucide-react"
 import type { SyntheticEvent } from "react"
@@ -21,26 +20,22 @@ import { Button } from "@/components/ui/button"
 import { securityRoute } from "@/content/clientRoutes"
 import {
   enoughToDescribe,
-  exampleAfterReview,
-  exampleRisks,
-  exampleStartingPoint,
   founderExperience,
   notNeededToDescribe,
   redLineItems,
-  securityContexts,
   securityPlanParts,
   securityRiskDimensions,
   securityServicePaths,
   securitySituations,
   securityTests,
-  trustedPersonDoesNotNeed,
-  trustedPersonShouldKnow,
 } from "@/content/securityPage"
 import {
   CONVERSATION_PATH,
+  CUSTODY_SECURITY_PATH,
   PAVAO_PAHLJINA_PATH,
   PRIVACY_PATH,
   SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
+  SELF_CUSTODY_SERIES_PATH,
 } from "@/content/site"
 import { trackFirstPartyInteraction } from "@/lib/ctaEvents"
 
@@ -103,17 +98,17 @@ function SecurityHero() {
       <div className="security-v2-shell security-v2-hero__grid">
         <div className="security-v2-hero__copy">
           <p className="security-v2-eyebrow">
-            Bitcoin sigurnost i povjerljivost
+            Protokol sigurnosti, povjerljivosti i procjene rizika u suradnji
           </p>
           <h1>
             Dobar sigurnosni sustav štiti i od krađe i od vlastite
             nedostupnosti.
           </h1>
           <p className="security-v2-hero__lead">
-            Sigurnosni model treba odgovarati vašem znanju, iznosu, obitelji i
-            stvarnim prijetnjama. Cilj nije najkompliciranije rješenje, nego
-            sustav koji možete sigurno koristiti, oporaviti i objasniti ljudima
-            koji ovise o vama.
+            Ova stranica uređuje kako štitimo vaše podatke i kako u suradnji
+            procjenjujemo rizike bez otkrivanja tajni. Cilj nije najkompliciranije
+            rješenje, nego sustav koji možete sigurno koristiti, oporaviti i
+            objasniti ljudima koji ovise o vama.
           </p>
 
           <ul
@@ -144,7 +139,7 @@ function SecurityHero() {
           </div>
 
           <p className="security-v2-hero__note">
-            Za razgovor nije potrebno navesti iznos Bitcoina, lokacije
+            Za naš razgovor nikada ne navodite iznos Bitcoina, lokacije
             sigurnosnih kopija, proizvođače uređaja ni bilo koji podatak koji
             omogućuje pristup sredstvima.
           </p>
@@ -278,17 +273,27 @@ function CustodyEducationBridge() {
         <aside className="security-v2-route-bridge">
           <div>
             <p className="security-v2-eyebrow">
-              Preporučeni dugoročni sigurnosni smjer
+              Edukacija i dublja arhitektura
             </p>
-            <h3>Odvojite potpisivanje, koordinaciju, node i oporavak.</h3>
+            <h3>
+              Usporedba modela skrbništva i tehnička provedba vlastitog trezora
+            </h3>
             <p>
-              Za dugoročnu štednju, glavni osobni saldo i obiteljski trezor
-              preporučujem Bitcoin Core Standard. To nije model za svaku osobu
-              ni mali dnevni iznos: prije značajnog salda cijeli postupak mora
-              biti razumljiv i testiran bez značajnih sredstava.
+              Ova stranica definira protokol sigurnosti, povjerljivosti i
+              procjene rizika u našoj suradnji. Ako želite detaljno usporediti
+              modele pohrane u VII. dijelu okvira ili proučiti Bitcoin Core
+              Standard za dugoročnu štednju i obiteljski trezor, nastavite ovdje:
             </p>
           </div>
           <div className="security-v2-route-bridge__actions">
+            <a
+              href={CUSTODY_SECURITY_PATH}
+              className="security-v2-text-link"
+              data-link="security-custody-part-vii"
+            >
+              VII. dio okvira: Skrbništvo i sigurnost
+              <ArrowUpRight aria-hidden="true" />
+            </a>
             <a
               href="/vodici/bitcoin-core-standard/"
               className="security-v2-text-link"
@@ -298,7 +303,7 @@ function CustodyEducationBridge() {
               <ArrowUpRight aria-hidden="true" />
             </a>
             <a
-              href="/vodici/bitcoin-core-samostalna-pohrana/"
+              href={SELF_CUSTODY_SERIES_PATH}
               className="security-v2-text-link"
               data-link="security-self-custody-series"
             >
@@ -312,54 +317,6 @@ function CustodyEducationBridge() {
   )
 }
 
-export function SecurityExample() {
-  return (
-    <section className="security-v2-section security-v2-example">
-      <div className="security-v2-shell">
-        <SectionHeading
-          eyebrow="Konkretan primjer"
-          title="Dobar uređaj, ali nedovršen sigurnosni sustav"
-          copy="Primjer je potpuno izmišljen. Ne prikazuje stvarne osobe, lokacije, iznose ni sigurnosne podatke."
-        />
-
-        <details
-          className="security-v2-example__disclosure"
-          onToggle={(event) =>
-            trackOpenedDisclosure(event, "security-example-open")
-          }
-        >
-          <summary>
-            <span>Izmišljeni ogledni primjer</span>
-            <strong>Otvorite procjenu prije i nakon uređivanja</strong>
-            <ChevronDown aria-hidden="true" />
-          </summary>
-          <div className="security-v2-example__grid">
-            <article>
-              <span>01 · Početna situacija</span>
-              <h3>Kvalitetan uređaj nije cijeli sustav</h3>
-              <PlainList items={exampleStartingPoint} icon="minus" />
-            </article>
-            <article>
-              <span>02 · Procijenjeni rizici</span>
-              <h3>Šest točaka koje treba urediti</h3>
-              <PlainList items={exampleRisks} icon="minus" />
-            </article>
-            <article>
-              <span>03 · Nakon uređivanja</span>
-              <h3>Sustav dobiva jasan oporavni put</h3>
-              <PlainList items={exampleAfterReview} />
-            </article>
-          </div>
-        </details>
-
-        <blockquote className="security-v2-pullquote security-v2-pullquote--light">
-          Uređaj može biti kvalitetan, a sigurnosni sustav ipak nedovršen.
-        </blockquote>
-      </div>
-    </section>
-  )
-}
-
 function SecurityPlanPreview() {
   return (
     <section className="security-v2-section security-v2-plan">
@@ -367,7 +324,7 @@ function SecurityPlanPreview() {
         <SectionHeading
           eyebrow="Pisani rezultat"
           title="Sigurnost se može zapisati bez zapisivanja tajni"
-          copy="Rezultat može biti dio Sažetka Bitcoin konzultacije, pisanog Osobnog Bitcoin standarda ili zasebna sigurnosna karta unutar šireg dokumenta."
+          copy="Rezultat može biti dio sažetka individualnog razgovora, pisanog Osobnog Bitcoin standarda ili zasebna sigurnosna karta unutar šireg dokumenta."
         />
 
         <div className="security-v2-plan__layout">
@@ -428,61 +385,6 @@ function SecurityPlanPreview() {
   )
 }
 
-export function SecurityKnowledgeBoundaries() {
-  return (
-    <section className="security-v2-section security-v2-knowledge">
-      <div className="security-v2-shell">
-        <SectionHeading
-          title="Informiranost i neposredan pristup nisu ista stvar"
-          copy="Uloga druge osobe može biti dovoljno jasna za očuvanje sustava, a da ta osoba ne dobije pristup koji joj nije potreban."
-        />
-
-        <div className="security-v2-knowledge__grid">
-          <details
-            open
-            onToggle={(event) =>
-              trackOpenedDisclosure(
-                event,
-                "security-knowledge-boundary-interaction",
-                { side: "should-know" }
-              )
-            }
-          >
-            <summary>
-              <Check aria-hidden="true" />
-              <h3>Partner ili osoba od povjerenja trebaju znati</h3>
-              <ChevronDown aria-hidden="true" />
-            </summary>
-            <PlainList items={trustedPersonShouldKnow} />
-          </details>
-          <details
-            open
-            onToggle={(event) =>
-              trackOpenedDisclosure(
-                event,
-                "security-knowledge-boundary-interaction",
-                { side: "does-not-need" }
-              )
-            }
-          >
-            <summary>
-              <Minus aria-hidden="true" />
-              <h3>Ne trebaju automatski imati</h3>
-              <ChevronDown aria-hidden="true" />
-            </summary>
-            <PlainList items={trustedPersonDoesNotNeed} icon="minus" />
-          </details>
-        </div>
-
-        <blockquote className="security-v2-pullquote">
-          Dobar plan daje drugoj osobi dovoljno razumijevanja za očuvanje
-          sustava, ali ne više pristupa nego što njezina uloga zahtijeva.
-        </blockquote>
-      </div>
-    </section>
-  )
-}
-
 function SecurityTesting() {
   return (
     <section className="security-v2-section security-v2-testing">
@@ -490,7 +392,7 @@ function SecurityTesting() {
         <SectionHeading
           eyebrow="Provjera sustava"
           title="Sigurnosni sustav koji nikada nije testiran počiva na pretpostavkama"
-          copy="Razumijevanje, dokumentacija, odgovornosti i prvi korak mogu se provjeriti bez premještanja sredstava ili otkrivanja tajni."
+          copy="Razumijevanje, dokumentaciju, odgovornosti i prvi korak zajedno provjeravamo bez premještanja sredstava ili otkrivanja tajni."
         />
 
         <div className="security-v2-testing__grid">
@@ -515,9 +417,9 @@ function SecurityTesting() {
         <p className="security-v2-testing__note">
           <ShieldCheck aria-hidden="true" />
           <span>
-            Testiranje ne znači slati Bitcoin savjetniku, otkrivati početne
-            riječi ili izvoditi stvarnu hitnu situaciju. Ne pokušava se
-            nasumično oporavljati glavni novčanik.
+            Testiranje ne znači slati Bitcoin meni, otkrivati početne riječi ili
+            izvoditi stvarnu hitnu situaciju. Ne pokušava se nasumično
+            oporavljati glavni novčanik.
           </span>
         </p>
       </div>
@@ -532,7 +434,7 @@ function SecurityRedLine() {
         <div className="security-v2-redline__panel">
           <SectionHeading
             eyebrow="Crvena linija"
-            title="Ovo se nikada ne šalje savjetniku"
+            title="Ovo mi nikada ne šaljete"
           />
 
           <ul className="security-v2-redline__list">
@@ -546,9 +448,9 @@ function SecurityRedLine() {
 
           <div className="security-v2-redline__footer">
             <p>
-              Savjetovanje uređuje odluke, dokumentaciju, odgovornosti i
-              postupke. Kontrola nad Bitcoinom ostaje kod vas ili kod pružatelja
-              kojeg ste sami odabrali.
+              U našem radu uređujemo odluke, dokumentaciju, odgovornosti i
+              postupke. Kontrola nad Bitcoinom ostaje isključivo kod vas ili
+              kod pružatelja kojeg ste sami odabrali.
             </p>
             <p>
               Svaka osoba koja bez nužnog razloga traži privatni ključ, wallet
@@ -588,14 +490,14 @@ function SecurityPrivacy() {
               komunikaciju.
             </p>
             <p>
-              Razgovori se ne snimaju niti se bilješke automatski pohranjuju u
-              trajnu bazu. Brisanje bilješki iz komunikacije možete zatražiti
-              e-poštom u svakom trenutku.
+              Razgovore ne snimam niti bilješke automatski pohranjujem u trajnu
+              bazu. Brisanje bilješki iz komunikacije možete zatražiti e-poštom u
+              svakom trenutku.
             </p>
             <p>
-              Opći anonimizirani uvidi mogu utjecati na buduće javne materijale,
+              Opći anonimizirani uvidi mogu oblikovati buduće javne materijale,
               ali bez prepoznatljivih osobnih, financijskih ili sigurnosnih
-              detalja bez izričite dozvole.
+              detalja bez vaše izričite dozvole.
             </p>
             <a
               href={PRIVACY_PATH}
@@ -606,61 +508,6 @@ function SecurityPrivacy() {
               <ArrowUpRight aria-hidden="true" />
             </a>
           </article>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-export function SecurityContexts() {
-  return (
-    <section className="security-v2-section security-v2-contexts">
-      <div className="security-v2-shell">
-        <SectionHeading
-          title="Ista tehnička postavka može imati potpuno različit kontekst"
-          copy="Odluke se razlikuju ovisno o tome pripada li Bitcoin jednoj osobi, obitelji ili poslovanju."
-        />
-
-        <div className="security-v2-contexts__grid">
-          {securityContexts.map((context) => (
-            <article key={context.id}>
-              <span className="security-v2-contexts__icon" aria-hidden="true">
-                {context.id === "personal" ? (
-                  <UserRound />
-                ) : context.id === "family" ? (
-                  <UsersRound />
-                ) : (
-                  <FileText />
-                )}
-              </span>
-              <h3>{context.title}</h3>
-              <p>{context.copy}</p>
-              {"href" in context ? (
-                <a
-                  href={context.href}
-                  className="security-v2-text-link"
-                  data-link={context.dataLink}
-                >
-                  {context.linkLabel}
-                  <ArrowUpRight aria-hidden="true" />
-                </a>
-              ) : (
-                <div className="security-v2-contexts__links">
-                  {context.links.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      className="security-v2-text-link"
-                      data-link={link.dataLink}
-                    >
-                      {link.label}
-                      <ArrowUpRight aria-hidden="true" />
-                    </a>
-                  ))}
-                </div>
-              )}
-            </article>
-          ))}
         </div>
       </div>
     </section>
@@ -701,7 +548,7 @@ function SecurityServicePaths() {
 
         <p className="security-v2-services__note">
           Ne morate unaprijed znati koji vam oblik rada treba. Individualni
-          razgovor služi upravo tome.
+          razgovor sa mnom služi upravo tome.
         </p>
       </div>
     </section>
@@ -727,10 +574,10 @@ function SecurityFounder() {
         </figure>
 
         <div>
-          <p className="security-v2-eyebrow">Tko vodi razgovor</p>
+          <p className="security-v2-eyebrow">Tko radi s vama</p>
           <h2>Pavao Pahljina</h2>
           <p className="security-v2-founder__lead">
-            Pavao pomaže povezati Bitcoin skrbništvo, osobne okolnosti,
+            Pomažem vam povezati Bitcoin skrbništvo, osobne okolnosti,
             obiteljske odgovornosti i stvarne sigurnosne rizike u sustav koji ne
             ovisi samo o jednoj osobi.
           </p>
@@ -743,7 +590,7 @@ function SecurityFounder() {
             ))}
           </ul>
           <p className="security-v2-founder__scope">
-            Rad nije formalna sigurnosna certifikacija, forenzička usluga,
+            Moj rad nije formalna sigurnosna certifikacija, forenzička usluga,
             pravno ili regulatorno savjetovanje niti jamstvo sigurnosti.
           </p>
           <a
@@ -751,7 +598,7 @@ function SecurityFounder() {
             className="security-v2-text-link"
             data-link="security-founder-profile"
           >
-            Više o Pavlu
+            Više o meni
             <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
@@ -769,9 +616,9 @@ function SecurityFinalCta() {
           Ne trebate predati kontrolu da biste prestali ovisiti samo o sebi.
         </h2>
         <p>
-          U uvodnom razgovoru utvrđujemo postoji li jedno konkretno sigurnosno
-          pitanje, treba li vam dublja konzultacija ili sigurnost treba povezati
-          s cijelim osobnim Bitcoin standardom.
+          U uvodnom razgovoru zajedno utvrđujemo postoji li jedno konkretno
+          sigurnosno pitanje ili sigurnost trebamo povezati s vašim cijelim
+          osobnim Bitcoin standardom.
         </p>
         <div className="security-v2-final__actions">
           <Button asChild size="lg" className="cta-primary">

@@ -10,6 +10,7 @@ import {
 import { Seo } from "@/components/Seo"
 import { GuideCardCover } from "@/components/guides/GuideCardCover"
 import { StoneSymbol } from "@/components/home/StoneSymbol"
+import { BookChapterNav } from "@/components/topic/BookChapterNav"
 import { StandardCheckCta } from "@/components/topic/StandardCheckCta"
 import { TopicHero } from "@/components/topic/TopicHero"
 import { Button } from "@/components/ui/button"
@@ -139,6 +140,8 @@ export function Giving() {
             },
           ]}
         />
+
+        <BookChapterNav currentPart={3} variant="top" />
 
         <section className="topic-section budget-outcomes-section">
           <h2>Što uređujete kroz davanje</h2>
@@ -281,6 +284,7 @@ export function Giving() {
             </div>
           </div>
         </section>
+        <BookChapterNav currentPart={3} variant="bottom" />
         <StandardCheckCta dataCta="giving-standard-check" />
       </div>
     </>

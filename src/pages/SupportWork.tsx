@@ -8,6 +8,7 @@ import {
 } from "lucide-react"
 
 import { Seo } from "@/components/Seo"
+import { V4VSupportWidget } from "@/components/support/V4VSupportWidget"
 import { Button } from "@/components/ui/button"
 import { supportWorkRoute } from "@/content/clientRoutes"
 import {
@@ -15,6 +16,7 @@ import {
   PRACTICAL_BITCOIN_STANDARD_URL,
   SUPPORT_WORK_PATH,
 } from "@/content/site"
+import { v4vConfig } from "@/content/v4vConfig"
 
 const supportEmail = `mailto:${EMAIL}?subject=${encodeURIComponent(
   "Podrška otvorenom Bitcoin radu"
@@ -142,21 +144,52 @@ export function SupportWork() {
             <p className="op-eyebrow">NAČINI PODRŠKE</p>
             <h2>Podrška može biti novčana, ali nije samo novčana.</h2>
             <p>
-              Ako želite uzvratiti novčanu vrijednost u eurima, Bitcoinu ili
-              putem Lightninga, javite se za aktualne podatke. Podatke šaljem
-              izravno na upit kako se ne bi koristile zastarjele adrese.
+              Ako želite uzvratiti novčanu vrijednost u Bitcoinu (on-chain ili
+              putem Lightninga), podršku možete poslati izravno putem poveznice
+              ili QR koda ispod. Alternativno, za uplatu u eurima javite se za
+              aktualne podatke.
             </p>
           </div>
+
+          <V4VSupportWidget />
+
+          <aside
+            className="op-peace-box"
+            aria-labelledby="support-peace-box-title"
+          >
+            <p className="op-eyebrow">PSIHOLOŠKI MIR BEZ NELAGODE</p>
+            <h3 id="support-peace-box-title">
+              Kako točno izgleda kraj razgovora
+            </h3>
+            <p>
+              Na kraju našeg razgovora nikada ne otvaram temu plaćanja. Kada
+              završimo sažetak i sljedeće korake, jednostavno se pozdravimo —
+              bez računa na stolu, bez nelagodnog pitanja koliko je to vrijedilo
+              i bez ikakvog pritiska. Tek kada u miru kod kuće primijenite ono o
+              čemu smo razgovarali i osjetite stvarnu korist, sami odlučujete
+              želite li, koliko i kada uzvratiti vrijednost.
+            </p>
+          </aside>
 
           <div className="op-support-methods__grid">
             <article>
               <Mail aria-hidden="true" />
               <h3>Uzvratite novčanu vrijednost</h3>
               <p>
-                Javite se kratkom porukom. Dobit ćete aktualan način podrške,
-                bez pretplate i bez obveze nastavka.
+                Uplatite izravno u Bitcoinu (on-chain ili Lightning) bez
+                pretplate, ili se javite kratkom porukom ako želite uzvratiti u
+                eurima.
               </p>
-              <a href={supportEmail}>Javite se za podatke za podršku</a>
+              <div className="op-support-methods__links">
+                <a
+                  href={v4vConfig.bitcoinCheckoutUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Podržite u Bitcoinu
+                </a>
+                <a href={supportEmail}>Za uplatu u eurima javite se e-poštom</a>
+              </div>
             </article>
             <article>
               <Share2 aria-hidden="true" />

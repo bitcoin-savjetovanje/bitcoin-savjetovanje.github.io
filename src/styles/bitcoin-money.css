@@ -1593,7 +1593,747 @@
   }
 }
 
+/* Book 7-part editorial navigation, overview map & time tools bridge */
+
+.book-chapter-nav--top {
+  width: 100%;
+  max-width: 100%;
+  border-top: 1px solid var(--line-warm);
+  border-bottom: 1px solid var(--line-warm);
+  background: color-mix(in oklab, var(--paper), var(--paper-warm) 28%);
+}
+
+.book-chapter-nav__shell {
+  display: flex;
+  width: min(82rem, calc(100% - clamp(2rem, 6.25vw, 5rem)));
+  min-width: 0;
+  margin-inline: auto;
+  padding-block: 0.65rem;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.book-chapter-nav__eyebrow {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--clay);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 780;
+  letter-spacing: 0.14em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.book-chapter-nav__list {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.15rem 0.1rem;
+  align-items: center;
+  gap: 0.45rem;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.book-chapter-nav__list::-webkit-scrollbar {
+  display: none;
+}
+
+.book-chapter-nav__list li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.book-chapter-nav__link {
+  display: inline-flex;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.9rem;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: var(--shadow-border);
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 620;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition-property: background-color, color, box-shadow, transform;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.book-chapter-nav__link:hover {
+  background: var(--paper-warm);
+  box-shadow: var(--shadow-border-hover);
+  color: var(--ink);
+}
+
+.book-chapter-nav__link:focus-visible,
+.book-chapter-nav__step:focus-visible,
+.book-chapter-nav__finale-link:focus-visible,
+.book-overview-map__card:focus-visible,
+.time-tools-bridge__card:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--forest), transparent 55%);
+  outline-offset: 3px;
+}
+
+.book-chapter-nav__link[aria-current="page"] {
+  background: var(--forest);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--forest), transparent 15%);
+  color: #fffdf8;
+  font-weight: 720;
+}
+
+.book-chapter-nav--bottom {
+  padding: clamp(2rem, 4.5vw, 3.5rem) clamp(1rem, 5vw, 4.6rem);
+  border-top: 1px solid color-mix(in oklab, var(--line-warm), transparent 28%);
+}
+
+.topic-page .book-chapter-nav--bottom {
+  padding: 0 clamp(1.5rem, 5vw, 4.6rem) clamp(2rem, 4vw, 3rem);
+  border-top: 0;
+}
+
+.bitcoin-money-page .book-chapter-nav--bottom,
+.custody-v3 .book-chapter-nav--bottom {
+  padding-inline: 0;
+}
+
+.book-chapter-nav__card {
+  width: min(76rem, 100%);
+  margin-inline: auto;
+  padding: clamp(1rem, 2.2vw, 1.4rem);
+  border-radius: 1.25rem;
+  background: color-mix(in oklab, var(--paper), var(--stone-soft) 18%);
+  box-shadow: var(--shadow-border);
+}
+
+.topic-page .book-chapter-nav__card {
+  width: 100%;
+}
+
+.bitcoin-money-page .book-chapter-nav__card {
+  width: min(76rem, calc(100% - clamp(2rem, 7vw, 7rem)));
+}
+
+.custody-v3 .book-chapter-nav__card {
+  width: min(82rem, calc(100% - clamp(2rem, 6.25vw, 5rem)));
+}
+
+.book-chapter-nav__header {
+  display: flex;
+  margin-bottom: 0.9rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.book-chapter-nav__progress {
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.book-chapter-nav__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.book-chapter-nav__step {
+  display: flex;
+  min-height: 4.5rem;
+  padding: 0.95rem 1.15rem;
+  align-items: center;
+  gap: 0.95rem;
+  border-radius: 0.75rem;
+  background: var(--paper);
+  box-shadow: var(--shadow-border);
+  color: var(--ink);
+  text-decoration: none;
+  transition-property: background-color, box-shadow, transform;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.book-chapter-nav__step--next {
+  justify-content: space-between;
+  background: color-mix(in oklab, var(--olive-soft), var(--paper) 28%);
+}
+
+.book-chapter-nav__step:hover {
+  background: var(--paper-warm);
+  box-shadow: var(--shadow-border-hover);
+  transform: translateY(-1px);
+}
+
+.book-chapter-nav__step-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--paper-warm);
+  color: var(--forest);
+}
+
+.book-chapter-nav__step--next .book-chapter-nav__step-icon {
+  background: var(--forest);
+  color: #fffdf8;
+}
+
+.book-chapter-nav__step-icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.book-chapter-nav__step-copy {
+  display: grid;
+  min-width: 0;
+  gap: 0.2rem;
+}
+
+.book-chapter-nav__step--next .book-chapter-nav__step-copy {
+  text-align: left;
+}
+
+.book-chapter-nav__step-kicker {
+  color: var(--clay);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 780;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.book-chapter-nav__step-copy strong {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.book-chapter-nav__finale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 1rem 1.15rem;
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--olive-soft), var(--paper) 28%);
+  box-shadow: var(--shadow-border);
+}
+
+.book-chapter-nav__finale-header {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.book-chapter-nav__finale-header p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.book-chapter-nav__finale-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.book-chapter-nav__finale-link {
+  display: inline-flex;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.9rem;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: var(--shadow-border);
+  color: var(--forest);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  transition-property: background-color, box-shadow, color;
+  transition-duration: 160ms;
+  transition-timing-function: ease-out;
+}
+
+.book-chapter-nav__finale-link:hover {
+  background: var(--paper-warm);
+  box-shadow: var(--shadow-border-hover);
+  color: var(--ink);
+}
+
+.book-chapter-nav__finale-link svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: 0 0 auto;
+}
+
+/* Seven-part book overview map on /bitcoin-kao-novac/ */
+
+.book-overview-map {
+  scroll-margin-top: 5rem;
+  background:
+    radial-gradient(
+      circle at 90% 8%,
+      color-mix(in oklab, var(--olive-soft), transparent 40%),
+      transparent 24rem
+    ),
+    var(--paper-soft);
+}
+
+.book-overview-map__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.book-overview-map__card {
+  display: flex;
+  min-width: 0;
+  min-height: 10.5rem;
+  padding: clamp(1.15rem, 2.2vw, 1.5rem);
+  flex-direction: column;
+  border-radius: 1.25rem;
+  background: var(--paper);
+  box-shadow: var(--shadow-border);
+  color: var(--ink);
+  text-decoration: none;
+  transition-property: background-color, box-shadow, transform;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.book-overview-map__card:hover {
+  background: color-mix(in oklab, var(--paper), var(--paper-warm) 45%);
+  box-shadow: var(--shadow-border-hover);
+  transform: translateY(-2px);
+}
+
+.book-overview-map__card--current {
+  grid-column: 1 / -1;
+  min-height: auto;
+  background:
+    radial-gradient(
+      circle at 92% 15%,
+      color-mix(in oklab, var(--bitcoin-orange), transparent 86%),
+      transparent 16rem
+    ),
+    var(--olive-soft);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--forest), transparent 72%),
+    0 0.85rem 2rem rgba(24, 56, 42, 0.08);
+}
+
+.book-overview-map__card--current:hover {
+  background:
+    radial-gradient(
+      circle at 92% 15%,
+      color-mix(in oklab, var(--bitcoin-orange), transparent 82%),
+      transparent 16rem
+    ),
+    color-mix(in oklab, var(--olive-soft), var(--paper) 16%);
+}
+
+.book-overview-map__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.book-overview-map__roman {
+  color: var(--clay);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 780;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.book-overview-map__badge {
+  display: inline-flex;
+  min-height: 1.75rem;
+  padding: 0.2rem 0.65rem;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--forest);
+  color: #fffdf8;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 720;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.book-overview-map__card h3 {
+  margin-top: 0.6rem;
+  color: var(--ink);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.15;
+}
+
+.book-overview-map__card p {
+  margin: 0.55rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.58;
+}
+
+.book-overview-map__action {
+  display: inline-flex;
+  min-height: 2.5rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--forest);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 720;
+}
+
+.book-overview-map__action svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  transition: transform 160ms ease;
+}
+
+.book-overview-map__card:hover .book-overview-map__action svg {
+  transform: translateX(0.2rem);
+}
+
+.book-overview-map__note {
+  margin: 1.5rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.book-overview-map__note a {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  color: var(--forest);
+  font-weight: 740;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Time & volatility interactive tools bridge */
+
+.time-tools-bridge {
+  background:
+    radial-gradient(
+      circle at 12% 18%,
+      color-mix(in oklab, var(--sea-soft), transparent 45%),
+      transparent 22rem
+    ),
+    color-mix(in oklab, var(--paper), var(--paper-warm) 18%);
+}
+
+.time-tools-bridge__header {
+  max-width: 52rem;
+}
+
+.time-tools-bridge__header h2 {
+  margin-top: 0.65rem;
+}
+
+.time-tools-bridge__header > p:last-child {
+  margin-top: 0.85rem;
+  color: var(--ink-soft);
+  font-family: Georgia, ui-serif, serif;
+  font-size: 1.02rem;
+  line-height: 1.58;
+}
+
+.time-tools-bridge__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+  margin-top: 1.75rem;
+}
+
+.time-tools-bridge__card {
+  display: flex;
+  min-width: 0;
+  padding: clamp(1.35rem, 2.8vw, 2rem);
+  flex-direction: column;
+  border-radius: 1.25rem;
+  background: var(--paper);
+  box-shadow: var(--shadow-border);
+  color: var(--ink);
+  text-decoration: none;
+  transition-property: background-color, box-shadow, transform;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.time-tools-bridge__card--accent {
+  background:
+    radial-gradient(
+      circle at 90% 8%,
+      color-mix(in oklab, var(--olive), transparent 82%),
+      transparent 16rem
+    ),
+    var(--olive-soft);
+}
+
+.time-tools-bridge__card:hover {
+  background: var(--paper-warm);
+  box-shadow: var(--shadow-border-hover);
+  transform: translateY(-2px);
+}
+
+.time-tools-bridge__card--accent:hover {
+  background: color-mix(in oklab, var(--olive-soft), var(--paper) 16%);
+}
+
+.time-tools-bridge__icon {
+  display: grid;
+  width: 2.85rem;
+  height: 2.85rem;
+  margin-bottom: 1.1rem;
+  place-items: center;
+  border-radius: 0.85rem;
+  background: var(--olive-soft);
+  box-shadow: var(--shadow-border);
+  color: var(--forest);
+}
+
+.time-tools-bridge__card--accent .time-tools-bridge__icon {
+  background: var(--paper);
+}
+
+.time-tools-bridge__icon svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.time-tools-bridge__eyebrow {
+  color: var(--clay);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 780;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.time-tools-bridge__card h3 {
+  margin-top: 0.55rem;
+  color: var(--ink);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.18;
+}
+
+.time-tools-bridge__card > p {
+  margin: 0.7rem 0 0;
+  color: var(--ink-soft);
+  font-family: Georgia, ui-serif, serif;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.time-tools-bridge__action {
+  display: inline-flex;
+  min-height: 2.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--forest);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 740;
+}
+
+.time-tools-bridge__action svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 160ms ease;
+}
+
+.time-tools-bridge__card:hover .time-tools-bridge__action svg {
+  transform: translateX(0.2rem);
+}
+
+/* Custody boundary link spacing & NetWorth 4-guide 2x2 grid */
+
+.custody-v3-boundary__link-row {
+  margin: 1rem 0 0;
+}
+
+@media (min-width: 1161px) {
+  .net-worth-page .net-worth-guides-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .book-chapter-nav__shell {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+
+  .book-overview-map__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .time-tools-bridge__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .book-chapter-nav__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topic-page .book-chapter-nav--bottom {
+    padding-inline: 1.1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .book-chapter-nav__shell {
+    width: min(100% - 2rem, 82rem);
+  }
+
+  .bitcoin-money-page .book-chapter-nav__card,
+  .custody-v3 .book-chapter-nav__card {
+    width: calc(100% - 2rem);
+  }
+
+  .book-overview-map__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .book-overview-map__card--current {
+    grid-column: auto;
+  }
+}
+
+/* Dark mode for BookChapterNav, overview map, and time tools bridge */
+
+html.dark .book-chapter-nav--top {
+  border-color: var(--line-warm);
+  background: color-mix(in oklab, var(--paper), var(--background) 35%);
+}
+
+html.dark .book-chapter-nav__eyebrow,
+html.dark .book-chapter-nav__step-kicker,
+html.dark .book-overview-map__roman,
+html.dark .time-tools-bridge__eyebrow {
+  color: var(--accent-eyebrow);
+}
+
+html.dark .book-chapter-nav__link {
+  background: var(--card);
+  color: var(--ink-soft);
+}
+
+html.dark .book-chapter-nav__link:hover {
+  background: var(--paper-strong);
+  color: var(--ink);
+}
+
+html.dark .book-chapter-nav__link[aria-current="page"] {
+  background: var(--primary);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary), transparent 20%);
+  color: var(--primary-foreground);
+}
+
+html.dark .book-chapter-nav__card {
+  background: var(--paper);
+}
+
+html.dark .book-chapter-nav__step,
+html.dark .book-chapter-nav__finale-link,
+html.dark .book-overview-map__card,
+html.dark .time-tools-bridge__card {
+  background: var(--card);
+  color: var(--ink);
+}
+
+html.dark .book-chapter-nav__step:hover,
+html.dark .book-chapter-nav__finale-link:hover,
+html.dark .book-overview-map__card:hover,
+html.dark .time-tools-bridge__card:hover {
+  background: var(--paper-strong);
+}
+
+html.dark .book-chapter-nav__step--next,
+html.dark .book-chapter-nav__finale,
+html.dark .book-overview-map__card--current,
+html.dark .time-tools-bridge__card--accent {
+  background: color-mix(in oklab, var(--olive-soft), var(--card) 35%);
+}
+
+html.dark .book-chapter-nav__step--next:hover,
+html.dark .book-overview-map__card--current:hover,
+html.dark .time-tools-bridge__card--accent:hover {
+  background: color-mix(in oklab, var(--olive-soft), var(--paper-strong) 45%);
+}
+
+html.dark .book-chapter-nav__step-icon {
+  background: var(--paper-strong);
+  color: var(--accent-eyebrow);
+}
+
+html.dark .book-chapter-nav__step--next .book-chapter-nav__step-icon,
+html.dark .book-overview-map__badge {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+html.dark .book-chapter-nav__finale-link,
+html.dark .book-overview-map__action,
+html.dark .book-overview-map__note a,
+html.dark .time-tools-bridge__action,
+html.dark .time-tools-bridge__icon {
+  color: var(--accent-eyebrow);
+}
+
+html.dark .time-tools-bridge__icon {
+  background: var(--paper-strong);
+}
+
+html.dark .time-tools-bridge__card--accent .time-tools-bridge__icon {
+  background: var(--card);
+}
+
+html.dark .book-overview-map,
+html.dark .time-tools-bridge {
+  background: var(--paper-soft);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .book-chapter-nav *,
+  .book-overview-map *,
+  .time-tools-bridge *,
   .bitcoin-money-page *,
   .bitcoin-money-page *::before,
   .bitcoin-money-page *::after {

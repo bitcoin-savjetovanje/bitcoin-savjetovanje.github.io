@@ -1,9 +1,13 @@
 import {
   COINBASE_SOURCES,
+  KRAKEN_SOURCES,
   PRICE_HISTORY_CACHE_POLICY,
   fetchJsonWithTimeout,
-  loadCachedResource,
+  loadCachedFallbackResource,
   normalizeCoinbasePriceHistoryPayload,
+  normalizeKrakenPriceHistoryPayload,
+  type BitcoinPriceHistory,
+  type SerializedSnapshotResourceError,
   type SnapshotCache,
 } from "../_shared/bitcoinSnapshotServer.ts"
 
@@ -25,19 +29,44 @@ function defaultCache(): SnapshotCache | null {
 }
 
 export const onRequestGet: PagesFunction = async (context) => {
-  const history = await loadCachedResource({
+  const signal = context.request.signal
+  const history = await loadCachedFallbackResource<BitcoinPriceHistory>({
     cache: defaultCache(),
     cacheKey: cacheKey(context.request),
-    fetchValue: () =>
-      fetchJsonWithTimeout(COINBASE_SOURCES.dailyCandles, {
-        maximumBytes: 2_000_000,
-        signal: context.request.signal,
-      }),
+    providers: [
+      {
+        id: "coinbase",
+        sources: [COINBASE_SOURCES.dailyCandles],
+        fetchValue: () =>
+          fetchJsonWithTimeout(COINBASE_SOURCES.dailyCandles, {
+            maximumBytes: 2_000_000,
+            signal,
+          }),
+        normalize: normalizeCoinbasePriceHistoryPayload,
+      },
+      {
+        id: "kraken",
+        sources: [KRAKEN_SOURCES.dailyOhlc],
+        fetchValue: () =>
+          fetchJsonWithTimeout(KRAKEN_SOURCES.dailyOhlc, {
+            maximumBytes: 2_000_000,
+            signal,
+          }),
+        normalize: normalizeKrakenPriceHistoryPayload,
+      },
+    ],
     ...PRICE_HISTORY_CACHE_POLICY,
-    normalize: normalizeCoinbasePriceHistoryPayload,
     nowMs: Date.now(),
     schedule: (promise) => context.waitUntil(promise),
-    sources: [COINBASE_SOURCES.dailyCandles],
+    signal,
+    onProviderError: (error: SerializedSnapshotResourceError) => {
+      console.warn(
+        JSON.stringify({
+          event: "bitcoin_price_history_fallback_error",
+          ...error,
+        })
+      )
+    },
   })
 
   if (!history.value) {

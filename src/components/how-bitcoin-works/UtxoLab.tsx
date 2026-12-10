@@ -3,12 +3,15 @@ import { AlertTriangle, CheckCircle2, Coins } from "lucide-react"
 
 import {
   DEFAULT_UTXO_COINS,
+  SATS_PER_BTC,
   evaluateUtxoTransaction,
   formatBtcFromSats,
 } from "@/lib/howBitcoinWorks"
 
 type UtxoLabProps = {
   unlocked: boolean
+  recipient?: string
+  amountBtc?: number
   onTxConfigured: (info: {
     summary: string
     vbytes: number
@@ -17,13 +20,25 @@ type UtxoLabProps = {
   onUnlock: () => void
 }
 
-const TARGET_RECIPIENT_SATS = 50_000_000 // 0.50 BTC
+const DEFAULT_TARGET_RECIPIENT_SATS = 50_000_000 // 0.50 BTC
+const MAX_PLAYABLE_TARGET_SATS = 135_000_000 // 1.35 BTC (available tiles sum to 1.40 BTC)
 
 export function UtxoLab({
   unlocked,
+  recipient,
+  amountBtc,
   onTxConfigured,
   onUnlock,
 }: UtxoLabProps) {
+  const activeRecipient = recipient?.trim() || "Primatelj"
+  const hasSignedTx =
+    Boolean(recipient?.trim()) ||
+    (typeof amountBtc === "number" && Number.isFinite(amountBtc) && amountBtc > 0)
+  const targetRecipientSats =
+    typeof amountBtc === "number" && Number.isFinite(amountBtc) && amountBtc > 0
+      ? Math.min(MAX_PLAYABLE_TARGET_SATS, Math.max(5_000_000, Math.round(amountBtc * SATS_PER_BTC)))
+      : DEFAULT_TARGET_RECIPIENT_SATS
+
   const [selectedIds, setSelectedIds] = useState<string[]>(["utxo-1"])
   const [feeRateSatVb, setFeeRateSatVb] = useState(14)
   const [includeChange, setIncludeChange] = useState(true)
@@ -38,22 +53,28 @@ export function UtxoLab({
     () =>
       evaluateUtxoTransaction(
         selectedUtxos,
-        TARGET_RECIPIENT_SATS,
+        targetRecipientSats,
         feeRateSatVb,
         includeChange
       ),
-    [selectedUtxos, feeRateSatVb, includeChange]
+    [selectedUtxos, targetRecipientSats, feeRateSatVb, includeChange]
   )
 
   useEffect(() => {
     if (evaluation.status === "valid") {
       onTxConfigured({
-        summary: `0,50 BTC -> Primatelj · kusur ${formatBtcFromSats(evaluation.changeSats)} · ${evaluation.estimatedVbytes} vB`,
+        summary: `${formatBtcFromSats(targetRecipientSats, 2)} -> ${activeRecipient} · kusur ${formatBtcFromSats(evaluation.changeSats)} · ${evaluation.estimatedVbytes} vB`,
         vbytes: evaluation.estimatedVbytes,
         feeRateSatVb,
       })
     }
-  }, [evaluation, feeRateSatVb, onTxConfigured])
+  }, [
+    evaluation,
+    feeRateSatVb,
+    targetRecipientSats,
+    activeRecipient,
+    onTxConfigured,
+  ])
 
   useEffect(() => {
     if (
@@ -79,7 +100,7 @@ export function UtxoLab({
   const recipientPct =
     evaluation.status === "insufficient" || evaluation.status === "no-inputs"
       ? 0
-      : Math.max(6, Math.round((TARGET_RECIPIENT_SATS / totalOut) * 100))
+      : Math.max(6, Math.round((targetRecipientSats / totalOut) * 100))
   const changePct =
     evaluation.changeSats > 0
       ? Math.max(6, Math.round((evaluation.changeSats / totalOut) * 100))
@@ -91,6 +112,16 @@ export function UtxoLab({
 
   return (
     <div className="space-y-6">
+      {hasSignedTx ? (
+        <p className="rounded-xl border border-[var(--hbw-copper-border)] bg-[var(--hbw-copper-soft)] px-4 py-2.5 text-xs font-medium text-foreground">
+          Nastavak transakcije iz 3. koraka:{" "}
+          <strong className="tabular-nums">
+            {formatBtcFromSats(targetRecipientSats, 2)}
+          </strong>{" "}
+          za primatelja <strong>{activeRecipient}</strong>.
+        </p>
+      ) : null}
+
       {/* Proportional UTXO Input -> Output Bar Flow */}
       <div className="rounded-xl border border-border bg-muted/25 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
@@ -109,7 +140,7 @@ export function UtxoLab({
             <div className="flex w-full items-center justify-center bg-muted px-2 text-xs font-medium text-muted-foreground">
               {evaluation.status === "no-inputs"
                 ? "Odaberite barem jednu pločicu ispod"
-                : `Nedostaje još ${formatBtcFromSats(TARGET_RECIPIENT_SATS + evaluation.recommendedFeeSats - evaluation.inputSumSats, 4)}`}
+                : `Nedostaje još ${formatBtcFromSats(targetRecipientSats + evaluation.recommendedFeeSats - evaluation.inputSumSats, 4)}`}
             </div>
           ) : (
             <>
@@ -117,7 +148,7 @@ export function UtxoLab({
                 style={{ width: `${recipientPct}%` }}
                 className="flex items-center justify-center truncate bg-[var(--btcp-navy)] px-2 text-[11px] font-semibold text-white"
               >
-                Primatelj 0,50
+                {activeRecipient} {formatBtcFromSats(targetRecipientSats, 2)}
               </div>
               {changePct > 0 ? (
                 <div
@@ -147,7 +178,11 @@ export function UtxoLab({
       <div className="grid gap-6 lg:grid-cols-2">
         <div>
           <p className="text-sm font-semibold text-foreground">
-            1. Odaberite postojeće UTXO pločice za plaćanje 0,50 BTC
+            1. Odaberite postojeće UTXO pločice za plaćanje{" "}
+            <span className="tabular-nums">
+              {formatBtcFromSats(targetRecipientSats, 2)}
+            </span>{" "}
+            ({activeRecipient})
           </p>
           <p className="mt-1 text-xs leading-5 text-muted-foreground">
             Ne možete odlomiti pola pločice — u transakciju unosite cijelu
@@ -237,9 +272,11 @@ export function UtxoLab({
                 </dd>
               </div>
               <div className="rounded-lg bg-muted/40 p-3">
-                <dt className="text-xs text-muted-foreground">Za primatelja</dt>
+                <dt className="text-xs text-muted-foreground">
+                  Za {activeRecipient}
+                </dt>
                 <dd className="mt-0.5 font-semibold tabular-nums text-foreground">
-                  0,5000 BTC
+                  {formatBtcFromSats(targetRecipientSats, 4)}
                 </dd>
               </div>
               <div className="rounded-lg bg-muted/40 p-3">
@@ -312,7 +349,8 @@ export function UtxoLab({
               aria-hidden="true"
             />
             <p>
-              Odabrani ulazi nisu dovoljni za 0,50 BTC i naknadu. Odaberite
+              Odabrani ulazi nisu dovoljni za{" "}
+              {formatBtcFromSats(targetRecipientSats, 2)} i naknadu. Odaberite
               dodatnu UTXO pločicu.
             </p>
           </>

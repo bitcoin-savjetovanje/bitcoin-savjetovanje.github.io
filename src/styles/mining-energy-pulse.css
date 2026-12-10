@@ -1,4 +1,12 @@
 .bitcoin-energy-pulse {
+  --energy-copper: #b86b24;
+  --energy-copper-bright: #e79d4b;
+  --energy-amber: #f2a900;
+  --energy-amber-glow: #ffd485;
+  --energy-basalt-deep: #15110e;
+  --energy-basalt-mid: #231b15;
+  --energy-basalt-card: #1d1612;
+  --energy-basalt-ink: #faf5ee;
   margin: 1rem 0 0;
   padding: clamp(1.35rem, 3vw, 2rem);
   border-radius: var(--bitcoin-today-panel-radius, 24px);
@@ -6,8 +14,8 @@
   background:
     radial-gradient(
       circle at 92% 8%,
-      color-mix(in srgb, var(--sea-soft) 62%, transparent),
-      transparent 21rem
+      color-mix(in srgb, var(--brass-soft) 72%, transparent),
+      transparent 22rem
     ),
     var(--card);
   box-shadow: var(--shadow-border);
@@ -57,9 +65,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 15px;
-  color: var(--sea-deep);
-  background: var(--sea-soft);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sea) 18%, transparent);
+  color: var(--primary);
+  background: color-mix(in srgb, var(--brass-soft) 88%, var(--card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 22%, transparent);
 }
 
 .bitcoin-energy-pulse__icon svg {
@@ -107,13 +115,87 @@
   line-height: 1.4;
 }
 
+.bitcoin-energy-pulse__efficiency {
+  margin-top: 1.15rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--card) 74%, var(--muted));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border) 62%, transparent);
+}
+
+.bitcoin-energy-pulse__efficiency-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+}
+
+.bitcoin-energy-pulse__efficiency-head label {
+  color: var(--muted-foreground);
+  font-weight: 600;
+}
+
+.bitcoin-energy-pulse__efficiency-head strong {
+  color: var(--primary);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.bitcoin-energy-pulse__efficiency input[type="range"] {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  margin-top: 0.35rem;
+  cursor: pointer;
+  accent-color: var(--primary);
+}
+
+.bitcoin-energy-pulse__efficiency-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.bitcoin-energy-pulse__efficiency-presets button {
+  min-height: 34px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.bitcoin-energy-pulse__efficiency-presets button:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+  color: var(--foreground);
+}
+
+.bitcoin-energy-pulse__efficiency-presets button[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 13%, var(--card));
+  color: var(--foreground);
+}
+
+.bitcoin-energy-pulse__efficiency-presets button:focus-visible,
+.bitcoin-energy-pulse__efficiency input[type="range"]:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ring) 45%, transparent);
+  outline-offset: 2px;
+}
+
 .bitcoin-energy-pulse__cells {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 0.35rem;
   min-height: 74px;
   align-content: end;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
 }
 
 .bitcoin-energy-pulse__cells > span {
@@ -121,9 +203,9 @@
   height: 30px;
   overflow: hidden;
   border-radius: 5px;
-  background: color-mix(in srgb, var(--sea) 12%, var(--muted));
+  background: color-mix(in srgb, var(--primary) 11%, var(--muted));
   box-shadow: inset 0 0 0 1px
-    color-mix(in srgb, var(--sea-deep) 12%, transparent);
+    color-mix(in srgb, var(--primary) 18%, transparent);
 }
 
 .bitcoin-energy-pulse__cells i {
@@ -134,7 +216,11 @@
   display: block;
   height: var(--bitcoin-energy-cell-fill);
   border-radius: inherit;
-  background: color-mix(in srgb, var(--sea-deep) 78%, var(--sea));
+  background: linear-gradient(
+    180deg,
+    var(--energy-amber),
+    color-mix(in srgb, var(--primary) 86%, var(--energy-copper))
+  );
   transform-origin: bottom;
   animation: bitcoin-energy-cell-pulse 4.6s ease-in-out infinite;
   animation-delay: var(--bitcoin-energy-cell-delay);
@@ -202,8 +288,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 11px;
-  color: var(--sea-deep);
-  background: color-mix(in srgb, var(--sea-soft) 82%, transparent);
+  color: var(--primary);
+  background: color-mix(in srgb, var(--brass-soft) 88%, var(--card));
 }
 
 .bitcoin-energy-pulse__metric-icon svg {
@@ -242,25 +328,26 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  overflow: clip;
   margin-top: clamp(1.75rem, 4vw, 2.75rem);
   padding: clamp(1.25rem, 3vw, 2rem);
   border-radius: 18px;
-  color: #f5fbfa;
+  color: var(--energy-basalt-ink);
   background:
     radial-gradient(
       circle at 12% 8%,
-      color-mix(in srgb, var(--sea) 36%, transparent),
+      color-mix(in srgb, #d97a26 28%, transparent),
       transparent 30rem
     ),
     radial-gradient(
       circle at 92% 96%,
-      color-mix(in srgb, #f2a900 15%, transparent),
+      color-mix(in srgb, #f2a900 18%, transparent),
       transparent 26rem
     ),
-    linear-gradient(145deg, #071820, #082932 58%, #07171e);
+    linear-gradient(145deg, #161210, #231a14 58%, #14100d);
   box-shadow:
-    0 24px 64px color-mix(in srgb, #001217 32%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, #dffcf7 10%, transparent);
+    0 24px 64px color-mix(in srgb, #0b0806 38%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, #f5dec0 12%, transparent);
 }
 
 .bitcoin-energy-pulse__intuition::before {
@@ -271,13 +358,13 @@
   left: -20%;
   width: 140%;
   aspect-ratio: 1;
-  opacity: 0.3;
+  opacity: 0.34;
   background: conic-gradient(
     from 30deg,
     transparent,
-    color-mix(in srgb, var(--sea) 22%, transparent),
+    color-mix(in srgb, #d97a26 24%, transparent),
     transparent 28%,
-    color-mix(in srgb, #f2a900 10%, transparent),
+    color-mix(in srgb, #f2a900 14%, transparent),
     transparent 54%
   );
   animation: bitcoin-energy-ambient-orbit 18s linear infinite;
@@ -296,9 +383,60 @@
   max-width: 760px;
 }
 
+.bitcoin-energy-pulse__intuition-header--with-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  max-width: none;
+}
+
+.bitcoin-energy-pulse__intuition-header--with-toggle > div:first-child {
+  max-width: 680px;
+}
+
+.bitcoin-energy-pulse__scale-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, #0e0b09 76%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #f5dec0 14%, transparent);
+}
+
+.bitcoin-energy-pulse__scale-toggle button {
+  min-height: 38px;
+  padding: 0.35rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: color-mix(in srgb, #f5efe6 74%, transparent);
+  font-size: 0.76rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.bitcoin-energy-pulse__scale-toggle button:hover {
+  color: #ffffff;
+}
+
+.bitcoin-energy-pulse__scale-toggle button[aria-pressed="true"] {
+  background: #f0a84b;
+  color: #1c120a;
+  box-shadow: 0 2px 12px color-mix(in srgb, #f2a900 32%, transparent);
+}
+
+.bitcoin-energy-pulse__scale-toggle button:focus-visible {
+  outline: 3px solid color-mix(in srgb, #f0a84b 55%, transparent);
+  outline-offset: 2px;
+}
+
 .bitcoin-energy-pulse__intuition-header > p {
   margin: 0 0 0.55rem;
-  color: #80ddd1;
+  color: #f0ad58;
   font-size: 0.68rem;
   font-weight: 750;
   letter-spacing: 0.17em;
@@ -307,7 +445,7 @@
 
 .bitcoin-energy-pulse__intuition-header h4 {
   margin: 0;
-  color: #ffffff;
+  color: #fffaf3;
   font-size: clamp(1.55rem, 3.2vw, 2.4rem);
   font-weight: 660;
   letter-spacing: -0.04em;
@@ -315,11 +453,11 @@
   text-wrap: balance;
 }
 
-.bitcoin-energy-pulse__intuition-header > span {
+.bitcoin-energy-pulse__intuition-header span {
   display: block;
   max-width: 660px;
   margin-top: 0.75rem;
-  color: color-mix(in srgb, #e7f8f5 72%, transparent);
+  color: color-mix(in srgb, #f5ece0 76%, transparent);
   font-size: 0.88rem;
   line-height: 1.65;
   text-wrap: pretty;
@@ -340,10 +478,10 @@
   overflow: hidden;
   flex-direction: column;
   border-radius: 15px;
-  background: color-mix(in srgb, #0f3139 82%, transparent);
+  background: color-mix(in srgb, #231b16 86%, transparent);
   box-shadow:
-    0 16px 38px color-mix(in srgb, #001015 34%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, #dffcf7 10%, transparent);
+    0 16px 38px color-mix(in srgb, #0a0705 38%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, #f5dec0 12%, transparent);
   transition-property: transform, box-shadow;
   transition-duration: 260ms;
   transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
@@ -353,8 +491,8 @@
   .bitcoin-energy-story:hover {
     transform: translateY(-7px) scale(1.008);
     box-shadow:
-      0 24px 54px color-mix(in srgb, #001015 48%, transparent),
-      inset 0 0 0 1px color-mix(in srgb, #b7fff4 20%, transparent);
+      0 24px 54px color-mix(in srgb, #0a0705 52%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, #f3b562 28%, transparent);
   }
 }
 
@@ -364,7 +502,7 @@
   height: 240px;
   flex: 0 0 auto;
   overflow: hidden;
-  background: #071b22;
+  background: #18130f;
 }
 
 .bitcoin-energy-story__image::after,
@@ -375,8 +513,8 @@
   background: linear-gradient(
     to bottom,
     transparent 46%,
-    color-mix(in srgb, #061a20 24%, transparent) 72%,
-    #061a20 100%
+    color-mix(in srgb, #18130f 24%, transparent) 72%,
+    #18130f 100%
   );
   pointer-events: none;
 }
@@ -426,11 +564,11 @@
   height: 40px;
   place-items: center;
   border-radius: 12px;
-  color: #f8fffe;
-  background: color-mix(in srgb, #061a20 62%, transparent);
+  color: #fff6ea;
+  background: color-mix(in srgb, #18130f 66%, transparent);
   box-shadow:
-    0 8px 24px color-mix(in srgb, #001015 36%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, #ffffff 18%, transparent);
+    0 8px 24px color-mix(in srgb, #0a0705 40%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, #f5dec0 20%, transparent);
   backdrop-filter: blur(10px);
 }
 
@@ -531,10 +669,10 @@
 .bitcoin-energy-story__power-rings span {
   position: absolute;
   inset: 0;
-  border: 1px solid color-mix(in srgb, #8ff9e9 82%, transparent);
+  border: 1px solid color-mix(in srgb, #f6be68 82%, transparent);
   border-radius: 50%;
   opacity: 0;
-  box-shadow: 0 0 18px color-mix(in srgb, #49e6cf 38%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, #e79d4b 42%, transparent);
   animation: bitcoin-energy-power-ring 3.2s ease-out infinite;
 }
 
@@ -569,8 +707,8 @@
   height: 3px;
   opacity: 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, transparent, #adfff2, transparent);
-  box-shadow: 0 0 16px 2px color-mix(in srgb, #52ecd5 60%, transparent);
+  background: linear-gradient(90deg, transparent, #ffd999, transparent);
+  box-shadow: 0 0 16px 2px color-mix(in srgb, #f2a900 58%, transparent);
   animation: bitcoin-energy-river-current 3.7s ease-in-out infinite;
   pointer-events: none;
 }
@@ -593,10 +731,10 @@
   background:
     radial-gradient(
       circle at 50% 118%,
-      color-mix(in srgb, #38d6cb 46%, transparent),
+      color-mix(in srgb, #d97a26 42%, transparent),
       transparent 44%
     ),
-    linear-gradient(155deg, #081b2c, #0a4150 58%, #0b2734);
+    linear-gradient(155deg, #161210, #2b1f16 58%, #18130f);
 }
 
 .bitcoin-energy-story__water-stage::before {
@@ -610,7 +748,7 @@
   opacity: 0.55;
   background: radial-gradient(
     ellipse,
-    color-mix(in srgb, #7cfff0 28%, transparent),
+    color-mix(in srgb, #f5b963 26%, transparent),
     transparent 66%
   );
   transform: translateX(-50%) scaleY(0.7);
@@ -628,7 +766,7 @@
   position: absolute;
   z-index: 4;
   left: 0.85rem;
-  color: color-mix(in srgb, #e7fffb 78%, transparent);
+  color: color-mix(in srgb, #f5ece0 82%, transparent);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -641,7 +779,7 @@
   left: calc(100% + 0.5rem);
   width: 2.2rem;
   height: 1px;
-  background: color-mix(in srgb, #c9fff7 45%, transparent);
+  background: color-mix(in srgb, #f0c993 48%, transparent);
 }
 
 .bitcoin-energy-story__height--top {
@@ -659,8 +797,8 @@
   bottom: 2.4rem;
   left: 50%;
   width: 46%;
-  border-right: 1px dashed color-mix(in srgb, #b6fff3 34%, transparent);
-  border-left: 1px dashed color-mix(in srgb, #b6fff3 34%, transparent);
+  border-right: 1px dashed color-mix(in srgb, #f0c993 36%, transparent);
+  border-left: 1px dashed color-mix(in srgb, #f0c993 36%, transparent);
   transform: translateX(-50%);
 }
 
@@ -673,7 +811,7 @@
   width: 1px;
   background: linear-gradient(
     to top,
-    color-mix(in srgb, #73f6e2 78%, transparent),
+    color-mix(in srgb, #f0ad58 80%, transparent),
     transparent
   );
 }
@@ -688,10 +826,10 @@
   height: 31px;
   place-items: center;
   border-radius: 7px 7px 13px 13px;
-  color: #dffff9;
-  background: linear-gradient(180deg, #31cdbf, #147c8c);
+  color: #fff6ea;
+  background: linear-gradient(180deg, #e79d4b, #9c5319);
   box-shadow:
-    0 0 22px color-mix(in srgb, #4ff3db 44%, transparent),
+    0 0 22px color-mix(in srgb, #f2a900 38%, transparent),
     inset 0 1px 0 color-mix(in srgb, #ffffff 34%, transparent);
   opacity: 0;
   animation: bitcoin-energy-pool-lift 5.1s cubic-bezier(0.25, 0.72, 0.26, 1)
@@ -735,7 +873,7 @@
   z-index: 1;
   bottom: 15%;
   left: 50%;
-  color: color-mix(in srgb, #a8fff2 78%, transparent);
+  color: color-mix(in srgb, #ffd28a 82%, transparent);
   animation: bitcoin-energy-lift-arrow 1.45s ease-out infinite;
 }
 
@@ -766,7 +904,7 @@
   left: 0;
   display: flex;
   justify-content: space-around;
-  color: #74f5e2;
+  color: #f0ad58;
   opacity: 0.72;
 }
 
@@ -801,7 +939,7 @@
 
 .bitcoin-energy-story__kicker {
   margin: 0;
-  color: #7fe6d7;
+  color: #f0ad58;
   font-size: 0.64rem;
   font-weight: 750;
   letter-spacing: 0.12em;
@@ -811,7 +949,7 @@
 
 .bitcoin-energy-story h5 {
   margin: 0.4rem 0 0;
-  color: #ffffff;
+  color: #fffaf3;
   font-size: clamp(1.15rem, 2vw, 1.4rem);
   font-weight: 650;
   letter-spacing: -0.03em;
@@ -834,17 +972,17 @@
   justify-content: center;
   padding: 0.35rem 0.55rem;
   border-radius: 10px;
-  color: #06262d;
-  background: #8bf1e2;
+  color: #1c120a;
+  background: #f0a84b;
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  box-shadow: 0 0 22px color-mix(in srgb, #61e8d3 25%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, #f2a900 28%, transparent);
 }
 
 .bitcoin-energy-story__equation b {
   min-width: 0;
-  color: #ffffff;
+  color: #fffaf3;
   font-size: clamp(0.92rem, 1.4vw, 1.08rem);
   font-weight: 650;
   line-height: 1.25;
@@ -853,7 +991,7 @@
 
 .bitcoin-energy-story__description {
   margin: 0.8rem 0 0;
-  color: color-mix(in srgb, #e4f8f4 72%, transparent);
+  color: color-mix(in srgb, #f5ece0 76%, transparent);
   font-size: 0.76rem;
   line-height: 1.6;
   text-wrap: pretty;
@@ -868,7 +1006,7 @@
   display: flex;
   align-items: center;
   gap: 0.42rem;
-  color: color-mix(in srgb, #dcf7f2 58%, transparent);
+  color: color-mix(in srgb, #f5ece0 62%, transparent);
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -881,8 +1019,8 @@
   height: 7px;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: #6bf1dc;
-  box-shadow: 0 0 0 0 color-mix(in srgb, #6bf1dc 52%, transparent);
+  background: #f5a63d;
+  box-shadow: 0 0 0 0 color-mix(in srgb, #f5a63d 55%, transparent);
   animation: bitcoin-energy-live-dot 1.8s ease-out infinite;
 }
 
@@ -896,7 +1034,7 @@
 .bitcoin-energy-story__live strong {
   display: block;
   margin-top: 0.42rem;
-  color: #ffffff;
+  color: #fffaf3;
   font-size: clamp(1.05rem, 2vw, 1.35rem);
   font-weight: 680;
   letter-spacing: -0.03em;
@@ -907,14 +1045,14 @@
 .bitcoin-energy-story small {
   display: block;
   margin-top: 0.8rem;
-  color: color-mix(in srgb, #d8f3ef 52%, transparent);
+  color: color-mix(in srgb, #f2e4d3 56%, transparent);
   font-size: 0.65rem;
   line-height: 1.5;
   text-wrap: pretty;
 }
 
 .bitcoin-energy-story small a {
-  color: #a8fff2;
+  color: #f6bf75;
   font-weight: 650;
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, currentColor 46%, transparent);
@@ -925,13 +1063,13 @@
 }
 
 .bitcoin-energy-story small a:hover {
-  color: #ffffff;
+  color: #fffaf3;
   text-decoration-color: currentColor;
 }
 
 .bitcoin-energy-story small a:focus-visible {
   border-radius: 3px;
-  outline: 3px solid color-mix(in srgb, #8bf1e2 48%, transparent);
+  outline: 3px solid color-mix(in srgb, #f0a84b 52%, transparent);
   outline-offset: 3px;
 }
 
@@ -1055,14 +1193,50 @@
   outline-offset: 3px;
 }
 
+html.dark .bitcoin-energy-pulse,
 .dark .bitcoin-energy-pulse {
   background:
     radial-gradient(
       circle at 92% 8%,
-      color-mix(in srgb, var(--sea-deep) 13%, transparent),
-      transparent 21rem
+      color-mix(in srgb, #d97a26 16%, transparent),
+      transparent 22rem
     ),
     var(--card);
+}
+
+html.dark .bitcoin-energy-pulse__intuition,
+.dark .bitcoin-energy-pulse__intuition {
+  background:
+    radial-gradient(
+      circle at 12% 8%,
+      color-mix(in srgb, #d97a26 26%, transparent),
+      transparent 30rem
+    ),
+    radial-gradient(
+      circle at 92% 96%,
+      color-mix(in srgb, #f2a900 16%, transparent),
+      transparent 26rem
+    ),
+    linear-gradient(145deg, #110d0b, #1e1611 58%, #100c0a);
+}
+
+.bitcoin-energy-pulse:not([data-in-view="true"]) .bitcoin-energy-pulse__cells i,
+.bitcoin-energy-pulse:not([data-in-view="true"]) .bitcoin-energy-pulse__intuition::before,
+.bitcoin-energy-pulse:not([data-in-view="true"]) .bitcoin-energy-story--bulbs .bitcoin-energy-story__image img,
+.bitcoin-energy-pulse:not([data-in-view="true"]) .bitcoin-energy-story--krsko .bitcoin-energy-story__image img,
+.bitcoin-energy-pulse:not([data-in-view="true"]) .bitcoin-energy-story__light-wave,
+.bitcoin-energy-pulse:not([data-in-view="true"]) .bitcoin-energy-story__spark,
+.bitcoin-energy-pulse:not([data-in-view="true"]) .bitcoin-energy-story__power-rings span,
+.bitcoin-energy-pulse:not([data-in-view="true"]) .bitcoin-energy-story__current,
+.bitcoin-energy-pulse:not([data-in-view="true"]) .bitcoin-energy-story__water-stage::before,
+.bitcoin-energy-pulse:not([data-in-view="true"]) .bitcoin-energy-story__pool,
+.bitcoin-energy-pulse:not([data-in-view="true"]) .bitcoin-energy-story__lift-arrow,
+.bitcoin-energy-pulse:not([data-in-view="true"]) .bitcoin-energy-story__water-floor svg,
+.bitcoin-energy-pulse:not([data-in-view="true"]) .bitcoin-energy-story__live i,
+.bitcoin-energy-pulse:not([data-in-view="true"]) .bitcoin-energy-scene__frame,
+.bitcoin-energy-pulse:not([data-in-view="true"]) .bitcoin-energy-scene__frame::before,
+.bitcoin-energy-pulse:not([data-in-view="true"]) .bitcoin-energy-scene__frame::after {
+  animation-play-state: paused;
 }
 
 .bitcoin-energy-scene__crop {

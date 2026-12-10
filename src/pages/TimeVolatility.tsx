@@ -1,8 +1,11 @@
 import {
+  ArrowRight,
   BookOpen,
   Briefcase,
   CalendarDays,
   CheckCircle2,
+  Compass,
+  LineChart,
   User,
   Users,
 } from "lucide-react"
@@ -10,6 +13,7 @@ import {
 import { Seo } from "@/components/Seo"
 import { GuideCardCover } from "@/components/guides/GuideCardCover"
 import { StoneSymbol } from "@/components/home/StoneSymbol"
+import { BookChapterNav } from "@/components/topic/BookChapterNav"
 import { StandardCheckCta } from "@/components/topic/StandardCheckCta"
 import { TopicHero } from "@/components/topic/TopicHero"
 import { Button } from "@/components/ui/button"
@@ -17,6 +21,8 @@ import { timeVolatilityRoute } from "@/content/clientRoutes"
 import { findGuide, guideHref } from "@/content/guides"
 import {
   CONVERSATION_PATH,
+  LONG_TERM_TREND_GUIDE_PATH,
+  LONG_TERM_TREND_PATH,
   PRACTICAL_BITCOIN_STANDARD_URL,
 } from "@/content/site"
 
@@ -81,23 +87,19 @@ const audienceItems = [
 const guideCards = [
   {
     slug: "uskladivanje-kupovne-moci-bitcoina",
-    title: "Zašto Bitcoin raste kroz vrijeme",
-    copy: "Kako ograničena ponuda i vrijeme oblikuju dugoročni trend.",
+    copy: "Kako uskladiti osobni proračun nulte osnove s promjenama kupovne moći, bez pogađanja cijene.",
   },
   {
     slug: "cijena-kao-mjera-vremena",
-    title: "Power Law nije kristalna kugla",
-    copy: "Kako koristiti model kao okvir, a ne kao obećanje.",
+    copy: "Kako dugoročni trend koristiti kao signal za provjeru proračuna, a ne kao obećanje cijene.",
   },
   {
     slug: "saylor-bitcoin-ciklus-ponuda-potraznja",
-    title: "Saylor: ponuda, potražnja i Bitcoin ciklus",
     copy: "Zašto stari četverogodišnji obrazac nije dovoljan kada kapitalni tokovi postanu važniji.",
   },
   {
     slug: "dca-nije-dovoljan",
-    title: "Kako koristiti volatilnost u svoju korist",
-    copy: "Praktična pravila za ponašanje kroz rastove i padove.",
+    copy: "Zašto redovita kupnja ne zamjenjuje osobni proračun nulte osnove, stvarni višak i pisana pravila.",
   },
 ]
 
@@ -146,6 +148,8 @@ export function TimeVolatility() {
           ]}
         />
 
+        <BookChapterNav currentPart={6} variant="top" />
+
         <section className="topic-section budget-outcomes-section">
           <h2>Što uređujete kroz vrijeme i volatilnost</h2>
           <div className="budget-outcomes-grid">
@@ -158,6 +162,69 @@ export function TimeVolatility() {
                 <h3>{title}</h3>
               </article>
             ))}
+          </div>
+        </section>
+
+        <section
+          className="topic-section time-tools-bridge"
+          aria-labelledby="time-tools-bridge-title"
+        >
+          <div className="time-tools-bridge__header">
+            <p className="topic-eyebrow">INTERAKTIVNI ALATI</p>
+            <h2 id="time-tools-bridge-title">
+              Istražite dugoročni trend kroz graf i interaktivni vodič
+            </h2>
+            <p>
+              Model ne predviđa cijenu sutra, ali daje smiren vremenski okvir
+              kada ga povežete s vlastitim proračunom.
+            </p>
+          </div>
+          <div className="time-tools-bridge__grid">
+            <a
+              href={LONG_TERM_TREND_PATH}
+              className="time-tools-bridge__card"
+              data-link="time-tools-long-term-trend"
+            >
+              <span className="time-tools-bridge__icon" aria-hidden="true">
+                <LineChart />
+              </span>
+              <span className="time-tools-bridge__eyebrow">
+                Interaktivni graf
+              </span>
+              <h3>Interaktivni graf dugoročnog trenda i halving ciklusa</h3>
+              <p>
+                Usporedite povijesno kretanje, dugoročni trend i četverogodišnje
+                cikluse u jednom mirnom pregledu.
+              </p>
+              <span className="time-tools-bridge__action">
+                Otvorite interaktivni graf
+                <ArrowRight aria-hidden="true" />
+              </span>
+            </a>
+            <a
+              href={LONG_TERM_TREND_GUIDE_PATH}
+              className="time-tools-bridge__card time-tools-bridge__card--accent"
+              data-link="time-tools-long-term-guide"
+            >
+              <span className="time-tools-bridge__icon" aria-hidden="true">
+                <Compass />
+              </span>
+              <span className="time-tools-bridge__eyebrow">
+                11 stanica · Korak po korak
+              </span>
+              <h3>
+                Interaktivni vodič od zbrajanja do dugoročnog trenda — 11
+                stanica
+              </h3>
+              <p>
+                Postupno prođite kako nastaje potencijalni trend, što znači
+                odstupanje i kako ga koristiti bez pogađanja tržišta.
+              </p>
+              <span className="time-tools-bridge__action">
+                Krenite kroz 11 stanica
+                <ArrowRight aria-hidden="true" />
+              </span>
+            </a>
           </div>
         </section>
 
@@ -202,10 +269,10 @@ export function TimeVolatility() {
               }
 
               return (
-                <article className="budget-guide-card" key={card.title}>
+                <article className="budget-guide-card" key={guide.slug}>
                   <GuideCardCover guide={guide} />
                   <div>
-                    <h3>{card.title}</h3>
+                    <h3>{guide.title}</h3>
                     <p>{card.copy}</p>
                     <Button
                       asChild
@@ -290,6 +357,7 @@ export function TimeVolatility() {
             </div>
           </div>
         </section>
+        <BookChapterNav currentPart={6} variant="bottom" />
         <StandardCheckCta dataCta="time-volatility-standard-check" />
       </div>
     </>

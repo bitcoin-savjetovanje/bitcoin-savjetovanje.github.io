@@ -24,26 +24,26 @@ export const businessTriggers = [
 export const briefingProcess = [
   {
     title: "Razumjeti",
-    copy: "Uprava dobiva zajednički jezik za Bitcoin kao novac, mrežu, imovinu i operativno poslovno pitanje.",
+    copy: "Upravi pomažem uspostaviti zajednički jezik za Bitcoin kao novac, mrežu, imovinu i operativno poslovno pitanje.",
   },
   {
     title: "Razdvojiti",
-    copy: "Plaćanja, poslovni novac, računovodstvo, sigurnost, pravna pitanja i regulirane usluge ne obrađuju se kao jedna neodređena tema.",
+    copy: "Plaćanja, poslovni novac, računovodstvo, sigurnost, pravna pitanja i regulirane usluge razdvajam od samog početka umjesto da ostanu jedna neodređena tema.",
   },
   {
     title: "Dodijeliti odgovornost",
-    copy: "Jasno se određuje što pripada upravi, financijama, pravniku, računovođi, informatičkoj sigurnosti i vanjskom pružatelju.",
+    copy: "Zajedno određujemo što pripada upravi, financijama, pravniku, računovođi, informatičkoj sigurnosti i vanjskom pružatelju.",
   },
   {
     title: "Odrediti sljedeći korak",
-    copy: "Tvrtka završava s organizacijskom odlukom: što treba dodatno provjeriti, tko je odgovoran i ima li smisla nastaviti.",
+    copy: "Sastanak završavate jasnom organizacijskom odlukom: što treba dodatno provjeriti, tko je odgovoran i ima li smisla nastaviti.",
   },
 ] as const
 
 export const briefingAgenda = [
   {
     title: "Zašto je Bitcoin postao poslovno pitanje?",
-    copy: "Razdvajamo stvarni poslovni povod od općenitog zanimanja, cijene ili osobnih uvjerenja pojedinca.",
+    copy: "Razdvajam stvarni poslovni povod od općenitog zanimanja, cijene ili osobnih uvjerenja pojedinca.",
   },
   {
     title: "Bitcoin kao novac i poslovna imovina",
@@ -51,21 +51,45 @@ export const briefingAgenda = [
   },
   {
     title: "Operativne obveze i poslovni novac",
-    copy: "Razdvajamo poreze, plaće, dobavljače, pričuvu za bliska plaćanja i odluke koje imaju dulji vremenski okvir.",
+    copy: "Razdvajam poreze, plaće, dobavljače, pričuvu za bliska plaćanja i odluke koje imaju dulji vremenski okvir.",
   },
   {
     title: "Plaćanja i vanjski pružatelji",
-    copy: "Objašnjavamo koje uloge mogu imati mjenjačnice, pružatelji platnih usluga, skrbnici i drugi regulirani subjekti.",
+    copy: "Objašnjavam koje uloge mogu imati mjenjačnice, pružatelji platnih usluga, skrbnici i drugi regulirani subjekti.",
   },
   {
     title: "Sigurnost, ovlasti i kontinuitet",
-    copy: "Tko smije predložiti, odobriti, izvršiti, evidentirati i nadzirati pojedinu radnju te što se događa kada ključna osoba nije dostupna.",
+    copy: "Prolazimo tko smije predložiti, odobriti, izvršiti, evidentirati i nadzirati pojedinu radnju te što se događa kada ključna osoba nije dostupna.",
   },
   {
     title: "Otvorena stručna pitanja",
-    copy: "Određujemo što treba uputiti pravniku, poreznom savjetniku, računovođi, revizoru ili drugom stručnjaku. Briefing ne uključuje ta stručna mišljenja.",
+    copy: "Određujem što treba uputiti pravniku, poreznom savjetniku, računovođi, revizoru ili drugom stručnjaku. Briefing ne uključuje ta stručna mišljenja.",
   },
 ] as const
+
+export const businessKeysAndAccounting = {
+  eyebrow: "POSLOVNI KLJUČEVI I KNJIGOVODSTVO",
+  title:
+    "Upravljanje poslovnim ključevima i evidencija za knjigovodstvo (watch-only pristup)",
+  copy: "U tvrtki s više direktora, suvlasnika ili članova financijskog tima kontrola trošenja i računovodstvena evidencija nikada ne smiju ovisiti o jednoj osobi niti biti spojene u istom alatu.",
+  pillars: [
+    {
+      number: "01",
+      title: "Podjela ovlasti bez jedne točke kvara",
+      copy: "Razdvajam tko smije predložiti transakciju, tko je odobrava i tko je može potpisati. Poslovni ključevi ne smiju ovisiti o jednom privatnom telefonu, jednom hardverskom uređaju ili dostupnosti jednog direktora.",
+    },
+    {
+      number: "02",
+      title: "Watch-only pristup za računovodstvo",
+      copy: "Računovodstvu i financijama odvaja se isključivo watch-only deskriptor ili javni uvid u adrese i priljeve — dovoljan za praćenje stanja, provjeru transakcija i knjiženje, bez ikakve mogućnosti trošenja sredstava.",
+    },
+    {
+      number: "03",
+      title: "Pisani trag bez tajni u dokumentaciji",
+      copy: "Poslovni dokument bilježi tko ima koju ulogu, kako se odluka odobrava i kome idu stručna pitanja. Privatni ključevi, backup datoteke i passphraseovi nikada ne ulaze u taj dokument.",
+    },
+  ],
+} as const
 
 export const executiveSummarySections = [
   {

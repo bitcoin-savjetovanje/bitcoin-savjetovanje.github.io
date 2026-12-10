@@ -1,29 +1,31 @@
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   CalendarDays,
   Check,
   CheckCircle2,
-  ChevronDown,
   Compass,
   Copy,
   ListChecks,
   ShieldAlert,
   Sparkles,
+  X,
+  type LucideIcon,
 } from "lucide-react"
-import { Fragment, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 
 import { Bip110GuideArticle } from "@/components/guides/Bip110GuideArticle"
 import { GuideCoverFigure } from "@/components/guides/GuideCoverFigure"
 import { GuideHeadingLink } from "@/components/guides/GuideHeadingLink"
 import { GuideLightboxProvider } from "@/components/guides/GuideLightbox"
 import { GuideMidBreakCard } from "@/components/guides/GuideMidBreakCard"
-import { GuideMidV4VCard } from "@/components/guides/GuideMidV4VCard"
 import { GuideVisual } from "@/components/guides/GuideVisual"
 import { GuideMetaBadges } from "@/components/guides/GuideMetaBadges"
 import { GuideSectionVisual } from "@/components/guides/GuideSectionVisual"
 import { GuideStickyCta } from "@/components/guides/GuideStickyCta"
 import { GuideTableScrollArea } from "@/components/guides/GuideTableScrollArea"
+import { GuideTocMobile, GuideTocSidebar } from "@/components/guides/GuideToc"
 import { GuideVideoEmbed } from "@/components/guides/GuideVideoEmbed"
 import { Button } from "@/components/ui/button"
 import { BIP110_GUIDE_SLUG } from "@/content/bip110Guide"
@@ -36,7 +38,7 @@ import { resolveGuideTheme } from "@/content/guideVisuals"
 import {
   findGuide,
   guideHref,
-  guides,
+  resolveAdjacentGuides,
   type Guide,
   type GuideCodeBlock,
   type GuideSection,
@@ -47,6 +49,26 @@ import {
   slugifyHeading,
 } from "@/utils/readingTime"
 import { renderWithGlossary } from "@/utils/glossary"
+
+function guideConversationHref(guide: Guide): string {
+  switch (guide.category) {
+    case "Sigurnost i obitelj":
+      return `${CONVERSATION_PATH}?tema=sigurnost`
+    case "Život bez duga":
+      return `${CONVERSATION_PATH}?tema=dug`
+    case "Poslovanje":
+      return `${CONVERSATION_PATH}?tema=poslovno`
+    case "Neto imovina":
+      return `${CONVERSATION_PATH}?tema=imovina`
+    case "Bitcoin kao novac":
+      return `${CONVERSATION_PATH}?tema=bitcoin-kao-novac`
+    case "Osobni proračun nulte osnove":
+    case "Davanje":
+    case "Vrijeme i volatilnost":
+    default:
+      return `${CONVERSATION_PATH}?tema=osobno`
+  }
+}
 
 function linkSecurityProps(href: string) {
   if (/^https?:\/\//.test(href)) {
@@ -95,33 +117,11 @@ function isStandaloneFormula(text: string) {
   )
 }
 
-function isStandaloneKeySentence(text: string) {
-  const trimmed = text.trim()
-
-  if (isStandaloneFormula(trimmed) || trimmed.length > 145) {
-    return false
-  }
-
-  return (
-    /[.!?]$/.test(trimmed) &&
-    /\b(Bitcoin|Dug|Davanje|Cilj|Pravilo|Najvažnije|Dobar|Loše|Stvarni|Ne\s|Nije|Zato|Ako)\b/i.test(
-      trimmed
-    )
-  )
-}
-
-import type { LucideIcon } from "lucide-react"
-
 function renderGuideParagraph(paragraph: string, index: number) {
   return (
     <p
       key={`${index}-${paragraph.slice(0, 24)}`}
-      className={[
-        isStandaloneFormula(paragraph) ? "guide-formula-line" : null,
-        isStandaloneKeySentence(paragraph) ? "guide-key-sentence" : null,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={isStandaloneFormula(paragraph) ? "guide-formula-line" : undefined}
     >
       {renderWithGlossary(paragraph)}
     </p>
@@ -317,14 +317,14 @@ function GuideSectionVisualSlot({
 
 export function GuidePage({ guide }: { guide: Guide }) {
   const [readingProgress, setReadingProgress] = useState(0)
+  const [readingModeSlug, setReadingModeSlug] = useState<string | null>(null)
+  const readingMode = readingModeSlug === guide.slug
   const guideTheme = resolveGuideTheme(guide)
   const takeaways = getGuideTakeaways(guide)
   const guideHasSectionVisual = guide.sections.some((item) => item.visual)
   const midBreak = !guideHasSectionVisual ? getGuideMidBreak(guide) : undefined
   const midBreakSectionIndex =
     guide.sections.length >= 2 ? Math.min(1, guide.sections.length - 1) : -1
-  const midV4VSectionIndex =
-    guide.sections.length >= 4 ? Math.floor(guide.sections.length / 2) : -1
   const relatedGuides = guide.relatedSlugs
     .map((slug) => findGuide(slug))
     .filter((item): item is Guide => Boolean(item))
@@ -337,21 +337,79 @@ export function GuidePage({ guide }: { guide: Guide }) {
       })),
     ...(guide.tocExtraLinks ?? []),
   ]
-  const currentGuideIndex = guides.findIndex((item) => item.slug === guide.slug)
-  const previousGuide = guide.series
-    ? guide.series.prevSlug
-      ? findGuide(guide.series.prevSlug)
-      : undefined
-    : currentGuideIndex > 0
-      ? guides[currentGuideIndex - 1]
-      : undefined
-  const nextGuide = guide.series
-    ? guide.series.nextSlug
-      ? findGuide(guide.series.nextSlug)
-      : undefined
-    : currentGuideIndex >= 0 && currentGuideIndex < guides.length - 1
-      ? guides[currentGuideIndex + 1]
-      : undefined
+  const { previousGuide, nextGuide } = resolveAdjacentGuides(guide)
+
+  useEffect(() => {
+    if (readingMode) {
+      document.documentElement.dataset.readingMode = "focus"
+    } else {
+      delete document.documentElement.dataset.readingMode
+    }
+
+    return () => {
+      delete document.documentElement.dataset.readingMode
+    }
+  }, [readingMode])
+
+  useEffect(() => {
+    function isEditableElement(target: EventTarget | null): boolean {
+      if (!(target instanceof HTMLElement)) {
+        return false
+      }
+
+      if (target.isContentEditable) {
+        return true
+      }
+
+      const tag = target.tagName
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+        return true
+      }
+
+      return Boolean(
+        target.closest('[contenteditable="true"], [contenteditable=""]')
+      )
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (
+        document.querySelector(
+          'dialog[open], [role="dialog"][aria-modal="true"]'
+        )
+      ) {
+        return
+      }
+
+      if (
+        isEditableElement(event.target) ||
+        isEditableElement(document.activeElement)
+      ) {
+        return
+      }
+
+      if (event.key === "Escape") {
+        setReadingModeSlug(null)
+        return
+      }
+
+      if (
+        (event.key === "f" || event.key === "F") &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey &&
+        !event.shiftKey &&
+        !event.repeat
+      ) {
+        event.preventDefault()
+        setReadingModeSlug((prev) =>
+          prev === guide.slug ? null : guide.slug
+        )
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [guide.slug])
 
   useEffect(() => {
     function updateProgress() {
@@ -404,9 +462,28 @@ export function GuidePage({ guide }: { guide: Guide }) {
                 ? renderNonBreakingTerm(guide.title, "BIP-110")
                 : guide.title}
             </h1>
-            <p className="guide-hero__reading-time">
-              Vrijeme čitanja: {estimateGuideReadingMinutes(guide)} min
-            </p>
+            <div className="guide-hero__meta-row">
+              <p className="guide-hero__reading-time">
+                Vrijeme čitanja: {estimateGuideReadingMinutes(guide)} min
+              </p>
+              <button
+                type="button"
+                className="guide-focus-toggle"
+                aria-pressed={readingMode}
+                onClick={() =>
+                  setReadingModeSlug((prev) =>
+                    prev === guide.slug ? null : guide.slug
+                  )
+                }
+              >
+                <BookOpen className="size-3.5" aria-hidden="true" />
+                <span>
+                  {readingMode
+                    ? "Izađite iz načina čitanja (F)"
+                    : "Način čitanja (F)"}
+                </span>
+              </button>
+            </div>
             <GuideMetaBadges guide={guide} />
             <p className="hero-subtitle guide-hero__excerpt">{guide.excerpt}</p>
             {guide.heroPrimaryCta || guide.heroSecondaryCta ? (
@@ -540,36 +617,8 @@ export function GuidePage({ guide }: { guide: Guide }) {
           </section>
         ) : null}
         <GuideSecurityAlert guide={guide} />
-        {sectionLinks.length > 0 ? (
-          <details className="guide-toc-card guide-toc-details" open>
-            <summary className="guide-toc-details__summary">
-              <span className="guide-toc-details__title">
-                <GuidePictogram icon={ListChecks} />
-                <span>U ovom vodiču</span>
-                <span className="guide-toc-details__count tabular-nums">
-                  {sectionLinks.length} poglavlja
-                </span>
-              </span>
-              <ChevronDown
-                className="guide-toc-details__chevron size-4"
-                aria-hidden="true"
-              />
-            </summary>
-            <ol className="guide-toc-details__list">
-              {sectionLinks.map((section, idx) => (
-                <li key={`${section.id}-${idx}`}>
-                  <a href={`#${section.id}`}>
-                    <span className="guide-toc-details__num tabular-nums">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span>{section.heading}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </details>
-        ) : null}
-        <div className="guide-layout">
+        <GuideTocMobile sections={sectionLinks} />
+        <div id="guide-toc-heading" className="guide-layout">
           <div className="min-w-0">
             <div className="guide-sections-stack space-y-12">
               {guide.slug === BIP110_GUIDE_SLUG ? (
@@ -584,14 +633,11 @@ export function GuidePage({ guide }: { guide: Guide }) {
                   )
 
                   return (
-                    <Fragment key={`${sectionId}-${sectionIndex}`}>
-                      {sectionIndex === midV4VSectionIndex ? (
-                        <GuideMidV4VCard />
-                      ) : null}
-                      <section
-                        id={sectionId}
-                        className="guide-content-section scroll-mt-24"
-                      >
+                    <section
+                      key={`${sectionId}-${sectionIndex}`}
+                      id={sectionId}
+                      className="guide-content-section scroll-mt-24"
+                    >
                         <h2 className="guide-heading-with-icon guide-heading-with-anchor">
                           <span className="guide-heading-with-anchor__main">
                             <GuidePictogram icon={SectionIcon} />
@@ -889,7 +935,6 @@ export function GuidePage({ guide }: { guide: Guide }) {
                           ) : null}
                         </div>
                       </section>
-                    </Fragment>
                   )
                 })
               )}
@@ -1073,7 +1118,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
                     className="cta-primary w-full rounded-full sm:w-auto"
                   >
                     <a
-                      href={CONVERSATION_PATH}
+                      href={guideConversationHref(guide)}
                       className="justify-center text-center"
                       data-cta="guide-final-intro-call"
                     >
@@ -1098,9 +1143,26 @@ export function GuidePage({ guide }: { guide: Guide }) {
               </div>
             )}
           </div>
-          <GuideStickyCta readingProgress={readingProgress} />
+          <div className="guide-sidebar">
+            <GuideTocSidebar sections={sectionLinks} />
+            <GuideStickyCta
+              readingProgress={readingProgress}
+              conversationHref={guideConversationHref(guide)}
+            />
+          </div>
         </div>
       </div>
+      {readingMode ? (
+        <button
+          type="button"
+          className="guide-focus-exit"
+          onClick={() => setReadingModeSlug(null)}
+          aria-label="Izađite iz načina čitanja"
+        >
+          <X className="size-3.5" aria-hidden="true" />
+          <span>Izađite iz načina čitanja (F)</span>
+        </button>
+      ) : null}
       </article>
     </GuideLightboxProvider>
   )

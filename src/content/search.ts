@@ -1,20 +1,69 @@
-import { audiencePages } from "./audiences"
+import bip110RawSource from "./bip110-guide.txt?raw"
+import { BIP110_GUIDE_SLUG } from "./bip110Guide"
+import {
+  businessMoneyLayers,
+  businessSecurityQuestions,
+  entrepreneurFitContexts,
+  entrepreneurFounderFacts,
+  entrepreneurGuides,
+  entrepreneurResponsibilities,
+  entrepreneurServicePaths,
+  entrepreneurTriggers,
+  fictionalEntrepreneur,
+  securityRoles,
+} from "./entrepreneurs"
+import {
+  familyContinuityScope,
+  familyExample,
+  familyFinalCta,
+  familyFounder,
+  familyHero,
+  familyKnowledge,
+  familyLegalScope,
+  familyResponsibilityMap,
+  familySeo,
+  familyServicePaths,
+  familySituations,
+  familyStandardLayers,
+  familyStressTests,
+  familyUnderstandingLevels,
+  familyWorkBoundaries,
+} from "./family"
 import { guideHref, guides, type Guide, type GuideSection } from "./guides"
 import {
+  bitcoinMoneyTransition,
+  fictionalPersonalExample,
+  monthlyMoneyFlow,
+  personalAreaGroups,
+  personalBoundaries,
+  personalFounderFacts,
+  personalHeroFacts,
+  personalHeroFlow,
+  personalServicePaths,
+  personalStates,
+  personalStressScenarios,
+  writtenStandardPages,
+} from "./personal"
+import {
+  BITCOIN_GOLD_PATH,
   BITCOIN_MONEY_PATH,
   BITCOIN_STANDARD_CHECK_PATH,
   BITCOIN_TODAY_PATH,
   BUDGET_PATH,
   BUDGET_ZERO_PATH,
+  BUSINESS_AUDIENCE_PATH,
   BUSINESS_BITCOIN_PATH,
   BUSINESS_BITCOIN_ONE_PAGER_PATH,
+  CANON_PATH,
   CONVERSATION_PATH,
   CUSTODY_SECURITY_PATH,
   DEBT_PATH,
+  FAMILY_AUDIENCE_PATH,
   GIVING_PATH,
   MISSED_BITCOIN_PATH,
   NET_WORTH_PATH,
   PAVAO_PAHLJINA_PATH,
+  PERSONAL_AUDIENCE_PATH,
   PRIVACY_PATH,
   SAMPLE_PERSONAL_BITCOIN_STANDARD_PATH,
   SELF_CUSTODY_SERIES_PATH,
@@ -23,6 +72,7 @@ import {
   LONG_TERM_TREND_PATH,
   LONG_TERM_TREND_GUIDE_PATH,
   HOW_BITCOIN_WORKS_PATH,
+  bitcoinGoldSeo,
   bitcoinMoneySeo,
   bitcoinStandardCheckSeo,
   bitcoinTodaySeo,
@@ -30,6 +80,7 @@ import {
   budgetZeroSeo,
   businessBitcoinSeo,
   businessBitcoinOnePagerSeo,
+  canonSiteSeo,
   conversationSeo,
   custodySecuritySeo,
   debtSeo,
@@ -131,6 +182,24 @@ function sectionText(section: GuideSection): string {
   ])
 }
 
+function extractBip110SearchText(raw: string): string {
+  return raw
+    .trimEnd()
+    .split(/\n\s*\n/)
+    .filter((block) => !/^\[VIZUAL\s+\d+/i.test(block.trim()))
+    .map((block) =>
+      block
+        .split("\n")
+        .map((line) => line.trim())
+        .filter((line) => line && !/^Prompt za ImageGen:/i.test(line))
+        .join(" ")
+    )
+    .filter(Boolean)
+    .join(" ")
+}
+
+const bip110SearchText = extractBip110SearchText(bip110RawSource)
+
 function guideKeywords(guide: Guide) {
   return compact([
     guide.eyebrow,
@@ -146,6 +215,7 @@ function guideKeywords(guide: Guide) {
     guide.intro?.join(" "),
     guide.statusNotes?.join(" "),
     guide.sections.map(sectionText).join(" "),
+    guide.slug === BIP110_GUIDE_SLUG ? bip110SearchText : undefined,
     guide.faq?.map((item) => compact([item.question, item.answer])).join(" "),
     guide.disclaimer,
     guide.finalCtaTitle,
@@ -249,6 +319,15 @@ const pageEntries: SearchEntry[] = [
       "matematika potencije korjenovanje korijenska skala logaritam logaritamska skala sinus kosinus PL0 W0 R2 CAGR halving power law početnici interaktivni vodič",
   },
   {
+    title: plainTitle(bitcoinGoldSeo.title),
+    description: bitcoinGoldSeo.description,
+    href: BITCOIN_GOLD_PATH,
+    kind: "Stranica",
+    category: "Alati",
+    keywords:
+      "bitcoin zlato gram zlata satoshi demonetizacija power law logaritamska skala H12",
+  },
+  {
     title: plainTitle(howBitcoinWorksSeo.title),
     description: howBitcoinWorksSeo.description,
     href: HOW_BITCOIN_WORKS_PATH,
@@ -326,7 +405,7 @@ const pageEntries: SearchEntry[] = [
     kind: "Stranica",
     category: "Primjer rada",
     keywords:
-      "primjer osobnog bitcoin standarda rezultat rada struktura odluke",
+      "primjer osobnog bitcoin standarda rezultat rada struktura odluke ogledni standard pdf primjer marko ivana dokument 19 stranica",
   },
   {
     title: plainTitle(bitcoinStandardCheckSeo.title),
@@ -370,30 +449,205 @@ const pageEntries: SearchEntry[] = [
     category: "Privatnost",
     keywords: "podaci privatnost povjerljivost uvodni razgovor",
   },
+  {
+    title: plainTitle(canonSiteSeo.title),
+    description: canonSiteSeo.description,
+    href: CANON_PATH,
+    kind: "Stranica",
+    category: "Otvoreni rad",
+    keywords:
+      "kanon dnevnik provjere bitcoin core v32.1 debian 13 gnupg aes-256 psbt signet promjene mišljenja pgp",
+  },
 ]
 
-const audienceEntries: SearchEntry[] = audiencePages.map((page) => ({
-  title: page.title,
-  description: page.subtitle,
-  href: page.path,
-  kind: "Publika",
-  category: page.eyebrow,
-  keywords: compact([
-    page.problemTitle,
-    page.problems
-      .map((problem) => compact([problem.title, problem.text]))
-      .join(" "),
-    page.outcomeTitle,
-    page.outcomes
-      .map((outcome) => compact([outcome.title, outcome.text]))
-      .join(" "),
-    page.methodTitle,
-    page.methodSteps.map((step) => compact([step.title, step.text])).join(" "),
-    page.trustNote,
-    page.seo.title,
-    page.seo.description,
-  ]),
-}))
+const audienceEntries: SearchEntry[] = [
+  {
+    title: "Bitcoin imate. Sada uredite kako iz njega živite.",
+    description:
+      "Za osobu koja želi prijeći s povremenog kupovanja i držanja Bitcoina na sustav u kojem su prihod, proračun, dug, davanje, trošenje, imovina i sigurnost uređeni iz Bitcoin pozicije.",
+    href: PERSONAL_AUDIENCE_PATH,
+    kind: "Publika",
+    category: "ZA POJEDINCE KOJI VEĆ IMAJU BITCOIN",
+    keywords: compact([
+      "Bitcoin kao primarni novac za pojedinca osobni Bitcoin standard",
+      personalHeroFacts.join(" "),
+      personalHeroFlow
+        .map((step) => compact([step.title, step.copy]))
+        .join(" "),
+      personalStates
+        .map((state) =>
+          compact([state.title, state.intro, state.items.join(" ")])
+        )
+        .join(" "),
+      bitcoinMoneyTransition.asset.title,
+      bitcoinMoneyTransition.asset.items.join(" "),
+      bitcoinMoneyTransition.money.title,
+      bitcoinMoneyTransition.money.items.join(" "),
+      personalAreaGroups
+        .map((group) =>
+          compact([
+            group.title,
+            group.copy,
+            group.areas
+              .map((area) =>
+                compact([area.title, area.summary, area.items.join(" ")])
+              )
+              .join(" "),
+          ])
+        )
+        .join(" "),
+      monthlyMoneyFlow
+        .map((step) =>
+          compact([step.title, step.summary, step.details.join(" ")])
+        )
+        .join(" "),
+      fictionalPersonalExample.name,
+      fictionalPersonalExample.situation,
+      fictionalPersonalExample.before.join(" "),
+      fictionalPersonalExample.after.join(" "),
+      writtenStandardPages
+        .map((page) => compact([page.title, page.copy]))
+        .join(" "),
+      personalStressScenarios
+        .map((scenario) =>
+          compact([scenario.title, scenario.items.join(" ")])
+        )
+        .join(" "),
+      personalServicePaths
+        .map((service) =>
+          compact([
+            service.eyebrow,
+            service.title,
+            service.facts.join(" "),
+            service.copy,
+          ])
+        )
+        .join(" "),
+      personalFounderFacts.join(" "),
+      personalBoundaries.join(" "),
+    ]),
+  },
+  {
+    title: familyHero.title,
+    description: familySeo.description,
+    href: FAMILY_AUDIENCE_PATH,
+    kind: "Publika",
+    category: familyHero.eyebrow,
+    keywords: compact([
+      familySeo.title,
+      familySeo.description,
+      familyHero.lead,
+      familyHero.positioning,
+      familyHero.signals.join(" "),
+      familyHero.safetyNote,
+      familySituations
+        .map((item) => compact([item.title, item.copy]))
+        .join(" "),
+      familyUnderstandingLevels
+        .map((item) => compact([item.title, item.copy]))
+        .join(" "),
+      familyStandardLayers
+        .map((layer) =>
+          compact([layer.title, layer.intro, layer.items.join(" ")])
+        )
+        .join(" "),
+      familyExample.title,
+      familyExample.profile.join(" "),
+      familyExample.before.join(" "),
+      familyExample.after.join(" "),
+      familyExample.conclusion,
+      familyKnowledge.needed.join(" "),
+      familyKnowledge.notNeeded.join(" "),
+      familyResponsibilityMap
+        .map((item) => compact([item.title, item.items.join(" ")]))
+        .join(" "),
+      familyStressTests
+        .map((item) => compact([item.title, item.items.join(" ")]))
+        .join(" "),
+      familyServicePaths
+        .map((pathItem) =>
+          compact([
+            pathItem.eyebrow,
+            pathItem.title,
+            pathItem.copy,
+            pathItem.items.join(" "),
+          ])
+        )
+        .join(" "),
+      familyContinuityScope.join(" "),
+      familyLegalScope.join(" "),
+      familyWorkBoundaries.join(" "),
+      familyFounder.copy,
+      familyFounder.facts.join(" "),
+      familyFounder.quote,
+      familyFinalCta.title,
+      familyFinalCta.copy,
+      familyFinalCta.participationNote,
+    ]),
+  },
+  {
+    title: "Najprije razdvojite novac posla od novca vlasnika.",
+    description:
+      "Za poduzetnike kod kojih se privatne i poslovne odluke susreću u istoj osobi, ali ne smiju završiti u istoj bilanci, novčaniku ili sigurnosnom postupku.",
+    href: BUSINESS_AUDIENCE_PATH,
+    kind: "Publika",
+    category: "BITCOIN ZA PODUZETNIKE",
+    keywords: compact([
+      "Bitcoin za poduzetnike poslovne obveze dugoročni poslovni saldo privatni Bitcoin ovlasti sigurnost",
+      entrepreneurFitContexts
+        .map((context) =>
+          compact([
+            context.title,
+            context.copy,
+            "note" in context ? context.note : undefined,
+            "points" in context ? context.points.join(" ") : undefined,
+          ])
+        )
+        .join(" "),
+      businessMoneyLayers
+        .map((layer) =>
+          compact([
+            layer.label,
+            layer.title,
+            layer.copy,
+            "prompt" in layer ? layer.prompt : undefined,
+            layer.examples.join(" "),
+            "conclusion" in layer ? layer.conclusion : undefined,
+          ])
+        )
+        .join(" "),
+      entrepreneurTriggers
+        .map((trigger) => compact([trigger.title, trigger.copy]))
+        .join(" "),
+      fictionalEntrepreneur.name,
+      fictionalEntrepreneur.companyFacts.join(" "),
+      fictionalEntrepreneur.businessQuestions.join(" "),
+      fictionalEntrepreneur.personalQuestions.join(" "),
+      fictionalEntrepreneur.boundaryRules.join(" "),
+      securityRoles
+        .map((role) => compact([role.title, role.copy]))
+        .join(" "),
+      businessSecurityQuestions.join(" "),
+      entrepreneurServicePaths
+        .map((pathItem) =>
+          compact([
+            pathItem.context,
+            pathItem.title,
+            pathItem.copy,
+            "examples" in pathItem ? pathItem.examples.join(" ") : undefined,
+            "facts" in pathItem ? pathItem.facts : undefined,
+          ])
+        )
+        .join(" "),
+      entrepreneurGuides
+        .map((guide) => compact([guide.title, guide.copy]))
+        .join(" "),
+      entrepreneurFounderFacts.join(" "),
+      entrepreneurResponsibilities.advisory.join(" "),
+      entrepreneurResponsibilities.external.join(" "),
+    ]),
+  },
+]
 
 const guideEntries: SearchEntry[] = guides.map((guide) => ({
   title: guide.title,

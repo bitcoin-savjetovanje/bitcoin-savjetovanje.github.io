@@ -4,6 +4,8 @@ import {
   CalendarDays,
   Check,
   ChevronDown,
+  Clock3,
+  HeartHandshake,
   Minus,
   ShieldCheck,
 } from "lucide-react"
@@ -11,16 +13,21 @@ import type { SyntheticEvent } from "react"
 
 import { renderSaifedeanAmmousReference } from "@/components/SaifedeanAmmousReference"
 import { Seo } from "@/components/Seo"
+import { FamilySilenceDrill } from "@/components/family/FamilySilenceDrill"
 import { Button } from "@/components/ui/button"
 import {
   familyContinuityScope,
+  familyCrisisTimeline,
   familyExample,
   familyFinalCta,
   familyFounder,
   familyHero,
   familyKnowledge,
   familyLegalScope,
+  familyLifeChanges,
+  familyNonTechnicalPartner,
   familyResponsibilityMap,
+  familyRunbookResource,
   familySeo,
   familyServicePaths,
   familySituations,
@@ -139,6 +146,45 @@ function FamilyHero() {
   )
 }
 
+function FamilyNonTechnicalPartner() {
+  return (
+    <section
+      className="family-section family-partner-note"
+      aria-labelledby="family-partner-note-title"
+    >
+      <div className="family-partner-note__panel">
+        <div className="family-partner-note__header">
+          <span className="family-partner-note__badge" aria-hidden="true">
+            <HeartHandshake />
+          </span>
+          <div>
+            <p className="family-eyebrow">{familyNonTechnicalPartner.eyebrow}</p>
+            <h2 id="family-partner-note-title">
+              {familyNonTechnicalPartner.title}
+            </h2>
+            <p className="family-partner-note__intro">
+              {familyNonTechnicalPartner.intro}
+            </p>
+          </div>
+        </div>
+
+        <div className="family-partner-note__grid">
+          {familyNonTechnicalPartner.points.map((point) => (
+            <article key={point.title}>
+              <h3>{point.title}</h3>
+              <p>{point.copy}</p>
+            </article>
+          ))}
+        </div>
+
+        <p className="family-partner-note__closing">
+          {familyNonTechnicalPartner.closing}
+        </p>
+      </div>
+    </section>
+  )
+}
+
 function FamilySituations() {
   return (
     <section
@@ -249,6 +295,36 @@ function FamilyStandardLayers() {
                 </a>
               ) : null}
             </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+function FamilyCrisisTimeline() {
+  return (
+    <section
+      className="family-section family-crisis"
+      aria-labelledby="family-crisis-title"
+    >
+      <SectionHeading
+        eyebrow={familyCrisisTimeline.eyebrow}
+        id="family-crisis-title"
+        title={familyCrisisTimeline.title}
+        copy={familyCrisisTimeline.copy}
+      />
+
+      <ol className="family-crisis__timeline">
+        {familyCrisisTimeline.stages.map((stage, index) => (
+          <li key={stage.period} className="family-crisis__stage">
+            <div className="family-crisis__marker" aria-hidden="true">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <Clock3 />
+            </div>
+            <p className="family-crisis__period">{stage.period}</p>
+            <h3>{stage.title}</h3>
+            <p>{stage.copy}</p>
           </li>
         ))}
       </ol>
@@ -379,7 +455,7 @@ function FamilyResponsibilityMap() {
         eyebrow="PISANI REZULTAT"
         id="family-responsibility-title"
         title="Kako izgleda obiteljska karta odgovornosti?"
-        copy="U sklopu pisanog osobnog Bitcoin standarda može se urediti jedna sažeta obiteljska stranica. Ona određuje razumijevanje, uloge, prvi korak i provjeru, ali ne sadrži podatke za pristup sredstvima."
+        copy="U sklopu pisanog osobnog Bitcoin standarda uređujemo sažetu obiteljsku stranicu. Ona određuje razumijevanje, uloge, prvi korak i provjeru, ali nikada ne sadrži podatke za pristup sredstvima."
       />
 
       <div className="family-responsibility__layout">
@@ -434,14 +510,55 @@ function FamilyResponsibilityMap() {
         </figure>
       </div>
 
-      <a
-        href="/primjer-osobnog-bitcoin-standarda/"
-        className="family-text-link family-responsibility__sample-link"
-        data-link="family-sample-standard-full"
-      >
-        Pogledajte cijeli izmišljeni ogledni standard
-        <ArrowUpRight aria-hidden="true" />
-      </a>
+      <div className="family-responsibility__resources">
+        <a
+          href="/primjer-osobnog-bitcoin-standarda/"
+          className="family-text-link family-responsibility__sample-link"
+          data-link="family-sample-standard-full"
+        >
+          Pogledajte cijeli izmišljeni ogledni standard
+          <ArrowUpRight aria-hidden="true" />
+        </a>
+
+        <aside className="family-runbook-callout">
+          <p className="family-eyebrow">{familyRunbookResource.eyebrow}</p>
+          <h3>{familyRunbookResource.title}</h3>
+          <p>{familyRunbookResource.copy}</p>
+          <a
+            href={familyRunbookResource.href}
+            className="family-text-link"
+            data-link="family-zero-secret-runbook"
+          >
+            {familyRunbookResource.label}
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+        </aside>
+      </div>
+    </section>
+  )
+}
+
+function FamilyLifeChanges() {
+  return (
+    <section
+      className="family-section family-life-changes"
+      aria-labelledby="family-life-changes-title"
+    >
+      <SectionHeading
+        eyebrow={familyLifeChanges.eyebrow}
+        id="family-life-changes-title"
+        title={familyLifeChanges.title}
+        copy={familyLifeChanges.copy}
+      />
+
+      <div className="family-life-changes__grid">
+        {familyLifeChanges.items.map((item) => (
+          <article key={item.title} className="family-life-changes__card">
+            <h3>{item.title}</h3>
+            <p>{item.copy}</p>
+          </article>
+        ))}
+      </div>
     </section>
   )
 }
@@ -527,7 +644,7 @@ function FamilyServicePaths() {
       </div>
       <p className="family-services__note">
         Ne morate unaprijed znati koji vam oblik rada treba. Individualni
-        razgovor služi upravo tome.
+        razgovor sa mnom služi upravo tome.
       </p>
     </section>
   )
@@ -547,7 +664,7 @@ function FamilyLegalBoundaries() {
       <div className="family-legal__scope">
         <article>
           <h3>Obiteljski i sigurnosni kontinuitet</h3>
-          <p>Bitcoin Savjetovanje može pomoći urediti:</p>
+          <p>U zajedničkom radu pomažem vam urediti:</p>
           <ul>
             {familyContinuityScope.map((item) => (
               <li key={item}>{item}</li>
@@ -567,12 +684,9 @@ function FamilyLegalBoundaries() {
 
       <blockquote>
         Pisani osobni Bitcoin standard nije oporuka niti pravni dokument. On
-        može jasno pokazati koja pitanja treba urediti s odvjetnikom, javnim
+        može jasno pokazati koja pitanja trebate urediti s odvjetnikom, javnim
         bilježnikom ili drugim odgovarajućim stručnjakom.
       </blockquote>
-      <p className="family-legal__expert-note">
-        Za porezna i pravna pitanja trebate odgovarajuće stručnjake.
-      </p>
 
       <div className="family-legal__boundaries">
         <h3>Granice rada</h3>
@@ -622,7 +736,7 @@ function FamilyFounder() {
       </figure>
 
       <div>
-        <p className="family-eyebrow">Tko vodi razgovor</p>
+        <p className="family-eyebrow">Tko radi s vama</p>
         <h2 id="family-founder-title">{familyFounder.name}</h2>
         <p className="family-founder__lead">{familyFounder.copy}</p>
         <ul>
@@ -707,13 +821,17 @@ export function FamilyPage() {
       <article className="family-page">
         <FamilyHero />
         <div className="family-shell family-page__flow">
+          <FamilyNonTechnicalPartner />
           <FamilySituations />
           <FamilySharedUnderstanding />
           <FamilyStandardLayers />
+          <FamilyCrisisTimeline />
           <FamilyExample />
           <FamilyKnowledgeBoundaries />
           <FamilyResponsibilityMap />
+          <FamilyLifeChanges />
           <FamilyStressTest />
+          <FamilySilenceDrill />
           <FamilyServicePaths />
           <FamilyLegalBoundaries />
           <FamilyFounder />

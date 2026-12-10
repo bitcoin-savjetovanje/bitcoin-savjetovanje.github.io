@@ -16,6 +16,8 @@ export function DoubleSpendLab({ unlocked, onUnlock }: DoubleSpendLabProps) {
   const [sentToMarko, setSentToMarko] = useState(false)
   const [bankBlocked, setBankBlocked] = useState(false)
   const [rejectedDoubleSpend, setRejectedDoubleSpend] = useState(false)
+  const [hasAttemptedBitcoinDoubleSpend, setHasAttemptedBitcoinDoubleSpend] =
+    useState(false)
   const [triedModes, setTriedModes] = useState<Record<LedgerMode, boolean>>({
     file: true,
     bank: false,
@@ -59,6 +61,7 @@ export function DoubleSpendLab({ unlocked, onUnlock }: DoubleSpendLabProps) {
     if (recipient === "ana") {
       if (mode === "bitcoin" && sentToMarko) {
         setRejectedDoubleSpend(true)
+        setHasAttemptedBitcoinDoubleSpend(true)
         setStatusMessage(
           "Mreža odbija slanje Ani: novac je već zabilježen na Marka. Dvostruko trošenje je spriječeno bez posrednika."
         )
@@ -75,6 +78,9 @@ export function DoubleSpendLab({ unlocked, onUnlock }: DoubleSpendLabProps) {
     } else {
       if ((mode === "bank" || mode === "bitcoin") && sentToAna) {
         setRejectedDoubleSpend(true)
+        if (mode === "bitcoin") {
+          setHasAttemptedBitcoinDoubleSpend(true)
+        }
         setStatusMessage(
           mode === "bank"
             ? "Banka je odbila drugi prijenos Marku jer u svojoj tablici vidi da ste novac već poslali Ani."
@@ -99,11 +105,16 @@ export function DoubleSpendLab({ unlocked, onUnlock }: DoubleSpendLabProps) {
       triedModes.file &&
       triedModes.bank &&
       triedModes.bitcoin &&
-      (sentToAna || sentToMarko)
+      hasAttemptedBitcoinDoubleSpend
     ) {
       onUnlock()
     }
-  }, [unlocked, triedModes, sentToAna, sentToMarko, onUnlock])
+  }, [
+    unlocked,
+    triedModes,
+    hasAttemptedBitcoinDoubleSpend,
+    onUnlock,
+  ])
 
   const middleLabel =
     mode === "file"
@@ -419,7 +430,16 @@ export function DoubleSpendLab({ unlocked, onUnlock }: DoubleSpendLabProps) {
             aria-hidden="true"
           />
         )}
-        <p className="text-foreground">{statusMessage}</p>
+        <p className="text-foreground">
+          {statusMessage}
+          {!unlocked ? (
+            <span className="mt-1 block text-xs text-muted-foreground">
+              Za dovršetak laboratorija isprobajte sva tri modela i u zajedničkoj
+              knjizi pokušajte poslati istu jedinicu i Ani i Marku tako da drugi
+              prijenos bude odbijen.
+            </span>
+          ) : null}
+        </p>
       </div>
     </div>
   )

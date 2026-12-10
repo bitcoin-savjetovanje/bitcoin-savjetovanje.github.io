@@ -1,6 +1,6 @@
 import { trendSectionWidth } from "@/components/long-term-trend/trendLayout"
 import { formatDate } from "@/lib/formatDate"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useState, type CSSProperties } from "react"
 import {
   Repeat2,
   Blocks,
@@ -20,6 +20,7 @@ import { ModelLineDetails } from "./ModelLineDetails"
 import type { Pl0HistorySummary } from "@/lib/pl0History"
 import { Pl0History } from "@/components/long-term-trend/Pl0History"
 import { usePl0History } from "@/components/long-term-trend/usePl0History"
+import { BandNarrowingCard } from "@/components/long-term-trend/BandNarrowingCard"
 import { CurrentTrendInterpretation } from "@/components/long-term-trend/CurrentTrendInterpretation"
 import {
   BLOCKS_PER_HALVING,
@@ -169,7 +170,7 @@ function snapshotDate(
 
 function ResultItem({ label, value }: { label: string; value: string }) {
   return (
-    <div className="min-w-0 border-b border-border/60 py-3 last:border-b-0">
+    <div className="min-w-0 border-b border-border/40 py-3.5 last:border-b-0">
       <dt className="text-sm leading-5 text-muted-foreground">{label}</dt>
       <dd className="mt-1 text-base font-semibold break-words text-foreground tabular-nums">
         {value}
@@ -178,14 +179,29 @@ function ResultItem({ label, value }: { label: string; value: string }) {
   )
 }
 
+const HORIZON_BAR_SCALE: Record<number, number> = {
+  1: 0.22,
+  5: 0.46,
+  10: 0.72,
+  30: 1,
+}
+
 function ProjectionCard({
+  years,
   label,
   targetDate,
   targetPrice,
   annualRate,
 }: ProjectionCardData) {
+  const barScale = HORIZON_BAR_SCALE[years] ?? 0.5
   return (
-    <article className="trend-projection-card rounded-2xl p-4 sm:p-6">
+    <article className="trend-projection-card rounded-2xl p-5 sm:p-7">
+      <div className="mb-4 h-[2px] w-full" aria-hidden="true">
+        <span
+          className="block h-full w-full origin-left rounded-full bg-[var(--series-ink)] opacity-45"
+          style={{ transform: `scaleX(${barScale})` }}
+        />
+      </div>
       <h4 className="text-sm font-semibold text-foreground sm:text-base">
         {label} unaprijed
       </h4>
@@ -196,7 +212,7 @@ function ProjectionCard({
         godišnje složeno (CAGR)
       </p>
 
-      <dl className="mt-5 border-t border-border/60 pt-4">
+      <dl className="mt-6 border-t border-border/45 pt-4">
         <div>
           <dt className="text-xs font-medium text-muted-foreground">
             Ciljna PL0 vrijednost
@@ -229,7 +245,7 @@ function ModelGrowthSections({
     <>
       <div
         id="rast-pl0"
-        className="trend-model mt-10 scroll-mt-24 border-t border-border/70 pt-10 sm:mt-12 sm:pt-12"
+        className="trend-model trend-reveal-section mt-14 scroll-mt-32 border-t border-border/60 pt-12 sm:mt-16 sm:pt-14"
       >
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
@@ -262,7 +278,7 @@ function ModelGrowthSections({
         </div>
 
         <div
-          className="mt-6 grid gap-3 min-[368px]:grid-cols-2 xl:grid-cols-4"
+          className="trend-stagger-grid mt-7 grid gap-4 min-[368px]:grid-cols-2 sm:gap-5 xl:grid-cols-4"
           aria-live="polite"
         >
           {projectionModel.horizons.map((projection) => (
@@ -273,17 +289,11 @@ function ModelGrowthSections({
             />
           ))}
         </div>
-
-        <p className="mt-5 max-w-4xl text-sm leading-6 text-pretty text-muted-foreground">
-          Ova stopa ne polazi od tržišne cijene, nego od današnje PL0
-          vrijednosti. Prikazuje isključivo matematički rast središnje putanje
-          modela i nije prognoza tržišnog prinosa.
-        </p>
       </div>
 
       <div
         id="pl0-projekcije"
-        className="trend-price mt-10 scroll-mt-24 border-t border-border/70 pt-10 sm:mt-12 sm:pt-12"
+        className="trend-price trend-reveal-section mt-14 scroll-mt-32 border-t border-border/60 pt-12 sm:mt-16 sm:pt-14"
       >
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
@@ -321,7 +331,7 @@ function ModelGrowthSections({
         </div>
 
         <div
-          className="mt-6 grid gap-3 min-[368px]:grid-cols-2 xl:grid-cols-4"
+          className="trend-stagger-grid mt-7 grid gap-4 min-[368px]:grid-cols-2 sm:gap-5 xl:grid-cols-4"
           aria-live="polite"
         >
           {projectionModel.horizons.map((projection) => (
@@ -332,12 +342,6 @@ function ModelGrowthSections({
             />
           ))}
         </div>
-
-        <p className="mt-5 max-w-4xl text-sm leading-6 text-pretty text-muted-foreground">
-          Stopa je matematički odnos današnje tržišne cijene i buduće PL0
-          vrijednosti modela. Nije prognoza tržišnog prinosa niti jamstvo buduće
-          cijene.
-        </p>
       </div>
     </>
   )
@@ -481,6 +485,7 @@ function TrendCalculator({
   const [manualSelection, setSelection] = useState<Selection | null>(null)
   const [hDraft, setHDraft] = useState<string | null>(null)
   const [daysDraft, setDaysDraft] = useState<string | null>(null)
+  const [resetTick, setResetTick] = useState(0)
   const date = snapshotDate(snapshot, mapper)
   const measuredBlock = snapshot?.chain.value?.height
   const block =
@@ -633,7 +638,18 @@ function TrendCalculator({
     setSelection(null)
     setHDraft(null)
     setDaysDraft(null)
+    setResetTick((tick) => tick + 1)
   }
+
+  const blockProgress = `${((selection.block / MAX_BLOCK_HEIGHT) * 100).toFixed(2)}%`
+  const quickJumps = [
+    { label: "Geneza (2009.)", block: 0 },
+    { label: "H1 (2012.)", block: 210_000 },
+    { label: "H4 (2024.)", block: 840_000 },
+    { label: "Danas", block: liveState.block, isToday: true },
+    { label: "H6 (~2032.)", block: 1_260_000 },
+    { label: "H10 (~2048.)", block: 2_100_000 },
+  ] as const
 
   return (
     <section className="border-b border-border/70 bg-background">
@@ -662,16 +678,18 @@ function TrendCalculator({
           </div>
         )}
 
-        <Pl0History history={history} failed={historyFailed} />
+        <BandNarrowingCard />
 
         <ModelGrowthSections
           liveState={liveState}
           projectionModel={projectionModel}
         />
 
+        <Pl0History history={history} failed={historyFailed} />
+
         <div
           id="h-time-kalkulator"
-          className="mt-10 scroll-mt-24 border-t border-border/70 pt-10 sm:mt-12 sm:pt-12"
+          className="trend-reveal-section mt-14 scroll-mt-32 border-t border-border/60 pt-12 sm:mt-16 sm:pt-14"
         >
           <div className="mb-8 max-w-3xl sm:mb-10">
             <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary">
@@ -687,27 +705,27 @@ function TrendCalculator({
             </p>
           </div>
 
-          <div className="rounded-2xl bg-card p-4 shadow-[var(--shadow-border)] sm:p-6">
-            <div className="grid gap-4 lg:grid-cols-[0.82fr_1.18fr]">
-              <div className="rounded-2xl bg-muted/55 p-5 sm:p-6">
-                <div className="flex flex-col gap-3 border-b border-border/70 pb-5 sm:flex-row sm:items-start sm:justify-between">
+          <div className="trend-surface-card rounded-2xl border border-border/75 bg-card p-5 sm:p-8">
+            <div className="grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-8">
+              <div className="rounded-xl bg-muted/35 p-5 sm:p-6">
+                <div className="flex flex-col gap-3 pb-2 sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <h3 className="text-xl font-semibold text-foreground">
                       Unesite vrijeme ili blok
                     </h3>
                     <p
-                      className="mt-1.5 text-sm leading-6 text-muted-foreground"
+                      className="mt-1.5 flex items-center gap-2 text-sm leading-6 text-muted-foreground"
                       role="status"
                       aria-live="polite"
                     >
-                      <span
-                        className={`mr-2 inline-block size-2 rounded-full ${
-                          liveState.isLive
-                            ? "bg-[var(--trend-pl0)]"
-                            : "bg-[var(--trend-accent)]"
-                        }`}
-                        aria-hidden="true"
-                      />
+                      {liveState.isLive ? (
+                        <span className="trend-live-dot" aria-hidden="true" />
+                      ) : (
+                        <span
+                          className="inline-block size-2 shrink-0 rounded-full bg-[var(--trend-accent)]"
+                          aria-hidden="true"
+                        />
+                      )}
                       {status}
                     </p>
                   </div>
@@ -715,10 +733,14 @@ function TrendCalculator({
                     type="button"
                     variant="outline"
                     size="lg"
-                    className="min-h-11 self-start px-4"
+                    className="min-h-11 self-start px-4 transition-transform duration-150 active:scale-[0.96]"
                     onClick={resetToToday}
                   >
-                    <RefreshCw className="size-4" aria-hidden="true" />
+                    <RefreshCw
+                      className="size-4 transition-transform duration-300"
+                      style={{ transform: `rotate(${resetTick * 180}deg)` }}
+                      aria-hidden="true"
+                    />
                     Danas
                   </Button>
                 </div>
@@ -806,34 +828,75 @@ function TrendCalculator({
                   </label>
                 </div>
 
-                <label className="mt-6 block border-t border-border/70 pt-6">
-                  <span className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-foreground">
-                    <span className="flex items-center gap-2">
-                      <Blocks
-                        className="size-4 text-primary"
-                        aria-hidden="true"
-                      />
-                      Visina bloka
+                <div className="mt-7 border-t border-border/45 pt-6">
+                  <div
+                    className="mb-4 flex flex-wrap gap-1.5"
+                    role="group"
+                    aria-label="Brzi odabir epohe"
+                  >
+                    {quickJumps.map((jump) => {
+                      const isToday = "isToday" in jump && jump.isToday
+                      const active = isToday
+                        ? manualSelection === null
+                        : Math.abs(selection.block - jump.block) < 1000 &&
+                          manualSelection !== null
+                      return (
+                        <button
+                          key={jump.label}
+                          type="button"
+                          aria-pressed={active}
+                          className="trend-chip"
+                          onClick={() => {
+                            if (isToday) resetToToday()
+                            else {
+                              setHDraft(null)
+                              setDaysDraft(null)
+                              applyBlock(jump.block)
+                            }
+                          }}
+                        >
+                          {jump.label}
+                        </button>
+                      )
+                    })}
+                  </div>
+
+                  <label className="block">
+                    <span className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-foreground">
+                      <span className="flex items-center gap-2">
+                        <Blocks
+                          className="size-4 text-primary"
+                          aria-hidden="true"
+                        />
+                        Visina bloka
+                      </span>
+                      <output className="rounded-full bg-background px-3 py-1.5 text-sm font-semibold tabular-nums shadow-[var(--shadow-border)]">
+                        {numberFormatter.format(selection.block)}
+                      </output>
                     </span>
-                    <output className="rounded-full bg-background px-3 py-1.5 text-sm font-semibold tabular-nums shadow-[var(--shadow-border)]">
-                      {numberFormatter.format(selection.block)}
-                    </output>
-                  </span>
-                  <input
-                    className="h-11 w-full cursor-pointer accent-primary disabled:cursor-wait disabled:opacity-60"
-                    type="range"
-                    min={0}
-                    max={MAX_BLOCK_HEIGHT}
-                    step={100}
-                    value={selection.block}
-                    onChange={(event) => applyBlock(Number(event.target.value))}
-                    aria-label="Visina bloka"
-                  />
-                  <span className="mt-1 flex justify-between text-xs text-muted-foreground tabular-nums">
-                    <span>0</span>
-                    <span>{numberFormatter.format(MAX_BLOCK_HEIGHT)}</span>
-                  </span>
-                </label>
+                    <input
+                      className="trend-range"
+                      type="range"
+                      min={0}
+                      max={MAX_BLOCK_HEIGHT}
+                      step={100}
+                      value={selection.block}
+                      style={{ "--range-progress": blockProgress } as CSSProperties}
+                      onChange={(event) => applyBlock(Number(event.target.value))}
+                      aria-label="Visina bloka"
+                    />
+                    <span
+                      className="mt-1 flex justify-between text-xs text-muted-foreground tabular-nums"
+                      aria-hidden="true"
+                    >
+                      <span>H0</span>
+                      <span>H8</span>
+                      <span>H17</span>
+                      <span>H25</span>
+                      <span>H33</span>
+                    </span>
+                  </label>
+                </div>
               </div>
 
               <div className="p-1 sm:p-2" aria-live="polite">
@@ -847,7 +910,7 @@ function TrendCalculator({
                   </h3>
                 </div>
 
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2">
                   <div className="trend-price trend-value-panel rounded-2xl p-5 sm:p-6">
                     <p className="flex items-center gap-2 text-sm font-medium text-foreground">
                       <TrendMark series="price" />
@@ -868,8 +931,8 @@ function TrendCalculator({
                   </div>
                 </div>
 
-                <div className="mt-4 grid gap-3 md:grid-cols-3">
-                  <dl className="rounded-2xl bg-background px-5 py-3 shadow-[var(--shadow-border)] sm:px-6">
+                <div className="trend-stagger-grid mt-5 grid gap-4 md:grid-cols-3">
+                  <dl className="rounded-xl border border-border/45 bg-muted/20 px-5 py-3.5 sm:px-6">
                     <ResultItem
                       label="Datum"
                       value={formatDate(selection.date) ?? "—"}
@@ -884,7 +947,7 @@ function TrendCalculator({
                     />
                   </dl>
 
-                  <dl className="rounded-2xl bg-background px-5 py-3 shadow-[var(--shadow-border)] sm:px-6">
+                  <dl className="rounded-xl border border-border/45 bg-muted/20 px-5 py-3.5 sm:px-6">
                     <ResultItem
                       label="Posljednji halving"
                       value={results.halvingLabel}
@@ -903,7 +966,7 @@ function TrendCalculator({
                     />
                   </dl>
 
-                  <dl className="rounded-2xl bg-background px-5 py-3 shadow-[var(--shadow-border)] sm:px-6">
+                  <dl className="rounded-xl border border-border/45 bg-muted/20 px-5 py-3.5 sm:px-6">
                     <ResultItem
                       label="Nagrada po bloku"
                       value={`${new Intl.NumberFormat("hr-HR", {
@@ -914,10 +977,25 @@ function TrendCalculator({
                       label="Količina u optjecaju"
                       value={`${numberFormatter.format(Math.floor(results.supply))} BTC`}
                     />
-                    <ResultItem
-                      label="Iskopano od 21 milijun"
-                      value={`${results.mined.toFixed(6).replace(".", ",")} %`}
-                    />
+                    <div className="min-w-0 border-b border-border/40 py-3.5 last:border-b-0">
+                      <dt className="text-sm leading-5 text-muted-foreground">
+                        Iskopano od 21 milijun
+                      </dt>
+                      <dd className="mt-1 text-base font-semibold break-words text-foreground tabular-nums">
+                        {`${results.mined.toFixed(6).replace(".", ",")} %`}
+                        <span
+                          className="mt-2 block h-1.5 w-full overflow-hidden rounded-full bg-muted"
+                          aria-hidden="true"
+                        >
+                          <span
+                            className="block h-full w-full origin-left rounded-full bg-[var(--trend-pl0)] transition-transform duration-200"
+                            style={{
+                              transform: `scaleX(${Math.max(0, Math.min(1, results.mined / 100))})`,
+                            }}
+                          />
+                        </span>
+                      </dd>
+                    </div>
                   </dl>
                 </div>
               </div>

@@ -2,7 +2,7 @@ import type { Guide } from "../guides"
 import { PRIMARY_CTA } from "../site"
 
 const recoveryDrillSafetyNote =
-  "Ovaj vodič objašnjava postupak potpune obnove sustava na zamjenskim računalima, izradu priručnika bez tajni i godišnju vježbu kontinuiteta za Bitcoin Core v32.1. Sve tehničke provjere, naredbe i vježbe s drugim osobama izvodite isključivo nad praznim vježbenim novčanikom ili na Signet odnosno Regtest mreži bez stvarnih sredstava. Savjetovanje nikada ne traži vaš privatni ključ, .dat ili .gpg sigurnosne kopije, wallet passphrase, GPG lozinku, početne riječi ni pristup uređajima."
+  "Ovaj vodič objašnjava postupak potpune obnove sustava na zamjenskim računalima, izradu priručnika bez tajni i godišnju vježbu kontinuiteta za Bitcoin Core v32.1. Sve tehničke provjere, naredbe i vježbe s drugim osobama izvodite isključivo nad praznim vježbenim novčanikom ili na Signet odnosno Regtest mreži bez stvarnih sredstava. Savjetovanje nikada ne traži vaš privatni ključ, neomotane .dat sigurnosne kopije, wallet passphrase, GPG lozinku, početne riječi ni pristup uređajima."
 
 export const oporavakBezIzvornihRacunalaIGodisnjaVjezbaGuide: Guide = {
   slug: "oporavak-bez-izvornih-racunala-i-godisnja-vjezba",
@@ -135,7 +135,7 @@ export const oporavakBezIzvornihRacunalaIGodisnjaVjezbaGuide: Guide = {
       heading: "Od .gpg datoteke do novog potpisa: kako teče potpuna obnova",
       body: [
         "Kada oba izvorna računala nestanu, redoslijed spašavanja mora biti hladan i mehanički. Nema pogađanja koji je prozor otvoren, nema spajanja USB-a sa šifriranom kopijom u nasumični preglednik i nema žurbe prema online stroju.",
-        "Prvi dio posla odvija se isključivo na čistom offline računalu. Možete podići svježi, neovisno provjereni Debian Stable ili verificirani Vault v0.9.0 u Live RAM-u na običnom x86-64 računalu bez mrežne kartice odnosno bez ikakve internetske veze. Na taj sustav donosite jednu fizičku kopiju konačne .gpg datoteke (primjerice s rezervnog USB-a ili optičkog CD-R diska; ako je dodatna kopija u oblaku, na online računalu skidate samo šifriranu .gpg datoteku na prazan prijenosni medij i nosite je na offline stroj).",
+        "Prvi dio posla odvija se isključivo na čistom offline računalu. Možete podići svježi, neovisno provjereni Debian Stable ili verificirani Vault v0.9.0 u Live RAM-u na običnom x86-64 računalu bez mrežne kartice odnosno bez ikakve internetske veze. Budući da je sama .gpg datoteka bezopasna i ne spada u osjetljive podatke, možete je dohvatiti s bilo kojeg mjesta na kojem ste je ostavili — iz oblaka, e-pošte, s NAS-a, rezervnog USB-a ili optičkog CD-R diska — prenijeti na prazan prijenosni medij i unijeti u offline računalo, gdje se jedino i radi njezino dešifriranje lozinkom.",
         "Upravo se ovdje vidi zašto smo od početka inzistirali na zrelim, otvorenim standardima. Vault v0.9.0 za vanjsku zaštitu koristi standardni OpenPGP AES-256 CFB+MDC format i po potrebi GNU TAR pakiranje. To znači da za dvadeset godina uopće ne ovisite o tome hoće li Vault projekt postojati. Bilo koji standardni GnuPG na bilo kojem Linuxu, macOS-u ili Windowsu otvara vašu .gpg datoteku istom naredbom gpg --decrypt. Ako ste koristili više GPG slojeva, otvarate ih strogo obrnutim redom — od najvanjskijeg sloja prema unutarnjem — i po potrebi raspakirate .tar arhivu dok ne dobijete izvornu .dat datoteku novčanika.",
         "Dobivenu .dat datoteku učitavate u Bitcoin Core v32.1 na offline računalu putem File → Restore Wallet (ili RPC naredbe restorewallet), pod novim jasnim lokalnim imenom. Zatim na novom online računalu podižete svježi Bitcoin Core čvor — najkraći lanac povjerenja daje čisti Debian Stable s ručno verificiranim Bitcoin Coreom v32.1 iz potpisa graditelja (guix.sigs). Ako razmatrate namjenski Node v0.1.0-rc.5, morate znati točno stanje prije nego što ga upotrijebite za zamjenu stvarnog sustava: Node RC5 trenutačno ima PGP potpis na čekanju (objavljeni SHA-256 potvrđuje samo podudaranje datoteke sa stranicom izdanja, ne i kriptografski identitet izdavača), a bajt-identična neovisna ponovna izgradnja (reproducible build) za Vault v0.9.0 i Node v0.1.0-rc.5 još nije demonstrirana. Zato za stvarni zamjenski čvor danas birajte čisti Debian Stable ili najprije prođite četverostupanjsku provjeru i upute iz 9. dijela serijala. Kada se čvor sinkronizira, s obnovljenog offline potpisnika izvozite čistu javnu watch-only kopiju (File → Export watch-only wallet na prijenosni USB) i otvarate je na novom Nodeu kroz Restore Wallet. Prije ikakvog slanja uspoređujete cijelu adresu primanja znak po znak na oba računala.",
         "Što ako nemate prethodno sinkronizirani watch-only.dat sa starog online Nodea, nego izvozite watch-only.dat s upravo obnovljenog offline potpisnika — ili imate samo javne deskriptore za uvoz naredbom importdescriptors? Tu leži važna tehnička razlika u scenariju kada su oba izvorna računala nestala: .gpg kopija offline potpisnika u praksi je izrađena prije uplata ili bez kasnije sinkronizirane povijesti online čvora. Zato watch-only.dat izvezen s obnovljenog offline potpisnika nosi samo lokalnu povijest i stari block locator tog offline novčanika, a ne aktualni vrh lanca ni uplate primljene dok je potpisnik bio izvan mreže. Učitate li takav watch-only.dat (ili uvezete deskriptore) na novi obrezani (pruned) Node čiji je pruneheight iznad vremena nastanka ili zadnjeg bloka offline novčanika, Bitcoin Core i dalje zahtijeva povijesne blokove i pada s greškom obrezivanja dok ih ponovno ne dobije. Prepreka nestaje samo uz puni arhivski čvor iz četvrtog dijela serijala — ili uz prethodno sinkronizirani watch-only.dat backup sa starog online Nodea iznad pruneheight granice novog čvora.",
@@ -264,8 +264,8 @@ Za potpuni oporavak i trošenje potrebna su 3 neovisna dijela:
 1) jedna konačna .gpg datoteka + 2) GPG lozinka A + 3) Core wallet passphrase.
 
 ## 1. Odvojene generičke lokacije artefakata
-- Šifrirana .gpg kopija (C1): [npr. Vanjski medij 1 — kućni sef]
-- Šifrirana .gpg kopija (C2): [npr. Optički disk / USB 2 — obiteljska lokacija izvan doma]
+- Šifrirana .gpg kopija (C1): [npr. Oblak / e-pošta / kućni NAS — bezopasna datoteka, može biti bilo gdje]
+- Šifrirana .gpg kopija (C2): [npr. Lokalni USB / optički disk — fizička pričuva radi dostupnosti]
 - GPG lozinka A (kopija 1 / 2): [npr. Zapečaćena omotnica A1 — fascikl X] / [Omotnica A2 — čuvar]
 - Core wallet passphrase (kopija 1 / 2): [npr. Zapečaćena omotnica C1 — lokacija Y] / [Omotnica C2]
 - Watch-only Node i oznake: [npr. Online računalo u radnoj sobi + odvojeni watch-only backup]
@@ -495,7 +495,7 @@ Za potpuni oporavak i trošenje potrebna su 3 neovisna dijela:
   finalCtaTitle:
     "Želite provjeriti drži li vaš priručnik bez tajni i plan zamjene računala vodu?",
   finalCtaPrompt:
-    "U uvodnom razgovoru možemo zajedno proći kroz strukturu vaših odvojenih lokacija, vježbeni komplet za partnera i protokol godišnje provjere. Nikada ne šaljete i ne pokazujete .dat ili .gpg datoteke, lozinke, adrese, iznose ni pristup uređajima.",
+    "U uvodnom razgovoru možemo zajedno proći kroz strukturu vaših odvojenih lokacija, vježbeni komplet za partnera i protokol godišnje provjere. Nikada ne šaljete i ne pokazujete neomotane .dat datoteke, lozinke, adrese, iznose ni pristup uređajima.",
   finalCtaNote:
     "Savjetovanje ne prima, ne pohranjuje i ne rekonstruira vaše tajne niti ikada preuzima kontrolu nad vašim bitcoinom.",
 }

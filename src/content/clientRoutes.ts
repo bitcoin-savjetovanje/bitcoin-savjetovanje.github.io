@@ -22,6 +22,7 @@ import {
   TIME_VOLATILITY_PATH,
   LONG_TERM_TREND_PATH,
   LONG_TERM_TREND_GUIDE_PATH,
+  HOW_BITCOIN_WORKS_PATH,
   bitcoinMoneySeo,
   bitcoinStandardCheckSeo,
   bitcoinTodaySeo,
@@ -46,6 +47,7 @@ import {
   timeVolatilitySeo,
   longTermTrendSeo,
   longTermTrendGuideSeo,
+  howBitcoinWorksSeo,
 } from "./site"
 import { type SocialImageMeta, socialImages } from "./socialImages"
 
@@ -61,6 +63,7 @@ export type ClientRouteType =
   | "time-volatility"
   | "long-term-trend"
   | "long-term-trend-guide"
+  | "how-bitcoin-works"
   | "bitcoin-today"
   | "custody-security"
   | "missed-bitcoin"
@@ -226,6 +229,15 @@ export const longTermTrendGuideRoute = clientRoute({
   canonical: longTermTrendGuideSeo.canonical,
   type: "long-term-trend-guide",
   ...socialImages.longTermTrendGuide,
+})
+
+export const howBitcoinWorksRoute = clientRoute({
+  path: HOW_BITCOIN_WORKS_PATH,
+  title: howBitcoinWorksSeo.title,
+  description: howBitcoinWorksSeo.description,
+  canonical: howBitcoinWorksSeo.canonical,
+  type: "how-bitcoin-works",
+  ...socialImages.howBitcoinWorks,
 })
 
 export const bitcoinTodayRoute = clientRoute({

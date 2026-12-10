@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react"
 import { trendSectionWidth } from "@/components/long-term-trend/trendLayout"
 import { TrendMark } from "./TrendMark"
 import { formatDate } from "@/lib/formatDate"
@@ -22,7 +23,7 @@ function LineFormula({ family, level }: { family: "PL" | "W"; level: number }) {
       level === 2
         ? "A × (S + 5/6)"
         : level === -2
-          ? "A × max(−1, S − 5/6)"
+          ? "A × (S − 5/6)"
           : "A × S"
   } else {
     const sign = level < 0 ? "−" : ""
@@ -47,14 +48,18 @@ export function ModelLineDetails({
     <section
       id="detalji-linija"
       aria-labelledby="detalji-linija-naslov"
-      className="scroll-mt-24 border-b border-border/70 bg-background"
+      className="trend-reveal-section scroll-mt-32 border-b border-border/70 bg-background"
     >
-      <div className={trendSectionWidth + " py-10 sm:py-14"}>
-        <details className="rounded-2xl border border-border/70 bg-card p-5 sm:p-7">
-          <summary className="cursor-pointer rounded-sm text-xl font-semibold text-foreground sm:text-2xl">
+      <div className={trendSectionWidth + " py-12 sm:py-16"}>
+        <details className="trend-details trend-surface-card rounded-2xl border border-border/75 bg-card p-6 sm:p-8">
+          <summary className="flex cursor-pointer items-center justify-between gap-3 rounded-sm text-xl font-semibold text-foreground sm:text-2xl">
             <h2 id="detalji-linija-naslov" className="inline">
               Formule i R² za sve linije
             </h2>
+            <ChevronDown
+              className="trend-details-chevron size-5 shrink-0 text-muted-foreground"
+              aria-hidden="true"
+            />
           </summary>
           <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">
             Svaki redak daje cijenu linije u dolarima. H je visina bloka
@@ -101,10 +106,8 @@ export function ModelLineDetails({
                   </>
                 ) : (
                   <>
-                    Za W2 sinusu se dodaje 5/6. Za W−2 oduzima se 5/6, uz donju
-                    granicu −1. Oznaka max znači da uzimamo veću od dvije
-                    vrijednosti. Ako je S − 5/6 manje od −1, u računu koristimo
-                    −1.
+                    Za W2 sinusu se dodaje 5/6, a za W−2 oduzima se 5/6,
+                    simetrično oko središnje valne linije W0.
                   </>
                 )}
               </p>
@@ -116,7 +119,7 @@ export function ModelLineDetails({
                     : "Formule i R² za linije W"
                 }
               >
-                <thead className="border-b border-border text-muted-foreground">
+                <thead className="border-b border-border/60 text-muted-foreground">
                   <tr>
                     <th scope="col" className="py-2 pr-2">
                       Linija
@@ -129,21 +132,54 @@ export function ModelLineDetails({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border/60">
+                <tbody className="divide-y divide-border/40">
                   {modelLines
                     .filter((line) => line.family === family)
                     .map((line) => {
                       const fit = history?.fits[line.name]
+                      const colorVar = `var(--trend-${line.name.toLowerCase()})`
+                      const isPrimary = line.level === 0
                       return (
-                        <tr key={line.name}>
-                          <th scope="row" className="py-3 pr-2 font-semibold">
-                            {line.name.replace("-", "−")}
+                        <tr
+                          key={line.name}
+                          className={
+                            isPrimary
+                              ? "bg-muted/40 transition-colors duration-150 hover:bg-muted/60"
+                              : "transition-colors duration-150 hover:bg-muted/35"
+                          }
+                        >
+                          <th scope="row" className="py-3.5 pr-2 font-semibold">
+                            <span className="inline-flex items-center gap-2.5">
+                              <span
+                                aria-hidden="true"
+                                className="inline-block h-[3px] w-3.5 shrink-0 rounded-full"
+                                style={{ backgroundColor: colorVar }}
+                              />
+                              {line.name.replace("-", "−")}
+                            </span>
                           </th>
-                          <td className="py-3 pr-2 leading-6">
+                          <td className="py-3.5 pr-2 leading-6">
                             <LineFormula family={family} level={line.level} />
                           </td>
-                          <td className="py-3 text-right font-semibold whitespace-nowrap tabular-nums">
-                            {fit == null ? "—" : percent.format(fit)}
+                          <td className="py-3.5 text-right font-semibold whitespace-nowrap tabular-nums">
+                            <span className="inline-flex items-center justify-end gap-2.5">
+                              {fit != null && (
+                                <span
+                                  className="trend-r2-bar hidden sm:inline-block"
+                                  aria-hidden="true"
+                                >
+                                  <span
+                                    style={{
+                                      backgroundColor: colorVar,
+                                      transform: `scaleX(${Math.max(0, Math.min(1, fit))})`,
+                                    }}
+                                  />
+                                </span>
+                              )}
+                              <span>
+                                {fit == null ? "—" : percent.format(fit)}
+                              </span>
+                            </span>
                           </td>
                         </tr>
                       )

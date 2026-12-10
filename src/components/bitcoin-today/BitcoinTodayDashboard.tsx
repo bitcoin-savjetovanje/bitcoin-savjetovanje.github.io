@@ -21,6 +21,7 @@ import {
   BITCOIN_MONEY_PATH,
   BITCOIN_STANDARD_CHECK_PATH,
   CUSTODY_SECURITY_PATH,
+  HOW_BITCOIN_WORKS_PATH,
   LONG_TERM_TREND_PATH,
 } from "@/content/site"
 import {
@@ -35,6 +36,10 @@ import {
   getHalvingCountdown,
   parseLocalizedBitcoinAmount,
 } from "@/lib/bitcoinTodayMetrics"
+import {
+  POWER_LAW_MAX_LEVEL,
+  POWER_LAW_MIN_LEVEL,
+} from "@/lib/bitcoinWaveCalculator"
 
 import { MiniLineChart } from "./MiniLineChart"
 import { MarketSentiment } from "./MarketSentiment"
@@ -259,7 +264,15 @@ export function BitcoinTodayDashboard() {
   )
   const miningHistory = useMemo(() => mining?.history ?? [], [mining?.history])
   const gaugePosition = trend
-    ? Math.min(100, Math.max(0, ((trend.bandPosition + 3) / 8) * 100))
+    ? Math.min(
+        100,
+        Math.max(
+          0,
+          ((trend.bandPosition - POWER_LAW_MIN_LEVEL) /
+            (POWER_LAW_MAX_LEVEL - POWER_LAW_MIN_LEVEL)) *
+            100
+        )
+      )
     : null
   const [converterInput, setConverterInput] = useState<{
     source: "eur" | "bits"
@@ -678,7 +691,7 @@ export function BitcoinTodayDashboard() {
 
             <div className="bitcoin-today-gauge-wrap">
               <div className="bitcoin-today-gauge__labels" aria-hidden="true">
-                <span>PL−3</span>
+                <span>PL−5</span>
                 <span>PL0</span>
                 <span>PL+5</span>
               </div>
@@ -686,11 +699,14 @@ export function BitcoinTodayDashboard() {
                 className="bitcoin-today-gauge"
                 role={trend ? "meter" : undefined}
                 aria-label="Položaj tržišne cijene u rasponu power-law modela"
-                aria-valuemin={trend ? -3 : undefined}
-                aria-valuemax={trend ? 5 : undefined}
+                aria-valuemin={trend ? POWER_LAW_MIN_LEVEL : undefined}
+                aria-valuemax={trend ? POWER_LAW_MAX_LEVEL : undefined}
                 aria-valuenow={
                   trend
-                    ? Math.min(5, Math.max(-3, trend.bandPosition))
+                    ? Math.min(
+                        POWER_LAW_MAX_LEVEL,
+                        Math.max(POWER_LAW_MIN_LEVEL, trend.bandPosition)
+                      )
                     : undefined
                 }
               >
@@ -1021,6 +1037,9 @@ export function BitcoinTodayDashboard() {
                 ritam izdavanja blokova.
               </p>
             </div>
+            <GuideLink href={HOW_BITCOIN_WORKS_PATH}>
+              Kako Bitcoin radi (interaktivno)
+            </GuideLink>
           </div>
 
           <MethodDetails

@@ -43,7 +43,7 @@ import {
 function formatZoneName(zone: ReturnType<typeof simulateDailyReading>["zone"]) {
   if (!zone) return "—"
   const lbl = (n: number) => (n < 0 ? `PL−${Math.abs(n)}` : `PL${n}`)
-  if (zone.kind === "below") return `Ispod ${lbl(zone.upperLevel ?? -3)}`
+  if (zone.kind === "below") return `Ispod ${lbl(zone.upperLevel ?? -5)}`
   if (zone.kind === "above") return `Iznad ${lbl(zone.lowerLevel ?? 5)}`
   return `Između ${lbl(zone.lowerLevel ?? 0)} i ${lbl(zone.upperLevel ?? 1)}`
 }

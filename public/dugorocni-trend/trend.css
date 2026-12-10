@@ -13,6 +13,8 @@ html.trend-chart.dark {
 .trend-page {
   --trend-btc: #205e96;
   --trend-pl0: #24674d;
+  --trend-pl-5: #353f64;
+  --trend-pl-4: #344a6e;
   --trend-pl-3: #375875;
   --trend-pl-2: #46758b;
   --trend-pl-1: #548689;
@@ -21,14 +23,29 @@ html.trend-chart.dark {
   --trend-pl3: #946029;
   --trend-pl4: #a85939;
   --trend-pl5: #9c414b;
+  --trend-w2: #c97214;
+  --trend-w0: #a21caf;
+  --trend-w-2: #0f766e;
   --trend-guide: #5e6a71;
-  --trend-paper: #fffdf8;
+  --trend-paper: #ffffff;
   --trend-ink: #292925;
   --trend-muted: #565c5c;
-  --trend-rule: #dcdad1;
+  --trend-rule: #e4e4df;
   --trend-accent: #825110;
   --trend-low: var(--trend-pl-3);
   --trend-high: var(--trend-pl3);
+  --trend-card-shadow:
+    0 1px 2px rgb(28 24 18 / 3%),
+    0 8px 24px -18px rgb(28 24 18 / 9%);
+  --trend-card-shadow-hover:
+    0 2px 6px rgb(28 24 18 / 5%),
+    0 12px 28px -18px rgb(28 24 18 / 13%);
+  --trend-card-highlight: inset 0 1px 0 rgb(255 255 255 / 65%);
+}
+
+html:not(.dark):has(.trend-page) {
+  --background: #fafaf9;
+  --muted: #f4f4f2;
 }
 
 html.dark:has(.trend-page),
@@ -36,6 +53,8 @@ html.dark:has(.trend-page),
   color-scheme: dark;
   --trend-btc: #83b9ee;
   --trend-pl0: #81c9a6;
+  --trend-pl-5: #a59bd4;
+  --trend-pl-4: #95a4d0;
   --trend-pl-3: #88adc9;
   --trend-pl-2: #7eb4c3;
   --trend-pl-1: #90bdb7;
@@ -44,12 +63,22 @@ html.dark:has(.trend-page),
   --trend-pl3: #e1ad72;
   --trend-pl4: #e59477;
   --trend-pl5: #e78d94;
+  --trend-w2: #f5b961;
+  --trend-w0: #f0abfc;
+  --trend-w-2: #5eead4;
   --trend-guide: #a7b3b6;
   --trend-paper: #202725;
   --trend-ink: #f0eee6;
   --trend-muted: #c1c6be;
   --trend-rule: #46504a;
   --trend-accent: #edbe79;
+  --trend-card-shadow:
+    0 1px 2px rgb(0 0 0 / 24%),
+    0 10px 28px -18px rgb(0 0 0 / 48%);
+  --trend-card-shadow-hover:
+    0 3px 8px rgb(0 0 0 / 32%),
+    0 16px 36px -18px rgb(0 0 0 / 56%);
+  --trend-card-highlight: inset 0 1px 0 rgb(255 255 255 / 6%);
 }
 
 .trend-page {
@@ -57,6 +86,8 @@ html.dark:has(.trend-page),
   --ring: var(--trend-accent);
   --foreground: var(--trend-ink);
   --muted-foreground: var(--trend-muted);
+  --background: #fafaf9;
+  --muted: #f4f4f2;
   --card: var(--trend-paper);
   --border: var(--trend-rule);
   --shadow-border: 0 0 0 1px var(--trend-rule);
@@ -123,10 +154,38 @@ html.dark:has(.trend-page) {
   border: 1px solid var(--trend-rule);
   border-radius: 16px;
   overflow: clip;
+  contain: layout paint;
+  box-shadow: var(--trend-card-shadow);
+  transition-property: box-shadow, border-color;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+.trend-page .trend-frame[data-interactive="true"] {
+  border-color: color-mix(in srgb, var(--trend-accent) 45%, var(--trend-rule));
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--trend-accent) 20%, transparent),
+    var(--trend-card-shadow-hover);
+}
+.trend-page .trend-activation-backdrop {
+  background: color-mix(in srgb, var(--trend-paper) 16%, transparent);
 }
 .trend-page .trend-activation {
   background: var(--trend-paper);
   border: 1px solid var(--trend-rule);
+  box-shadow: var(--trend-card-shadow), var(--trend-card-highlight);
+  transition-property: box-shadow, border-color, scale;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .trend-page .trend-activation-backdrop:hover .trend-activation,
+  .trend-page .trend-activation:hover {
+    border-color: color-mix(in srgb, var(--trend-accent) 45%, var(--trend-rule));
+    box-shadow: var(--trend-card-shadow-hover), var(--trend-card-highlight);
+  }
+}
+.trend-page .trend-activation:active {
+  scale: 0.96;
 }
 .trend-page .trend-caption {
   display: grid;
@@ -179,8 +238,18 @@ html.dark:has(.trend-page) {
   --series-ink: var(--trend-pl0);
 }
 .trend-page .trend-value-panel {
-  background: color-mix(in srgb, var(--series-ink) 6%, var(--trend-paper));
-  border: 1px solid color-mix(in srgb, var(--series-ink) 19%, var(--trend-rule));
+  background: color-mix(in srgb, var(--series-ink) 4%, var(--trend-paper));
+  border: 1px solid color-mix(in srgb, var(--series-ink) 13%, var(--trend-rule));
+  box-shadow: var(--trend-card-shadow), var(--trend-card-highlight);
+  transition-property: box-shadow, border-color;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+.trend-page .trend-surface-card {
+  box-shadow: var(--trend-card-shadow), var(--trend-card-highlight);
+  transition-property: box-shadow, border-color;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 .trend-page .trend-value-panel .trend-value {
   color: var(--series-ink);
@@ -197,9 +266,15 @@ html.dark:has(.trend-page) {
 }
 .trend-page .trend-history-track > span {
   display: block;
+  width: 100%;
   height: 100%;
   background: var(--series-ink);
   border-radius: inherit;
+  transform-origin: left;
+  transform: scaleX(var(--share, 0));
+  transition-property: transform;
+  transition-duration: 750ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 .trend-page .trend-metrics {
   border-block: 1px solid var(--trend-rule);
@@ -230,6 +305,347 @@ html.dark:has(.trend-page) {
   min-width: 0;
   background: var(--trend-paper);
   border: 1px solid var(--trend-rule);
+  box-shadow: var(--trend-card-shadow), var(--trend-card-highlight);
+  transition-property: box-shadow, border-color;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ---------- Mediterranean Instrument Delight Layer ---------- */
+.trend-page .trend-live-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--trend-pl0);
+}
+.trend-page .trend-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--trend-pl0);
+  animation: trend-live-pulse 3.2s cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+@keyframes trend-live-pulse {
+  0%, 15% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  70%, 100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+.trend-page .trend-chapter-nav {
+  position: sticky;
+  top: 4.55rem;
+  z-index: 30;
+  border-bottom: 1px solid color-mix(in srgb, var(--trend-rule) 75%, transparent);
+  background: color-mix(in srgb, var(--trend-paper) 96%, transparent);
+}
+.trend-page .trend-chapter-list {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 0.5rem;
+}
+.trend-page .trend-chapter-list::-webkit-scrollbar {
+  display: none;
+}
+.trend-page .trend-chapter-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 0.84rem;
+  font-weight: 560;
+  color: var(--trend-muted);
+  transition-property: background-color, color, scale;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+.trend-page .trend-chapter-link:hover {
+  color: var(--trend-ink);
+  background: color-mix(in srgb, var(--trend-ink) 5%, transparent);
+}
+.trend-page .trend-chapter-link[aria-current="true"] {
+  background: color-mix(in srgb, var(--trend-accent) 14%, var(--trend-paper));
+  color: var(--trend-ink);
+  font-weight: 650;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--trend-accent) 32%, transparent);
+}
+.trend-page .trend-chapter-link:active {
+  scale: 0.96;
+}
+
+.trend-page .trend-keys li {
+  transition-property: color;
+  transition-duration: 160ms;
+}
+.trend-page .trend-keys li:hover .trend-mark path {
+  stroke-dasharray: 100;
+  animation: trend-mark-draw 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes trend-mark-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.trend-page .trend-needle-arc {
+  transition-property: stroke-dashoffset, opacity;
+  transition-duration: 900ms, 300ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.trend-page .trend-needle-arm {
+  transform-origin: 130px 123px;
+  transition-property: transform;
+  transition-duration: 900ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+.trend-page .trend-zone-strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 2px;
+  height: 8px;
+  border-radius: 999px;
+}
+.trend-page .trend-zone-segment {
+  height: 100%;
+  opacity: 0.32;
+  transition-property: opacity;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+.trend-page .trend-zone-segment:first-child {
+  border-top-left-radius: 999px;
+  border-bottom-left-radius: 999px;
+}
+.trend-page .trend-zone-segment:last-child {
+  border-top-right-radius: 999px;
+  border-bottom-right-radius: 999px;
+}
+.trend-page .trend-zone-segment[data-active="true"] {
+  opacity: 0.88;
+}
+.trend-page .trend-zone-marker {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2.5px solid var(--trend-paper);
+  background: var(--trend-ink);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 24%), 0 0 0 1px color-mix(in srgb, var(--trend-ink) 22%, transparent);
+  transform: translate(-50%, -50%);
+  transition-property: left;
+  transition-duration: 600ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trend-page .trend-periods-reveal {
+  animation: trend-fade-slide-up 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+@keyframes trend-fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.trend-page .trend-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+.trend-page .trend-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--trend-accent) 0%,
+    var(--trend-accent) var(--range-progress, 0%),
+    color-mix(in srgb, var(--trend-ink) 14%, transparent) var(--range-progress, 0%),
+    color-mix(in srgb, var(--trend-ink) 14%, transparent) 100%
+  );
+}
+.trend-page .trend-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border-radius: 999px;
+  border: 3px solid var(--trend-paper);
+  background: var(--trend-accent);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 28%), 0 0 0 1px color-mix(in srgb, var(--trend-accent) 45%, transparent);
+  transition-property: transform, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+.trend-page .trend-range:hover::-webkit-slider-thumb {
+  transform: scale(1.08);
+}
+.trend-page .trend-range:active::-webkit-slider-thumb,
+.trend-page .trend-range:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.14);
+}
+.trend-page .trend-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--trend-ink) 14%, transparent);
+}
+.trend-page .trend-range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--trend-accent);
+}
+.trend-page .trend-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 3px solid var(--trend-paper);
+  background: var(--trend-accent);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 28%);
+}
+
+.trend-page .trend-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--trend-rule);
+  background: var(--trend-paper);
+  font-size: 0.8125rem;
+  font-weight: 560;
+  color: var(--trend-muted);
+  transition-property: background-color, border-color, color, scale;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+.trend-page .trend-chip:hover {
+  border-color: color-mix(in srgb, var(--trend-accent) 45%, var(--trend-rule));
+  color: var(--trend-ink);
+}
+.trend-page .trend-chip[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--trend-accent) 55%, var(--trend-rule));
+  background: color-mix(in srgb, var(--trend-accent) 12%, var(--trend-paper));
+  color: var(--trend-ink);
+  font-weight: 650;
+}
+.trend-page .trend-chip:active {
+  scale: 0.96;
+}
+
+.trend-page .trend-lesson-stage--forward {
+  animation: trend-step-forward 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+.trend-page .trend-lesson-stage--backward {
+  animation: trend-step-backward 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+@keyframes trend-step-forward {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes trend-step-backward {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.trend-page .trend-details > summary {
+  list-style: none;
+}
+.trend-page .trend-details > summary::-webkit-details-marker {
+  display: none;
+}
+.trend-page .trend-details-chevron {
+  transition-property: transform;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+.trend-page .trend-details[open] .trend-details-chevron {
+  transform: rotate(180deg);
+}
+
+.trend-page .trend-r2-bar {
+  display: inline-block;
+  width: 56px;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--trend-ink) 7%, transparent);
+  overflow: hidden;
+  vertical-align: middle;
+}
+.trend-page .trend-r2-bar > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left;
+  transition-property: transform;
+  transition-duration: 600ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trend-page .trend-svg-smooth {
+  transition-property: transform, opacity;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trend-page .trend-live-dot::after,
+  .trend-page .trend-keys li:hover .trend-mark path,
+  .trend-page .trend-periods-reveal,
+  .trend-page .trend-lesson-stage--forward,
+  .trend-page .trend-lesson-stage--backward {
+    animation: none !important;
+  }
+  .trend-page .trend-needle-arc,
+  .trend-page .trend-needle-arm,
+  .trend-page .trend-history-track > span,
+  .trend-page .trend-zone-marker,
+  .trend-page .trend-r2-bar > span,
+  .trend-page .trend-svg-smooth,
+  .trend-page .trend-surface-card,
+  .trend-page .trend-projection-card,
+  .trend-page .trend-details-chevron {
+    transition: none !important;
+  }
 }
 .trend-page .trend-gauge {
   background: color-mix(in srgb, var(--trend-pl0) 4%, var(--trend-paper));

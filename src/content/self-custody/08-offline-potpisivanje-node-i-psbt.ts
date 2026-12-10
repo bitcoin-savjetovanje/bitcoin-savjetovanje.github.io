@@ -291,7 +291,7 @@ finalizepsbt "<BASE64_POTPISANOG_PSBT>"
         "Higijena prijenosnog USB-a i znakovi fizičkog petljanja kad morate odmah stati",
       body: [
         "Mnogi ljudi shvate zaštitu ključeva, a onda sve potkopaju jednim običnim USB stickom iz džepa. Onim istim na kojem nose prezentacije za posao, slike s mora, instalacijske ISO slike i povremeno backup.dat datoteku. To je najbrži način da prenesete zlonamjerni kod s tuđeg računala ili slučajno ostavite osjetljivu povijest novčanika tamo gdje ne pripada.",
-        "Pravilo je jednostavno: za prijenos između online Nodea i offline potpisnika imate jedan jeftin, jasan, isključivo toj svrsi namijenjen prijenosni USB stick. Na njega nikada ne stavljate svoju glavnu šifriranu sigurnosnu kopiju (backup.gpg), nikada na njega ne zapisujete lozinke i nikada ga ne gurate u svakodnevni laptop, uredsko računalo ni tuđi printer.",
+        "Pravilo je jednostavno: za prijenos između online Nodea i offline potpisnika imate jedan jeftin, jasan, isključivo toj svrsi namijenjen prijenosni USB stick. Dok sama šifrirana .gpg kopija nije osjetljiv podatak i možete je slobodno čuvati gdje god želite (u oblaku, na NAS-u, e-poštom ili na optičkom disku), prijenosni USB most namjerno ostavljamo čist samo za watch-only.dat i PSBT datoteke kako ne bismo miješali svakodnevnu radnu razmjenu s dugoročnim arhivama niti gurali isti stick u tuđe ili uredske uređaje.",
         "Još je čistije kada na oba računala koristite privremenu mapu u radnoj memoriji (poput Private Workspace radnog prostora u sustavima Vault i Node) tako da ni nepotpisani ni potpisani PSBT ne ostaju trajno na internim diskovima nakon gašenja. Kad transakcija dobije potvrdu, obrišete privremene PSBT datoteke i s prijenosnog USB-a.",
         "Ali higijena nije samo softverska. Morate unaprijed donijeti jednu tvrdu odluku o tome što radite kad vam nešto fizički izgleda sumnjivo. Što ako iz ladice izvadite offline laptop i vidite da je vijak na donjem poklopcu ogreben, da sigurnosna naljepnica ne sjedi kako ste je zalijepili, da između sticka i utora stoji nepoznati mali adapter, da se BIOS izbornik pokreće drugačije nego inače ili da vam na offline računalu zasvijetli mrežni indikator koji bi trebao biti mrtav?",
         "U tom trenutku nema 'ajde da ipak brzo provjerim stanje'. Pravilo je bez iznimke: STANITE ODMAH. Ne upisujte svoju Core wallet passphrase. Ne upisujte GPG lozinku. Ne spajajte medij sa sigurnosnom kopijom na to računalo. Kompromitirani uređaj bez vaše lozinke ne može ništa ako mu sami ne otključate ključeve. Isključite taj stroj, uzmite čisto, neovisno računalo i provedite oporavak iz svojih odvojenih backupa.",
@@ -306,7 +306,7 @@ finalizepsbt "<BASE64_POTPISANOG_PSBT>"
           [
             "Prijenosni USB most",
             "Jednokratni watch-only.dat i privremene .psbt datoteke između Nodea i potpisnika",
-            "Glavni backup.gpg, wallet.dat potpisnika, KeePassXC lozinke, svakodnevni dokumenti",
+            "Neomotani wallet.dat potpisnika, KeePassXC lozinke, svakodnevni dokumenti",
           ],
           [
             "Backup medij (USB / CD-R)",
@@ -402,7 +402,7 @@ finalizepsbt "<BASE64_POTPISANOG_PSBT>"
       "U Core konzoli na Nodeu pokrenuli ste getwalletinfo i potvrdili da piše private_keys_enabled: false.",
       "Znak po znak ste usporedili cijelu prvu adresu za primanje na online Nodeu i na offline potpisniku prije bilo kakvog slanja testnih novčića.",
       "Proveli ste barem jedno puno plaćanje na Signetu ili Regtestu: izrada PSBT-a na Nodeu → provjera primatelja, iznosa, naknade i change adrese na offline potpisniku → potpis i spremanje pod novim imenom → Broadcast Tx na Nodeu.",
-      "Odvojili ste namjenski prijenosni USB stick koji nikada ne dolazi u dodir s vašim backup.gpg medijima ni sa svakodnevnim računalima.",
+      "Odvojili ste namjenski prijenosni USB stick samo za razmjenu watch-only i PSBT datoteka, odvojeno od svakodnevnih računala i pohrane lozinki.",
     ],
   },
   faq: [

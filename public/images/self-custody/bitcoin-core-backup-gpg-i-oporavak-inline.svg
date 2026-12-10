@@ -43,8 +43,8 @@
   <rect x="584" y="118" width="340" height="106" rx="6" fill="#fffdf8" stroke="#213f31" stroke-width="1.5" />
   <text x="602" y="141" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#213f31">DIO 1 · ŠIFRIRANI KONTEJNER</text>
   <text x="602" y="165" font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700" fill="#171612">Konačna .gpg datoteka</text>
-  <text x="602" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">USB, optički CD-R ili udaljena arhiva.</text>
-  <text x="602" y="205" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">Više kopija — sama ne otkriva Bitcoin.</text>
+  <text x="602" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">Oblak, e-pošta, USB, NAS — bilo gdje.</text>
+  <text x="602" y="205" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#474034">Bezopasna datoteka; nije osjetljiv podatak.</text>
 
   <!-- Part 2 -->
   <rect x="584" y="238" width="340" height="106" rx="6" fill="#f3eee6" stroke="#a96b45" stroke-width="1.5" />

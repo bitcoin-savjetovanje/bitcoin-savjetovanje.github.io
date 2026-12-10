@@ -34,6 +34,18 @@ function sourceLabel(source: string) {
       }
       return mempoolLabels[url.pathname] ?? "mempool.space"
     }
+    if (url.hostname === "blockstream.info") {
+      return "blockstream.info · blokovi"
+    }
+    if (url.hostname === "blockchain.info") {
+      return "blockchain.info · blokovi"
+    }
+    if (url.hostname === "api.kraken.com") {
+      return "Kraken · cijena"
+    }
+    if (url.hostname === "api.coinbase.com") {
+      return "Coinbase · cijena"
+    }
     return url.hostname.replace(/^www\./, "")
   } catch {
     return source

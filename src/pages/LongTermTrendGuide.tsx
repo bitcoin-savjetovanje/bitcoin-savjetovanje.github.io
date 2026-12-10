@@ -268,7 +268,7 @@ export function LongTermTrendGuide() {
 
       <link
         rel="stylesheet"
-        href="/dugorocni-trend/trend.css?v=20261125-colors-1"
+        href="/dugorocni-trend/trend.css?v=20261209-delight-5"
         precedence="trend"
       />
       <link

@@ -22,6 +22,7 @@ import {
   TIME_VOLATILITY_PATH,
   LONG_TERM_TREND_PATH,
   LONG_TERM_TREND_GUIDE_PATH,
+  HOW_BITCOIN_WORKS_PATH,
   bitcoinMoneySeo,
   bitcoinStandardCheckSeo,
   bitcoinTodaySeo,
@@ -46,6 +47,7 @@ import {
   timeVolatilitySeo,
   longTermTrendSeo,
   longTermTrendGuideSeo,
+  howBitcoinWorksSeo,
 } from "./site"
 
 export type SearchEntryKind = "Stranica" | "Vodič" | "Publika"
@@ -245,6 +247,15 @@ const pageEntries: SearchEntry[] = [
     category: "Dugoročni trend",
     keywords:
       "matematika potencije korjenovanje korijenska skala logaritam logaritamska skala sinus kosinus PL0 W0 R2 CAGR halving power law početnici interaktivni vodič",
+  },
+  {
+    title: plainTitle(howBitcoinWorksSeo.title),
+    description: howBitcoinWorksSeo.description,
+    href: HOW_BITCOIN_WORKS_PATH,
+    kind: "Stranica",
+    category: "Edukacija",
+    keywords:
+      "kako bitcoin radi edukacija tutorijal sha256 hash digitalni potpis utxo mempool naknade rudarenje proof of work nonce blockchain halving puni čvor bitcoin core lightning",
   },
   {
     title: plainTitle(bitcoinTodaySeo.title),

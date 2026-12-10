@@ -724,7 +724,7 @@ export function StationNineDelayAndFloor({ ctx }: { ctx: TutorialDataContext }) 
     const startH = 3.2
     const endH = 5.2
     const toX = (valH: number) => 38 + ((valH - startH) / (endH - startH)) * 286
-    const minP = Math.log10(powerLawPrice(startH, -3) * 0.7)
+    const minP = Math.log10(powerLawPrice(startH, -5) * 0.85)
     const maxP = Math.log10(powerLawPrice(endH, 3) * 1.4)
     const toY = (p: number) =>
       138 - ((Math.log10(p) - minP) / (maxP - minP)) * 116
@@ -742,7 +742,7 @@ export function StationNineDelayAndFloor({ ctx }: { ctx: TutorialDataContext }) 
       w2: makePath((t) => wavePrice(t, 2)),
       w0: makePath((t) => wavePrice(t, 0)),
       wMinus2: makePath((t) => wavePrice(t, -2)),
-      plMinus3: makePath((t) => powerLawPrice(t, -3)),
+      plMinus5: makePath((t) => powerLawPrice(t, -5)),
       pl0: makePath((t) => powerLawPrice(t, 0)),
     }
   }, [])
@@ -785,11 +785,10 @@ export function StationNineDelayAndFloor({ ctx }: { ctx: TutorialDataContext }) 
 
           <TakeawayCard>
             Oko glavnog vala <strong>W0</strong> stoje još gornji pojas{" "}
-            <strong>W2</strong> (dodaje 5/6) i donji pojas{" "}
-            <strong>W−2</strong> (oduzima 5/6, ali uz donju granicu{" "}
-            <strong className="text-foreground">max(−1, S − 5/6)</strong> —
-            „pod rudara” ispod kojeg model ne spušta donju liniju niže od
-            pojasa PL−3).
+            <strong>W2</strong> (sinusu dodaje 5/6) i donji pojas{" "}
+            <strong>W−2</strong> (sinusu oduzima 5/6). Tako čitav valni
+            koridor simetrično prati uspone i padove ciklusa, dok su pojasevi
+            oko trenda prošireni sve od PL−5 do PL5.
           </TakeawayCard>
         </div>
 
@@ -952,13 +951,13 @@ export function StationNineDelayAndFloor({ ctx }: { ctx: TutorialDataContext }) 
             </svg>
 
             <p className="mt-4 text-sm font-semibold text-foreground">
-              2. Valni koridor W2, W0 i „pod rudara” kod W−2 (ravno dno na PL−3)
+              2. Simetrični valni koridor W2, W0 i W−2 (uz donji pojas PL−5)
             </p>
             <svg
               viewBox="0 0 340 152"
               className="mt-2 block w-full rounded-xl bg-card/70"
               role="img"
-              aria-label="Valne linije W2, W0 i W minus 2 s donjom granicom na PL minus 3"
+              aria-label="Valne linije W2, W0 i W minus 2 uz pojaseve PL0 i PL minus 5"
             >
               <polyline
                 points={corridor.pl0}
@@ -969,9 +968,9 @@ export function StationNineDelayAndFloor({ ctx }: { ctx: TutorialDataContext }) 
                 opacity="0.7"
               />
               <polyline
-                points={corridor.plMinus3}
+                points={corridor.plMinus5}
                 fill="none"
-                stroke="var(--trend-pl-3)"
+                stroke="var(--trend-pl-5, var(--trend-pl-3))"
                 strokeWidth="1.5"
                 strokeDasharray="3 3"
               />
@@ -994,10 +993,10 @@ export function StationNineDelayAndFloor({ ctx }: { ctx: TutorialDataContext }) 
                 strokeWidth="2.1"
               />
               <text x="42" y="22" fontSize="9.5" fontWeight="600" fill="var(--trend-pl3)">
-                W2 (vrh koridora)
+                W2 (gornji rub: S + 5/6)
               </text>
-              <text x="195" y="128" fontSize="9.5" fontWeight="600" fill="var(--trend-btc)">
-                W−2 naslonjen na PL−3
+              <text x="172" y="132" fontSize="9.5" fontWeight="600" fill="var(--trend-btc)">
+                W−2 (donji rub: S − 5/6)
               </text>
             </svg>
           </div>

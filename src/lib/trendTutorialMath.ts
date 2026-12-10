@@ -232,7 +232,6 @@ export function customBandAndWave(h: number, params: CustomModelParams) {
 
   const signal = Math.sin(2 * Math.PI * (h - delay))
   const bandOffset = PARAMETERS.wave.bandOffset
-  const minersFloor = PARAMETERS.wave.minersFloor
 
   return {
     pl0: 10 ** base,
@@ -240,7 +239,7 @@ export function customBandAndWave(h: number, params: CustomModelParams) {
     plMinus3: 10 ** (base - amplitude),
     w0: 10 ** (base + amplitude * signal),
     w2: 10 ** (base + amplitude * (signal + bandOffset)),
-    wMinus2: 10 ** (base + amplitude * Math.max(minersFloor, signal - bandOffset)),
+    wMinus2: 10 ** (base + amplitude * (signal - bandOffset)),
     amplitude,
     signal,
     delay,

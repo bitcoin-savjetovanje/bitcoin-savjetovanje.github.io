@@ -1047,7 +1047,7 @@
   position: absolute;
   top: -5px;
   bottom: -5px;
-  left: 37.5%;
+  left: 50%;
   width: 1px;
   background: color-mix(in srgb, var(--foreground) 36%, transparent);
 }

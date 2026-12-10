@@ -57,7 +57,7 @@ export function HistoryPeriods({
   return (
     <section
       id="oznacena-razdoblja"
-      className="mt-5 border-t border-border pt-5"
+      className="trend-periods-reveal mt-5 border-t border-border pt-5"
     >
       <h5 className="font-semibold">Označena razdoblja · {label}</h5>
       <p className="mt-1 text-sm leading-6 text-muted-foreground">
@@ -76,7 +76,7 @@ export function HistoryPeriods({
             <li key={p.first}>
               <button
                 type="button"
-                className="flex min-h-11 w-full flex-wrap items-center justify-between gap-x-3 rounded-sm px-1 text-left text-sm hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2"
+                className="flex min-h-11 w-full flex-wrap items-center justify-between gap-x-3 rounded-sm px-2 text-left text-sm transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 active:scale-[0.98]"
                 onClick={() => show(p.firstH, p.lastH)}
               >
                 <span className="font-medium text-primary underline underline-offset-4">
@@ -94,7 +94,7 @@ export function HistoryPeriods({
       <div className="mt-3 flex flex-wrap gap-x-5">
         <button
           type="button"
-          className="min-h-11 text-sm font-semibold text-primary underline underline-offset-4"
+          className="min-h-11 text-sm font-semibold text-primary underline underline-offset-4 transition-transform duration-150 active:scale-[0.96]"
           onClick={() =>
             show(periods[0].firstH, periods[periods.length - 1].lastH)
           }
@@ -103,7 +103,7 @@ export function HistoryPeriods({
         </button>
         <button
           type="button"
-          className="min-h-11 text-sm font-medium underline underline-offset-4"
+          className="min-h-11 text-sm font-medium underline underline-offset-4 transition-transform duration-150 active:scale-[0.96]"
           onClick={onClose}
         >
           Uklonite oznake

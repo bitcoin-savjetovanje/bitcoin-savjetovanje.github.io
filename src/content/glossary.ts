@@ -1872,7 +1872,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     terms: ["GnuPG", "GPG", "OpenPGP"],
     title: "GnuPG (GPG)",
     description:
-      "Slobodni alat otvorenog koda za simetričnu i asimetričnu kriptografiju. U Bitcoin Core serijalu koristi se za AES-256 šifriranje cijele wallet backup datoteke kako bi adrese, stanja i oznake ostali skriveni.",
+      "Slobodni alat otvorenog koda za simetričnu i asimetričnu kriptografiju. U Bitcoin Core serijalu koristi se za AES-256 šifriranje cijele wallet backup datoteke: sama .gpg datoteka postaje bezopasan šifrirani zapis koji možete držati bilo gdje (uključujući oblak ili e-poštu), dok tajnost nose isključivo odvojene lozinke.",
   },
   {
     id: "signet-mreza",

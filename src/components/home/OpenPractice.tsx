@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button"
 import {
   CONVERSATION_PATH,
   DVADESET_JEDAN_URL,
+  HOW_BITCOIN_WORKS_PATH,
   PAVAO_PAHLJINA_LINKEDIN_URL,
   PAVAO_PAHLJINA_PATH,
   STEMI_URL,
@@ -391,6 +392,29 @@ export function OpenPractice() {
               </article>
             ))}
           </div>
+          <article className="op-interactive-feature">
+            <div className="op-interactive-feature__copy">
+              <p className="op-eyebrow">INTERAKTIVNA EDUKACIJA</p>
+              <h3>
+                <a href={HOW_BITCOIN_WORKS_PATH}>
+                  Kako Bitcoin radi: od kriptografije do mreže
+                </a>
+              </h3>
+              <p>
+                Devet kratkih interaktivnih koraka s pravom kriptografijom, 3D
+                lancem blokova i živim podacima mreže — za početnike i one koji
+                žele osvježiti temelje.
+              </p>
+            </div>
+            <a
+              href={HOW_BITCOIN_WORKS_PATH}
+              className="op-interactive-feature__link"
+              data-link="home-how-bitcoin-works"
+            >
+              Otvorite interaktivni vodič
+              <ArrowRight aria-hidden="true" />
+            </a>
+          </article>
           <div className="op-knowledge__actions">
             <a href="/vodici/" className="op-text-link op-all-guides">
               Pogledajte sve vodiče <ArrowRight aria-hidden="true" />
@@ -449,7 +473,7 @@ export function OpenPractice() {
             <figcaption>Pavao Pahljina · Bitcoin savjetnik</figcaption>
           </figure>
           <div>
-            <p className="op-eyebrow">O PAVLU PAHLJINI</p>
+            <p className="op-eyebrow">O MENI</p>
             <h2>
               Više od 10.000 sati pretvaranja Bitcoin teorije u svakodnevnu
               praksu.
@@ -479,7 +503,7 @@ export function OpenPractice() {
             </div>
             <div className="op-about__links">
               <a href={PAVAO_PAHLJINA_PATH}>
-                Više o Pavlu Pahljini <ArrowRight aria-hidden="true" />
+                Više o meni <ArrowRight aria-hidden="true" />
               </a>
               <a href={DVADESET_JEDAN_URL} target="_blank" rel="noreferrer">
                 DvadesetJedan <ArrowUpRight aria-hidden="true" />

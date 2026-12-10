@@ -19,7 +19,6 @@ declare module "*/dugorocni-trend/graf/model.mjs" {
       delayCosineFrequency: number
       delayCosinePhaseH: number
       bandOffset: number
-      minersFloor: number
     }
     series: {
       startH: number
@@ -35,6 +34,6 @@ declare module "*/dugorocni-trend/graf/model.mjs" {
   export function priceToRoot(priceUsd: number): number
   export function rootToPrice(rootPrice: number): number
   export function powerLawPrice(h: number, level: number): number
-  export function wavePrice(h: number, band: number): number
+  export function wavePrice(h: number, band?: number): number
   export function waveDelay(h: number): number
 }

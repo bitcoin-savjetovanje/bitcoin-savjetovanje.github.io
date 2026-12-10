@@ -280,7 +280,7 @@ export function LongTermTrendGuide() {
       <div className="trend-page trend-tutorial">
         {/* Hero */}
         <section className="border-b border-border/70 bg-background">
-          <div className="mx-auto w-full max-w-[1600px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+          <div className="mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <a
                 href={LONG_TERM_TREND_PATH}
@@ -303,13 +303,13 @@ export function LongTermTrendGuide() {
               </div>
             </div>
 
-            <div className="mt-6 grid items-center gap-8 xl:grid-cols-[minmax(0,0.48fr)_minmax(0,0.52fr)] xl:gap-12">
+            <div className="mt-6 grid items-center gap-8 xl:grid-cols-[minmax(0,0.36fr)_minmax(0,0.64fr)] xl:gap-12">
               <div className="max-w-3xl min-w-0">
                 <p className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
                   <GraduationCap className="size-4" aria-hidden="true" />
                   Interaktivni vodič od potpune nule
                 </p>
-                <h1 className="mt-3 text-4xl leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-foreground sm:text-5xl lg:text-6xl">
+                <h1 className="mt-3 text-4xl leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-foreground sm:text-5xl xl:text-5xl 2xl:text-6xl">
                   Od zbrajanja do dugoročnog trenda Bitcoina
                 </h1>
                 <p className="mt-5 max-w-3xl text-lg leading-8 text-pretty text-muted-foreground sm:text-xl sm:leading-9">

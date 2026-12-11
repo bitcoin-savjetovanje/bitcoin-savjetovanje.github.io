@@ -1,20 +1,34 @@
-import { Award, Check, Layers, List, RotateCcw, Shield, Volume2, VolumeX } from "lucide-react"
+import {
+  Award,
+  Check,
+  LayoutGrid,
+  RotateCcw,
+  Shield,
+  Volume2,
+  VolumeX,
+} from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import {
+  HOW_BITCOIN_CURRICULUM,
+  HOW_BITCOIN_POTVRDA_PATH,
+  HOW_BITCOIN_POTVRDA_SLUG,
+} from "@/content/howBitcoinWorksCurriculum"
 import {
   HOW_BITCOIN_CHAPTERS,
   getMasteryRank,
   type SealId,
 } from "@/lib/howBitcoinWorksProgress"
+import { HOW_BITCOIN_WORKS_PATH } from "@/content/site"
 
 type ProgressRailProps = {
   unlockedSeals: readonly SealId[]
   completedQuizzes: readonly SealId[]
   activeStepIndex: number
-  viewMode: "course" | "all"
+  activeSlug?: string
+  mode?: "hub" | "lesson"
   soundEnabled: boolean
-  onSelectStep: (index: number) => void
-  onToggleViewMode: (mode: "course" | "all") => void
+  onSelectStep?: (index: number) => void
   onToggleSound: () => void
   onReset: () => void
 }
@@ -30,10 +44,10 @@ export function ProgressRail({
   unlockedSeals,
   completedQuizzes,
   activeStepIndex,
-  viewMode,
+  activeSlug,
+  mode = "hub",
   soundEnabled,
   onSelectStep,
-  onToggleViewMode,
   onToggleSound,
   onReset,
 }: ProgressRailProps) {
@@ -95,38 +109,19 @@ export function ProgressRail({
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <div
-              className="inline-flex rounded-full border border-border bg-card p-0.5"
-              role="group"
-              aria-label="Način prikaza lekcija"
-            >
-              <button
-                type="button"
-                aria-pressed={viewMode === "course"}
-                onClick={() => onToggleViewMode("course")}
-                className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors ${
-                  viewMode === "course"
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
+            {mode === "lesson" ? (
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="min-h-10 gap-1.5 rounded-full px-3 text-xs"
               >
-                <Layers className="size-3.5" aria-hidden="true" />
-                Korak po korak
-              </button>
-              <button
-                type="button"
-                aria-pressed={viewMode === "all"}
-                onClick={() => onToggleViewMode("all")}
-                className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors ${
-                  viewMode === "all"
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <List className="size-3.5" aria-hidden="true" />
-                Svi koraci
-              </button>
-            </div>
+                <a href={HOW_BITCOIN_WORKS_PATH}>
+                  <LayoutGrid className="size-3.5" aria-hidden="true" />
+                  <span>Pregled tečaja</span>
+                </a>
+              </Button>
+            ) : null}
 
             <Button
               type="button"
@@ -168,17 +163,20 @@ export function ProgressRail({
         </div>
 
         <div className="hbw-progress-steps min-w-0">
-          {HOW_BITCOIN_CHAPTERS.map((chapter, index) => {
+          {HOW_BITCOIN_CURRICULUM.map((chapter, index) => {
             const sealDone = unlockedSeals.includes(chapter.id)
             const quizDone = completedQuizzes.includes(chapter.id)
             const unlocked = sealDone && quizDone
             const partial = sealDone || quizDone
-            const current = activeStepIndex === index
+            const current =
+              activeSlug !== undefined
+                ? activeSlug === chapter.slug
+                : mode === "lesson" && activeStepIndex === index
             return (
-              <button
+              <a
                 key={chapter.id}
-                type="button"
-                onClick={() => onSelectStep(index)}
+                href={chapter.path}
+                onClick={() => onSelectStep?.(index)}
                 data-unlocked={unlocked ? "true" : partial ? "partial" : "false"}
                 aria-current={current ? "step" : undefined}
                 aria-label={`${chapter.number} ${chapter.shortTitle}: laboratorij ${sealDone ? "dovršen" : "nije dovršen"}, kviz ${quizDone ? "dovršen" : "nije dovršen"}`}
@@ -218,13 +216,13 @@ export function ProgressRail({
                     K
                   </span>
                 </span>
-              </button>
+              </a>
             )
           })}
 
-          <button
-            type="button"
-            onClick={() => onSelectStep(HOW_BITCOIN_CHAPTERS.length)}
+          <a
+            href={HOW_BITCOIN_POTVRDA_PATH}
+            onClick={() => onSelectStep?.(HOW_BITCOIN_CHAPTERS.length)}
             data-unlocked={
               count === total && completedQuizzes.length === total
                 ? "true"
@@ -233,9 +231,7 @@ export function ProgressRail({
                   : "false"
             }
             aria-current={
-              activeStepIndex === HOW_BITCOIN_CHAPTERS.length
-                ? "step"
-                : undefined
+              activeSlug === HOW_BITCOIN_POTVRDA_SLUG ? "step" : undefined
             }
             className="hbw-seal-pill"
           >
@@ -243,7 +239,7 @@ export function ProgressRail({
               <Award className="size-3" aria-hidden="true" />
             </span>
             <span>Potvrda</span>
-          </button>
+          </a>
         </div>
       </div>
     </nav>

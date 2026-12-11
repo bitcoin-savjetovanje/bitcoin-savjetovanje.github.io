@@ -64,6 +64,10 @@ import {
   howBitcoinWorksSeo,
 } from "./site"
 import { guideCoverSocialImage, socialImages } from "./socialImages"
+import {
+  HOW_BITCOIN_CURRICULUM,
+  HOW_BITCOIN_POTVRDA_PATH,
+} from "./howBitcoinWorksCurriculum"
 
 export type RouteType =
   | "home"
@@ -566,6 +570,78 @@ export const howBitcoinWorksRoute: RouteMeta = {
   ...socialImages.howBitcoinWorks,
 }
 
+export const howBitcoinWorksLessonRouteMetas: RouteMeta[] = [
+  ...HOW_BITCOIN_CURRICULUM.map(
+    (step): RouteMeta => ({
+      path: step.path,
+      title: `${step.number}. ${step.title} | Kako Bitcoin radi`,
+      description: step.lead,
+      canonical: `${SITE_URL}${step.path}`,
+      schema: {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "LearningResource",
+            name: `${step.number}. ${step.title}`,
+            description: step.lead,
+            url: `${SITE_URL}${step.path}`,
+            inLanguage: "hr-HR",
+            isAccessibleForFree: true,
+            learningResourceType: "Interactive 3D Simulation",
+            isPartOf: {
+              "@type": "LearningResource",
+              name: "Kako Bitcoin radi — interaktivni vodič",
+              url: howBitcoinWorksSeo.canonical,
+            },
+          },
+          breadcrumbSchema([
+            { name: "Početna", item: `${SITE_URL}/` },
+            { name: "Kako Bitcoin radi", item: howBitcoinWorksSeo.canonical },
+            { name: `${step.number}. ${step.title}`, item: `${SITE_URL}${step.path}` },
+          ]),
+        ],
+      },
+      type: "how-bitcoin-works",
+      lastmod: "2026-12-11",
+      ogType: "website",
+      ...socialImages.howBitcoinWorks,
+    })
+  ),
+  {
+    path: HOW_BITCOIN_POTVRDA_PATH,
+    title: "Potvrda razumijevanja | Kako Bitcoin radi",
+    description:
+      "Završni sažetak svih devet koraka Bitcoin protokola, pregled otključanih pečata i preuzimanje potvrde.",
+    canonical: `${SITE_URL}${HOW_BITCOIN_POTVRDA_PATH}`,
+    schema: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "LearningResource",
+          name: "Potvrda razumijevanja Bitcoin protokola",
+          description:
+            "Završni sažetak svih devet koraka Bitcoin protokola i pregled otključanih pečata.",
+          url: `${SITE_URL}${HOW_BITCOIN_POTVRDA_PATH}`,
+          inLanguage: "hr-HR",
+          isAccessibleForFree: true,
+        },
+        breadcrumbSchema([
+          { name: "Početna", item: `${SITE_URL}/` },
+          { name: "Kako Bitcoin radi", item: howBitcoinWorksSeo.canonical },
+          {
+            name: "Potvrda razumijevanja",
+            item: `${SITE_URL}${HOW_BITCOIN_POTVRDA_PATH}`,
+          },
+        ]),
+      ],
+    },
+    type: "how-bitcoin-works",
+    lastmod: "2026-12-11",
+    ogType: "website",
+    ...socialImages.howBitcoinWorks,
+  },
+]
+
 export const bitcoinTodayRoute: RouteMeta = {
   path: BITCOIN_TODAY_PATH,
   title: bitcoinTodaySeo.title,
@@ -946,6 +1022,7 @@ export const prerenderRoutes: RouteMeta[] = [
   longTermTrendGuideRoute,
   bitcoinGoldRoute,
   howBitcoinWorksRoute,
+  ...howBitcoinWorksLessonRouteMetas,
   bitcoinTodayRoute,
   custodySecurityRoute,
   missedBitcoinRoute,

@@ -7,18 +7,25 @@ import {
   sha256Bits,
   sha256Hex,
 } from "@/lib/howBitcoinWorks"
+import type { HashVisualState } from "./exhibits/HashExhibit3D"
 
 type HashLabProps = {
   unlocked: boolean
   onUnlock: () => void
+  onVisualStateChange?: (state: HashVisualState) => void
 }
 
 const DEFAULT_TEXT = "Plaćam Ani 1,00 BTC #1"
 
-export function HashLab({ unlocked, onUnlock }: HashLabProps) {
+export function HashLab({
+  unlocked,
+  onUnlock,
+  onVisualStateChange,
+}: HashLabProps) {
   const [text, setText] = useState(DEFAULT_TEXT)
   const [baselineText, setBaselineText] = useState("Plaćam Ani 1,00 BTC #0")
   const [counter, setCounter] = useState(1)
+  const [pressSeq, setPressSeq] = useState(0)
 
   const hash = useMemo(() => sha256Hex(text), [text])
   const baselineHash = useMemo(() => sha256Hex(baselineText), [baselineText])
@@ -38,11 +45,33 @@ export function HashLab({ unlocked, onUnlock }: HashLabProps) {
     }
   }, [unlocked, startsWithZero, onUnlock])
 
+  useEffect(() => {
+    onVisualStateChange?.({
+      text,
+      hash,
+      bits,
+      baseBits,
+      changedBits,
+      startsWithZero,
+      pressSeq,
+    })
+  }, [
+    text,
+    hash,
+    bits,
+    baseBits,
+    changedBits,
+    startsWithZero,
+    pressSeq,
+    onVisualStateChange,
+  ])
+
   const incrementSample = () => {
     const next = counter + 1
     setCounter(next)
     setBaselineText(text)
     setText(`Plaćam Ani 1,00 BTC #${next}`)
+    setPressSeq((seq) => seq + 1)
   }
 
   const tweakOneChar = () => {
@@ -52,6 +81,7 @@ export function HashLab({ unlocked, onUnlock }: HashLabProps) {
     } else {
       setText(`${text}.`)
     }
+    setPressSeq((seq) => seq + 1)
   }
 
   const gaugeRadius = 48

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react"
-import { ArrowDown, ArrowRight, Check, Cpu, Map as MapIcon } from "lucide-react"
+import { Suspense, lazy, useCallback, useEffect, useState } from "react"
+import { ArrowLeft, ArrowRight, Award, Box, Check, Cpu, Map as MapIcon } from "lucide-react"
 
 import { Seo } from "@/components/Seo"
 import { Blockchain3DLab } from "@/components/how-bitcoin-works/Blockchain3DLab"
@@ -16,16 +16,27 @@ import { NodeConsensusLab } from "@/components/how-bitcoin-works/NodeConsensusLa
 import { ProgressRail } from "@/components/how-bitcoin-works/ProgressRail"
 import { SignatureLab } from "@/components/how-bitcoin-works/SignatureLab"
 import { UtxoLab } from "@/components/how-bitcoin-works/UtxoLab"
+import type { ProblemVisualState } from "@/components/how-bitcoin-works/exhibits/ProblemExhibit3D"
+import type { HashVisualState } from "@/components/how-bitcoin-works/exhibits/HashExhibit3D"
+import type { SignatureVisualState } from "@/components/how-bitcoin-works/exhibits/SignatureExhibit3D"
 import { Button } from "@/components/ui/button"
-import { howBitcoinWorksRoute } from "@/content/clientRoutes"
+import {
+  getHowBitcoinWorksLessonRoute,
+  howBitcoinWorksRoute,
+} from "@/content/clientRoutes"
 import {
   HOW_BITCOIN_CURRICULUM,
+  HOW_BITCOIN_POTVRDA_PATH,
+  HOW_BITCOIN_POTVRDA_SLUG,
+  findHowBitcoinWorksLesson,
   type CurriculumStep,
 } from "@/content/howBitcoinWorksCurriculum"
+import { HOW_BITCOIN_WORKS_PATH } from "@/content/site"
 import {
   fetchBitcoinSnapshot,
   type BitcoinSnapshot,
 } from "@/lib/bitcoinSnapshot"
+import { sha256Bits, sha256Hex } from "@/lib/howBitcoinWorks"
 import {
   DEFAULT_PROGRESS,
   HOW_BITCOIN_CHAPTERS,
@@ -37,6 +48,28 @@ import {
   type MinedBlockRecord,
   type SealId,
 } from "@/lib/howBitcoinWorksProgress"
+
+const ProblemExhibit3D = lazy(() =>
+  import("@/components/how-bitcoin-works/exhibits/ProblemExhibit3D").then(
+    (m) => ({ default: m.ProblemExhibit3D })
+  )
+)
+
+const HashExhibit3D = lazy(() =>
+  import("@/components/how-bitcoin-works/exhibits/HashExhibit3D").then(
+    (m) => ({ default: m.HashExhibit3D })
+  )
+)
+
+const SignatureExhibit3D = lazy(() =>
+  import("@/components/how-bitcoin-works/exhibits/SignatureExhibit3D").then(
+    (m) => ({ default: m.SignatureExhibit3D })
+  )
+)
+
+const DEFAULT_HASH_TEXT = "Plaćam Ani 1,00 BTC #1"
+const DEFAULT_BASE_HASH = sha256Hex("Plaćam Ani 1,00 BTC #0")
+const DEFAULT_HASH = sha256Hex(DEFAULT_HASH_TEXT)
 
 function getDeepDiveContent(id: SealId) {
   switch (id) {
@@ -197,31 +230,82 @@ function getDeepDiveContent(id: SealId) {
   }
 }
 
-export function HowBitcoinWorks() {
+function ExhibitFallbackCard({ chapter }: { chapter: CurriculumStep }) {
+  return (
+    <div className="hbw-card flex flex-col gap-4">
+      <div className="flex items-center justify-between gap-2">
+        <span className="hbw-eyebrow">3D Eksponat {chapter.number}</span>
+        <span className="hbw-badge">Priprema 3D pozornice...</span>
+      </div>
+      <div className="hbw-stage-3d flex items-center justify-center p-4">
+        <img
+          src={chapter.metaphorImage.src}
+          alt={chapter.metaphorImage.alt}
+          width={1200}
+          height={800}
+          className="aspect-[3/2] max-h-[24rem] w-full rounded-xl object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+        />
+      </div>
+    </div>
+  )
+}
+
+export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
   const [progress, setProgress] =
     useState<HowBitcoinWorksProgress>(DEFAULT_PROGRESS)
   const [hydrated, setHydrated] = useState(false)
-  const [viewMode, setViewMode] = useState<"course" | "all">("course")
+  const [clientMounted, setClientMounted] = useState(false)
   const [snapshot, setSnapshot] = useState<BitcoinSnapshot | null>(null)
   const [resetVersion, setResetVersion] = useState(0)
   const [signedTxDraft, setSignedTxDraft] = useState<{
     recipient: string
     amountBtc: number
   } | null>(null)
-  const stageRef = useRef<HTMLDivElement>(null)
+
+  const [problemVisualState, setProblemVisualState] =
+    useState<ProblemVisualState>({
+      mode: "file",
+      sentToAna: false,
+      sentToMarko: false,
+      bankBlocked: false,
+      rejectedDoubleSpend: false,
+    })
+
+  const [hashVisualState, setHashVisualState] = useState<HashVisualState>({
+    text: DEFAULT_HASH_TEXT,
+    hash: DEFAULT_HASH,
+    bits: sha256Bits(DEFAULT_HASH),
+    baseBits: sha256Bits(DEFAULT_BASE_HASH),
+    changedBits: 0,
+    startsWithZero: false,
+    pressSeq: 0,
+  })
+
+  const [signatureVisualState, setSignatureVisualState] =
+    useState<SignatureVisualState>({
+      hasKeys: false,
+      isSigned: false,
+      isValid: null,
+      isTampered: false,
+      recipient: "Ana",
+      amountBtc: 0.25,
+      keyGenSeq: 0,
+    })
+
+  const matchedLesson = findHowBitcoinWorksLesson(lessonSlug)
+  const isPotvrda = lessonSlug === HOW_BITCOIN_POTVRDA_SLUG
 
   useEffect(() => {
     const id = window.requestAnimationFrame(() => {
+      setClientMounted(true)
       const saved = loadProgress()
-      const hash = window.location.hash.replace(/^#/, "")
-      let resolvedStep = saved.activeStepIndex
-      if (hash === "potvrda-bloka") {
-        resolvedStep = HOW_BITCOIN_CHAPTERS.length
-      } else if (hash) {
-        const idx = HOW_BITCOIN_CHAPTERS.findIndex((c) => c.anchor === hash)
-        if (idx >= 0) resolvedStep = idx
+      let nextActive = saved.activeStepIndex
+      if (isPotvrda) {
+        nextActive = HOW_BITCOIN_CHAPTERS.length
+      } else if (matchedLesson) {
+        nextActive = matchedLesson.index
       }
-      setProgress({ ...saved, activeStepIndex: resolvedStep })
+      setProgress({ ...saved, activeStepIndex: nextActive })
       if (saved.unlockedSeals.includes("signature")) {
         const amountMatch = saved.signedTxSummary.match(/(\d+(?:[.,]\d+)?)\s*BTC/i)
         const recipientMatch = saved.signedTxSummary.match(/(?:->|→)\s*([^·\n]+)$/)
@@ -236,7 +320,7 @@ export function HowBitcoinWorks() {
       setHydrated(true)
     })
     return () => window.cancelAnimationFrame(id)
-  }, [])
+  }, [isPotvrda, matchedLesson])
 
   useEffect(() => {
     if (!hydrated) return
@@ -256,41 +340,6 @@ export function HowBitcoinWorks() {
       active = false
     }
   }, [])
-
-  useEffect(() => {
-    if (viewMode !== "all" || typeof window === "undefined") return
-    if (!("IntersectionObserver" in window)) return
-
-    const sections = HOW_BITCOIN_CHAPTERS.map((chapter) =>
-      document.getElementById(chapter.anchor)
-    ).filter((el): el is HTMLElement => Boolean(el))
-
-    if (sections.length === 0) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-        if (visible[0]?.target.id) {
-          const idx = HOW_BITCOIN_CHAPTERS.findIndex(
-            (c) => c.anchor === visible[0].target.id
-          )
-          if (idx >= 0) {
-            setProgress((prev) =>
-              prev.activeStepIndex === idx
-                ? prev
-                : { ...prev, activeStepIndex: idx }
-            )
-          }
-        }
-      },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35] }
-    )
-
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
-  }, [viewMode])
 
   const unlockSeal = useCallback((sealId: SealId) => {
     setProgress((prev) => {
@@ -328,40 +377,7 @@ export function HowBitcoinWorks() {
     setProgress(resetProgressStorage())
     setSignedTxDraft(null)
     setResetVersion((prev) => prev + 1)
-    setViewMode("course")
   }
-
-  const goToStep = useCallback(
-    (index: number) => {
-      const clamped = Math.max(0, Math.min(HOW_BITCOIN_CHAPTERS.length, index))
-      setProgress((prev) => ({ ...prev, activeStepIndex: clamped }))
-
-      if (typeof window !== "undefined") {
-        const targetAnchor =
-          clamped === HOW_BITCOIN_CHAPTERS.length
-            ? "potvrda-bloka"
-            : HOW_BITCOIN_CHAPTERS[clamped].anchor
-
-        window.history.replaceState(null, "", `#${targetAnchor}`)
-
-        if (viewMode === "all") {
-          window.requestAnimationFrame(() => {
-            document
-              .getElementById(targetAnchor)
-              ?.scrollIntoView({ behavior: "smooth", block: "start" })
-          })
-        } else {
-          window.requestAnimationFrame(() => {
-            stageRef.current?.scrollIntoView({
-              behavior: "smooth",
-              block: "start",
-            })
-          })
-        }
-      }
-    },
-    [viewMode]
-  )
 
   const handleValidSignedTx = useCallback(
     (
@@ -410,6 +426,35 @@ export function HowBitcoinWorks() {
   const isUnlocked = (id: SealId) => progress.unlockedSeals.includes(id)
   const isQuizSolved = (id: SealId) => progress.completedQuizzes.includes(id)
 
+  const renderExhibit3D = (chapter: CurriculumStep) => {
+    if (!chapter.has3DExhibit) return undefined
+    if (!clientMounted) {
+      return <ExhibitFallbackCard chapter={chapter} />
+    }
+    switch (chapter.id) {
+      case "double-spend":
+        return (
+          <Suspense fallback={<ExhibitFallbackCard chapter={chapter} />}>
+            <ProblemExhibit3D visualState={problemVisualState} />
+          </Suspense>
+        )
+      case "hash":
+        return (
+          <Suspense fallback={<ExhibitFallbackCard chapter={chapter} />}>
+            <HashExhibit3D visualState={hashVisualState} />
+          </Suspense>
+        )
+      case "signature":
+        return (
+          <Suspense fallback={<ExhibitFallbackCard chapter={chapter} />}>
+            <SignatureExhibit3D visualState={signatureVisualState} />
+          </Suspense>
+        )
+      default:
+        return undefined
+    }
+  }
+
   const renderLab = (id: SealId) => {
     switch (id) {
       case "double-spend":
@@ -417,6 +462,8 @@ export function HowBitcoinWorks() {
           <DoubleSpendLab
             unlocked={isUnlocked("double-spend")}
             onUnlock={() => unlockSeal("double-spend")}
+            onVisualStateChange={setProblemVisualState}
+            hideDiagram
           />
         )
       case "hash":
@@ -424,6 +471,7 @@ export function HowBitcoinWorks() {
           <HashLab
             unlocked={isUnlocked("hash")}
             onUnlock={() => unlockSeal("hash")}
+            onVisualStateChange={setHashVisualState}
           />
         )
       case "signature":
@@ -433,6 +481,8 @@ export function HowBitcoinWorks() {
             initialTxSummary={progress.signedTxSummary}
             onValidSignedTx={handleValidSignedTx}
             onUnlock={() => unlockSeal("signature")}
+            onVisualStateChange={setSignatureVisualState}
+            hideDiagram
           />
         )
       case "utxo":
@@ -492,7 +542,64 @@ export function HowBitcoinWorks() {
     }
   }
 
-  const renderStep = (chapter: CurriculumStep, index: number) => {
+  // Standalone Confirmation & Certificate Route (/kako-bitcoin-radi/potvrda/)
+  if (isPotvrda) {
+    const lessonRoute = getHowBitcoinWorksLessonRoute(HOW_BITCOIN_POTVRDA_SLUG)
+    return (
+      <>
+        {lessonRoute ? <Seo {...lessonRoute} /> : <Seo {...howBitcoinWorksRoute} />}
+
+        <div className="how-bitcoin-works-page" key={resetVersion}>
+          <ProgressRail
+            unlockedSeals={progress.unlockedSeals}
+            completedQuizzes={progress.completedQuizzes}
+            activeStepIndex={HOW_BITCOIN_CHAPTERS.length}
+            activeSlug={HOW_BITCOIN_POTVRDA_SLUG}
+            mode="lesson"
+            soundEnabled={progress.soundEnabled}
+            onToggleSound={handleToggleSound}
+            onReset={handleReset}
+          />
+
+          <header className="border-b border-border/70 bg-background py-10 sm:py-12">
+            <div className="hbw-shell">
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="mb-4 min-h-10 gap-1.5 rounded-full px-3.5 text-xs"
+              >
+                <a href={HOW_BITCOIN_WORKS_PATH}>
+                  <ArrowLeft className="size-3.5" aria-hidden="true" />
+                  Natrag na pregled tečaja
+                </a>
+              </Button>
+              <p className="hbw-eyebrow">Završnica tečaja · Pregled pečata</p>
+              <h1 className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-5xl">
+                Potvrda razumijevanja
+              </h1>
+              <p className="mt-3 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+                Provjerite otključane pečate kroz svih devet modula, sažetak
+                vlastitog bloka i preuzmite potvrdu o završenom tečaju.
+              </p>
+            </div>
+          </header>
+
+          <CompletionCard
+            progress={progress}
+            snapshot={snapshot}
+            showCourseBack
+            useRouteLinks
+          />
+        </div>
+      </>
+    )
+  }
+
+  // Standalone Lesson Route (/kako-bitcoin-radi/<slug>/)
+  if (matchedLesson) {
+    const { chapter, index } = matchedLesson
+    const lessonRoute = getHowBitcoinWorksLessonRoute(chapter.slug)
     const prevChapter =
       index > 0 ? HOW_BITCOIN_CURRICULUM[index - 1] : undefined
     const nextChapter =
@@ -501,80 +608,92 @@ export function HowBitcoinWorks() {
         : undefined
 
     return (
-      <ChapterShell
-        key={chapter.id}
-        chapter={chapter}
-        stepIndex={index}
-        totalSteps={HOW_BITCOIN_CURRICULUM.length}
-        viewMode={viewMode}
-        unlocked={isUnlocked(chapter.id)}
-        quizCompleted={isQuizSolved(chapter.id)}
-        onQuizComplete={completeQuiz}
-        prevStepTitle={
-          prevChapter ? `${prevChapter.number} · ${prevChapter.title}` : undefined
-        }
-        nextStepTitle={
-          nextChapter
-            ? `${nextChapter.number} · ${nextChapter.title}`
-            : "Potvrda razumijevanja i certifikat"
-        }
-        onPrevStep={prevChapter ? () => goToStep(index - 1) : undefined}
-        onNextStep={() => goToStep(index + 1)}
-        deepDiveContent={getDeepDiveContent(chapter.id)}
-      >
-        {renderLab(chapter.id)}
-      </ChapterShell>
+      <>
+        {lessonRoute ? <Seo {...lessonRoute} /> : <Seo {...howBitcoinWorksRoute} />}
+
+        <div className="how-bitcoin-works-page" key={resetVersion}>
+          <ProgressRail
+            unlockedSeals={progress.unlockedSeals}
+            completedQuizzes={progress.completedQuizzes}
+            activeStepIndex={index}
+            activeSlug={chapter.slug}
+            mode="lesson"
+            soundEnabled={progress.soundEnabled}
+            onToggleSound={handleToggleSound}
+            onReset={handleReset}
+          />
+
+          <ChapterShell
+            chapter={chapter}
+            stepIndex={index}
+            totalSteps={HOW_BITCOIN_CURRICULUM.length}
+            viewMode="course"
+            standalone
+            stage3d={renderExhibit3D(chapter)}
+            unlocked={isUnlocked(chapter.id)}
+            quizCompleted={isQuizSolved(chapter.id)}
+            onQuizComplete={completeQuiz}
+            prevStepTitle={
+              prevChapter ? `${prevChapter.number} · ${prevChapter.title}` : undefined
+            }
+            prevStepHref={prevChapter?.path}
+            nextStepTitle={
+              nextChapter
+                ? `${nextChapter.number} · ${nextChapter.title}`
+                : "Potvrda razumijevanja i certifikat"
+            }
+            nextStepHref={nextChapter ? nextChapter.path : HOW_BITCOIN_POTVRDA_PATH}
+            deepDiveContent={getDeepDiveContent(chapter.id)}
+          >
+            {renderLab(chapter.id)}
+          </ChapterShell>
+        </div>
+      </>
     )
   }
 
-  const activeChapter =
-    progress.activeStepIndex < HOW_BITCOIN_CURRICULUM.length
-      ? HOW_BITCOIN_CURRICULUM[progress.activeStepIndex]
-      : null
-
+  // Museum Hub Route (/kako-bitcoin-radi/)
   return (
     <>
       <Seo {...howBitcoinWorksRoute} />
 
-      <div className="how-bitcoin-works-page">
+      <div className="how-bitcoin-works-page" key={resetVersion}>
         <header className="border-b border-border/70 bg-background">
           <div className="hbw-shell grid items-center gap-8 py-10 sm:py-14 xl:grid-cols-[minmax(0,0.48fr)_minmax(0,0.52fr)] xl:gap-12">
             <div className="max-w-2xl min-w-0">
               <p className="hbw-eyebrow">
-                Interaktivni tečaj korak po korak · 9 modula
+                Interaktivni 3D tečaj · 9 modula u vlastitim sobama
               </p>
               <h1 className="mt-3 text-4xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-foreground sm:text-5xl lg:text-6xl">
                 Kako Bitcoin radi
               </h1>
               <p className="mt-5 text-lg leading-8 text-pretty text-muted-foreground sm:text-xl sm:leading-9">
-                Od prvog kriptografskog otiska do vlastitog punog čvora — korak
-                po korak, bez žargona i bez napamet naučenih definicija. Svaki
-                mehanizam možete osobno isprobati u stvarnom kodu.
+                Od prvog kriptografskog otiska do vlastitog punog čvora — svaka
+                lekcija ima svoju stranicu, živi laboratorij u stvarnom kodu i
+                interaktivni 3D prikaz mehanizma.
               </p>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                Svaki korak spaja vizualnu metaforu, stvarni laboratorij i brzu
-                provjeru intuicije (~15 min · bez prijave).
+                Kliknite bilo koji sloj na 3D bloku desno za izdvajanje i pregled
+                dijelova, ili odmah zakoračite u prvu lekciju ispod.
               </p>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <Button
-                  type="button"
-                  size="lg"
-                  onClick={() => goToStep(0)}
-                  className="min-h-11 gap-2 px-5"
-                >
-                  Započnite od 1. koraka
-                  <ArrowDown className="size-4" aria-hidden="true" />
+                <Button asChild size="lg" className="min-h-11 gap-2 px-5">
+                  <a href={HOW_BITCOIN_CURRICULUM[0].path}>
+                    Započnite od 1. lekcije
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </a>
                 </Button>
                 <Button
-                  type="button"
+                  asChild
                   size="lg"
                   variant="outline"
-                  onClick={() => goToStep(5)}
                   className="min-h-11 gap-2 px-5"
                 >
-                  <Cpu className="size-4" aria-hidden="true" />
-                  Skočite na rudarenje
+                  <a href={HOW_BITCOIN_CURRICULUM[5].path}>
+                    <Cpu className="size-4" aria-hidden="true" />
+                    Skočite na rudarenje
+                  </a>
                 </Button>
               </div>
             </div>
@@ -589,49 +708,13 @@ export function HowBitcoinWorks() {
           unlockedSeals={progress.unlockedSeals}
           completedQuizzes={progress.completedQuizzes}
           activeStepIndex={progress.activeStepIndex}
-          viewMode={viewMode}
+          mode="hub"
           soundEnabled={progress.soundEnabled}
-          onSelectStep={goToStep}
-          onToggleViewMode={setViewMode}
           onToggleSound={handleToggleSound}
           onReset={handleReset}
         />
 
-        <div
-          id="tecaj-pozornica"
-          ref={stageRef}
-          key={resetVersion}
-          className="scroll-mt-40"
-        >
-          {viewMode === "course" ? (
-            activeChapter ? (
-              renderStep(activeChapter, progress.activeStepIndex)
-            ) : (
-              <CompletionCard
-                progress={progress}
-                snapshot={snapshot}
-                showCourseBack
-                onBackToLastStep={() =>
-                  goToStep(HOW_BITCOIN_CURRICULUM.length - 1)
-                }
-                onJumpToStep={goToStep}
-              />
-            )
-          ) : (
-            <>
-              {HOW_BITCOIN_CURRICULUM.map((chapter, index) =>
-                renderStep(chapter, index)
-              )}
-              <CompletionCard
-                progress={progress}
-                snapshot={snapshot}
-                onJumpToStep={goToStep}
-              />
-            </>
-          )}
-        </div>
-
-        {/* Visual Course Map (always visible & SSR prerendered for all 9 steps) */}
+        {/* Course Museum Rooms Grid */}
         <section
           id="mapa-tecaja"
           aria-labelledby="mapa-tecaja-naslov"
@@ -642,48 +725,41 @@ export function HowBitcoinWorks() {
               <div className="max-w-3xl">
                 <span className="hbw-eyebrow flex items-center gap-2">
                   <MapIcon className="size-3.5" aria-hidden="true" />
-                  Pregled cijelog tečaja
+                  Interaktivne lekcije · 9 samostalnih stranica + potvrda
                 </span>
                 <h2
                   id="mapa-tecaja-naslov"
                   className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
                 >
-                  Svih devet koraka na jednom mjestu
+                  Odaberite lekciju ili krenite redom
                 </h2>
                 <p className="mt-2 text-base leading-7 text-muted-foreground">
-                  Odaberite bilo koji modul za izravni skok ili pratite tečaj
-                  redom od prvog do devetog koraka.
+                  Svaka lekcija otvara vlastitu stranicu bez ometanja. Napredak
+                  pečata i kvizova pamti se automatski kroz sve stranice.
                 </p>
               </div>
-              {viewMode === "course" && activeChapter ? (
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => goToStep(HOW_BITCOIN_CHAPTERS.length)}
-                  className="min-h-11 gap-2"
-                >
+              <Button asChild variant="outline" className="min-h-11 gap-2">
+                <a href={HOW_BITCOIN_POTVRDA_PATH}>
+                  <Award className="size-4" aria-hidden="true" />
                   Otvorite potvrdu i sažetak
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Button>
-              ) : null}
+                </a>
+              </Button>
             </div>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {HOW_BITCOIN_CURRICULUM.map((chapter, index) => {
                 const sealDone = isUnlocked(chapter.id)
                 const quizDone = isQuizSolved(chapter.id)
-                const isCurrent =
-                  viewMode === "course" && progress.activeStepIndex === index
+                const isCurrent = progress.activeStepIndex === index
                 return (
-                  <button
+                  <a
                     key={chapter.id}
-                    type="button"
-                    onClick={() => goToStep(index)}
+                    href={chapter.path}
                     className={`hbw-syllabus-card group text-left ${
                       isCurrent ? "hbw-syllabus-card--active" : ""
                     }`}
                   >
-                    <div className="overflow-hidden rounded-lg">
+                    <div className="relative overflow-hidden rounded-lg">
                       <img
                         src={chapter.metaphorImage.src}
                         alt={chapter.metaphorImage.alt}
@@ -693,6 +769,12 @@ export function HowBitcoinWorks() {
                         decoding="async"
                         className="aspect-[3/2] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                       />
+                      {chapter.has3DExhibit ? (
+                        <span className="hbw-badge hbw-badge--copper absolute top-2.5 right-2.5 bg-background/90 backdrop-blur-sm">
+                          <Box className="size-3" aria-hidden="true" />
+                          3D studio
+                        </span>
+                      ) : null}
                     </div>
                     <div className="mt-3.5 flex items-center justify-between gap-2">
                       <span className="hbw-eyebrow">
@@ -725,7 +807,7 @@ export function HowBitcoinWorks() {
                     <p className="mt-1 line-clamp-2 text-sm leading-6 text-muted-foreground">
                       {chapter.metaphorBody}
                     </p>
-                  </button>
+                  </a>
                 )
               })}
             </div>

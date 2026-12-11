@@ -53,6 +53,11 @@ import {
   longTermTrendGuideSeo,
   howBitcoinWorksSeo,
 } from "./site"
+import {
+  HOW_BITCOIN_POTVRDA_PATH,
+  HOW_BITCOIN_POTVRDA_SLUG,
+  findHowBitcoinWorksLesson,
+} from "./howBitcoinWorksCurriculum"
 import { type SocialImageMeta, socialImages } from "./socialImages"
 
 export type ClientRouteType =
@@ -245,6 +250,34 @@ export const howBitcoinWorksRoute = clientRoute({
   type: "how-bitcoin-works",
   ...socialImages.howBitcoinWorks,
 })
+
+export function getHowBitcoinWorksLessonRoute(
+  slug: string
+): ClientRouteMeta | null {
+  if (slug === HOW_BITCOIN_POTVRDA_SLUG) {
+    return clientRoute({
+      path: HOW_BITCOIN_POTVRDA_PATH,
+      title: "Potvrda razumijevanja | Kako Bitcoin radi",
+      description:
+        "Završni sažetak svih devet koraka Bitcoin protokola, pregled otključanih pečata i preuzimanje potvrde.",
+      canonical: `${SITE_URL}${HOW_BITCOIN_POTVRDA_PATH}`,
+      type: "how-bitcoin-works",
+      ...socialImages.howBitcoinWorks,
+    })
+  }
+
+  const found = findHowBitcoinWorksLesson(slug)
+  if (!found) return null
+
+  return clientRoute({
+    path: found.chapter.path,
+    title: `${found.chapter.number}. ${found.chapter.title} | Kako Bitcoin radi`,
+    description: found.chapter.lead,
+    canonical: `${SITE_URL}${found.chapter.path}`,
+    type: "how-bitcoin-works",
+    ...socialImages.howBitcoinWorks,
+  })
+}
 
 export const bitcoinTodayRoute = clientRoute({
   path: BITCOIN_TODAY_PATH,

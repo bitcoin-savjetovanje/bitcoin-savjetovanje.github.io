@@ -20,11 +20,15 @@ type ChapterShellProps = {
   stepIndex: number
   totalSteps: number
   viewMode: "course" | "all"
+  standalone?: boolean
+  stage3d?: ReactNode
   unlocked: boolean
   quizCompleted: boolean
   onQuizComplete: (id: SealId) => void
   prevStepTitle?: string
   nextStepTitle?: string
+  prevStepHref?: string
+  nextStepHref?: string
   onPrevStep?: () => void
   onNextStep?: () => void
   deepDiveTitle?: string
@@ -37,11 +41,15 @@ export function ChapterShell({
   stepIndex,
   totalSteps,
   viewMode,
+  standalone = false,
+  stage3d,
   unlocked,
   quizCompleted,
   onQuizComplete,
   prevStepTitle,
   nextStepTitle,
+  prevStepHref,
+  nextStepHref,
   onPrevStep,
   onNextStep,
   deepDiveTitle = "Ispod haube: tehnički detalji",
@@ -53,13 +61,13 @@ export function ChapterShell({
 
   const handleCopyLink = async () => {
     if (typeof window === "undefined") return
-    const url = `${window.location.origin}/kako-bitcoin-radi/#${chapter.anchor}`
+    const url = `${window.location.origin}${chapter.path}`
     try {
       await navigator.clipboard.writeText(url)
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2000)
     } catch {
-      window.location.hash = chapter.anchor
+      window.location.href = url
     }
   }
 
@@ -118,13 +126,23 @@ export function ChapterShell({
                 )}
               </span>
             </div>
-            <h2
-              id={`${chapter.anchor}-heading`}
-              tabIndex={-1}
-              className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-balance text-foreground focus:outline-none sm:text-4xl"
-            >
-              {chapter.title}
-            </h2>
+            {standalone ? (
+              <h1
+                id={`${chapter.anchor}-heading`}
+                tabIndex={-1}
+                className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-balance text-foreground focus:outline-none sm:text-5xl"
+              >
+                {chapter.title}
+              </h1>
+            ) : (
+              <h2
+                id={`${chapter.anchor}-heading`}
+                tabIndex={-1}
+                className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-balance text-foreground focus:outline-none sm:text-4xl"
+              >
+                {chapter.title}
+              </h2>
+            )}
             <p className="mt-4 text-base leading-8 text-pretty text-muted-foreground sm:text-lg">
               {chapter.lead}
             </p>
@@ -155,29 +173,41 @@ export function ChapterShell({
           </Button>
         </div>
 
-        {/* High-fidelity Mediterranean Metaphor Card */}
-        <div className="hbw-metaphor-box hbw-metaphor-grid mt-6">
-          <div className="flex flex-col justify-center">
-            <p className="hbw-eyebrow">{chapter.metaphorTitle}</p>
-            <p className="mt-2.5 text-base leading-7 text-foreground/90 sm:text-[1.04rem] sm:leading-8">
-              {chapter.metaphorBody}
-            </p>
+        {/* 3D Interactive Museum Exhibit (when upgraded) or Mediterranean Metaphor Card */}
+        {stage3d ? (
+          <>
+            <div className="mt-6">{stage3d}</div>
+            <div className="hbw-metaphor-box mt-5">
+              <p className="hbw-eyebrow">{chapter.metaphorTitle}</p>
+              <p className="mt-2 text-sm leading-7 text-foreground/90 sm:text-base">
+                {chapter.metaphorBody}
+              </p>
+            </div>
+          </>
+        ) : (
+          <div className="hbw-metaphor-box hbw-metaphor-grid mt-6">
+            <div className="flex flex-col justify-center">
+              <p className="hbw-eyebrow">{chapter.metaphorTitle}</p>
+              <p className="mt-2.5 text-base leading-7 text-foreground/90 sm:text-[1.04rem] sm:leading-8">
+                {chapter.metaphorBody}
+              </p>
+            </div>
+            <figure className="hbw-metaphor-figure">
+              <img
+                src={chapter.metaphorImage.src}
+                alt={chapter.metaphorImage.alt}
+                width={1200}
+                height={800}
+                loading={stepIndex === 0 ? "eager" : "lazy"}
+                decoding="async"
+                className="aspect-[3/2] w-full rounded-xl object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+              />
+              <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">
+                {chapter.metaphorImage.caption}
+              </figcaption>
+            </figure>
           </div>
-          <figure className="hbw-metaphor-figure">
-            <img
-              src={chapter.metaphorImage.src}
-              alt={chapter.metaphorImage.alt}
-              width={1200}
-              height={800}
-              loading={stepIndex === 0 ? "eager" : "lazy"}
-              decoding="async"
-              className="aspect-[3/2] w-full rounded-xl object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
-            />
-            <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">
-              {chapter.metaphorImage.caption}
-            </figcaption>
-          </figure>
-        </div>
+        )}
 
         {/* Interactive Lab */}
         <div className="hbw-lab-panel mt-6">{children}</div>
@@ -311,7 +341,26 @@ export function ChapterShell({
         {/* Course Stepper Navigation */}
         {viewMode === "course" ? (
           <div className="hbw-course-footer mt-8 flex flex-col gap-3 border-t border-border/70 pt-6 sm:flex-row sm:items-center sm:justify-between">
-            {onPrevStep && prevStepTitle ? (
+            {prevStepHref && prevStepTitle ? (
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="min-h-12 justify-start gap-2.5 px-5"
+              >
+                <a href={prevStepHref}>
+                  <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
+                  <span className="text-left">
+                    <span className="block text-[11px] font-normal text-muted-foreground">
+                      Prethodni korak
+                    </span>
+                    <span className="block text-sm font-semibold">
+                      {prevStepTitle}
+                    </span>
+                  </span>
+                </a>
+              </Button>
+            ) : onPrevStep && prevStepTitle ? (
               <Button
                 type="button"
                 variant="outline"
@@ -333,7 +382,28 @@ export function ChapterShell({
               <span />
             )}
 
-            {onNextStep && nextStepTitle ? (
+            {nextStepHref && nextStepTitle ? (
+              <Button
+                asChild
+                size="lg"
+                variant={bothComplete || unlocked ? "default" : "outline"}
+                className="min-h-12 justify-between gap-3 px-6"
+              >
+                <a href={nextStepHref}>
+                  <span className="text-left">
+                    <span className="block text-[11px] opacity-80">
+                      {stepIndex === totalSteps - 1
+                        ? "Završnica tečaja"
+                        : "Sljedeći korak"}
+                    </span>
+                    <span className="block text-sm font-semibold">
+                      {nextStepTitle}
+                    </span>
+                  </span>
+                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                </a>
+              </Button>
+            ) : onNextStep && nextStepTitle ? (
               <Button
                 type="button"
                 size="lg"

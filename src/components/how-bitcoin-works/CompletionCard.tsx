@@ -11,6 +11,7 @@ import {
   Shield,
 } from "lucide-react"
 
+import { HOW_BITCOIN_CURRICULUM } from "@/content/howBitcoinWorksCurriculum"
 import { Button } from "@/components/ui/button"
 import type { BitcoinSnapshot } from "@/lib/bitcoinSnapshot"
 import {
@@ -23,6 +24,7 @@ type CompletionCardProps = {
   progress: HowBitcoinWorksProgress
   snapshot: BitcoinSnapshot | null
   showCourseBack?: boolean
+  useRouteLinks?: boolean
   onBackToLastStep?: () => void
   onJumpToStep?: (index: number) => void
 }
@@ -118,6 +120,7 @@ export function CompletionCard({
   progress,
   snapshot,
   showCourseBack = false,
+  useRouteLinks = false,
   onBackToLastStep,
   onJumpToStep,
 }: CompletionCardProps) {
@@ -214,44 +217,67 @@ export function CompletionCard({
               </p>
 
               <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-3">
-                {HOW_BITCOIN_CHAPTERS.map((chapter, index) => {
+                {HOW_BITCOIN_CURRICULUM.map((chapter, index) => {
                   const done = progress.unlockedSeals.includes(chapter.id)
                   const quizDone = progress.completedQuizzes.includes(
                     chapter.id
                   )
-                  return (
-                    <button
-                      key={chapter.id}
-                      type="button"
-                      onClick={() => onJumpToStep?.(index)}
-                      className={`flex min-h-11 items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs font-medium transition-colors ${
-                        done
-                          ? "border-[var(--hbw-valid-border)] bg-card text-foreground"
-                          : "border-border bg-card/60 text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
+                  const badgeClass = `flex min-h-11 items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs font-medium transition-colors ${
+                    done
+                      ? "border-[var(--hbw-valid-border)] bg-card text-foreground"
+                      : "border-border bg-card/60 text-muted-foreground hover:text-foreground"
+                  }`
+                  const content = (
+                    <>
                       <span className="truncate">
                         {chapter.number} · {chapter.shortTitle}
                       </span>
                       <span className="shrink-0 text-[11px] font-semibold">
                         {done && quizDone ? "2/2" : done || quizDone ? "1/2" : "0/2"}
                       </span>
+                    </>
+                  )
+                  return useRouteLinks ? (
+                    <a
+                      key={chapter.id}
+                      href={chapter.path}
+                      className={badgeClass}
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <button
+                      key={chapter.id}
+                      type="button"
+                      onClick={() => onJumpToStep?.(index)}
+                      className={badgeClass}
+                    >
+                      {content}
                     </button>
                   )
                 })}
               </div>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                {showCourseBack && onBackToLastStep ? (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={onBackToLastStep}
-                    className="min-h-11 gap-2"
-                  >
-                    <ArrowLeft className="size-4" aria-hidden="true" />
-                    Natrag na 9. korak
-                  </Button>
+                {showCourseBack ? (
+                  useRouteLinks ? (
+                    <Button asChild variant="outline" className="min-h-11 gap-2">
+                      <a href={HOW_BITCOIN_CURRICULUM[HOW_BITCOIN_CURRICULUM.length - 1].path}>
+                        <ArrowLeft className="size-4" aria-hidden="true" />
+                        Natrag na 9. korak
+                      </a>
+                    </Button>
+                  ) : onBackToLastStep ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={onBackToLastStep}
+                      className="min-h-11 gap-2"
+                    >
+                      <ArrowLeft className="size-4" aria-hidden="true" />
+                      Natrag na 9. korak
+                    </Button>
+                  ) : null
                 ) : null}
                 <Button
                   type="button"

@@ -9,6 +9,9 @@ export type StepQuiz = {
 
 export type CurriculumStep = {
   id: SealId
+  slug: string
+  path: string
+  has3DExhibit: boolean
   number: string
   anchor: string
   shortTitle: string
@@ -28,9 +31,15 @@ export type CurriculumStep = {
   quiz: StepQuiz
 }
 
+export const HOW_BITCOIN_POTVRDA_SLUG = "potvrda"
+export const HOW_BITCOIN_POTVRDA_PATH = "/kako-bitcoin-radi/potvrda/"
+
 export const HOW_BITCOIN_CURRICULUM: readonly CurriculumStep[] = [
   {
     id: "double-spend",
+    slug: "problem",
+    path: "/kako-bitcoin-radi/problem/",
+    has3DExhibit: true,
     number: "01",
     anchor: "problem",
     shortTitle: "Problem",
@@ -66,6 +75,9 @@ export const HOW_BITCOIN_CURRICULUM: readonly CurriculumStep[] = [
   },
   {
     id: "hash",
+    slug: "otisak",
+    path: "/kako-bitcoin-radi/otisak/",
+    has3DExhibit: true,
     number: "02",
     anchor: "sha256",
     shortTitle: "Otisak",
@@ -101,6 +113,9 @@ export const HOW_BITCOIN_CURRICULUM: readonly CurriculumStep[] = [
   },
   {
     id: "signature",
+    slug: "potpis",
+    path: "/kako-bitcoin-radi/potpis/",
+    has3DExhibit: true,
     number: "03",
     anchor: "potpis",
     shortTitle: "Potpis",
@@ -136,6 +151,9 @@ export const HOW_BITCOIN_CURRICULUM: readonly CurriculumStep[] = [
   },
   {
     id: "utxo",
+    slug: "utxo",
+    path: "/kako-bitcoin-radi/utxo/",
+    has3DExhibit: false,
     number: "04",
     anchor: "utxo",
     shortTitle: "UTXO",
@@ -171,6 +189,9 @@ export const HOW_BITCOIN_CURRICULUM: readonly CurriculumStep[] = [
   },
   {
     id: "mempool",
+    slug: "mempool",
+    path: "/kako-bitcoin-radi/mempool/",
+    has3DExhibit: false,
     number: "05",
     anchor: "mempool",
     shortTitle: "Mempool",
@@ -206,6 +227,9 @@ export const HOW_BITCOIN_CURRICULUM: readonly CurriculumStep[] = [
   },
   {
     id: "mining",
+    slug: "rudarenje",
+    path: "/kako-bitcoin-radi/rudarenje/",
+    has3DExhibit: false,
     number: "06",
     anchor: "rudarenje",
     shortTitle: "Rudarenje",
@@ -241,6 +265,9 @@ export const HOW_BITCOIN_CURRICULUM: readonly CurriculumStep[] = [
   },
   {
     id: "blockchain",
+    slug: "lanac",
+    path: "/kako-bitcoin-radi/lanac/",
+    has3DExhibit: false,
     number: "07",
     anchor: "lanac",
     shortTitle: "Lanac",
@@ -276,6 +303,9 @@ export const HOW_BITCOIN_CURRICULUM: readonly CurriculumStep[] = [
   },
   {
     id: "difficulty-halving",
+    slug: "21-milijun",
+    path: "/kako-bitcoin-radi/21-milijun/",
+    has3DExhibit: false,
     number: "08",
     anchor: "tezina-halving",
     shortTitle: "21M",
@@ -311,6 +341,9 @@ export const HOW_BITCOIN_CURRICULUM: readonly CurriculumStep[] = [
   },
   {
     id: "nodes",
+    slug: "cvorovi",
+    path: "/kako-bitcoin-radi/cvorovi/",
+    has3DExhibit: false,
     number: "09",
     anchor: "cvorovi",
     shortTitle: "Čvorovi",
@@ -345,3 +378,18 @@ export const HOW_BITCOIN_CURRICULUM: readonly CurriculumStep[] = [
     },
   },
 ] as const
+
+export const HOW_BITCOIN_VALID_SLUGS: readonly string[] = [
+  ...HOW_BITCOIN_CURRICULUM.map((step) => step.slug),
+  HOW_BITCOIN_POTVRDA_SLUG,
+]
+
+export function findHowBitcoinWorksLesson(slug: string | undefined) {
+  if (!slug) return undefined
+  const index = HOW_BITCOIN_CURRICULUM.findIndex((step) => step.slug === slug)
+  if (index < 0) return undefined
+  return {
+    chapter: HOW_BITCOIN_CURRICULUM[index],
+    index,
+  }
+}

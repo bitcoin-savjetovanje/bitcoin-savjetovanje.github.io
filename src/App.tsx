@@ -7,6 +7,7 @@ import { StickyMobileCta } from "@/components/layout/StickyMobileCta"
 import { V4VReaderPill } from "@/components/layout/V4VReaderPill"
 import { Button } from "@/components/ui/button"
 import { trackFirstPartyInteraction } from "@/lib/ctaEvents"
+import { HOW_BITCOIN_VALID_SLUGS } from "@/content/howBitcoinWorksCurriculum"
 
 export type RouteComponents = {
   Home: ComponentType
@@ -22,7 +23,7 @@ export type RouteComponents = {
   LongTermTrendGuide: ComponentType
   BitcoinGold: ComponentType
   CanonLedger: ComponentType
-  HowBitcoinWorks: ComponentType
+  HowBitcoinWorks: ComponentType<{ lessonSlug?: string }>
   BitcoinToday: ComponentType
   CustodySecurity: ComponentType
   MissedBitcoin: ComponentType
@@ -198,6 +199,14 @@ function normalizePath(pathname: string) {
   return pathname
 }
 
+function extractHowBitcoinWorksSlug(path: string): string | null {
+  if (!path.startsWith("/kako-bitcoin-radi/")) {
+    return null
+  }
+  const slug = decodeURIComponent(path.slice("/kako-bitcoin-radi/".length))
+  return slug && HOW_BITCOIN_VALID_SLUGS.includes(slug) ? slug : null
+}
+
 // The client entry needs this loader before React starts hydrating the SSR tree.
 // eslint-disable-next-line react-refresh/only-export-components
 export async function loadHydrationRouteComponents(pathname: string) {
@@ -252,7 +261,10 @@ export async function loadHydrationRouteComponents(pathname: string) {
     routeComponents.CanonLedger = (
       await import("@/pages/CanonLedger")
     ).CanonLedger
-  } else if (path === "/kako-bitcoin-radi") {
+  } else if (
+    path === "/kako-bitcoin-radi" ||
+    extractHowBitcoinWorksSlug(path) !== null
+  ) {
     routeComponents.HowBitcoinWorks = (
       await import("@/pages/HowBitcoinWorks")
     ).HowBitcoinWorks
@@ -436,6 +448,11 @@ function Route({
     return <HowBitcoinWorks />
   }
 
+  if (path.startsWith("/kako-bitcoin-radi/")) {
+    const lessonSlug = extractHowBitcoinWorksSlug(path)
+    return lessonSlug ? <HowBitcoinWorks lessonSlug={lessonSlug} /> : <NotFound />
+  }
+
   if (path === "/bitcoin-danas") {
     return <BitcoinToday />
   }
@@ -529,7 +546,7 @@ export function App({
     currentPath !== "/dugorocni-trend" &&
     currentPath !== "/dugorocni-trend/vodic" &&
     currentPath !== "/dugorocni-trend/zlato" &&
-    currentPath !== "/kako-bitcoin-radi" &&
+    !currentPath.startsWith("/kako-bitcoin-radi") &&
     currentPath !== "/bitcoin-danas" &&
     currentPath !== "/mogao-sam-kupiti-bitcoin-ranije" &&
     currentPath !== "/proracun/nulta-razina"

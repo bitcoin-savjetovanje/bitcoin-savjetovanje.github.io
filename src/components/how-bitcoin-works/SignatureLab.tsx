@@ -8,6 +8,7 @@ import {
   verifyTransactionSignature,
   type SigningIdentity,
 } from "@/lib/howBitcoinWorks"
+import type { SignatureVisualState } from "./exhibits/SignatureExhibit3D"
 
 type SignatureLabProps = {
   unlocked: boolean
@@ -17,6 +18,8 @@ type SignatureLabProps = {
     details: { recipient: string; amountBtc: number }
   ) => void
   onUnlock: () => void
+  onVisualStateChange?: (state: SignatureVisualState) => void
+  hideDiagram?: boolean
 }
 
 function parseTxSummary(summary: string): {
@@ -47,6 +50,8 @@ export function SignatureLab({
   initialTxSummary,
   onValidSignedTx,
   onUnlock,
+  onVisualStateChange,
+  hideDiagram = false,
 }: SignatureLabProps) {
   const initialParsed = parseTxSummary(initialTxSummary)
   const [identity, setIdentity] = useState<SigningIdentity | null>(null)
@@ -59,6 +64,7 @@ export function SignatureLab({
     useState(initialTxSummary)
   const [isValid, setIsValid] = useState<boolean | null>(null)
   const [hasTestedTamper, setHasTestedTamper] = useState(false)
+  const [keyGenSeq, setKeyGenSeq] = useState(0)
 
   useEffect(() => {
     let active = true
@@ -103,6 +109,7 @@ export function SignatureLab({
     setSignatureHex("")
     setSignedOriginalMessage("")
     setIsValid(null)
+    setKeyGenSeq((seq) => seq + 1)
   }
 
   const handleSign = async () => {
@@ -155,6 +162,29 @@ export function SignatureLab({
 
   const displayedValid = !identity || !signatureHex ? null : isValid
 
+  useEffect(() => {
+    onVisualStateChange?.({
+      hasKeys: Boolean(identity),
+      isSigned: Boolean(signatureHex),
+      isValid: displayedValid,
+      isTampered:
+        Boolean(signatureHex) && networkReceivedMessage !== signedOriginalMessage,
+      recipient,
+      amountBtc,
+      keyGenSeq,
+    })
+  }, [
+    identity,
+    signatureHex,
+    displayedValid,
+    networkReceivedMessage,
+    signedOriginalMessage,
+    recipient,
+    amountBtc,
+    keyGenSeq,
+    onVisualStateChange,
+  ])
+
   const sealStroke =
     displayedValid === true
       ? "var(--hbw-valid)"
@@ -165,6 +195,7 @@ export function SignatureLab({
   return (
     <div className="space-y-6">
       {/* Visual Signing vs Verification Diagram */}
+      {!hideDiagram ? (
       <svg
         viewBox="0 0 680 120"
         className="w-full rounded-xl border border-border bg-muted/25 p-2"
@@ -217,6 +248,7 @@ export function SignatureLab({
               : "Čeka poruku"}
         </text>
       </svg>
+      ) : null}
 
       <div className="grid gap-4 md:grid-cols-2">
         <div className="rounded-xl border border-border bg-muted/35 p-4">

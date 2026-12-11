@@ -2,15 +2,23 @@ import { useEffect, useState } from "react"
 import { AlertTriangle, Building2, CheckCircle2, Copy, Network, RotateCcw, ShieldBan } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import type { ProblemVisualState } from "./exhibits/ProblemExhibit3D"
 
 type LedgerMode = "file" | "bank" | "bitcoin"
 
 type DoubleSpendLabProps = {
   unlocked: boolean
   onUnlock: () => void
+  onVisualStateChange?: (state: ProblemVisualState) => void
+  hideDiagram?: boolean
 }
 
-export function DoubleSpendLab({ unlocked, onUnlock }: DoubleSpendLabProps) {
+export function DoubleSpendLab({
+  unlocked,
+  onUnlock,
+  onVisualStateChange,
+  hideDiagram = false,
+}: DoubleSpendLabProps) {
   const [mode, setMode] = useState<LedgerMode>("file")
   const [sentToAna, setSentToAna] = useState(false)
   const [sentToMarko, setSentToMarko] = useState(false)
@@ -116,6 +124,23 @@ export function DoubleSpendLab({ unlocked, onUnlock }: DoubleSpendLabProps) {
     onUnlock,
   ])
 
+  useEffect(() => {
+    onVisualStateChange?.({
+      mode,
+      sentToAna,
+      sentToMarko,
+      bankBlocked,
+      rejectedDoubleSpend,
+    })
+  }, [
+    mode,
+    sentToAna,
+    sentToMarko,
+    bankBlocked,
+    rejectedDoubleSpend,
+    onVisualStateChange,
+  ])
+
   const middleLabel =
     mode === "file"
       ? "Izravno kopiranje"
@@ -204,6 +229,7 @@ export function DoubleSpendLab({ unlocked, onUnlock }: DoubleSpendLabProps) {
       </div>
 
       {/* Visual Flow Diagram */}
+      {!hideDiagram ? (
       <svg
         viewBox="0 0 680 150"
         className="w-full rounded-xl border border-border bg-muted/25 p-2"
@@ -306,6 +332,7 @@ export function DoubleSpendLab({ unlocked, onUnlock }: DoubleSpendLabProps) {
           Marko · {rejectedDoubleSpend ? "Odbijeno ✕" : sentToMarko ? "1,00" : "0,00"}
         </text>
       </svg>
+      ) : null}
 
       <div className="grid gap-4 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
         <div className="rounded-xl border border-border bg-muted/35 p-4">

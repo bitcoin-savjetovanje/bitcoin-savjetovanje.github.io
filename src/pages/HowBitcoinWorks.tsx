@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useState } from "react"
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react"
 import { ArrowLeft, ArrowRight, Award, Box, Check, Cpu, Map as MapIcon } from "lucide-react"
 
 import { Seo } from "@/components/Seo"
@@ -25,6 +25,7 @@ import type { MiningVisualState } from "@/components/how-bitcoin-works/exhibits/
 import type { BlockchainVisualState } from "@/components/how-bitcoin-works/exhibits/BlockchainExhibit3D"
 import type { DifficultyHalvingVisualState } from "@/components/how-bitcoin-works/exhibits/DifficultyHalvingExhibit3D"
 import type { NodeConsensusVisualState } from "@/components/how-bitcoin-works/exhibits/NodeConsensusExhibit3D"
+import type { VitrineVisualState } from "@/components/how-bitcoin-works/exhibits/VitrineExhibit3D"
 import { Button } from "@/components/ui/button"
 import {
   getHowBitcoinWorksLessonRoute,
@@ -46,6 +47,7 @@ import { sha256Bits, sha256Hex } from "@/lib/howBitcoinWorks"
 import {
   DEFAULT_PROGRESS,
   HOW_BITCOIN_CHAPTERS,
+  getMasteryRank,
   loadProgress,
   playTactileTone,
   resetProgressStorage,
@@ -106,6 +108,12 @@ const DifficultyHalvingExhibit3D = lazy(() =>
 const NodeConsensusExhibit3D = lazy(() =>
   import("@/components/how-bitcoin-works/exhibits/NodeConsensusExhibit3D").then(
     (m) => ({ default: m.NodeConsensusExhibit3D })
+  )
+)
+
+const VitrineExhibit3D = lazy(() =>
+  import("@/components/how-bitcoin-works/exhibits/VitrineExhibit3D").then(
+    (m) => ({ default: m.VitrineExhibit3D })
   )
 )
 
@@ -292,6 +300,26 @@ function ExhibitFallbackCard({ chapter }: { chapter: CurriculumStep }) {
   )
 }
 
+function VitrineFallbackCard() {
+  return (
+    <div className="hbw-card flex flex-col gap-4">
+      <div className="flex items-center justify-between gap-2">
+        <span className="hbw-eyebrow">3D Eksponat 10 · Muzejska vitrina</span>
+        <span className="hbw-badge">Priprema 3D vitrine...</span>
+      </div>
+      <div className="hbw-stage-3d flex items-center justify-center p-4">
+        <img
+          src="/images/how-bitcoin-works/07-lanac-suhozid.webp"
+          alt="Staklena i mjedena muzejska vitrina s osobnim izrudarenim blokom i devet kriptografskih pečata"
+          width={1200}
+          height={800}
+          className="aspect-[3/2] max-h-[24rem] w-full rounded-xl object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+        />
+      </div>
+    </div>
+  )
+}
+
 export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
   const [progress, setProgress] =
     useState<HowBitcoinWorksProgress>(DEFAULT_PROGRESS)
@@ -398,6 +426,20 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
       totalCandidates: 3,
       allSolved: false,
     })
+
+  const vitrineVisualState = useMemo<VitrineVisualState>(() => {
+    const rank = getMasteryRank(progress.unlockedSeals, progress.completedQuizzes)
+    return {
+      unlockedSeals: progress.unlockedSeals,
+      completedQuizzes: progress.completedQuizzes,
+      masteryLevel: rank.level,
+      masteryTitle: rank.title,
+      scorePct: rank.scorePct,
+      hasMinedBlock: progress.minedBlock !== null,
+      minedNonce: progress.minedBlock?.nonce ?? null,
+      blockLayersUnlocked: rank.blockLayersUnlocked,
+    }
+  }, [progress])
 
   const matchedLesson = findHowBitcoinWorksLesson(lessonSlug)
   const isPotvrda = lessonSlug === HOW_BITCOIN_POTVRDA_SLUG
@@ -735,6 +777,21 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
             </div>
           </header>
 
+          <section
+            aria-label="3D muzejska vitrina vaših pečata"
+            className="border-b border-border/70 bg-background py-8 sm:py-10"
+          >
+            <div className="hbw-shell">
+              {clientMounted ? (
+                <Suspense fallback={<VitrineFallbackCard />}>
+                  <VitrineExhibit3D visualState={vitrineVisualState} />
+                </Suspense>
+              ) : (
+                <VitrineFallbackCard />
+              )}
+            </div>
+          </section>
+
           <CompletionCard
             progress={progress}
             snapshot={snapshot}
@@ -891,7 +948,7 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
               <Button asChild variant="outline" className="min-h-11 gap-2">
                 <a href={HOW_BITCOIN_POTVRDA_PATH}>
                   <Award className="size-4" aria-hidden="true" />
-                  Otvorite potvrdu i sažetak
+                  Otvorite 3D vitrinu i potvrdu
                 </a>
               </Button>
             </div>

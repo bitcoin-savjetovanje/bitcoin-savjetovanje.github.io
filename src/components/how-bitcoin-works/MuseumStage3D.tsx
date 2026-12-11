@@ -341,7 +341,12 @@ export function MuseumStage3D<TState>({
         const materialsToDispose: { dispose: () => void }[] = []
         const texturesToDispose: { dispose: () => void }[] = []
         const bundlesToDispose: BlockTextureBundle[] = []
-        const opacityRecords: { mat: OpacityManagedMaterial; scope: string }[] = []
+        const opacityRecords: {
+          mat: OpacityManagedMaterial
+          scope: string
+          baseOpacity: number
+          baseEnvIntensity: number
+        }[] = []
         const registeredParts: (MuseumPartHandle & { currentOpacity: number })[] = []
 
         const ctx: MuseumSceneContext = {
@@ -355,7 +360,13 @@ export function MuseumStage3D<TState>({
           },
           trackMat: (m, scope) => {
             materialsToDispose.push(m)
-            opacityRecords.push({ mat: m, scope })
+            opacityRecords.push({
+              mat: m,
+              scope,
+              baseOpacity: m.transparent ? m.opacity : 1,
+              baseEnvIntensity:
+                typeof m.envMapIntensity === "number" ? m.envMapIntensity : 1,
+            })
             return m
           },
           trackTex: (t) => {
@@ -557,19 +568,20 @@ export function MuseumStage3D<TState>({
 
           contextOpacity += ((activeIsolated ? 0.16 : 1) - contextOpacity) * 0.14
           for (const rec of opacityRecords) {
-            const op =
+            const opFactor =
               rec.scope === "context"
                 ? contextOpacity
                 : (partOpacityMap.get(rec.scope) ?? 1)
-            const isTranslucent = op < 0.985
+            const effectiveOp = rec.baseOpacity * opFactor
+            const isTranslucent = effectiveOp < 0.985
             if (rec.mat.transparent !== isTranslucent) {
               rec.mat.transparent = isTranslucent
               rec.mat.needsUpdate = true
             }
-            rec.mat.depthWrite = op > 0.72
-            rec.mat.opacity = op
+            rec.mat.depthWrite = effectiveOp > 0.72
+            rec.mat.opacity = effectiveOp
             if (typeof rec.mat.envMapIntensity === "number") {
-              rec.mat.envMapIntensity = op
+              rec.mat.envMapIntensity = rec.baseEnvIntensity * opFactor
             }
           }
 

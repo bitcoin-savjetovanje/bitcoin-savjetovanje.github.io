@@ -1,60 +1,28 @@
 import { useEffect, useRef, useState } from "react"
-import { Layers, Minimize2 } from "lucide-react"
+import {
+  Focus,
+  Layers,
+  Maximize2,
+  Minimize2,
+  RotateCcw,
+  X,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { BLOCK_LAYERS, type BlockLayerId } from "./heroBlockData"
 import {
   createBasaltSlateTextures,
   createBrassPlaqueTexture,
   createMerkleCopperTextures,
   createNonceSteelTextures,
   createSealMedallionTexture,
+  createTabletopTextures,
   createTimeDialTextures,
   createTravertineTextures,
   type BlockTextureBundle,
 } from "./heroBlockTextures"
-
-type BlockLayerId = "prev" | "meta" | "merkle" | "nonce"
-
-const BLOCK_LAYERS: readonly {
-  id: BlockLayerId
-  label: string
-  plaque: string
-  code: string
-  description: string
-}[] = [
-  {
-    id: "prev",
-    label: "Prethodni pečat",
-    plaque: "PREV HASH",
-    code: "prevHash: 00000000000000000001a4f9...",
-    description:
-      "Kriptografski otisak prethodnog bloka. Zbog njega se cijeli lanac drži zajedno — dirnete li stari blok, ovaj otisak više ne vrijedi.",
-  },
-  {
-    id: "meta",
-    label: "Vrijeme i težina",
-    plaque: "TIME · nBITS",
-    code: "time + nBits (cilj težine)",
-    description:
-      "Vremenska oznaka i trenutačni cilj težine koji mreža automatski podešava svakih 2.016 blokova kako bi ritam ostao oko 10 minuta.",
-  },
-  {
-    id: "merkle",
-    label: "Stablo transakcija",
-    plaque: "MERKLE ROOT",
-    code: "merkleRoot: 7d92c4e1...f08a",
-    description:
-      "Jedan sažeti otisak tisuća transakcija u bloku. Promjena samo jednog satoshija u jednoj transakciji mijenja cijeli korijen stabla.",
-  },
-  {
-    id: "nonce",
-    label: "Nonce ključ",
-    plaque: "NONCE · PoW",
-    code: "nonce: 2.841.903.112",
-    description:
-      "Broj koji rudari mijenjaju milijarde puta u sekundi dok otisak cijelog zaglavlja ne počne traženim brojem nula.",
-  },
-] as const
 
 const ROD_COORDS: readonly [number, number][] = [
   [-0.94, -0.94],
@@ -63,13 +31,47 @@ const ROD_COORDS: readonly [number, number][] = [
   [0.94, 0.94],
 ]
 
+type ControlsApi = {
+  zoomIn: () => void
+  zoomOut: () => void
+  resetView: () => void
+}
+
+type OpacityRecord = {
+  mat: {
+    opacity: number
+    transparent: boolean
+    depthWrite: boolean
+    envMapIntensity?: number
+    needsUpdate: boolean
+  }
+  scope: BlockLayerId | "context"
+}
+
 export function HeroBlock3D() {
+  const stageRef = useRef<HTMLDivElement>(null)
   const mountRef = useRef<HTMLDivElement>(null)
+  const overlaySvgRef = useRef<SVGSVGElement>(null)
+  const leaderLineRefs = useRef<(SVGPolylineElement | null)[]>([])
+  const leaderPinRefs = useRef<(SVGCircleElement | null)[]>([])
+  const leaderHaloRefs = useRef<(SVGCircleElement | null)[]>([])
+  const calloutCardRefs = useRef<(HTMLDivElement | null)[]>([])
+
   const [exploded, setExploded] = useState(true)
   const [selectedLayer, setSelectedLayer] = useState<BlockLayerId>("merkle")
+  const [isolatedLayer, setIsolatedLayer] = useState<BlockLayerId | null>(null)
+  const [isFullscreen, setIsFullscreen] = useState(false)
   const [webGLReady, setWebGLReady] = useState(false)
+
   const explodedRef = useRef(exploded)
   const selectedRef = useRef(selectedLayer)
+  const isolatedRef = useRef(isolatedLayer)
+  const isFullscreenRef = useRef(isFullscreen)
+  const triggerCameraGoalRef = useRef<
+    ((isolated: BlockLayerId | null) => void) | null
+  >(null)
+  const syncZoomRef = useRef<((enabled: boolean) => void) | null>(null)
+  const controlsApiRef = useRef<ControlsApi | null>(null)
 
   useEffect(() => {
     explodedRef.current = exploded
@@ -78,6 +80,42 @@ export function HeroBlock3D() {
   useEffect(() => {
     selectedRef.current = selectedLayer
   }, [selectedLayer])
+
+  useEffect(() => {
+    isolatedRef.current = isolatedLayer
+    triggerCameraGoalRef.current?.(isolatedLayer)
+  }, [isolatedLayer])
+
+  useEffect(() => {
+    isFullscreenRef.current = isFullscreen
+    syncZoomRef.current?.(isFullscreen)
+    if (isolatedRef.current !== null) {
+      triggerCameraGoalRef.current?.(isolatedRef.current)
+    }
+
+    if (typeof document === "undefined") return
+    const prevOverflow = document.body.style.overflow
+    if (isFullscreen) {
+      document.body.style.overflow = "hidden"
+    }
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [isFullscreen])
+
+  useEffect(() => {
+    if (typeof window === "undefined") return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return
+      if (isFullscreenRef.current) {
+        setIsFullscreen(false)
+      } else if (isolatedRef.current !== null) {
+        setIsolatedLayer(null)
+      }
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [])
 
   useEffect(() => {
     const container = mountRef.current
@@ -89,12 +127,17 @@ export function HeroBlock3D() {
 
     async function init() {
       try {
-        const [THREE, { RoomEnvironment }, { RoundedBoxGeometry }] =
-          await Promise.all([
-            import("three"),
-            import("three/examples/jsm/environments/RoomEnvironment.js"),
-            import("three/examples/jsm/geometries/RoundedBoxGeometry.js"),
-          ])
+        const [
+          THREE,
+          { OrbitControls },
+          { RoomEnvironment },
+          { RoundedBoxGeometry },
+        ] = await Promise.all([
+          import("three"),
+          import("three/examples/jsm/controls/OrbitControls.js"),
+          import("three/examples/jsm/environments/RoomEnvironment.js"),
+          import("three/examples/jsm/geometries/RoundedBoxGeometry.js"),
+        ])
         if (disposed || !container) return
 
         const canvas = document.createElement("canvas")
@@ -122,25 +165,88 @@ export function HeroBlock3D() {
         scene.environment = envRenderTarget.texture
         scene.environmentIntensity = 0.72
 
-        const camera = new THREE.PerspectiveCamera(33, 1, 0.1, 45)
-        camera.position.set(4.25, 3.4, 5.95)
-        camera.lookAt(0, -0.14, 0)
+        const overviewPos = new THREE.Vector3(4.35, 3.45, 6.25)
+        const overviewTarget = new THREE.Vector3(0, -0.22, 0)
+
+        const camera = new THREE.PerspectiveCamera(33, 1, 0.1, 55)
+        camera.position.copy(overviewPos)
+
+        const controls = new OrbitControls(camera, canvas)
+        controls.target.copy(overviewTarget)
+        controls.enableDamping = true
+        controls.dampingFactor = 0.07
+        controls.enablePan = false
+        controls.enableZoom = isFullscreenRef.current
+        controls.minDistance = 2.6
+        controls.maxDistance = 10.5
+        controls.minPolarAngle = 0.22
+        controls.maxPolarAngle = Math.PI * 0.485
+        controls.autoRotate = true
+        controls.autoRotateSpeed = 0.45
+        controls.update()
+
+        const camGoalPos = overviewPos.clone()
+        const camGoalTarget = overviewTarget.clone()
+        let cameraLerpActive = false
+
+        const applyCameraGoal = (isolated: BlockLayerId | null) => {
+          if (isolated) {
+            const dist = isFullscreenRef.current ? 1.0 : 1.24
+            camGoalPos.set(3.65 * dist, 2.55 * dist, 4.35 * dist)
+            camGoalTarget.set(0, 0.12, 0)
+          } else {
+            camGoalPos.copy(overviewPos)
+            camGoalTarget.copy(overviewTarget)
+          }
+          cameraLerpActive = true
+        }
+
+        triggerCameraGoalRef.current = applyCameraGoal
+        syncZoomRef.current = (enabled: boolean) => {
+          controls.enableZoom = enabled
+        }
+
+        controls.addEventListener("start", () => {
+          cameraLerpActive = false
+        })
+
+        controlsApiRef.current = {
+          zoomIn: () => {
+            cameraLerpActive = false
+            const offset = camera.position.clone().sub(controls.target)
+            offset.multiplyScalar(0.82)
+            offset.clampLength(controls.minDistance, controls.maxDistance)
+            camera.position.copy(controls.target).add(offset)
+            controls.update()
+          },
+          zoomOut: () => {
+            cameraLerpActive = false
+            const offset = camera.position.clone().sub(controls.target)
+            offset.multiplyScalar(1.22)
+            offset.clampLength(controls.minDistance, controls.maxDistance)
+            camera.position.copy(controls.target).add(offset)
+            controls.update()
+          },
+          resetView: () => {
+            applyCameraGoal(isolatedRef.current)
+          },
+        }
 
         // Mediterranean golden-hour architectural lighting
         const hemi = new THREE.HemisphereLight(0xfff9ee, 0x687b88, 0.95)
         scene.add(hemi)
 
-        const keyLight = new THREE.DirectionalLight(0xfff1d6, 2.6)
-        keyLight.position.set(4.8, 7.2, 5.4)
+        const keyLight = new THREE.DirectionalLight(0xfff1d6, 2.65)
+        keyLight.position.set(4.8, 7.4, 5.4)
         keyLight.castShadow = true
         keyLight.shadow.mapSize.set(1024, 1024)
         keyLight.shadow.radius = 3
         keyLight.shadow.camera.near = 1
-        keyLight.shadow.camera.far = 22
-        keyLight.shadow.camera.left = -3.4
-        keyLight.shadow.camera.right = 3.4
-        keyLight.shadow.camera.top = 3.6
-        keyLight.shadow.camera.bottom = -3.4
+        keyLight.shadow.camera.far = 24
+        keyLight.shadow.camera.left = -4.2
+        keyLight.shadow.camera.right = 4.2
+        keyLight.shadow.camera.top = 4.2
+        keyLight.shadow.camera.bottom = -4.2
         keyLight.shadow.bias = -0.0004
         keyLight.shadow.normalBias = 0.02
         scene.add(keyLight)
@@ -149,14 +255,15 @@ export function HeroBlock3D() {
         rimLight.position.set(-5.5, 2.5, -3.5)
         scene.add(rimLight)
 
-        const warmBounce = new THREE.PointLight(0xc97b32, 1.8, 10, 2)
-        warmBounce.position.set(-2.8, -1.2, 2.6)
+        const warmBounce = new THREE.PointLight(0xc97b32, 1.85, 11, 2)
+        warmBounce.position.set(-2.8, -1.0, 2.8)
         scene.add(warmBounce)
 
         const group = new THREE.Group()
         scene.add(group)
 
         // Procedural PBR texture bundles
+        const tabletopTex = createTabletopTextures(THREE)
         const travertine = createTravertineTextures(THREE)
         const basalt = createBasaltSlateTextures(THREE)
         const copper = createMerkleCopperTextures(THREE)
@@ -172,6 +279,7 @@ export function HeroBlock3D() {
         }
 
         const textureBundles: BlockTextureBundle[] = [
+          tabletopTex,
           travertine,
           basalt,
           copper,
@@ -186,103 +294,199 @@ export function HeroBlock3D() {
 
         const geometriesToDispose: { dispose: () => void }[] = []
         const materialsToDispose: { dispose: () => void }[] = []
+        const opacityRecords: OpacityRecord[] = []
 
         const trackGeo = <T extends { dispose: () => void }>(g: T): T => {
           geometriesToDispose.push(g)
           return g
         }
-        const trackMat = <T extends { dispose: () => void }>(m: T): T => {
+        const trackMat = <
+          T extends {
+            dispose: () => void
+            opacity: number
+            transparent: boolean
+            depthWrite: boolean
+            envMapIntensity?: number
+            needsUpdate: boolean
+          },
+        >(
+          m: T,
+          scope: BlockLayerId | "context"
+        ): T => {
           materialsToDispose.push(m)
+          opacityRecords.push({ mat: m, scope })
           return m
         }
 
-        // Shared architectural materials
-        const travertineMat = trackMat(
+        const makeTravertineMat = (scope: BlockLayerId | "context") =>
+          trackMat(
+            new THREE.MeshStandardMaterial({
+              map: travertine.map,
+              bumpMap: travertine.bumpMap,
+              bumpScale: 0.032,
+              roughnessMap: travertine.roughnessMap,
+              roughness: 0.78,
+              metalness: 0.04,
+            }),
+            scope
+          )
+
+        const makeBrassMat = (scope: BlockLayerId | "context") =>
+          trackMat(
+            new THREE.MeshPhysicalMaterial({
+              color: 0xd0a14c,
+              metalness: 0.92,
+              roughness: 0.24,
+              clearcoat: 0.25,
+              clearcoatRoughness: 0.2,
+            }),
+            scope
+          )
+
+        const makeDarkBronzeMat = (scope: BlockLayerId | "context") =>
+          trackMat(
+            new THREE.MeshStandardMaterial({
+              color: 0x2c2218,
+              metalness: 0.65,
+              roughness: 0.42,
+            }),
+            scope
+          )
+
+        const contextTravertineMat = makeTravertineMat("context")
+        const contextBrassMat = makeBrassMat("context")
+        const contextBronzeMat = makeDarkBronzeMat("context")
+
+        // Sculpted Travertine Exhibition Dais / Tabletop
+        const daisGroup = new THREE.Group()
+        daisGroup.position.set(0, -1.94, 0)
+        group.add(daisGroup)
+
+        const daisTopMat = trackMat(
+          new THREE.MeshStandardMaterial({
+            map: tabletopTex.map,
+            bumpMap: tabletopTex.bumpMap,
+            bumpScale: 0.025,
+            roughnessMap: tabletopTex.roughnessMap,
+            roughness: 0.8,
+            metalness: 0.04,
+          }),
+          "context"
+        )
+        const daisSideMat = trackMat(
           new THREE.MeshStandardMaterial({
             map: travertine.map,
             bumpMap: travertine.bumpMap,
-            bumpScale: 0.032,
-            roughnessMap: travertine.roughnessMap,
-            roughness: 0.78,
+            bumpScale: 0.03,
+            roughness: 0.82,
             metalness: 0.04,
-          })
+          }),
+          "context"
         )
-
-        const basaltBodyMat = trackMat(
-          new THREE.MeshStandardMaterial({
-            color: 0x1c2b3a,
-            bumpMap: basalt.bumpMap,
-            bumpScale: 0.02,
-            roughnessMap: basalt.roughnessMap,
-            roughness: 0.72,
-            metalness: 0.14,
-          })
+        const daisMesh = new THREE.Mesh(
+          trackGeo(new THREE.CylinderGeometry(3.45, 3.62, 0.24, 64)),
+          [daisSideMat, daisTopMat, daisSideMat]
         )
+        daisMesh.receiveShadow = true
+        daisMesh.castShadow = true
+        daisGroup.add(daisMesh)
 
-        const brassMat = trackMat(
-          new THREE.MeshPhysicalMaterial({
-            color: 0xd0a14c,
-            metalness: 0.92,
-            roughness: 0.24,
-            clearcoat: 0.25,
-            clearcoatRoughness: 0.2,
-          })
+        const daisSkirt = new THREE.Mesh(
+          trackGeo(new THREE.CylinderGeometry(3.22, 3.22, 0.1, 64)),
+          contextBronzeMat
         )
+        daisSkirt.position.y = -0.15
+        daisGroup.add(daisSkirt)
 
-        const darkBronzeMat = trackMat(
-          new THREE.MeshStandardMaterial({
-            color: 0x2c2218,
-            metalness: 0.65,
-            roughness: 0.42,
-          })
+        const compassRing = new THREE.Mesh(
+          trackGeo(new THREE.TorusGeometry(2.38, 0.016, 10, 96)),
+          contextBrassMat
         )
+        compassRing.rotation.x = Math.PI / 2
+        compassRing.position.y = 0.125
+        daisGroup.add(compassRing)
 
-        // Contact-shadow pedestal plinth (Dalmatian travertine)
+        const azimuthStudGeo = trackGeo(
+          new THREE.CylinderGeometry(0.045, 0.055, 0.03, 16)
+        )
+        for (const [ax, az] of [
+          [0, 2.38],
+          [0, -2.38],
+          [2.38, 0],
+          [-2.38, 0],
+        ] as const) {
+          const stud = new THREE.Mesh(azimuthStudGeo, contextBrassMat)
+          stud.position.set(ax, 0.13, az)
+          stud.castShadow = true
+          daisGroup.add(stud)
+        }
+
+        // Square honed travertine pedestal plinth + mounting bolts + sockets
         const plinthGroup = new THREE.Group()
-        plinthGroup.position.set(0, -1.66, 0)
+        plinthGroup.position.set(0, -1.7, 0)
         group.add(plinthGroup)
 
         const plinthMesh = new THREE.Mesh(
-          trackGeo(new RoundedBoxGeometry(3.15, 0.24, 3.15, 4, 0.045)),
-          travertineMat
+          trackGeo(new RoundedBoxGeometry(3.0, 0.22, 3.0, 4, 0.045)),
+          contextTravertineMat
         )
         plinthMesh.castShadow = true
         plinthMesh.receiveShadow = true
         plinthGroup.add(plinthMesh)
 
         const plinthShadowGap = new THREE.Mesh(
-          trackGeo(new RoundedBoxGeometry(2.88, 0.08, 2.88, 3, 0.02)),
-          darkBronzeMat
+          trackGeo(new RoundedBoxGeometry(2.74, 0.06, 2.74, 3, 0.02)),
+          contextBronzeMat
         )
-        plinthShadowGap.position.y = -0.14
+        plinthShadowGap.position.y = -0.13
         plinthGroup.add(plinthShadowGap)
 
-        const socketGeo = trackGeo(new THREE.CylinderGeometry(0.11, 0.125, 0.055, 24))
+        const socketGeo = trackGeo(
+          new THREE.CylinderGeometry(0.11, 0.125, 0.055, 24)
+        )
+        const boltGeo = trackGeo(
+          new THREE.CylinderGeometry(0.032, 0.032, 0.025, 6)
+        )
         for (const [rx, rz] of ROD_COORDS) {
-          const socket = new THREE.Mesh(socketGeo, brassMat)
-          socket.position.set(rx, 0.135, rz)
+          const socket = new THREE.Mesh(socketGeo, contextBrassMat)
+          socket.position.set(rx, 0.125, rz)
           socket.castShadow = true
           socket.receiveShadow = true
           plinthGroup.add(socket)
         }
+        for (const [bx, bz] of [
+          [-1.32, -1.32],
+          [1.32, -1.32],
+          [-1.32, 1.32],
+          [1.32, 1.32],
+        ] as const) {
+          const bolt = new THREE.Mesh(boltGeo, contextBrassMat)
+          bolt.position.set(bx, 0.118, bz)
+          bolt.castShadow = true
+          plinthGroup.add(bolt)
+        }
 
         // 4 vertical machined brass guide rods + acorn finials
-        const unitRodGeo = trackGeo(new THREE.CylinderGeometry(0.036, 0.036, 1, 20))
-        const finialShaftGeo = trackGeo(new THREE.CylinderGeometry(0.068, 0.075, 0.07, 20))
+        const unitRodGeo = trackGeo(
+          new THREE.CylinderGeometry(0.036, 0.036, 1, 20)
+        )
+        const finialShaftGeo = trackGeo(
+          new THREE.CylinderGeometry(0.068, 0.075, 0.07, 20)
+        )
         const finialDomeGeo = trackGeo(new THREE.SphereGeometry(0.056, 20, 14))
         const rods: InstanceType<typeof THREE.Mesh>[] = []
         const finials: InstanceType<typeof THREE.Group>[] = []
 
         for (const [rx, rz] of ROD_COORDS) {
-          const rod = new THREE.Mesh(unitRodGeo, brassMat)
+          const rod = new THREE.Mesh(unitRodGeo, contextBrassMat)
           rod.position.set(rx, 0, rz)
           rod.castShadow = true
           group.add(rod)
           rods.push(rod)
 
           const finial = new THREE.Group()
-          const collar = new THREE.Mesh(finialShaftGeo, brassMat)
-          const dome = new THREE.Mesh(finialDomeGeo, brassMat)
+          const collar = new THREE.Mesh(finialShaftGeo, contextBrassMat)
+          const dome = new THREE.Mesh(finialDomeGeo, contextBrassMat)
           dome.position.y = 0.045
           collar.castShadow = true
           dome.castShadow = true
@@ -292,25 +496,49 @@ export function HeroBlock3D() {
           finials.push(finial)
         }
 
-        // Helper for shared corner collars + front brass nameplate
-        const collarGeo = trackGeo(new THREE.CylinderGeometry(0.082, 0.082, 1, 24))
+        // Shared corner collar, flange, screw & plaque geometries
+        const collarGeo = trackGeo(
+          new THREE.CylinderGeometry(0.078, 0.078, 1, 24)
+        )
+        const flangeGeo = trackGeo(
+          new THREE.CylinderGeometry(0.102, 0.102, 0.045, 24)
+        )
+        const screwGeo = trackGeo(
+          new THREE.CylinderGeometry(0.022, 0.022, 0.018, 12)
+        )
         const plaqueGeo = trackGeo(new THREE.PlaneGeometry(0.76, 0.15))
 
-        function attachCollarsAndPlaque(
+        function attachCollarsScrewsAndPlaque(
           layerGroup: InstanceType<typeof THREE.Group>,
+          scope: BlockLayerId,
           slabHeight: number,
           slabDepth: number,
           plaqueTex: InstanceType<typeof THREE.CanvasTexture>,
-          extraMat?: InstanceType<typeof THREE.MeshStandardMaterial>
+          deckTopY: number
         ) {
-          const collarMat = extraMat ?? brassMat
+          const brass = makeBrassMat(scope)
           for (const [rx, rz] of ROD_COORDS) {
-            const collar = new THREE.Mesh(collarGeo, collarMat)
+            const collar = new THREE.Mesh(collarGeo, brass)
             collar.scale.y = slabHeight + 0.04
             collar.position.set(rx, 0, rz)
             collar.castShadow = true
             collar.receiveShadow = true
             layerGroup.add(collar)
+
+            const topFlange = new THREE.Mesh(flangeGeo, brass)
+            topFlange.position.set(rx, slabHeight / 2 + 0.01, rz)
+            layerGroup.add(topFlange)
+          }
+
+          for (const [sx, sz] of [
+            [-0.72, -0.72],
+            [0.72, -0.72],
+            [-0.72, 0.72],
+            [0.72, 0.72],
+          ] as const) {
+            const screw = new THREE.Mesh(screwGeo, brass)
+            screw.position.set(sx, deckTopY + 0.008, sz)
+            layerGroup.add(screw)
           }
 
           const plaqueMat = trackMat(
@@ -319,7 +547,8 @@ export function HeroBlock3D() {
               metalness: 0.78,
               roughness: 0.3,
               clearcoat: 0.25,
-            })
+            }),
+            scope
           )
           const plaque = new THREE.Mesh(plaqueGeo, plaqueMat)
           plaque.position.set(0, 0, slabDepth / 2 + 0.004)
@@ -332,15 +561,27 @@ export function HeroBlock3D() {
           accentMaterials: { emissive: { setHex: (hex: number) => void } }[]
           baseY: number
           explodedY: number
+          currentOpacity: number
         }
 
         const layers: LayerEntry[] = []
 
-        // 1. PREV LAYER (Adriatic dark basalt + etched hex inlay + copper seal)
+        // 1. PREV LAYER (Adriatic dark basalt + etched hex inlay + copper seal + amber jewel)
         const prevGroup = new THREE.Group()
+        const prevBodyMat = trackMat(
+          new THREE.MeshStandardMaterial({
+            color: 0x1c2b3a,
+            bumpMap: basalt.bumpMap,
+            bumpScale: 0.02,
+            roughnessMap: basalt.roughnessMap,
+            roughness: 0.72,
+            metalness: 0.14,
+          }),
+          "prev"
+        )
         const prevSlab = new THREE.Mesh(
           trackGeo(new RoundedBoxGeometry(2.26, 0.36, 2.26, 4, 0.05)),
-          basaltBodyMat
+          prevBodyMat
         )
         prevSlab.castShadow = true
         prevSlab.receiveShadow = true
@@ -354,7 +595,8 @@ export function HeroBlock3D() {
             roughnessMap: basalt.roughnessMap,
             roughness: 0.64,
             metalness: 0.22,
-          })
+          }),
+          "prev"
         )
         const prevDeck = new THREE.Mesh(
           trackGeo(new RoundedBoxGeometry(1.62, 0.032, 1.62, 2, 0.01)),
@@ -369,7 +611,8 @@ export function HeroBlock3D() {
             color: 0xb87638,
             metalness: 0.85,
             roughness: 0.28,
-          })
+          }),
+          "prev"
         )
         const prevMidBand = new THREE.Mesh(
           trackGeo(new RoundedBoxGeometry(2.28, 0.042, 2.28, 3, 0.015)),
@@ -378,9 +621,39 @@ export function HeroBlock3D() {
         prevMidBand.position.y = -0.04
         prevGroup.add(prevMidBand)
 
+        // Side chain-anchor bar
+        const prevBrass = makeBrassMat("prev")
+        const prevBronze = makeDarkBronzeMat("prev")
+        const chainAnchor = new THREE.Mesh(
+          trackGeo(new RoundedBoxGeometry(0.12, 0.16, 0.78, 2, 0.02)),
+          prevBrass
+        )
+        chainAnchor.position.set(-1.14, 0.0, 0)
+        chainAnchor.castShadow = true
+        prevGroup.add(chainAnchor)
+
+        // Glowing amber verification jewel beside front plaque
+        const jewelMat = trackMat(
+          new THREE.MeshStandardMaterial({
+            color: 0xe58d2e,
+            emissive: 0xc26512,
+            emissiveIntensity: 0.85,
+            roughness: 0.2,
+            metalness: 0.1,
+          }),
+          "prev"
+        )
+        const verifyJewel = new THREE.Mesh(
+          trackGeo(new THREE.CylinderGeometry(0.032, 0.032, 0.02, 16)),
+          jewelMat
+        )
+        verifyJewel.rotation.x = Math.PI / 2
+        verifyJewel.position.set(0.49, 0.0, 1.132)
+        prevGroup.add(verifyJewel)
+
         const prevSealBezel = new THREE.Mesh(
           trackGeo(new THREE.TorusGeometry(0.29, 0.02, 12, 48)),
-          brassMat
+          prevBrass
         )
         prevSealBezel.rotation.x = Math.PI / 2
         prevSealBezel.position.y = 0.195
@@ -391,31 +664,44 @@ export function HeroBlock3D() {
             map: prevMedallionTex,
             metalness: 0.35,
             roughness: 0.42,
-          })
+          }),
+          "prev"
         )
         const prevSealBody = new THREE.Mesh(
           trackGeo(new THREE.CylinderGeometry(0.28, 0.28, 0.036, 40)),
-          [darkBronzeMat, prevSealCapMat, darkBronzeMat]
+          [prevBronze, prevSealCapMat, prevBronze]
         )
         prevSealBody.position.y = 0.19
         prevSealBody.castShadow = true
         prevGroup.add(prevSealBody)
 
-        attachCollarsAndPlaque(prevGroup, 0.36, 2.26, plaqueTextures.prev)
+        attachCollarsScrewsAndPlaque(
+          prevGroup,
+          "prev",
+          0.36,
+          2.26,
+          plaqueTextures.prev,
+          0.19
+        )
         group.add(prevGroup)
         layers.push({
           id: "prev",
           group: prevGroup,
           accentMaterials: [prevDeckMat, prevTrimMat],
-          baseY: -1.16,
-          explodedY: -1.08,
+          baseY: -1.39,
+          explodedY: -1.16,
+          currentOpacity: 1,
         })
 
-        // 2. META LAYER (Honed Dalmatian travertine + brass horological sundial)
+        // 2. META LAYER (Honed travertine + brass horological sundial + 12 studs + escapement ring)
         const metaGroup = new THREE.Group()
+        const metaTrav = makeTravertineMat("meta")
+        const metaBrass = makeBrassMat("meta")
+        const metaBronze = makeDarkBronzeMat("meta")
+
         const metaSlab = new THREE.Mesh(
           trackGeo(new RoundedBoxGeometry(2.22, 0.38, 2.22, 4, 0.048)),
-          travertineMat
+          metaTrav
         )
         metaSlab.castShadow = true
         metaSlab.receiveShadow = true
@@ -426,7 +712,8 @@ export function HeroBlock3D() {
             color: 0xd0a14c,
             metalness: 0.9,
             roughness: 0.24,
-          })
+          }),
+          "meta"
         )
         const dialBezel = new THREE.Mesh(
           trackGeo(new THREE.TorusGeometry(0.63, 0.028, 12, 64)),
@@ -437,6 +724,15 @@ export function HeroBlock3D() {
         dialBezel.castShadow = true
         metaGroup.add(dialBezel)
 
+        // 12 raised epoch hour studs around dial rim
+        const studGeo = trackGeo(new THREE.SphereGeometry(0.02, 10, 8))
+        for (let i = 0; i < 12; i++) {
+          const theta = (i / 12) * Math.PI * 2
+          const stud = new THREE.Mesh(studGeo, metaBrass)
+          stud.position.set(Math.cos(theta) * 0.63, 0.228, Math.sin(theta) * 0.63)
+          metaGroup.add(stud)
+        }
+
         const timeDialFaceMat = trackMat(
           new THREE.MeshPhysicalMaterial({
             map: timeDial.map,
@@ -446,44 +742,76 @@ export function HeroBlock3D() {
             metalness: 0.78,
             roughness: 0.28,
             clearcoat: 0.2,
-          })
+          }),
+          "meta"
         )
         const dialDisc = new THREE.Mesh(
           trackGeo(new THREE.CylinderGeometry(0.62, 0.63, 0.038, 64)),
-          [brassMat, timeDialFaceMat, brassMat]
+          [metaBrass, timeDialFaceMat, metaBrass]
         )
         dialDisc.position.y = 0.195
         dialDisc.castShadow = true
         dialDisc.receiveShadow = true
         metaGroup.add(dialDisc)
 
+        const escapementRing = new THREE.Mesh(
+          trackGeo(new THREE.TorusGeometry(0.24, 0.012, 8, 36)),
+          metaBronze
+        )
+        escapementRing.rotation.x = Math.PI / 2
+        escapementRing.position.y = 0.22
+        metaGroup.add(escapementRing)
+
+        // 3D triangular brass sundial gnomon fin + counter-hand
         const gnomonGroup = new THREE.Group()
         gnomonGroup.position.set(0, 0.22, 0)
         const gnomonHub = new THREE.Mesh(
-          trackGeo(new THREE.CylinderGeometry(0.06, 0.075, 0.045, 24)),
-          brassMat
+          trackGeo(new THREE.CylinderGeometry(0.06, 0.075, 0.05, 24)),
+          metaBrass
         )
-        const gnomonNeedle = new THREE.Mesh(
-          trackGeo(new RoundedBoxGeometry(0.036, 0.025, 0.48, 2, 0.008)),
-          darkBronzeMat
+        const gnomonShape = new THREE.Shape()
+        gnomonShape.moveTo(-0.04, 0)
+        gnomonShape.lineTo(0.46, 0)
+        gnomonShape.lineTo(0.06, 0.16)
+        gnomonShape.closePath()
+        const gnomonFinGeo = trackGeo(
+          new THREE.ExtrudeGeometry(gnomonShape, {
+            depth: 0.022,
+            bevelEnabled: true,
+            bevelSize: 0.004,
+            bevelThickness: 0.004,
+            bevelSegments: 2,
+          })
         )
-        gnomonNeedle.position.set(0, 0.02, 0.18)
-        gnomonNeedle.castShadow = true
-        gnomonGroup.add(gnomonHub, gnomonNeedle)
+        gnomonFinGeo.translate(0, 0, -0.011)
+        const gnomonFin = new THREE.Mesh(gnomonFinGeo, metaBrass)
+        gnomonFin.rotation.y = Math.PI / 2
+        gnomonFin.castShadow = true
+        gnomonGroup.add(gnomonHub, gnomonFin)
         metaGroup.add(gnomonGroup)
 
-        attachCollarsAndPlaque(metaGroup, 0.38, 2.22, plaqueTextures.meta)
+        attachCollarsScrewsAndPlaque(
+          metaGroup,
+          "meta",
+          0.38,
+          2.22,
+          plaqueTextures.meta,
+          0.19
+        )
         group.add(metaGroup)
         layers.push({
           id: "meta",
           group: metaGroup,
           accentMaterials: [metaDialBezelMat],
-          baseY: -0.76,
-          explodedY: -0.32,
+          baseY: -0.99,
+          explodedY: -0.36,
+          currentOpacity: 1,
         })
 
-        // 3. MERKLE LAYER (Brushed copper-bronze housing + dark obsidian channel + Merkle hub)
+        // 3. MERKLE LAYER (Brushed copper-bronze + obsidian channel + leaf nodes + live amber pulse beads)
         const merkleGroup = new THREE.Group()
+        const merkleBrass = makeBrassMat("merkle")
+        const merkleBronze = makeDarkBronzeMat("merkle")
         const copperMat = trackMat(
           new THREE.MeshPhysicalMaterial({
             map: copper.map,
@@ -493,7 +821,8 @@ export function HeroBlock3D() {
             roughness: 0.34,
             metalness: 0.82,
             clearcoat: 0.18,
-          })
+          }),
+          "merkle"
         )
 
         const merkleLower = new THREE.Mesh(
@@ -506,18 +835,17 @@ export function HeroBlock3D() {
 
         const merkleChannel = new THREE.Mesh(
           trackGeo(new RoundedBoxGeometry(2.21, 0.14, 2.21, 3, 0.025)),
-          darkBronzeMat
+          merkleBronze
         )
         merkleChannel.castShadow = true
         merkleChannel.receiveShadow = true
 
-        // Transaction ribs inside dark channel
         const ribGeo = trackGeo(new RoundedBoxGeometry(0.055, 0.13, 2.25, 2, 0.01))
         for (const offset of [-0.62, -0.31, 0, 0.31, 0.62]) {
-          const rib = new THREE.Mesh(ribGeo, brassMat)
+          const rib = new THREE.Mesh(ribGeo, merkleBrass)
           rib.position.set(offset, 0, 0)
           merkleGroup.add(rib)
-          const crossRib = new THREE.Mesh(ribGeo, brassMat)
+          const crossRib = new THREE.Mesh(ribGeo, merkleBrass)
           crossRib.rotation.y = Math.PI / 2
           crossRib.position.set(0, 0, offset)
           merkleGroup.add(crossRib)
@@ -541,14 +869,14 @@ export function HeroBlock3D() {
         merkleDeck.receiveShadow = true
         merkleGroup.add(merkleDeck)
 
-        // Central Merkle Root boss + radiating brass bars
         const merkleRootMat = trackMat(
           new THREE.MeshPhysicalMaterial({
             color: 0xdfb15b,
             metalness: 0.92,
             roughness: 0.2,
             clearcoat: 0.3,
-          })
+          }),
+          "merkle"
         )
         const merkleRootHub = new THREE.Mesh(
           trackGeo(new THREE.CylinderGeometry(0.24, 0.29, 0.075, 32)),
@@ -560,35 +888,98 @@ export function HeroBlock3D() {
 
         const merkleRootRing = new THREE.Mesh(
           trackGeo(new THREE.TorusGeometry(0.16, 0.022, 10, 36)),
-          darkBronzeMat
+          merkleBronze
         )
         merkleRootRing.rotation.x = Math.PI / 2
         merkleRootRing.position.y = 0.295
         merkleGroup.add(merkleRootRing)
 
-        const barGeo = trackGeo(new RoundedBoxGeometry(0.038, 0.024, 0.72, 2, 0.006))
-        for (const angle of [Math.PI / 4, -Math.PI / 4]) {
+        // 8 raised miniature copper-gold transaction leaf nodes on deck
+        const leafNodeGeo = trackGeo(
+          new THREE.CylinderGeometry(0.036, 0.042, 0.028, 16)
+        )
+        for (const [lx, lz] of [
+          [-0.58, -0.58],
+          [0.58, -0.58],
+          [-0.58, 0.58],
+          [0.58, 0.58],
+          [-0.58, 0],
+          [0.58, 0],
+          [0, -0.58],
+          [0, 0.58],
+        ] as const) {
+          const leaf = new THREE.Mesh(leafNodeGeo, merkleRootMat)
+          leaf.position.set(lx, 0.246, lz)
+          leaf.castShadow = true
+          merkleGroup.add(leaf)
+        }
+
+        const barGeo = trackGeo(new RoundedBoxGeometry(0.038, 0.024, 0.96, 2, 0.006))
+        for (const angle of [Math.PI / 4, -Math.PI / 4, 0, Math.PI / 2]) {
           const bar = new THREE.Mesh(barGeo, merkleRootMat)
           bar.rotation.y = angle
           bar.position.y = 0.242
           merkleGroup.add(bar)
         }
 
-        attachCollarsAndPlaque(merkleGroup, 0.44, 2.28, plaqueTextures.merkle)
+        // 4 live glowing amber data-pulse beads traveling inward toward root hub
+        const pulseMat = trackMat(
+          new THREE.MeshStandardMaterial({
+            color: 0xffc86b,
+            emissive: 0xe68419,
+            emissiveIntensity: 1.4,
+            roughness: 0.2,
+          }),
+          "merkle"
+        )
+        const pulseGeo = trackGeo(new THREE.SphereGeometry(0.032, 14, 10))
+        const merklePulses: {
+          mesh: InstanceType<typeof THREE.Mesh>
+          dx: number
+          dz: number
+          phase: number
+        }[] = []
+        for (const [idx, [dx, dz]] of (
+          [
+            [-1, -1],
+            [1, -1],
+            [-1, 1],
+            [1, 1],
+          ] as const
+        ).entries()) {
+          const bead = new THREE.Mesh(pulseGeo, pulseMat)
+          bead.position.set(dx * 0.58, 0.268, dz * 0.58)
+          merkleGroup.add(bead)
+          merklePulses.push({ mesh: bead, dx, dz, phase: idx * 0.25 })
+        }
+
+        attachCollarsScrewsAndPlaque(
+          merkleGroup,
+          "merkle",
+          0.44,
+          2.28,
+          plaqueTextures.merkle,
+          0.236
+        )
         group.add(merkleGroup)
         layers.push({
           id: "merkle",
           group: merkleGroup,
           accentMaterials: [copperMat, merkleRootMat],
-          baseY: -0.32,
+          baseY: -0.55,
           explodedY: 0.44,
+          currentOpacity: 1,
         })
 
-        // 4. NONCE LAYER (Travertine base + brushed stainless deck + rotating brass PoW tumbler & ₿ seal)
+        // 4. NONCE LAYER (Travertine base + brushed steel deck + vernier caliper arm + rotating brass tumbler & ₿)
         const nonceGroup = new THREE.Group()
+        const nonceTrav = makeTravertineMat("nonce")
+        const nonceBrass = makeBrassMat("nonce")
+        const nonceBronze = makeDarkBronzeMat("nonce")
+
         const nonceSlab = new THREE.Mesh(
           trackGeo(new RoundedBoxGeometry(2.2, 0.34, 2.2, 4, 0.046)),
-          travertineMat
+          nonceTrav
         )
         nonceSlab.castShadow = true
         nonceSlab.receiveShadow = true
@@ -603,7 +994,8 @@ export function HeroBlock3D() {
             metalness: 0.86,
             roughness: 0.28,
             clearcoat: 0.2,
-          })
+          }),
+          "nonce"
         )
         const steelDeck = new THREE.Mesh(
           trackGeo(new RoundedBoxGeometry(1.64, 0.05, 1.64, 3, 0.018)),
@@ -614,13 +1006,30 @@ export function HeroBlock3D() {
         steelDeck.receiveShadow = true
         nonceGroup.add(steelDeck)
 
+        // Mounted vernier index pointer arm pointing at tumbler gear
+        const caliperArm = new THREE.Group()
+        caliperArm.position.set(-0.62, 0.235, 0.48)
+        const caliperBase = new THREE.Mesh(
+          trackGeo(new THREE.CylinderGeometry(0.055, 0.065, 0.06, 20)),
+          nonceBronze
+        )
+        const caliperNeedle = new THREE.Mesh(
+          trackGeo(new RoundedBoxGeometry(0.24, 0.022, 0.036, 2, 0.006)),
+          nonceBrass
+        )
+        caliperNeedle.position.set(0.11, 0.028, -0.08)
+        caliperNeedle.rotation.y = Math.PI * 0.22
+        caliperNeedle.castShadow = true
+        caliperArm.add(caliperBase, caliperNeedle)
+        nonceGroup.add(caliperArm)
+
         const tumblerGroup = new THREE.Group()
         tumblerGroup.position.set(0, 0.215, 0)
         nonceGroup.add(tumblerGroup)
 
         const tumblerGear = new THREE.Mesh(
           trackGeo(new THREE.CylinderGeometry(0.52, 0.55, 0.06, 48)),
-          brassMat
+          nonceBrass
         )
         tumblerGear.castShadow = true
         tumblerGear.receiveShadow = true
@@ -629,7 +1038,7 @@ export function HeroBlock3D() {
         const toothGeo = trackGeo(new RoundedBoxGeometry(0.06, 0.055, 0.08, 2, 0.01))
         for (let i = 0; i < 12; i++) {
           const theta = (i / 12) * Math.PI * 2
-          const tooth = new THREE.Mesh(toothGeo, brassMat)
+          const tooth = new THREE.Mesh(toothGeo, nonceBrass)
           tooth.position.set(Math.cos(theta) * 0.54, 0, Math.sin(theta) * 0.54)
           tooth.rotation.y = -theta
           tooth.castShadow = true
@@ -642,7 +1051,8 @@ export function HeroBlock3D() {
             metalness: 0.9,
             roughness: 0.22,
             clearcoat: 0.35,
-          })
+          }),
+          "nonce"
         )
         const innerRing = new THREE.Mesh(
           trackGeo(new THREE.TorusGeometry(0.36, 0.032, 12, 48)),
@@ -658,27 +1068,36 @@ export function HeroBlock3D() {
             metalness: 0.55,
             roughness: 0.3,
             clearcoat: 0.45,
-          })
+          }),
+          "nonce"
         )
         const btcMedallion = new THREE.Mesh(
           trackGeo(new THREE.CylinderGeometry(0.28, 0.28, 0.075, 48)),
-          [brassMat, btcCapFaceMat, brassMat]
+          [nonceBrass, btcCapFaceMat, nonceBrass]
         )
         btcMedallion.position.y = 0.055
         btcMedallion.castShadow = true
         tumblerGroup.add(btcMedallion)
 
-        attachCollarsAndPlaque(nonceGroup, 0.34, 2.2, plaqueTextures.nonce)
+        attachCollarsScrewsAndPlaque(
+          nonceGroup,
+          "nonce",
+          0.34,
+          2.2,
+          plaqueTextures.nonce,
+          0.205
+        )
         group.add(nonceGroup)
         layers.push({
           id: "nonce",
           group: nonceGroup,
           accentMaterials: [steelDeckMat, innerRingMat],
-          baseY: 0.1,
-          explodedY: 1.14,
+          baseY: -0.13,
+          explodedY: 1.18,
+          currentOpacity: 1,
         })
 
-        // Tag every child mesh with its parent layerId for Raycaster selection
+        // Tag all meshes with parent layerId for Raycaster picking
         for (const layer of layers) {
           layer.group.traverse((obj) => {
             obj.userData.layerId = layer.id
@@ -707,18 +1126,13 @@ export function HeroBlock3D() {
         )
         visibilityObserver.observe(container)
 
-        // Direct 3D Raycaster + drag-to-orbit interaction
+        // Raycaster click-to-isolate & hover feedback (paired with OrbitControls)
         const raycaster = new THREE.Raycaster()
         const ndc = new THREE.Vector2()
         let hoveredLayer: BlockLayerId | null = null
-        let isDragging = false
-        let dragDistance = 0
-        let startX = 0
-        let startY = 0
-        let lastX = 0
-        let lastY = 0
-        let userYaw = 0
-        let userPitch = 0
+        let downX = 0
+        let downY = 0
+        let pointerDown = false
 
         const updateNdc = (event: PointerEvent) => {
           const rect = canvas.getBoundingClientRect()
@@ -737,53 +1151,47 @@ export function HeroBlock3D() {
           )
           for (const hit of hits) {
             const id = hit.object.userData.layerId as BlockLayerId | undefined
-            if (id) return id
+            if (!id) continue
+            // When isolated, prefer picking the isolated layer cleanly
+            if (isolatedRef.current && id !== isolatedRef.current) continue
+            return id
           }
           return null
         }
 
         const onPointerDown = (event: PointerEvent) => {
           if (event.button !== 0) return
-          isDragging = true
-          dragDistance = 0
-          startX = event.clientX
-          startY = event.clientY
-          lastX = event.clientX
-          lastY = event.clientY
-          canvas.setPointerCapture?.(event.pointerId)
+          pointerDown = true
+          downX = event.clientX
+          downY = event.clientY
         }
 
         const onPointerMove = (event: PointerEvent) => {
-          if (isDragging) {
-            const dx = event.clientX - lastX
-            const dy = event.clientY - lastY
-            dragDistance += Math.hypot(event.clientX - startX, event.clientY - startY)
-            lastX = event.clientX
-            lastY = event.clientY
-            userYaw += dx * 0.0085
-            userPitch = Math.max(-0.22, Math.min(0.42, userPitch + dy * 0.006))
-            return
-          }
+          if (pointerDown) return
           const hit = pickLayer(event)
           hoveredLayer = hit
           canvas.style.cursor = hit ? "pointer" : "grab"
         }
 
         const onPointerUp = (event: PointerEvent) => {
-          if (!isDragging) return
-          isDragging = false
-          canvas.releasePointerCapture?.(event.pointerId)
-          if (dragDistance < 8) {
+          if (!pointerDown) return
+          pointerDown = false
+          const moved = Math.hypot(event.clientX - downX, event.clientY - downY)
+          if (moved < 7) {
             const hit = pickLayer(event)
             if (hit) {
               setSelectedLayer(hit)
+              setIsolatedLayer(hit)
+            } else if (isolatedRef.current !== null) {
+              setIsolatedLayer(null)
             }
           }
         }
 
         const onPointerLeave = () => {
           hoveredLayer = null
-          if (!isDragging) canvas.style.cursor = "grab"
+          pointerDown = false
+          canvas.style.cursor = "grab"
         }
 
         canvas.addEventListener("pointerdown", onPointerDown)
@@ -791,44 +1199,108 @@ export function HeroBlock3D() {
         canvas.addEventListener("pointerup", onPointerUp)
         canvas.addEventListener("pointerleave", onPointerLeave)
 
+        const tempVec = new THREE.Vector3()
+        let contextOpacity = 1
         let rafId = 0
         let t = 0
+
+        const layerOrder: Record<BlockLayerId, number> = {
+          prev: 0,
+          meta: 1,
+          merkle: 2,
+          nonce: 3,
+        }
+
         const tick = () => {
           rafId = requestAnimationFrame(tick)
           if (!isVisible) return
 
           t += 0.012
-          const targetRotY = -0.26 + Math.sin(t * 0.45) * 0.1 + userYaw
-          const targetRotX = 0.06 + userPitch
-          group.rotation.y += (targetRotY - group.rotation.y) * 0.08
-          group.rotation.x += (targetRotX - group.rotation.x) * 0.08
+          const activeIsolated = isolatedRef.current
 
-          // Subtle horological & PoW tumbler motion
+          // OrbitControls damping + gentle idle turntable motion
+          controls.autoRotateSpeed = activeIsolated ? 0.14 : 0.45
+          if (cameraLerpActive) {
+            camera.position.lerp(camGoalPos, 0.08)
+            controls.target.lerp(camGoalTarget, 0.08)
+            if (
+              camera.position.distanceTo(camGoalPos) < 0.02 &&
+              controls.target.distanceTo(camGoalTarget) < 0.02
+            ) {
+              cameraLerpActive = false
+            }
+          }
+          controls.update()
+
+          // Mechanical & data-pulse animations
+          jewelMat.emissiveIntensity = 0.72 + Math.sin(t * 2.4) * 0.28
           gnomonGroup.rotation.y = Math.sin(t * 0.55) * 0.28
-          const nonceSelected = selectedRef.current === "nonce"
-          tumblerGroup.rotation.y += nonceSelected ? 0.014 : 0.0045
-          innerRing.rotation.z -= nonceSelected ? 0.02 : 0.007
+          escapementRing.rotation.z = Math.sin(t * 1.6) * 0.14
+          const nonceFocus =
+            activeIsolated === "nonce" || selectedRef.current === "nonce"
+          tumblerGroup.rotation.y += nonceFocus ? 0.015 : 0.005
+          innerRing.rotation.z -= nonceFocus ? 0.022 : 0.007
+          caliperNeedle.rotation.y =
+            Math.PI * 0.22 + Math.sin(tumblerGroup.rotation.y * 12) * 0.035
 
+          for (const pulse of merklePulses) {
+            const p = (t * 0.35 + pulse.phase) % 1
+            const dist = (1 - p) * 0.58 + p * 0.14
+            pulse.mesh.position.set(pulse.dx * dist, 0.268, pulse.dz * dist)
+          }
+
+          // Smooth layer vertical targets, isolation spacing, scales & opacities
+          const isolatedOrder = activeIsolated ? layerOrder[activeIsolated] : -1
           let topCapY = 0
+
           for (const item of layers) {
             const isSelected = selectedRef.current === item.id
             const isHovered = hoveredLayer === item.id
-            const lift = explodedRef.current
-              ? (isSelected ? 0.055 : 0) + (isHovered && !isSelected ? 0.025 : 0)
-              : 0
-            const targetY =
-              (explodedRef.current ? item.explodedY : item.baseY) + lift
+
+            let targetY: number
+            let targetScale: number
+            let targetOpacity: number
+
+            if (activeIsolated) {
+              const ord = layerOrder[item.id]
+              if (item.id === activeIsolated) {
+                targetY = 0.08
+                targetScale = isFullscreenRef.current ? 1.12 : 1.02
+                targetOpacity = 1
+              } else {
+                const offsetDir = ord < isolatedOrder ? -1.75 : 1.75
+                targetY = item.explodedY + offsetDir
+                targetScale = 0.94
+                targetOpacity = 0.06
+              }
+            } else {
+              const lift = explodedRef.current
+                ? (isSelected ? 0.055 : 0) + (isHovered && !isSelected ? 0.025 : 0)
+                : 0
+              targetY = (explodedRef.current ? item.explodedY : item.baseY) + lift
+              targetScale = isSelected ? 1.035 : isHovered ? 1.015 : 1
+              targetOpacity = 1
+            }
+
             item.group.position.y += (targetY - item.group.position.y) * 0.11
-
-            const targetScale = isSelected ? 1.035 : isHovered ? 1.015 : 1
             item.group.scale.x += (targetScale - item.group.scale.x) * 0.12
+            item.group.scale.y +=
+              ((activeIsolated === item.id
+                ? isFullscreenRef.current
+                  ? 1.12
+                  : 1.02
+                : 1) -
+                item.group.scale.y) *
+              0.12
             item.group.scale.z += (targetScale - item.group.scale.z) * 0.12
+            item.currentOpacity += (targetOpacity - item.currentOpacity) * 0.14
 
-            const glowHex = isSelected
-              ? 0x2a1707
-              : isHovered
-                ? 0x160c04
-                : 0x000000
+            const glowHex =
+              activeIsolated === item.id || (!activeIsolated && isSelected)
+                ? 0x261506
+                : isHovered
+                  ? 0x160c04
+                  : 0x000000
             for (const mat of item.accentMaterials) {
               mat.emissive.setHex(glowHex)
             }
@@ -838,9 +1310,34 @@ export function HeroBlock3D() {
             }
           }
 
-          // Telescope brass guide rods smoothly from plinth sockets to above top cap
-          const rodBaseY = -1.54
-          const rodTopY = topCapY + 0.13
+          const targetContextOpacity = activeIsolated ? 0.16 : 1
+          contextOpacity += (targetContextOpacity - contextOpacity) * 0.14
+
+          // Apply opacities cleanly across layer & context materials
+          const opacityMap: Record<BlockLayerId | "context", number> = {
+            prev: layers[0].currentOpacity,
+            meta: layers[1].currentOpacity,
+            merkle: layers[2].currentOpacity,
+            nonce: layers[3].currentOpacity,
+            context: contextOpacity,
+          }
+          for (const rec of opacityRecords) {
+            const op = opacityMap[rec.scope]
+            const isTranslucent = op < 0.985
+            if (rec.mat.transparent !== isTranslucent) {
+              rec.mat.transparent = isTranslucent
+              rec.mat.needsUpdate = true
+            }
+            rec.mat.depthWrite = op > 0.72
+            rec.mat.opacity = op
+            if (typeof rec.mat.envMapIntensity === "number") {
+              rec.mat.envMapIntensity = op
+            }
+          }
+
+          // Telescope brass guide rods from plinth sockets up past top layer
+          const rodBaseY = -1.58
+          const rodTopY = topCapY + 0.14
           const rodHeight = Math.max(1.2, rodTopY - rodBaseY)
           const rodMidY = (rodBaseY + rodTopY) / 2
           for (let i = 0; i < rods.length; i++) {
@@ -850,6 +1347,59 @@ export function HeroBlock3D() {
           }
 
           renderer.render(scene, camera)
+
+          // Project 3D anatomical anchors -> SVG leader lines at 60fps when isolated
+          const stageEl = stageRef.current
+          const svgEl = overlaySvgRef.current
+          if (activeIsolated && stageEl && svgEl) {
+            const spec = BLOCK_LAYERS.find((l) => l.id === activeIsolated)
+            const entry = layers.find((l) => l.id === activeIsolated)
+            const w = stageEl.clientWidth
+            const h = stageEl.clientHeight
+            if (spec && entry && w > 0 && h > 0) {
+              svgEl.setAttribute("viewBox", `0 0 ${w} ${h}`)
+              entry.group.updateWorldMatrix(true, false)
+
+              for (let i = 0; i < spec.callouts.length; i++) {
+                const callout = spec.callouts[i]
+                const lineEl = leaderLineRefs.current[i]
+                const pinEl = leaderPinRefs.current[i]
+                const haloEl = leaderHaloRefs.current[i]
+                const cardEl = calloutCardRefs.current[i]
+                if (!lineEl || !pinEl || !haloEl || !cardEl) continue
+
+                tempVec
+                  .set(callout.anchor[0], callout.anchor[1], callout.anchor[2])
+                  .applyMatrix4(entry.group.matrixWorld)
+                  .project(camera)
+
+                const ax = Math.max(
+                  8,
+                  Math.min(w - 8, (tempVec.x * 0.5 + 0.5) * w)
+                )
+                const ay = Math.max(
+                  8,
+                  Math.min(h - 8, (-tempVec.y * 0.5 + 0.5) * h)
+                )
+
+                const cardEdgeX =
+                  callout.side === "left"
+                    ? cardEl.offsetLeft + cardEl.offsetWidth
+                    : cardEl.offsetLeft
+                const cardCenterY = cardEl.offsetTop + cardEl.offsetHeight / 2
+                const elbowX = ax + (cardEdgeX - ax) * 0.45
+
+                pinEl.setAttribute("cx", ax.toFixed(1))
+                pinEl.setAttribute("cy", ay.toFixed(1))
+                haloEl.setAttribute("cx", ax.toFixed(1))
+                haloEl.setAttribute("cy", ay.toFixed(1))
+                lineEl.setAttribute(
+                  "points",
+                  `${ax.toFixed(1)},${ay.toFixed(1)} ${elbowX.toFixed(1)},${cardCenterY.toFixed(1)} ${cardEdgeX.toFixed(1)},${cardCenterY.toFixed(1)}`
+                )
+              }
+            }
+          }
         }
         tick()
         setWebGLReady(true)
@@ -862,6 +1412,7 @@ export function HeroBlock3D() {
           canvas.removeEventListener("pointermove", onPointerMove)
           canvas.removeEventListener("pointerup", onPointerUp)
           canvas.removeEventListener("pointerleave", onPointerLeave)
+          controls.dispose()
 
           for (const bundle of textureBundles) bundle.dispose()
           for (const tex of standaloneTextures) tex.dispose()
@@ -887,38 +1438,226 @@ export function HeroBlock3D() {
 
   const activeLayer =
     BLOCK_LAYERS.find((layer) => layer.id === selectedLayer) ?? BLOCK_LAYERS[2]
+  const isolatedSpec = isolatedLayer
+    ? BLOCK_LAYERS.find((layer) => layer.id === isolatedLayer) ?? activeLayer
+    : null
+
+  const calloutCardPosition = (side: "left" | "right", slot: 0 | 1) => {
+    if (side === "left") {
+      return slot === 0
+        ? "left-3 sm:left-4 top-13"
+        : "left-3 sm:left-4 bottom-14"
+    }
+    return slot === 0
+      ? "right-3 sm:right-4 top-3 sm:top-4"
+      : "right-3 sm:right-4 bottom-13"
+  }
 
   return (
-    <div className="hbw-card flex flex-col gap-4">
+    <div
+      className={
+        isFullscreen
+          ? "hbw-card hbw-block-inspector--fullscreen"
+          : "hbw-card flex flex-col gap-4"
+      }
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="hbw-eyebrow">Anatomija jednog Bitcoin bloka</span>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={() => setExploded((prev) => !prev)}
-          className="min-h-10 gap-2 rounded-full px-3.5 text-xs"
-        >
-          {exploded ? (
-            <>
-              <Minimize2 className="size-3.5" aria-hidden="true" />
-              Sastavi blok
-            </>
-          ) : (
-            <>
-              <Layers className="size-3.5" aria-hidden="true" />
-              Rastavi blok
-            </>
-          )}
-        </Button>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() =>
+              setIsolatedLayer((prev) => (prev ? null : selectedLayer))
+            }
+            className="min-h-10 gap-1.5 rounded-full px-3 text-xs"
+          >
+            <Focus className="size-3.5" aria-hidden="true" />
+            {isolatedLayer ? "Cijeli blok" : "Izdvoji sloj"}
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              if (isolatedLayer) {
+                setIsolatedLayer(null)
+                setExploded(true)
+              } else {
+                setExploded((prev) => !prev)
+              }
+            }}
+            className="min-h-10 gap-1.5 rounded-full px-3 text-xs"
+          >
+            {exploded && !isolatedLayer ? (
+              <>
+                <Minimize2 className="size-3.5" aria-hidden="true" />
+                Sastavi blok
+              </>
+            ) : (
+              <>
+                <Layers className="size-3.5" aria-hidden="true" />
+                Rastavi blok
+              </>
+            )}
+          </Button>
+
+          <Button
+            type="button"
+            variant={isFullscreen ? "default" : "outline"}
+            size="sm"
+            onClick={() => setIsFullscreen((prev) => !prev)}
+            aria-label={
+              isFullscreen
+                ? "Zatvori prikaz preko cijelog zaslona"
+                : "Otvori 3D model preko cijelog zaslona"
+            }
+            className="min-h-10 gap-1.5 rounded-full px-3 text-xs"
+          >
+            {isFullscreen ? (
+              <>
+                <X className="size-3.5" aria-hidden="true" />
+                Zatvori
+              </>
+            ) : (
+              <>
+                <Maximize2 className="size-3.5" aria-hidden="true" />
+                Puni zaslon
+              </>
+            )}
+          </Button>
+        </div>
       </div>
 
-      <div className="hbw-stage-3d">
+      <div ref={stageRef} className="hbw-stage-3d">
         <div ref={mountRef} className="absolute inset-0" aria-hidden="true" />
+
+        {webGLReady && isolatedSpec ? (
+          <>
+            <div className="absolute top-3 left-3 z-20">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setIsolatedLayer(null)}
+                className="min-h-9 rounded-full bg-background/85 px-3 text-xs font-semibold shadow-sm backdrop-blur-md"
+              >
+                ← Prikaži cijeli blok
+              </Button>
+            </div>
+
+            <div className="pointer-events-none absolute inset-0 z-10 hidden min-[460px]:block">
+              <svg
+                ref={overlaySvgRef}
+                className="h-full w-full overflow-visible"
+                aria-hidden="true"
+              >
+                {isolatedSpec.callouts.map((callout, index) => (
+                  <g key={callout.id}>
+                    <polyline
+                      ref={(el) => {
+                        leaderLineRefs.current[index] = el
+                      }}
+                      fill="none"
+                      stroke="var(--hbw-copper)"
+                      strokeOpacity="0.72"
+                      strokeWidth="1.5"
+                      strokeDasharray="3 3"
+                    />
+                    <circle
+                      ref={(el) => {
+                        leaderHaloRefs.current[index] = el
+                      }}
+                      r="6"
+                      fill="var(--hbw-copper)"
+                      fillOpacity="0.2"
+                    />
+                    <circle
+                      ref={(el) => {
+                        leaderPinRefs.current[index] = el
+                      }}
+                      r="3"
+                      fill="var(--hbw-copper)"
+                      stroke="#fffdf8"
+                      strokeWidth="1.2"
+                    />
+                  </g>
+                ))}
+              </svg>
+
+              {isolatedSpec.callouts.map((callout, index) => (
+                <div
+                  key={callout.id}
+                  ref={(el) => {
+                    calloutCardRefs.current[index] = el
+                  }}
+                  data-side={callout.side}
+                  className={`hbw-callout-card ${calloutCardPosition(
+                    callout.side,
+                    callout.slot
+                  )} ${
+                    isFullscreen
+                      ? "max-w-[260px] sm:max-w-[290px]"
+                      : "max-w-[162px] sm:max-w-[175px]"
+                  }`}
+                >
+                  <p className="text-[11px] leading-tight font-semibold text-foreground sm:text-xs">
+                    {callout.title}
+                  </p>
+                  <code className="hbw-mono mt-0.5 block text-[10px] text-[var(--hbw-copper)]">
+                    {callout.tag}
+                  </code>
+                  {isFullscreen ? (
+                    <p className="mt-1.5 text-[11px] leading-4 text-muted-foreground">
+                      {callout.detail}
+                    </p>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </>
+        ) : null}
+
         {webGLReady ? (
-          <div className="pointer-events-none absolute right-3 bottom-3 z-10 rounded-full border border-border/70 bg-background/80 px-3 py-1 text-[11px] font-medium text-muted-foreground backdrop-blur-sm">
-            Povucite za rotaciju · kliknite sloj
-          </div>
+          <>
+            <div className="absolute bottom-3 left-3 z-20 flex items-center gap-1 rounded-full border border-border/75 bg-background/80 p-1 shadow-sm backdrop-blur-md">
+              <button
+                type="button"
+                onClick={() => controlsApiRef.current?.zoomIn()}
+                aria-label="Približi 3D model"
+                className="inline-flex size-8 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted"
+              >
+                <ZoomIn className="size-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => controlsApiRef.current?.zoomOut()}
+                aria-label="Udalji 3D model"
+                className="inline-flex size-8 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted"
+              >
+                <ZoomOut className="size-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => controlsApiRef.current?.resetView()}
+                aria-label="Vrati početni pogled"
+                className="inline-flex size-8 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted"
+              >
+                <RotateCcw className="size-3.5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="pointer-events-none absolute right-3 bottom-3 z-10 rounded-full border border-border/70 bg-background/80 px-3 py-1 text-[11px] font-medium text-muted-foreground backdrop-blur-sm">
+              {isFullscreen
+                ? "Povucite 360° · kotačićem zumirajte · Esc za izlaz"
+                : isolatedLayer
+                  ? "Povucite 360° oko sloja · kliknite prazno za cijeli blok"
+                  : "Povucite 360° · kliknite sloj za izdvajanje"}
+            </div>
+          </>
         ) : (
           <svg
             viewBox="0 0 380 310"
@@ -945,7 +1684,16 @@ export function HeroBlock3D() {
               </linearGradient>
             </defs>
 
-            {/* Travertine plinth */}
+            {/* Travertine exhibition dais */}
+            <ellipse
+              cx="190"
+              cy="274"
+              rx="168"
+              ry="28"
+              fill="#d5c6ab"
+              stroke="rgba(68,54,38,0.28)"
+              strokeWidth="1.2"
+            />
             <polygon
               points="190,224 328,256 190,288 52,256"
               fill="url(#hbw-trav)"
@@ -963,7 +1711,6 @@ export function HeroBlock3D() {
               stroke="rgba(68,54,38,0.28)"
             />
 
-            {/* Vertical brass guide rods */}
             <g stroke="#c89a48" strokeWidth="2.2" opacity="0.72">
               <line x1="94" y1="54" x2="94" y2="255" />
               <line x1="286" y1="54" x2="286" y2="255" />
@@ -1022,24 +1769,38 @@ export function HeroBlock3D() {
         aria-label="Slojevi Bitcoin bloka"
         className="grid grid-cols-2 gap-2 sm:grid-cols-4"
       >
-        {BLOCK_LAYERS.map((layer) => (
-          <button
-            key={layer.id}
-            type="button"
-            aria-pressed={selectedLayer === layer.id}
-            onClick={() => setSelectedLayer(layer.id)}
-            className={`min-h-11 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-colors ${
-              selectedLayer === layer.id
-                ? "border-[var(--hbw-copper)] bg-[var(--hbw-copper-soft)] text-foreground"
-                : "border-border bg-muted/40 text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            {layer.label}
-          </button>
-        ))}
+        {BLOCK_LAYERS.map((layer) => {
+          const isCurrent =
+            isolatedLayer !== null
+              ? isolatedLayer === layer.id
+              : selectedLayer === layer.id
+          return (
+            <button
+              key={layer.id}
+              type="button"
+              aria-pressed={isCurrent}
+              onClick={() => {
+                setSelectedLayer(layer.id)
+                setIsolatedLayer((prev) =>
+                  prev === layer.id ? null : layer.id
+                )
+              }}
+              className={`min-h-11 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-colors ${
+                isCurrent
+                  ? "border-[var(--hbw-copper)] bg-[var(--hbw-copper-soft)] text-foreground"
+                  : "border-border bg-muted/40 text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {layer.label}
+            </button>
+          )
+        })}
       </div>
 
-      <div className="rounded-xl border border-border/80 bg-muted/40 p-4" aria-live="polite">
+      <div
+        className="rounded-xl border border-border/80 bg-muted/40 p-4"
+        aria-live="polite"
+      >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <strong className="text-sm font-semibold text-foreground">
             {activeLayer.label}
@@ -1051,6 +1812,20 @@ export function HeroBlock3D() {
         <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
           {activeLayer.description}
         </p>
+
+        {isolatedSpec ? (
+          <div className="mt-3 grid gap-2 border-t border-border/60 pt-3 min-[460px]:hidden">
+            {isolatedSpec.callouts.map((c) => (
+              <div key={c.id} className="text-xs leading-5">
+                <strong className="text-foreground">{c.title}</strong>{" "}
+                <code className="hbw-mono text-[11px] text-[var(--hbw-copper)]">
+                  ({c.tag})
+                </code>{" "}
+                <span className="text-muted-foreground">— {c.detail}</span>
+              </div>
+            ))}
+          </div>
+        ) : null}
       </div>
     </div>
   )

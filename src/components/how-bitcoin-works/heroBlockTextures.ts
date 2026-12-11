@@ -717,3 +717,114 @@ export function createSealMedallionTexture(
   texture.anisotropy = 4
   return texture
 }
+
+/**
+ * High-res (1024x1024) honed Dalmatian travertine exhibition dais / tabletop texture
+ * with sedimentary veining, mineral pores, and hairline architectural compass rings.
+ */
+export function createTabletopTextures(
+  THREE: ThreeModule,
+  seed = 6131
+): BlockTextureBundle {
+  const rand = mulberry32(seed)
+  const { size, colorCanvas, bumpCanvas, roughCanvas, colorCtx, bumpCtx, roughCtx } =
+    createCanvasPair(1024)
+
+  const baseGrad = colorCtx.createRadialGradient(480, 460, 60, 512, 512, 560)
+  baseGrad.addColorStop(0, "#d8cab1")
+  baseGrad.addColorStop(0.55, "#cbbba0")
+  baseGrad.addColorStop(1, "#b8a688")
+  colorCtx.fillStyle = baseGrad
+  colorCtx.fillRect(0, 0, size, size)
+
+  bumpCtx.fillStyle = "rgb(144,144,144)"
+  bumpCtx.fillRect(0, 0, size, size)
+  roughCtx.fillStyle = "rgb(186,186,186)"
+  roughCtx.fillRect(0, 0, size, size)
+
+  // Organic layered limestone veining across exhibition slab
+  for (let i = 0; i < 84; i++) {
+    const y = rand() * size
+    const thickness = 5 + rand() * 20
+    const tone = rand()
+    colorCtx.strokeStyle =
+      tone > 0.62
+        ? `rgba(164, 144, 114, ${0.09 + rand() * 0.12})`
+        : tone > 0.3
+          ? `rgba(242, 234, 220, ${0.12 + rand() * 0.14})`
+          : `rgba(182, 164, 134, ${0.1 + rand() * 0.12})`
+    colorCtx.lineWidth = thickness
+    colorCtx.beginPath()
+    colorCtx.moveTo(0, y)
+    for (let x = 64; x <= size; x += 64) {
+      colorCtx.lineTo(x, y + Math.sin(x * 0.012 + i) * (4 + rand() * 6))
+    }
+    colorCtx.stroke()
+
+    bumpCtx.strokeStyle = `rgba(130,130,130,${0.1 + rand() * 0.1})`
+    bumpCtx.lineWidth = thickness * 0.6
+    bumpCtx.beginPath()
+    bumpCtx.moveTo(0, y)
+    bumpCtx.lineTo(size, y + (rand() - 0.5) * 10)
+    bumpCtx.stroke()
+  }
+
+  // Travertine mineral pores
+  for (let i = 0; i < 720; i++) {
+    const x = rand() * size
+    const y = rand() * size
+    const rx = 1.6 + rand() * 9.5
+    const ry = 0.8 + rand() * 2.6
+    const angle = (rand() - 0.5) * 0.2
+
+    colorCtx.save()
+    colorCtx.translate(x, y)
+    colorCtx.rotate(angle)
+    colorCtx.fillStyle = `rgba(118, 98, 74, ${0.14 + rand() * 0.2})`
+    colorCtx.beginPath()
+    colorCtx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2)
+    colorCtx.fill()
+    colorCtx.restore()
+
+    bumpCtx.save()
+    bumpCtx.translate(x, y)
+    bumpCtx.rotate(angle)
+    bumpCtx.fillStyle = `rgba(74, 74, 74, ${0.35 + rand() * 0.3})`
+    bumpCtx.beginPath()
+    bumpCtx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2)
+    bumpCtx.fill()
+    bumpCtx.restore()
+  }
+
+  // Hairline inlaid architectural compass rings + 15-deg azimuth ticks
+  const cx = size / 2
+  const cy = size / 2
+  for (const r of [350, 424, 466]) {
+    colorCtx.strokeStyle = "rgba(116, 86, 40, 0.26)"
+    colorCtx.lineWidth = r === 424 ? 2.5 : 1.5
+    colorCtx.beginPath()
+    colorCtx.arc(cx, cy, r, 0, Math.PI * 2)
+    colorCtx.stroke()
+
+    bumpCtx.strokeStyle = "rgb(96,96,96)"
+    bumpCtx.lineWidth = 2.5
+    bumpCtx.beginPath()
+    bumpCtx.arc(cx, cy, r, 0, Math.PI * 2)
+    bumpCtx.stroke()
+  }
+
+  for (let i = 0; i < 24; i++) {
+    const theta = (i / 24) * Math.PI * 2
+    const major = i % 6 === 0
+    const r0 = major ? 352 : 396
+    const r1 = 422
+    colorCtx.strokeStyle = major ? "rgba(110, 78, 34, 0.42)" : "rgba(116, 86, 40, 0.24)"
+    colorCtx.lineWidth = major ? 2.6 : 1.4
+    colorCtx.beginPath()
+    colorCtx.moveTo(cx + Math.cos(theta) * r0, cy + Math.sin(theta) * r0)
+    colorCtx.lineTo(cx + Math.cos(theta) * r1, cy + Math.sin(theta) * r1)
+    colorCtx.stroke()
+  }
+
+  return toBundle(THREE, colorCanvas, bumpCanvas, roughCanvas)
+}

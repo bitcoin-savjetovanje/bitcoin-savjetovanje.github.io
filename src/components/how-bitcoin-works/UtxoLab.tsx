@@ -7,6 +7,7 @@ import {
   evaluateUtxoTransaction,
   formatBtcFromSats,
 } from "@/lib/howBitcoinWorks"
+import type { UtxoVisualState } from "./exhibits/UtxoExhibit3D"
 
 type UtxoLabProps = {
   unlocked: boolean
@@ -18,6 +19,7 @@ type UtxoLabProps = {
     feeRateSatVb: number
   }) => void
   onUnlock: () => void
+  onVisualStateChange?: (state: UtxoVisualState) => void
 }
 
 const DEFAULT_TARGET_RECIPIENT_SATS = 50_000_000 // 0.50 BTC
@@ -29,6 +31,7 @@ export function UtxoLab({
   amountBtc,
   onTxConfigured,
   onUnlock,
+  onVisualStateChange,
 }: UtxoLabProps) {
   const activeRecipient = recipient?.trim() || "Primatelj"
   const hasSignedTx =
@@ -87,6 +90,26 @@ export function UtxoLab({
       onUnlock()
     }
   }, [unlocked, hasInteracted, evaluation, includeChange, onUnlock])
+
+  useEffect(() => {
+    onVisualStateChange?.({
+      selectedAmountsBtc: selectedUtxos.map((u) => u.amountSats / SATS_PER_BTC),
+      inputBtc: evaluation.inputSumSats / SATS_PER_BTC,
+      recipientBtc: targetRecipientSats / SATS_PER_BTC,
+      changeBtc: evaluation.changeSats / SATS_PER_BTC,
+      feeSats: evaluation.effectiveFeeSats,
+      includeChange,
+      status: evaluation.status,
+      recipientLabel: activeRecipient,
+    })
+  }, [
+    selectedUtxos,
+    evaluation,
+    targetRecipientSats,
+    includeChange,
+    activeRecipient,
+    onVisualStateChange,
+  ])
 
   const toggleUtxo = (id: string) => {
     setHasInteracted(true)

@@ -11,6 +11,7 @@ import {
   verifyBlock,
 } from "@/lib/howBitcoinWorks"
 import type { MinedBlockRecord } from "@/lib/howBitcoinWorksProgress"
+import type { MiningVisualState } from "./exhibits/MiningExhibit3D"
 
 type MiningLabProps = {
   unlocked: boolean
@@ -18,6 +19,7 @@ type MiningLabProps = {
   savedMinedBlock: MinedBlockRecord | null
   onMinedBlock: (record: MinedBlockRecord) => void
   onUnlock: () => void
+  onVisualStateChange?: (state: MiningVisualState) => void
 }
 
 export function MiningLab({
@@ -26,6 +28,7 @@ export function MiningLab({
   savedMinedBlock,
   onMinedBlock,
   onUnlock,
+  onVisualStateChange,
 }: MiningLabProps) {
   const [difficulty, setDifficulty] = useState<2 | 3 | 4>(3)
   const [nonce, setNonce] = useState(savedMinedBlock?.nonce ?? 0)
@@ -66,6 +69,27 @@ export function MiningLab({
       onUnlock()
     }
   }, [unlocked, isValid, difficulty, verificationResult, onUnlock])
+
+  useEffect(() => {
+    onVisualStateChange?.({
+      difficulty,
+      nonce,
+      attempts,
+      mining,
+      isValid,
+      verifiedValid: verificationResult ? verificationResult.valid : null,
+      currentHashPrefix: currentHash.slice(0, 8),
+    })
+  }, [
+    difficulty,
+    nonce,
+    attempts,
+    mining,
+    isValid,
+    verificationResult,
+    currentHash,
+    onVisualStateChange,
+  ])
 
   const stopMining = () => {
     miningActiveRef.current = false

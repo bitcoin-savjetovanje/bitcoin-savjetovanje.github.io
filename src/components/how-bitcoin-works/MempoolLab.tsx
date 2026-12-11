@@ -6,6 +6,7 @@ import {
   DEFAULT_MEMPOOL_TXS,
   packMempool,
 } from "@/lib/howBitcoinWorks"
+import type { MempoolVisualState } from "./exhibits/MempoolExhibit3D"
 
 type MempoolLabProps = {
   unlocked: boolean
@@ -14,6 +15,7 @@ type MempoolLabProps = {
   onFeeRateChange: (rate: number) => void
   snapshot: BitcoinSnapshot | null
   onUnlock: () => void
+  onVisualStateChange?: (state: MempoolVisualState) => void
 }
 
 const BLOCK_CAPACITY_VB = 1800
@@ -25,6 +27,7 @@ export function MempoolLab({
   onFeeRateChange,
   snapshot,
   onUnlock,
+  onVisualStateChange,
 }: MempoolLabProps) {
   const [txAmountBtc, setTxAmountBtc] = useState<"0,01 BTC" | "50,00 BTC">(
     "0,01 BTC"
@@ -58,6 +61,20 @@ export function MempoolLab({
       onUnlock()
     }
   }, [unlocked, hasAdjustedSlider, packed, userFeeRateSatVb, onUnlock])
+
+  useEffect(() => {
+    onVisualStateChange?.({
+      userFeeRateSatVb,
+      userVbytes,
+      userBlockNumber: packed.userBlockNumber,
+      minRateForBlock1: packed.minRateForBlock1,
+      block1FillRatio: Math.min(1, packed.block1UsedVb / BLOCK_CAPACITY_VB),
+      block2FillRatio: Math.min(1, packed.block2UsedVb / BLOCK_CAPACITY_VB),
+      txAmountBtc,
+      block1Count: packed.blocks[0].length,
+      block2Count: packed.blocks[1].length,
+    })
+  }, [userFeeRateSatVb, userVbytes, packed, txAmountBtc, onVisualStateChange])
 
   const liveFees = snapshot?.fees.value
   const totalFeeSats = userVbytes * userFeeRateSatVb

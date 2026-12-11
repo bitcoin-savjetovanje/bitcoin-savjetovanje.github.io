@@ -19,6 +19,9 @@ import { UtxoLab } from "@/components/how-bitcoin-works/UtxoLab"
 import type { ProblemVisualState } from "@/components/how-bitcoin-works/exhibits/ProblemExhibit3D"
 import type { HashVisualState } from "@/components/how-bitcoin-works/exhibits/HashExhibit3D"
 import type { SignatureVisualState } from "@/components/how-bitcoin-works/exhibits/SignatureExhibit3D"
+import type { UtxoVisualState } from "@/components/how-bitcoin-works/exhibits/UtxoExhibit3D"
+import type { MempoolVisualState } from "@/components/how-bitcoin-works/exhibits/MempoolExhibit3D"
+import type { MiningVisualState } from "@/components/how-bitcoin-works/exhibits/MiningExhibit3D"
 import { Button } from "@/components/ui/button"
 import {
   getHowBitcoinWorksLessonRoute,
@@ -64,6 +67,24 @@ const HashExhibit3D = lazy(() =>
 const SignatureExhibit3D = lazy(() =>
   import("@/components/how-bitcoin-works/exhibits/SignatureExhibit3D").then(
     (m) => ({ default: m.SignatureExhibit3D })
+  )
+)
+
+const UtxoExhibit3D = lazy(() =>
+  import("@/components/how-bitcoin-works/exhibits/UtxoExhibit3D").then(
+    (m) => ({ default: m.UtxoExhibit3D })
+  )
+)
+
+const MempoolExhibit3D = lazy(() =>
+  import("@/components/how-bitcoin-works/exhibits/MempoolExhibit3D").then(
+    (m) => ({ default: m.MempoolExhibit3D })
+  )
+)
+
+const MiningExhibit3D = lazy(() =>
+  import("@/components/how-bitcoin-works/exhibits/MiningExhibit3D").then(
+    (m) => ({ default: m.MiningExhibit3D })
   )
 )
 
@@ -292,6 +313,40 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
       keyGenSeq: 0,
     })
 
+  const [utxoVisualState, setUtxoVisualState] = useState<UtxoVisualState>({
+    selectedAmountsBtc: [0.35],
+    inputBtc: 0.35,
+    recipientBtc: 0.5,
+    changeBtc: 0,
+    feeSats: 2632,
+    includeChange: true,
+    status: "insufficient",
+    recipientLabel: "Primatelj",
+  })
+
+  const [mempoolVisualState, setMempoolVisualState] =
+    useState<MempoolVisualState>({
+      userFeeRateSatVb: 14,
+      userVbytes: 188,
+      userBlockNumber: 2,
+      minRateForBlock1: 18,
+      block1FillRatio: 0.9,
+      block2FillRatio: 0.7,
+      txAmountBtc: "0,01 BTC",
+      block1Count: 5,
+      block2Count: 4,
+    })
+
+  const [miningVisualState, setMiningVisualState] = useState<MiningVisualState>({
+    difficulty: 3,
+    nonce: 0,
+    attempts: 0,
+    mining: false,
+    isValid: false,
+    verifiedValid: null,
+    currentHashPrefix: "000000",
+  })
+
   const matchedLesson = findHowBitcoinWorksLesson(lessonSlug)
   const isPotvrda = lessonSlug === HOW_BITCOIN_POTVRDA_SLUG
 
@@ -450,6 +505,24 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
             <SignatureExhibit3D visualState={signatureVisualState} />
           </Suspense>
         )
+      case "utxo":
+        return (
+          <Suspense fallback={<ExhibitFallbackCard chapter={chapter} />}>
+            <UtxoExhibit3D visualState={utxoVisualState} />
+          </Suspense>
+        )
+      case "mempool":
+        return (
+          <Suspense fallback={<ExhibitFallbackCard chapter={chapter} />}>
+            <MempoolExhibit3D visualState={mempoolVisualState} />
+          </Suspense>
+        )
+      case "mining":
+        return (
+          <Suspense fallback={<ExhibitFallbackCard chapter={chapter} />}>
+            <MiningExhibit3D visualState={miningVisualState} />
+          </Suspense>
+        )
       default:
         return undefined
     }
@@ -493,6 +566,7 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
             amountBtc={signedTxDraft?.amountBtc}
             onTxConfigured={handleUtxoConfigured}
             onUnlock={() => unlockSeal("utxo")}
+            onVisualStateChange={setUtxoVisualState}
           />
         )
       case "mempool":
@@ -504,6 +578,7 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
             onFeeRateChange={handleFeeRateChange}
             snapshot={snapshot}
             onUnlock={() => unlockSeal("mempool")}
+            onVisualStateChange={setMempoolVisualState}
           />
         )
       case "mining":
@@ -514,6 +589,7 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
             savedMinedBlock={progress.minedBlock}
             onMinedBlock={handleMinedBlock}
             onUnlock={() => unlockSeal("mining")}
+            onVisualStateChange={setMiningVisualState}
           />
         )
       case "blockchain":

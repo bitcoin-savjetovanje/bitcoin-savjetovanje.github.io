@@ -391,38 +391,6 @@ export function LongTermTrend() {
                 </p>
               </figcaption>
             </figure>
-
-            <a
-              href="/dugorocni-trend/zlato/"
-              className="trend-surface-card mt-8 flex flex-col gap-5 rounded-2xl border border-border/75 bg-card p-6 transition-colors hover:border-primary/45 sm:flex-row sm:items-center sm:justify-between sm:p-7"
-            >
-              <div className="flex items-start gap-4">
-                <span
-                  className="mt-0.5 inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-border/70 bg-muted/50 text-primary"
-                  aria-hidden="true"
-                >
-                  <Scale className="size-5" />
-                </span>
-                <div>
-                  <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
-                    Usporedba s fizičkim zlatom
-                  </p>
-                  <h3 className="mt-1 text-lg font-semibold text-foreground sm:text-xl">
-                    Bitcoin vs. Zlato — dugoročni odnos kroz grame zlata i zakon
-                    potencije
-                  </h3>
-                  <p className="mt-1.5 max-w-3xl text-sm leading-6 text-muted-foreground">
-                    Pogledajte kako se vrijednost jednog Bitcoina u gramima
-                    zlata (i grama zlata u satoshijima) kreće kroz cikluse sve
-                    do H12 bez šuma fiat valuta.
-                  </p>
-                </div>
-              </div>
-              <span className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-primary">
-                Istražite graf
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </span>
-            </a>
           </div>
         </section>
 
@@ -524,7 +492,39 @@ export function LongTermTrend() {
         <ReadingEssay />
 
         <section className="border-t border-border/70 bg-background">
-          <div className={trendSectionWidth + " py-12 sm:py-16"}>
+          <div className={trendSectionWidth + " space-y-6 py-12 sm:py-16"}>
+            <a
+              href="/dugorocni-trend/zlato/"
+              className="trend-surface-card flex flex-col gap-5 rounded-2xl border border-border/75 bg-card p-6 transition-colors hover:border-primary/45 sm:flex-row sm:items-center sm:justify-between sm:p-7"
+            >
+              <div className="flex items-start gap-4">
+                <span
+                  className="mt-0.5 inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-border/70 bg-muted/50 text-primary"
+                  aria-hidden="true"
+                >
+                  <Scale className="size-5" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+                    Usporedba s fizičkim zlatom
+                  </p>
+                  <h2 className="mt-1 text-lg font-semibold text-foreground sm:text-xl">
+                    Bitcoin vs. Zlato — dugoročni odnos kroz grame zlata i zakon
+                    potencije
+                  </h2>
+                  <p className="mt-1.5 max-w-3xl text-sm leading-6 text-muted-foreground">
+                    Pogledajte kako se vrijednost jednog Bitcoina u gramima
+                    zlata (i grama zlata u satoshijima) kreće kroz cikluse sve
+                    do H12 bez šuma fiat valuta.
+                  </p>
+                </div>
+              </div>
+              <span className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-primary">
+                Istražite graf
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </span>
+            </a>
+
             <div className="trend-surface-card flex flex-col gap-6 rounded-2xl border border-border/75 bg-card p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
                 <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">

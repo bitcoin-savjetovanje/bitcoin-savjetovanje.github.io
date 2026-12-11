@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react"
 import {
   Award,
   Check,
@@ -54,6 +55,19 @@ export function ProgressRail({
   const count = unlockedSeals.length
   const total = HOW_BITCOIN_CHAPTERS.length
   const rank = getMasteryRank(unlockedSeals, completedQuizzes)
+  const stepsRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const container = stepsRef.current
+    if (!container || container.scrollWidth <= container.clientWidth) return
+    const activePill = container.querySelector<HTMLElement>('[aria-current="step"]')
+    if (!activePill) return
+    const targetLeft = Math.max(
+      0,
+      activePill.offsetLeft - container.clientWidth / 2 + activePill.offsetWidth / 2
+    )
+    container.scrollTo({ left: targetLeft, behavior: "smooth" })
+  }, [activeSlug, activeStepIndex])
 
   return (
     <nav
@@ -162,7 +176,7 @@ export function ProgressRail({
           </div>
         </div>
 
-        <div className="hbw-progress-steps min-w-0">
+        <div ref={stepsRef} className="hbw-progress-steps min-w-0">
           {HOW_BITCOIN_CURRICULUM.map((chapter, index) => {
             const sealDone = unlockedSeals.includes(chapter.id)
             const quizDone = completedQuizzes.includes(chapter.id)

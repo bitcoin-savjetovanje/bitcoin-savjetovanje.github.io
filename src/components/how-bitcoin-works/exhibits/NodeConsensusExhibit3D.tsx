@@ -4,6 +4,7 @@ import {
   MuseumStage3D,
   type MuseumPartSpec,
   type MuseumSceneController,
+  type MuseumStatusBadge,
 } from "../MuseumStage3D"
 import {
   buildExhibitionDais,
@@ -246,12 +247,38 @@ export function NodeConsensusExhibit3D({
     []
   )
 
+  const statusBadge = useMemo<MuseumStatusBadge>(() => {
+    if (visualState.allSolved) {
+      return {
+        label: "3/3 bloka točno presuđena · Konsenzus obranjen ✓",
+        tone: "valid",
+      }
+    }
+    if (visualState.lastWave === "reject") {
+      return {
+        label: `Blok odbačen na rubu (${visualState.solvedCount}/3 riješeno)`,
+        tone: "invalid",
+      }
+    }
+    if (visualState.lastWave === "accept") {
+      return {
+        label: `Blok prihvaćen u knjigu (${visualState.solvedCount}/3 riješeno) ✓`,
+        tone: "valid",
+      }
+    }
+    return {
+      label: `Čeka presudu punog čvora (${visualState.solvedCount}/3 riješeno)`,
+      tone: "copper",
+    }
+  }, [visualState.allSolved, visualState.lastWave, visualState.solvedCount])
+
   return (
     <MuseumStage3D<NodeConsensusVisualState>
       eyebrow="3D Eksponat 09 · Puni čvorovi i konsenzus"
       parts={PARTS}
       defaultSelectedPartId="candidate"
       visualState={visualState}
+      statusBadge={statusBadge}
       fallbackImage={fallbackImage}
       overviewCamera={{ pos: [3.95, 3.2, 5.75], target: [0.18, -0.02, 0.04] }}
       isolatedCamera={{

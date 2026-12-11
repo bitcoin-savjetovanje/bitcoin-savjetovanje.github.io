@@ -4,6 +4,7 @@ import {
   MuseumStage3D,
   type MuseumPartSpec,
   type MuseumSceneController,
+  type MuseumStatusBadge,
 } from "../MuseumStage3D"
 import {
   buildExhibitionDais,
@@ -249,12 +250,30 @@ export function MempoolExhibit3D({
     []
   )
 
+  const statusBadge = useMemo<MuseumStatusBadge>(() => {
+    if (visualState.userBlockNumber === 1) {
+      return {
+        label: `${visualState.userFeeRateSatVb} sat/vB · Ukrcano u Blok #1 ✓`,
+        tone: "valid",
+      }
+    }
+    return {
+      label: `${visualState.userFeeRateSatVb} sat/vB · Čeka Blok #${visualState.userBlockNumber} (prag #1: ${visualState.minRateForBlock1} sat/vB)`,
+      tone: "copper",
+    }
+  }, [
+    visualState.minRateForBlock1,
+    visualState.userBlockNumber,
+    visualState.userFeeRateSatVb,
+  ])
+
   return (
     <MuseumStage3D<MempoolVisualState>
       eyebrow="3D Eksponat 05 · Čekaonica (Mempool) i naknade"
       parts={PARTS}
       defaultSelectedPartId="userTx"
       visualState={visualState}
+      statusBadge={statusBadge}
       fallbackImage={fallbackImage}
       overviewCamera={{ pos: [0.35, 3.0, 5.75], target: [0, -0.2, 0.08] }}
       isolatedCamera={{ pos: [2.35, 2.0, 3.25], target: [0, 0.1, 0], inlineScale: 1.18 }}

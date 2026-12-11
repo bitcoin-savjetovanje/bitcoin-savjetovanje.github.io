@@ -4,6 +4,7 @@ import {
   MuseumStage3D,
   type MuseumPartSpec,
   type MuseumSceneController,
+  type MuseumStatusBadge,
 } from "../MuseumStage3D"
 import {
   buildExhibitionDais,
@@ -243,12 +244,37 @@ export function UtxoExhibit3D({ visualState }: { visualState: UtxoVisualState })
     []
   )
 
+  const statusBadge = useMemo<MuseumStatusBadge>(() => {
+    if (visualState.status === "valid") {
+      return {
+        label: `Ulazi ${visualState.inputBtc.toLocaleString("hr-HR")} BTC → Kusur + ${visualState.feeSats.toLocaleString("hr-HR")} sat ✓`,
+        tone: "valid",
+      }
+    }
+    if (visualState.status === "missing-change-warning") {
+      return {
+        label: `Bez kusura: rudaru odlazi ${visualState.feeSats.toLocaleString("hr-HR")} sat!`,
+        tone: "invalid",
+      }
+    }
+    return {
+      label: `Odabrano ${visualState.inputBtc.toLocaleString("hr-HR")} BTC (cilj ${visualState.recipientBtc.toLocaleString("hr-HR")} BTC)`,
+      tone: "copper",
+    }
+  }, [
+    visualState.feeSats,
+    visualState.inputBtc,
+    visualState.recipientBtc,
+    visualState.status,
+  ])
+
   return (
     <MuseumStage3D<UtxoVisualState>
       eyebrow="3D Eksponat 04 · Transakcije i kusur (UTXO)"
       parts={PARTS}
       defaultSelectedPartId="scale"
       visualState={visualState}
+      statusBadge={statusBadge}
       fallbackImage={fallbackImage}
       overviewCamera={{ pos: [0.4, 2.95, 5.8], target: [0, -0.22, 0.1] }}
       isolatedCamera={{ pos: [2.45, 2.05, 3.3], target: [0, 0.12, 0], inlineScale: 1.18 }}

@@ -5,6 +5,7 @@ import {
   MuseumStage3D,
   type MuseumPartSpec,
   type MuseumSceneController,
+  type MuseumStatusBadge,
 } from "../MuseumStage3D"
 import {
   buildExhibitionDais,
@@ -250,12 +251,26 @@ export function VitrineExhibit3D({
     []
   )
 
+  const statusBadge = useMemo<MuseumStatusBadge>(
+    () => ({
+      label: `Razina ${visualState.masteryLevel}: ${visualState.masteryTitle} · ${visualState.unlockedSeals.length}/9 pečata (${visualState.scorePct} %)`,
+      tone: visualState.unlockedSeals.length === 9 ? "valid" : "copper",
+    }),
+    [
+      visualState.masteryLevel,
+      visualState.masteryTitle,
+      visualState.scorePct,
+      visualState.unlockedSeals.length,
+    ]
+  )
+
   return (
     <MuseumStage3D<VitrineVisualState>
       eyebrow="3D Eksponat 10 · Muzejska vitrina vašeg bloka"
       parts={PARTS}
       defaultSelectedPartId="trophyBlock"
       visualState={visualState}
+      statusBadge={statusBadge}
       fallbackImage={fallbackImage}
       overviewCamera={{ pos: [3.85, 3.05, 5.85], target: [0, 0.06, 0.04] }}
       isolatedCamera={{

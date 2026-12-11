@@ -33,6 +33,10 @@ type ChapterShellProps = {
   onNextStep?: () => void
   deepDiveTitle?: string
   deepDiveContent: ReactNode
+  storyRibbon?: {
+    label: string
+    value: string
+  }
   children: ReactNode
 }
 
@@ -54,6 +58,7 @@ export function ChapterShell({
   onNextStep,
   deepDiveTitle = "Ispod haube: tehnički detalji",
   deepDiveContent,
+  storyRibbon,
   children,
 }: ChapterShellProps) {
   const [copied, setCopied] = useState(false)
@@ -209,6 +214,17 @@ export function ChapterShell({
           </div>
         )}
 
+        {storyRibbon ? (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--hbw-copper-border)] bg-[var(--hbw-copper-soft)]/70 px-4 py-2.5 text-xs">
+            <span className="font-semibold text-[var(--hbw-copper)]">
+              {storyRibbon.label}
+            </span>
+            <code className="hbw-mono truncate text-foreground">
+              {storyRibbon.value}
+            </code>
+          </div>
+        ) : null}
+
         {/* Interactive Lab */}
         <div className="hbw-lab-panel mt-6">{children}</div>
 
@@ -337,6 +353,32 @@ export function ChapterShell({
           </summary>
           <div className="hbw-deep-dive__body">{deepDiveContent}</div>
         </details>
+
+        {/* Room Completion Celebratory Strip */}
+        {bothComplete && viewMode === "course" && nextStepHref && nextStepTitle ? (
+          <div
+            aria-live="polite"
+            className="mt-6 flex flex-col gap-3 rounded-2xl border border-[var(--hbw-valid-border)] bg-[var(--hbw-valid-soft)] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+          >
+            <div className="flex items-start gap-2.5 text-sm">
+              <Check
+                className="mt-0.5 size-4 shrink-0 text-[var(--hbw-valid)]"
+                aria-hidden="true"
+              />
+              <span className="text-foreground">
+                <strong>Soba {chapter.number} dovršena (2/2):</strong> pečat i
+                provjera intuicije zaključani su u vašoj završnoj 3D vitrini.
+              </span>
+            </div>
+            <a
+              href={nextStepHref}
+              className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-[var(--hbw-valid)] underline underline-offset-4"
+            >
+              Nastavite: {nextStepTitle}
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        ) : null}
 
         {/* Course Stepper Navigation */}
         {viewMode === "course" ? (

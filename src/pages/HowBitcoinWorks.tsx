@@ -9,7 +9,6 @@ import { CuratedResources } from "@/components/how-bitcoin-works/CuratedResource
 import { DifficultyHalvingLab } from "@/components/how-bitcoin-works/DifficultyHalvingLab"
 import { DoubleSpendLab } from "@/components/how-bitcoin-works/DoubleSpendLab"
 import { HashLab } from "@/components/how-bitcoin-works/HashLab"
-import { HeroBlock3D } from "@/components/how-bitcoin-works/HeroBlock3D"
 import { MempoolLab } from "@/components/how-bitcoin-works/MempoolLab"
 import { MiningLab } from "@/components/how-bitcoin-works/MiningLab"
 import { NodeConsensusLab } from "@/components/how-bitcoin-works/NodeConsensusLab"
@@ -115,6 +114,12 @@ const VitrineExhibit3D = lazy(() =>
   import("@/components/how-bitcoin-works/exhibits/VitrineExhibit3D").then(
     (m) => ({ default: m.VitrineExhibit3D })
   )
+)
+
+const HeroBlock3D = lazy(() =>
+  import("@/components/how-bitcoin-works/HeroBlock3D").then((m) => ({
+    default: m.HeroBlock3D,
+  }))
 )
 
 const DEFAULT_HASH_TEXT = "Plaćam Ani 1,00 BTC #1"
@@ -311,6 +316,26 @@ function VitrineFallbackCard() {
         <img
           src="/images/how-bitcoin-works/07-lanac-suhozid.webp"
           alt="Staklena i mjedena muzejska vitrina s osobnim izrudarenim blokom i devet kriptografskih pečata"
+          width={1200}
+          height={800}
+          className="aspect-[3/2] max-h-[24rem] w-full rounded-xl object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+        />
+      </div>
+    </div>
+  )
+}
+
+function HeroBlockFallbackCard() {
+  return (
+    <div className="hbw-card flex flex-col gap-4">
+      <div className="flex items-center justify-between gap-2">
+        <span className="hbw-eyebrow">Anatomija jednog Bitcoin bloka</span>
+        <span className="hbw-badge">Priprema 3D modela...</span>
+      </div>
+      <div className="hbw-stage-3d flex items-center justify-center p-4">
+        <img
+          src="/images/how-bitcoin-works/07-lanac-suhozid.webp"
+          alt="Četiri arhitektonska sloja Bitcoin bloka u mediteranskom vapnencu, mjedi i bakru"
           width={1200}
           height={800}
           className="aspect-[3/2] max-h-[24rem] w-full rounded-xl object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
@@ -734,6 +759,35 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
     }
   }
 
+  const getStoryRibbon = (sealId: SealId) => {
+    switch (sealId) {
+      case "utxo":
+        return {
+          label: "Nit vodilja · Vaša potpisana namjera iz 3. lekcije",
+          value: progress.signedTxSummary,
+        }
+      case "mempool":
+        return {
+          label: "Nit vodilja · Vaš UTXO paket iz 4. lekcije",
+          value: `${progress.utxoSummary} (${progress.userVbytes} vB)`,
+        }
+      case "mining":
+        return {
+          label: "Nit vodilja · Transakcija spremna za blok #891.204",
+          value: `${progress.signedTxSummary} · ${progress.userFeeRateSatVb} sat/vB`,
+        }
+      case "blockchain":
+        return {
+          label: "Nit vodilja · Ugrađeno u 3D suhozid (Blok #3)",
+          value: progress.minedBlock
+            ? `${progress.signedTxSummary} · Nonce #${progress.minedBlock.nonce}`
+            : progress.signedTxSummary,
+        }
+      default:
+        return undefined
+    }
+  }
+
   // Standalone Confirmation & Certificate Route (/kako-bitcoin-radi/potvrda/)
   if (isPotvrda) {
     const lessonRoute = getHowBitcoinWorksLessonRoute(HOW_BITCOIN_POTVRDA_SLUG)
@@ -851,6 +905,7 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
             }
             nextStepHref={nextChapter ? nextChapter.path : HOW_BITCOIN_POTVRDA_PATH}
             deepDiveContent={getDeepDiveContent(chapter.id)}
+            storyRibbon={getStoryRibbon(chapter.id)}
           >
             {renderLab(chapter.id)}
           </ChapterShell>
@@ -860,6 +915,13 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
   }
 
   // Museum Hub Route (/kako-bitcoin-radi/)
+  const firstUnfinishedLesson = HOW_BITCOIN_CURRICULUM.find(
+    (ch) => !isUnlocked(ch.id) || !isQuizSolved(ch.id)
+  )
+  const hasAnyProgress =
+    hydrated &&
+    (progress.unlockedSeals.length > 0 || progress.completedQuizzes.length > 0)
+
   return (
     <>
       <Seo {...howBitcoinWorksRoute} />
@@ -885,28 +947,80 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
               </p>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <Button asChild size="lg" className="min-h-11 gap-2 px-5">
-                  <a href={HOW_BITCOIN_CURRICULUM[0].path}>
-                    Započnite od 1. lekcije
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </a>
-                </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="min-h-11 gap-2 px-5"
-                >
-                  <a href={HOW_BITCOIN_CURRICULUM[5].path}>
-                    <Cpu className="size-4" aria-hidden="true" />
-                    Skočite na rudarenje
-                  </a>
-                </Button>
+                {hasAnyProgress ? (
+                  firstUnfinishedLesson ? (
+                    <>
+                      <Button asChild size="lg" className="min-h-11 gap-2 px-5">
+                        <a href={firstUnfinishedLesson.path}>
+                          Nastavite: {firstUnfinishedLesson.number} ·{" "}
+                          {firstUnfinishedLesson.shortTitle}
+                          <ArrowRight className="size-4" aria-hidden="true" />
+                        </a>
+                      </Button>
+                      <Button
+                        asChild
+                        size="lg"
+                        variant="outline"
+                        className="min-h-11 gap-2 px-5"
+                      >
+                        <a href={HOW_BITCOIN_CURRICULUM[0].path}>
+                          Pregledajte od 1. lekcije
+                        </a>
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      <Button asChild size="lg" className="min-h-11 gap-2 px-5">
+                        <a href={HOW_BITCOIN_POTVRDA_PATH}>
+                          <Award className="size-4" aria-hidden="true" />
+                          Otvorite svoju 3D vitrinu (9/9)
+                          <ArrowRight className="size-4" aria-hidden="true" />
+                        </a>
+                      </Button>
+                      <Button
+                        asChild
+                        size="lg"
+                        variant="outline"
+                        className="min-h-11 gap-2 px-5"
+                      >
+                        <a href={HOW_BITCOIN_CURRICULUM[0].path}>
+                          Pregledajte od 1. lekcije
+                        </a>
+                      </Button>
+                    </>
+                  )
+                ) : (
+                  <>
+                    <Button asChild size="lg" className="min-h-11 gap-2 px-5">
+                      <a href={HOW_BITCOIN_CURRICULUM[0].path}>
+                        Započnite od 1. lekcije
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                      </a>
+                    </Button>
+                    <Button
+                      asChild
+                      size="lg"
+                      variant="outline"
+                      className="min-h-11 gap-2 px-5"
+                    >
+                      <a href={HOW_BITCOIN_CURRICULUM[5].path}>
+                        <Cpu className="size-4" aria-hidden="true" />
+                        Skočite na rudarenje
+                      </a>
+                    </Button>
+                  </>
+                )}
               </div>
             </div>
 
             <div className="min-w-0">
-              <HeroBlock3D />
+              {clientMounted ? (
+                <Suspense fallback={<HeroBlockFallbackCard />}>
+                  <HeroBlock3D />
+                </Suspense>
+              ) : (
+                <HeroBlockFallbackCard />
+              )}
             </div>
           </div>
         </header>
@@ -966,7 +1080,7 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
                       isCurrent ? "hbw-syllabus-card--active" : ""
                     }`}
                   >
-                    <div className="relative overflow-hidden rounded-lg">
+                    <div className="relative overflow-hidden rounded-xl outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
                       <img
                         src={chapter.metaphorImage.src}
                         alt={chapter.metaphorImage.alt}
@@ -1018,6 +1132,40 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
                 )
               })}
             </div>
+
+            <a
+              href={HOW_BITCOIN_POTVRDA_PATH}
+              className="hbw-card group mt-5 flex flex-col justify-between gap-4 border-[var(--hbw-copper-border)] bg-[var(--hbw-copper-soft)]/55 transition-[border-color,background-color] hover:border-[var(--hbw-copper)] sm:flex-row sm:items-center"
+            >
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="hbw-eyebrow">
+                    Završna soba 10 · 3D Muzejska vitrina i certifikat
+                  </span>
+                  <span className="hbw-badge hbw-badge--copper">
+                    <Box className="size-3" aria-hidden="true" />
+                    3D studio
+                  </span>
+                </div>
+                <h3 className="mt-2 text-lg font-semibold text-foreground group-hover:text-primary sm:text-xl">
+                  Vaš izrudareni blok i {HOW_BITCOIN_CHAPTERS.length} kriptografskih pečata
+                </h3>
+                <p className="mt-1 text-sm text-muted-foreground tabular-nums">
+                  {progress.unlockedSeals.length} / {HOW_BITCOIN_CHAPTERS.length}{" "}
+                  pečata · {progress.completedQuizzes.length} /{" "}
+                  {HOW_BITCOIN_CHAPTERS.length} kvizova · Razina{" "}
+                  {vitrineVisualState.masteryLevel}:{" "}
+                  <strong className="text-foreground">
+                    {vitrineVisualState.masteryTitle}
+                  </strong>
+                </p>
+              </div>
+              <span className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-[var(--hbw-copper-border)] bg-card px-4 text-sm font-semibold text-foreground transition-colors group-hover:bg-[var(--hbw-copper)] group-hover:text-white">
+                <Award className="size-4" aria-hidden="true" />
+                Uđite u 3D vitrinu
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </span>
+            </a>
           </div>
         </section>
 

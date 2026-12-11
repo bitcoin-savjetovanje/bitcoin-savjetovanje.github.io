@@ -4,6 +4,7 @@ import {
   MuseumStage3D,
   type MuseumPartSpec,
   type MuseumSceneController,
+  type MuseumStatusBadge,
 } from "../MuseumStage3D"
 import {
   buildExhibitionDais,
@@ -245,12 +246,21 @@ export function HashExhibit3D({ visualState }: { visualState: HashVisualState })
     []
   )
 
+  const statusBadge = useMemo<MuseumStatusBadge>(() => {
+    const pct = Math.round((visualState.changedBits / 256) * 100)
+    return {
+      label: `SHA-256: ${visualState.hash.slice(0, 8)}... · Lavina ${pct} %`,
+      tone: visualState.startsWithZero ? "valid" : "copper",
+    }
+  }, [visualState.changedBits, visualState.hash, visualState.startsWithZero])
+
   return (
     <MuseumStage3D<HashVisualState>
       eyebrow="3D Eksponat 02 · Kriptografski otisak (SHA-256)"
       parts={PARTS}
       defaultSelectedPartId="matrix"
       visualState={visualState}
+      statusBadge={statusBadge}
       fallbackImage={fallbackImage}
       overviewCamera={{ pos: [2.8, 3.1, 5.2], target: [-0.05, -0.15, 0.1] }}
       isolatedCamera={{ pos: [2.45, 2.25, 3.15], target: [0, 0.1, 0], inlineScale: 1.18 }}

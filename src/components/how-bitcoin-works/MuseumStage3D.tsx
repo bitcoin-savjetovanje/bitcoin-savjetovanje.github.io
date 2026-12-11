@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import {
+  ChevronLeft,
+  ChevronRight,
   Focus,
   Maximize2,
   RotateCcw,
@@ -68,11 +70,17 @@ export type MuseumSceneController<TState> = {
   dispose?: () => void
 }
 
+export type MuseumStatusBadge = {
+  label: string
+  tone?: "neutral" | "copper" | "valid" | "invalid"
+}
+
 export type MuseumStage3DProps<TState> = {
   eyebrow: string
   parts: readonly MuseumPartSpec[]
   defaultSelectedPartId?: string
   visualState: TState
+  statusBadge?: MuseumStatusBadge
   fallbackImage: {
     src: string
     alt: string
@@ -104,6 +112,7 @@ export function MuseumStage3D<TState>({
   parts,
   defaultSelectedPartId,
   visualState,
+  statusBadge,
   fallbackImage,
   overviewCamera = { pos: [3.9, 3.1, 5.6], target: [0, -0.15, 0] },
   isolatedCamera = { pos: [3.3, 2.35, 4.1], target: [0, 0.15, 0], inlineScale: 1.2 },
@@ -187,7 +196,8 @@ export function MuseumStage3D<TState>({
   useEffect(() => {
     const container = mountRef.current
     if (!container || typeof window === "undefined") return
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return
+    const prefersReducedMotion =
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false
 
     let disposed = false
     let cleanup: (() => void) | undefined
@@ -249,7 +259,7 @@ export function MuseumStage3D<TState>({
         controls.maxDistance = 11.5
         controls.minPolarAngle = 0.22
         controls.maxPolarAngle = Math.PI * 0.485
-        controls.autoRotate = true
+        controls.autoRotate = !prefersReducedMotion
         controls.autoRotateSpeed = 0.38
         controls.update()
 
@@ -491,7 +501,9 @@ export function MuseumStage3D<TState>({
           t += dt
 
           const activeIsolated = isolatedRef.current
-          controls.autoRotateSpeed = activeIsolated ? 0.14 : 0.38
+          if (!prefersReducedMotion) {
+            controls.autoRotateSpeed = activeIsolated ? 0.14 : 0.38
+          }
           if (cameraLerpActive) {
             camera.position.lerp(camGoalPos, 0.08)
             controls.target.lerp(camGoalTarget, 0.08)
@@ -681,20 +693,65 @@ export function MuseumStage3D<TState>({
   const isolatedSpec = isolatedPartId
     ? parts.find((part) => part.id === isolatedPartId) ?? activeSpec
     : null
+  const isolatedIndex = isolatedPartId
+    ? parts.findIndex((part) => part.id === isolatedPartId)
+    : -1
+
+  const stepPart = (delta: -1 | 1) => {
+    if (parts.length === 0) return
+    const currentIndex =
+      isolatedIndex >= 0
+        ? isolatedIndex
+        : Math.max(
+            0,
+            parts.findIndex((part) => part.id === selectedPartId)
+          )
+    const nextPart =
+      parts[(currentIndex + delta + parts.length) % parts.length]
+    if (!nextPart) return
+    setSelectedPartId(nextPart.id)
+    setIsolatedPartId(nextPart.id)
+  }
+
+  const handleKeyNavigation = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const target = event.target as HTMLElement | null
+    if (
+      target &&
+      (target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
+        target.tagName === "SELECT")
+    ) {
+      return
+    }
+    if (isolatedPartId && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+      event.preventDefault()
+      stepPart(event.key === "ArrowLeft" ? -1 : 1)
+      return
+    }
+    if (/^[1-4]$/.test(event.key)) {
+      const idx = Number.parseInt(event.key, 10) - 1
+      const targetPart = parts[idx]
+      if (targetPart) {
+        setSelectedPartId(targetPart.id)
+        setIsolatedPartId(targetPart.id)
+      }
+    }
+  }
 
   const calloutCardPosition = (side: "left" | "right", slot: 0 | 1) => {
     if (side === "left") {
       return slot === 0
-        ? "left-3 sm:left-4 top-13"
-        : "left-3 sm:left-4 bottom-14"
+        ? "left-3 sm:left-4 top-14"
+        : "left-3 sm:left-4 bottom-15"
     }
     return slot === 0
       ? "right-3 sm:right-4 top-3 sm:top-4"
-      : "right-3 sm:right-4 bottom-13"
+      : "right-3 sm:right-4 bottom-14"
   }
 
   return (
     <div
+      onKeyDown={handleKeyNavigation}
       className={`${
         isFullscreen
           ? "hbw-card hbw-block-inspector--fullscreen"
@@ -748,18 +805,58 @@ export function MuseumStage3D<TState>({
       <div ref={stageRef} className="hbw-stage-3d">
         <div ref={mountRef} className="absolute inset-0" aria-hidden="true" />
 
+        {webGLReady && statusBadge && !isolatedSpec ? (
+          <div
+            aria-live="polite"
+            className={`pointer-events-none absolute top-3 right-3 z-20 max-w-[calc(100%-1.5rem)] truncate rounded-full border px-3 py-1.5 text-[11px] font-semibold tabular-nums shadow-sm backdrop-blur-md ${
+              statusBadge.tone === "valid"
+                ? "border-[var(--hbw-valid-border)] bg-[var(--hbw-valid-soft)]/95 text-[var(--hbw-valid)]"
+                : statusBadge.tone === "invalid"
+                  ? "border-[var(--hbw-invalid-border)] bg-[var(--hbw-invalid-soft)]/95 text-[var(--hbw-invalid)]"
+                  : statusBadge.tone === "copper"
+                    ? "border-[var(--hbw-copper-border)] bg-background/90 text-[var(--hbw-copper)]"
+                    : "border-border/80 bg-background/85 text-foreground"
+            }`}
+          >
+            {statusBadge.label}
+          </div>
+        ) : null}
+
         {webGLReady && isolatedSpec ? (
           <>
-            <div className="absolute top-3 left-3 z-20">
+            <div className="absolute top-3 left-3 z-20 flex flex-wrap items-center gap-1.5">
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 onClick={() => setIsolatedPartId(null)}
-                className="min-h-9 rounded-full bg-background/85 px-3 text-xs font-semibold shadow-sm backdrop-blur-md"
+                className="min-h-10 rounded-full bg-background/85 px-3.5 text-xs font-semibold shadow-sm backdrop-blur-md active:scale-[0.96] transition-[background-color,border-color,transform]"
               >
                 ← Prikaži cijeli eksponat
               </Button>
+              {parts.length > 1 ? (
+                <div className="flex items-center rounded-full border border-border/80 bg-background/85 p-0.5 shadow-sm backdrop-blur-md">
+                  <button
+                    type="button"
+                    onClick={() => stepPart(-1)}
+                    aria-label="Prethodni dio eksponata"
+                    className="inline-flex size-10 items-center justify-center rounded-full text-foreground transition-[background-color,transform] hover:bg-muted active:scale-[0.96]"
+                  >
+                    <ChevronLeft className="size-4" aria-hidden="true" />
+                  </button>
+                  <span className="px-1.5 text-[11px] font-semibold tabular-nums text-foreground">
+                    {isolatedIndex + 1} / {parts.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => stepPart(1)}
+                    aria-label="Sljedeći dio eksponata"
+                    className="inline-flex size-10 items-center justify-center rounded-full text-foreground transition-[background-color,transform] hover:bg-muted active:scale-[0.96]"
+                  >
+                    <ChevronRight className="size-4" aria-hidden="true" />
+                  </button>
+                </div>
+              ) : null}
             </div>
 
             <div className="pointer-events-none absolute inset-0 z-10 hidden min-[460px]:block">
@@ -813,8 +910,8 @@ export function MuseumStage3D<TState>({
                     callout.slot
                   )} ${
                     isFullscreen
-                      ? "max-w-[260px] sm:max-w-[290px]"
-                      : "max-w-[162px] sm:max-w-[178px]"
+                      ? "max-w-[260px] sm:max-w-[295px]"
+                      : "max-w-[162px] sm:max-w-[178px] lg:max-w-[220px]"
                   }`}
                 >
                   <p className="text-[11px] leading-tight font-semibold text-foreground sm:text-xs">
@@ -827,7 +924,11 @@ export function MuseumStage3D<TState>({
                     <p className="mt-1.5 text-[11px] leading-4 text-muted-foreground">
                       {callout.detail}
                     </p>
-                  ) : null}
+                  ) : (
+                    <p className="mt-1 hidden text-[10.5px] leading-[1.38] text-muted-foreground lg:line-clamp-3 lg:block">
+                      {callout.detail}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>
@@ -836,38 +937,38 @@ export function MuseumStage3D<TState>({
 
         {webGLReady ? (
           <>
-            <div className="absolute bottom-3 left-3 z-20 flex items-center gap-1 rounded-full border border-border/75 bg-background/80 p-1 shadow-sm backdrop-blur-md">
+            <div className="absolute bottom-3 left-3 z-20 flex items-center gap-1 rounded-full border border-border/75 bg-background/85 p-1 shadow-sm backdrop-blur-md">
               <button
                 type="button"
                 onClick={() => controlsApiRef.current?.zoomIn()}
                 aria-label="Približi 3D model"
-                className="inline-flex size-8 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted"
+                className="inline-flex size-10 items-center justify-center rounded-full text-foreground transition-[background-color,transform] hover:bg-muted active:scale-[0.96]"
               >
-                <ZoomIn className="size-3.5" aria-hidden="true" />
+                <ZoomIn className="size-4" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={() => controlsApiRef.current?.zoomOut()}
                 aria-label="Udalji 3D model"
-                className="inline-flex size-8 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted"
+                className="inline-flex size-10 items-center justify-center rounded-full text-foreground transition-[background-color,transform] hover:bg-muted active:scale-[0.96]"
               >
-                <ZoomOut className="size-3.5" aria-hidden="true" />
+                <ZoomOut className="size-4" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={() => controlsApiRef.current?.resetView()}
                 aria-label="Vrati početni pogled"
-                className="inline-flex size-8 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted"
+                className="inline-flex size-10 items-center justify-center rounded-full text-foreground transition-[background-color,transform] hover:bg-muted active:scale-[0.96]"
               >
-                <RotateCcw className="size-3.5" aria-hidden="true" />
+                <RotateCcw className="size-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="pointer-events-none absolute right-3 bottom-3 z-10 rounded-full border border-border/70 bg-background/80 px-3 py-1 text-[11px] font-medium text-muted-foreground backdrop-blur-sm">
+            <div className="pointer-events-none absolute right-3 bottom-3 z-10 hidden rounded-full border border-border/70 bg-background/80 px-3 py-1.5 text-[11px] font-medium text-muted-foreground backdrop-blur-sm sm:block">
               {isFullscreen
-                ? "Povucite 360° · kotačićem zumirajte · Esc za izlaz"
+                ? "Povucite 360° · kotačićem zumirajte · ←/→ dijelovi · Esc za izlaz"
                 : isolatedPartId
-                  ? "Povucite 360° oko dijela · kliknite prazno za cijeli eksponat"
+                  ? "Povucite 360° oko dijela · ←/→ sljedeći dio · kliknite prazno za cijeli eksponat"
                   : "Povucite 360° · kliknite dio za izdvajanje"}
             </div>
           </>
@@ -912,7 +1013,7 @@ export function MuseumStage3D<TState>({
                     prev === part.id ? null : part.id
                   )
                 }}
-                className={`min-h-11 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-colors ${
+                className={`min-h-11 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-[border-color,background-color,color,transform] active:scale-[0.98] ${
                   isCurrent
                     ? "border-[var(--hbw-copper)] bg-[var(--hbw-copper-soft)] text-foreground"
                     : "border-border bg-muted/40 text-muted-foreground hover:text-foreground"

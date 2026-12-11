@@ -4,6 +4,7 @@ import {
   MuseumStage3D,
   type MuseumPartSpec,
   type MuseumSceneController,
+  type MuseumStatusBadge,
 } from "../MuseumStage3D"
 import {
   buildExhibitionDais,
@@ -249,12 +250,26 @@ export function DifficultyHalvingExhibit3D({
     []
   )
 
+  const statusBadge = useMemo<MuseumStatusBadge>(
+    () => ({
+      label: `Snaga ${visualState.hashrateFactor}× · H${visualState.selectedEpoch} (~${visualState.approxYear}.) · ${visualState.percentOfCap.toLocaleString("hr-HR", { maximumFractionDigits: 2 })} % od 21M`,
+      tone: visualState.percentOfCap >= 99 ? "valid" : "copper",
+    }),
+    [
+      visualState.approxYear,
+      visualState.hashrateFactor,
+      visualState.percentOfCap,
+      visualState.selectedEpoch,
+    ]
+  )
+
   return (
     <MuseumStage3D<DifficultyHalvingVisualState>
       eyebrow="3D Eksponat 08 · Termostat težine i 21 milijun"
       parts={PARTS}
       defaultSelectedPartId="vessel"
       visualState={visualState}
+      statusBadge={statusBadge}
       fallbackImage={fallbackImage}
       overviewCamera={{ pos: [3.85, 3.05, 5.9], target: [0.04, 0.04, 0.08] }}
       isolatedCamera={{

@@ -4,6 +4,7 @@ import {
   MuseumStage3D,
   type MuseumPartSpec,
   type MuseumSceneController,
+  type MuseumStatusBadge,
 } from "../MuseumStage3D"
 import {
   buildExhibitionDais,
@@ -249,12 +250,32 @@ export function SignatureExhibit3D({
     []
   )
 
+  const statusBadge = useMemo<MuseumStatusBadge>(() => {
+    if (visualState.isValid === true) {
+      return {
+        label: `Potpis valjan (${visualState.amountBtc.toLocaleString("hr-HR")} BTC → ${visualState.recipient}) ✓`,
+        tone: "valid",
+      }
+    }
+    if (visualState.isValid === false) {
+      return {
+        label: "Poruka izmijenjena — digitalni pečat slomljen ✕",
+        tone: "invalid",
+      }
+    }
+    return {
+      label: "Čeka potpisivanje privatnim ključem",
+      tone: "copper",
+    }
+  }, [visualState.amountBtc, visualState.isValid, visualState.recipient])
+
   return (
     <MuseumStage3D<SignatureVisualState>
       eyebrow="3D Eksponat 03 · Ključevi i digitalni potpis"
       parts={PARTS}
       defaultSelectedPartId="envelope"
       visualState={visualState}
+      statusBadge={statusBadge}
       fallbackImage={fallbackImage}
       overviewCamera={{ pos: [0.25, 3.1, 5.75], target: [0, -0.15, 0.05] }}
       isolatedCamera={{ pos: [2.4, 2.05, 3.3], target: [0, 0.14, 0], inlineScale: 1.18 }}

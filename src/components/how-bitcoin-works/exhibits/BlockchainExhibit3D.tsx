@@ -4,6 +4,7 @@ import {
   MuseumStage3D,
   type MuseumPartSpec,
   type MuseumSceneController,
+  type MuseumStatusBadge,
 } from "../MuseumStage3D"
 import {
   buildExhibitionDais,
@@ -244,12 +245,35 @@ export function BlockchainExhibit3D({
     []
   )
 
+  const statusBadge = useMemo<MuseumStatusBadge>(() => {
+    if (visualState.allValid) {
+      return visualState.networkBlocksAhead > 0
+        ? {
+            label: `Lanac izrudaren · Poštena mreža već na #${4 + visualState.networkBlocksAhead}!`,
+            tone: "copper",
+          }
+        : {
+            label: "Lanac cjelovit · 4/4 bloka povezana ✓",
+            tone: "valid",
+          }
+    }
+    return {
+      label: `Prekid od Bloka #${visualState.firstBrokenIndex + 1} · Klinovi izbačeni ✕`,
+      tone: "invalid",
+    }
+  }, [
+    visualState.allValid,
+    visualState.firstBrokenIndex,
+    visualState.networkBlocksAhead,
+  ])
+
   return (
     <MuseumStage3D<BlockchainVisualState>
       eyebrow="3D Eksponat 07 · Lanac blokova i nepromjenjivost"
       parts={PARTS}
       defaultSelectedPartId="tamperTarget"
       visualState={visualState}
+      statusBadge={statusBadge}
       fallbackImage={fallbackImage}
       overviewCamera={{ pos: [3.9, 3.05, 6.25], target: [0.02, -0.12, -0.05] }}
       isolatedCamera={{

@@ -4,6 +4,7 @@ import {
   MuseumStage3D,
   type MuseumPartSpec,
   type MuseumSceneController,
+  type MuseumStatusBadge,
 } from "../MuseumStage3D"
 import {
   buildExhibitionDais,
@@ -245,12 +246,34 @@ export function ProblemExhibit3D({
     []
   )
 
+  const statusBadge = useMemo<MuseumStatusBadge>(() => {
+    if (visualState.rejectedDoubleSpend) {
+      return { label: "Dvostruko trošenje odbijeno ✓", tone: "valid" }
+    }
+    if (visualState.mode === "file" && visualState.sentToAna && visualState.sentToMarko) {
+      return { label: "Datoteka kopirana dvaput — novac bezvrijedan ✕", tone: "invalid" }
+    }
+    if (visualState.mode === "bank" && visualState.bankBlocked) {
+      return { label: "Središnji posrednik zamrznuo račun ✕", tone: "invalid" }
+    }
+    return {
+      label:
+        visualState.mode === "bitcoin"
+          ? "Model: Zajednička knjiga mreže"
+          : visualState.mode === "bank"
+            ? "Model: Središnja banka"
+            : "Model: Obična digitalna datoteka",
+      tone: "copper",
+    }
+  }, [visualState])
+
   return (
     <MuseumStage3D<ProblemVisualState>
       eyebrow="3D Eksponat 01 · Problem dvostrukog trošenja"
       parts={PARTS}
       defaultSelectedPartId="mediator"
       visualState={visualState}
+      statusBadge={statusBadge}
       fallbackImage={fallbackImage}
       overviewCamera={{ pos: [0.3, 3.25, 5.75], target: [0, -0.18, 0] }}
       isolatedCamera={{ pos: [2.45, 2.0, 3.35], target: [0, 0.15, 0], inlineScale: 1.15 }}

@@ -101,7 +101,7 @@ html.dark .how-bitcoin-works-page,
 .hbw-progress-steps {
   display: flex;
   align-items: center;
-  gap: 0.28rem;
+  gap: 0.24rem;
   overflow-x: auto;
   padding-block: 0.15rem;
   scrollbar-width: none;
@@ -114,17 +114,21 @@ html.dark .how-bitcoin-works-page,
 .hbw-seal-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.32rem;
+  gap: 0.28rem;
   min-height: 2.25rem;
-  padding: 0.25rem 0.54rem;
+  padding: 0.24rem 0.46rem;
   border-radius: 999px;
   border: 1px solid var(--hbw-border);
   background: var(--hbw-surface);
   color: var(--hbw-muted);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
   white-space: nowrap;
   transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.hbw-seal-pill:active {
+  transform: scale(0.96);
 }
 
 .hbw-seal-pill:hover {
@@ -171,7 +175,7 @@ html.dark .hbw-seal-pill[data-unlocked="true"] .hbw-seal-pill__num {
   color: #102019;
 }
 
-/* Framed cards and labs with strict edge clearance (>=16px mobile, >=24px desktop) */
+/* Framed cards and labs with strict concentric border radius & edge clearance (>=16px mobile, >=24px desktop) */
 .hbw-card,
 .hbw-lab-panel,
 .hbw-challenge-box,
@@ -180,9 +184,27 @@ html.dark .hbw-seal-pill[data-unlocked="true"] .hbw-seal-pill__num {
 .hbw-metaphor-box,
 .hbw-syllabus-card {
   border: 1px solid var(--hbw-border);
-  border-radius: 1.125rem;
+  border-radius: 1.375rem;
   background: var(--hbw-surface);
   padding: 1.25rem;
+  box-shadow: 0 1px 2px rgba(23, 22, 18, 0.03), 0 10px 26px -14px rgba(23, 22, 18, 0.08);
+}
+
+html.dark .hbw-card,
+html.dark .hbw-lab-panel,
+html.dark .hbw-challenge-box,
+html.dark .hbw-quiz-box,
+html.dark .hbw-deep-dive,
+html.dark .hbw-metaphor-box,
+html.dark .hbw-syllabus-card,
+.dark .hbw-card,
+.dark .hbw-lab-panel,
+.dark .hbw-challenge-box,
+.dark .hbw-quiz-box,
+.dark .hbw-deep-dive,
+.dark .hbw-metaphor-box,
+.dark .hbw-syllabus-card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 12px 28px -14px rgba(0, 0, 0, 0.38);
 }
 
 @media (min-width: 768px) {
@@ -237,11 +259,15 @@ html.dark .hbw-seal-pill[data-unlocked="true"] .hbw-seal-pill__num {
   font-size: 0.84rem;
   line-height: 1.45;
   color: var(--hbw-ink);
-  transition: border-color 150ms ease, background-color 150ms ease;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 140ms ease;
 }
 
 .hbw-quiz-option:hover {
   border-color: var(--hbw-copper-border);
+}
+
+.hbw-quiz-option:active {
+  transform: scale(0.98);
 }
 
 .hbw-quiz-option[data-state="correct"] {
@@ -334,12 +360,12 @@ html.dark .hbw-seal-pill[data-unlocked="true"] .hbw-seal-pill__num {
   }
 }
 
-/* 3D Hero & Blockchain Stage */
+/* 3D Hero & Blockchain Stage (strictly concentric inside .hbw-card padding) */
 .hbw-stage-3d {
   position: relative;
   width: 100%;
   min-height: 24rem;
-  border-radius: 1.25rem;
+  border-radius: 0.875rem;
   border: 1px solid var(--hbw-border);
   background:
     radial-gradient(
@@ -375,6 +401,12 @@ html.dark .hbw-stage-3d,
 @media (min-width: 768px) {
   .hbw-stage-3d {
     min-height: 27.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hbw-stage-3d {
+    min-height: 29.5rem;
   }
 }
 
@@ -475,7 +507,11 @@ html.dark .hbw-stage-3d,
   border: 1.5px solid var(--hbw-border);
   background: var(--hbw-well);
   text-align: left;
-  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 140ms ease;
+}
+
+.hbw-utxo-tile:active {
+  transform: scale(0.98);
 }
 
 .hbw-utxo-tile[aria-pressed="true"] {

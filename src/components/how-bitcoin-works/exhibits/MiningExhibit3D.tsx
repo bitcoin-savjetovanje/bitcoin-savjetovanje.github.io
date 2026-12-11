@@ -4,6 +4,7 @@ import {
   MuseumStage3D,
   type MuseumPartSpec,
   type MuseumSceneController,
+  type MuseumStatusBadge,
 } from "../MuseumStage3D"
 import {
   buildExhibitionDais,
@@ -246,12 +247,39 @@ export function MiningExhibit3D({
     []
   )
 
+  const statusBadge = useMemo<MuseumStatusBadge>(() => {
+    if (visualState.mining) {
+      return {
+        label: `Rudarenje... Nonce #${visualState.nonce.toLocaleString("hr-HR")} (${visualState.attempts.toLocaleString("hr-HR")} pok.)`,
+        tone: "copper",
+      }
+    }
+    if (visualState.isValid) {
+      return {
+        label: `Valjan PoW! Nonce #${visualState.nonce.toLocaleString("hr-HR")} · ${visualState.currentHashPrefix}... ✓`,
+        tone: "valid",
+      }
+    }
+    return {
+      label: `Cilj: ${"0".repeat(visualState.difficulty)}... · Nonce #${visualState.nonce.toLocaleString("hr-HR")}`,
+      tone: "neutral",
+    }
+  }, [
+    visualState.attempts,
+    visualState.currentHashPrefix,
+    visualState.difficulty,
+    visualState.isValid,
+    visualState.mining,
+    visualState.nonce,
+  ])
+
   return (
     <MuseumStage3D<MiningVisualState>
       eyebrow="3D Eksponat 06 · Rudarenje i Proof of Work"
       parts={PARTS}
       defaultSelectedPartId="drum"
       visualState={visualState}
+      statusBadge={statusBadge}
       fallbackImage={fallbackImage}
       overviewCamera={{ pos: [0.35, 3.05, 5.85], target: [0, -0.18, 0.1] }}
       isolatedCamera={{ pos: [2.45, 2.05, 3.3], target: [0, 0.14, 0], inlineScale: 1.18 }}

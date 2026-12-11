@@ -12,6 +12,7 @@ type GlossaryMatch = {
 
 const MAX_GLOSSARY_TERMS_PER_TEXT = 3
 const WORD_BOUNDARY = String.raw`\p{L}\p{N}_-`
+const INLINE_LINK_PATTERN = /\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g
 
 type RenderGlossaryOptions = {
   maxTerms?: number
@@ -105,18 +106,22 @@ function glossaryMatchesForText(text: string, maxTerms: number) {
     .sort((a, b) => a.index - b.index)
 }
 
-export function renderWithGlossary(
+function renderPlainSegmentWithGlossary(
   text: string,
-  options: RenderGlossaryOptions = {}
+  keyPrefix: string,
+  remainingTerms: { count: number }
 ): ReactNode[] {
-  const matches = glossaryMatchesForText(
-    text,
-    options.maxTerms ?? MAX_GLOSSARY_TERMS_PER_TEXT
-  )
+  if (!text || remainingTerms.count <= 0) {
+    return text ? [text] : []
+  }
+
+  const matches = glossaryMatchesForText(text, remainingTerms.count)
 
   if (matches.length === 0) {
     return [text]
   }
+
+  remainingTerms.count -= matches.length
 
   const nodes: ReactNode[] = []
   let cursor = 0
@@ -128,7 +133,7 @@ export function renderWithGlossary(
 
     nodes.push(
       <InlineGlossaryTerm
-        key={`${match.term.id}-${match.index}`}
+        key={`${keyPrefix}-${match.term.id}-${match.index}`}
         term={match.term}
       >
         {match.text}
@@ -140,6 +145,65 @@ export function renderWithGlossary(
 
   if (cursor < text.length) {
     nodes.push(text.slice(cursor))
+  }
+
+  return nodes
+}
+
+export function renderWithGlossary(
+  text: string,
+  options: RenderGlossaryOptions = {}
+): ReactNode[] {
+  const remainingTerms = {
+    count: options.maxTerms ?? MAX_GLOSSARY_TERMS_PER_TEXT,
+  }
+  const linkRegex = new RegExp(INLINE_LINK_PATTERN)
+  const linkMatches = [...text.matchAll(linkRegex)]
+
+  if (linkMatches.length === 0) {
+    return renderPlainSegmentWithGlossary(text, "plain", remainingTerms)
+  }
+
+  const nodes: ReactNode[] = []
+  let cursor = 0
+
+  linkMatches.forEach((match, idx) => {
+    const matchIndex = match.index ?? 0
+    const [fullMatch, label, href] = match
+
+    if (matchIndex > cursor) {
+      nodes.push(
+        ...renderPlainSegmentWithGlossary(
+          text.slice(cursor, matchIndex),
+          `seg-${idx}`,
+          remainingTerms
+        )
+      )
+    }
+
+    nodes.push(
+      <a
+        key={`link-${matchIndex}-${idx}`}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-medium text-foreground underline decoration-primary/45 underline-offset-4 transition-colors hover:text-primary"
+      >
+        {label}
+      </a>
+    )
+
+    cursor = matchIndex + fullMatch.length
+  })
+
+  if (cursor < text.length) {
+    nodes.push(
+      ...renderPlainSegmentWithGlossary(
+        text.slice(cursor),
+        `seg-end`,
+        remainingTerms
+      )
+    )
   }
 
   return nodes

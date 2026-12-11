@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { AlertTriangle, CheckCircle2, Hammer, RotateCcw } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import type { BlockchainVisualState } from "./exhibits/BlockchainExhibit3D"
 import {
   GENESIS_PREV_HASH,
   createInitialChain,
@@ -14,12 +15,16 @@ type Blockchain3DLabProps = {
   unlocked: boolean
   customTxData: string
   onUnlock: () => void
+  onVisualStateChange?: (state: BlockchainVisualState) => void
+  hideInlineStage?: boolean
 }
 
 export function Blockchain3DLab({
   unlocked,
   customTxData,
   onUnlock,
+  onVisualStateChange,
+  hideInlineStage = false,
 }: Blockchain3DLabProps) {
   const [blocks, setBlocks] = useState<ChainBlock[]>(() =>
     createInitialChain(customTxData, 2)
@@ -35,7 +40,14 @@ export function Blockchain3DLab({
 
   useEffect(() => {
     validFlagsRef.current = evaluation.blocks.map((b) => b.valid)
-  }, [evaluation])
+    onVisualStateChange?.({
+      validFlags: evaluation.blocks.map((b) => b.valid),
+      firstBrokenIndex: evaluation.firstBrokenIndex,
+      allValid: evaluation.allValid,
+      networkBlocksAhead,
+      blockHashes: evaluation.blocks.map((b) => b.computedHash),
+    })
+  }, [evaluation, networkBlocksAhead, onVisualStateChange])
 
   useEffect(() => {
     if (!unlocked && hasTampered && hasReMinedOrReset) {
@@ -44,6 +56,7 @@ export function Blockchain3DLab({
   }, [unlocked, hasTampered, hasReMinedOrReset, onUnlock])
 
   useEffect(() => {
+    if (hideInlineStage) return
     const container = mountRef.current
     if (!container || typeof window === "undefined") return
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return
@@ -201,7 +214,7 @@ export function Blockchain3DLab({
       disposed = true
       cleanup?.()
     }
-  }, [])
+  }, [hideInlineStage])
 
   const updateBlockData = (index: number, nextData: string) => {
     setHasTampered(true)
@@ -291,79 +304,81 @@ export function Blockchain3DLab({
         </span>
       </div>
 
-      <div
-        className="hbw-stage-3d"
-        style={{ minHeight: "15rem" }}
-      >
-        <div ref={mountRef} className="absolute inset-0" aria-hidden="true" />
-        {!webGLReady ? (
-          <svg
-            viewBox="0 0 720 180"
-            className="relative z-10 h-full w-full p-4"
-            role="img"
-            aria-label="Lanac od četiri bloka s kriptografskim vezama"
-          >
-            {evaluation.blocks.map((block, index) => {
-              const x = 45 + index * 170
-              const color = block.valid ? "#24674d" : "#a63a2b"
-              return (
-                <g key={block.blockNumber}>
-                  {index < 3 ? (
-                    <line
-                      x1={x + 110}
-                      y1={90}
-                      x2={x + 170}
-                      y2={90}
-                      stroke={
-                        block.valid && evaluation.blocks[index + 1]?.valid
-                          ? "#b86b24"
-                          : "#a63a2b"
-                      }
-                      strokeWidth="4"
-                      strokeDasharray={
-                        block.valid && evaluation.blocks[index + 1]?.valid
-                          ? undefined
-                          : "6 6"
+      {!hideInlineStage ? (
+        <div
+          className="hbw-stage-3d"
+          style={{ minHeight: "15rem" }}
+        >
+          <div ref={mountRef} className="absolute inset-0" aria-hidden="true" />
+          {!webGLReady ? (
+            <svg
+              viewBox="0 0 720 180"
+              className="relative z-10 h-full w-full p-4"
+              role="img"
+              aria-label="Lanac od četiri bloka s kriptografskim vezama"
+            >
+              {evaluation.blocks.map((block, index) => {
+                const x = 45 + index * 170
+                const color = block.valid ? "#24674d" : "#a63a2b"
+                return (
+                  <g key={block.blockNumber}>
+                    {index < 3 ? (
+                      <line
+                        x1={x + 110}
+                        y1={90}
+                        x2={x + 170}
+                        y2={90}
+                        stroke={
+                          block.valid && evaluation.blocks[index + 1]?.valid
+                            ? "#b86b24"
+                            : "#a63a2b"
+                        }
+                        strokeWidth="4"
+                        strokeDasharray={
+                          block.valid && evaluation.blocks[index + 1]?.valid
+                            ? undefined
+                            : "6 6"
+                        }
+                      />
+                    ) : null}
+                    <rect
+                      x={x}
+                      y={block.valid ? 42 : 52}
+                      width="110"
+                      height="96"
+                      rx="12"
+                      fill={color}
+                      opacity={0.9}
+                      transform={
+                        block.valid ? undefined : `rotate(5 ${x + 55} 100)`
                       }
                     />
-                  ) : null}
-                  <rect
-                    x={x}
-                    y={block.valid ? 42 : 52}
-                    width="110"
-                    height="96"
-                    rx="12"
-                    fill={color}
-                    opacity={0.9}
-                    transform={
-                      block.valid ? undefined : `rotate(5 ${x + 55} 100)`
-                    }
-                  />
-                  <text
-                    x={x + 55}
-                    y={88}
-                    textAnchor="middle"
-                    fill="#fff"
-                    fontSize="15"
-                    fontWeight="700"
-                  >
-                    Blok #{block.blockNumber}
-                  </text>
-                  <text
-                    x={x + 55}
-                    y={110}
-                    textAnchor="middle"
-                    fill="rgba(255,255,255,0.85)"
-                    fontSize="11"
-                  >
-                    {block.computedHash.slice(0, 8)}...
-                  </text>
-                </g>
-              )
-            })}
-          </svg>
-        ) : null}
-      </div>
+                    <text
+                      x={x + 55}
+                      y={88}
+                      textAnchor="middle"
+                      fill="#fff"
+                      fontSize="15"
+                      fontWeight="700"
+                    >
+                      Blok #{block.blockNumber}
+                    </text>
+                    <text
+                      x={x + 55}
+                      y={110}
+                      textAnchor="middle"
+                      fill="rgba(255,255,255,0.85)"
+                      fontSize="11"
+                    >
+                      {block.computedHash.slice(0, 8)}...
+                    </text>
+                  </g>
+                )
+              })}
+            </svg>
+          ) : null}
+        </div>
+      ) : null}
 
       {/* Visual Race vs Honest Network Strip */}
       <div className="rounded-xl border border-border bg-muted/25 p-3.5">

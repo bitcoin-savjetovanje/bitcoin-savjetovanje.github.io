@@ -22,6 +22,9 @@ import type { SignatureVisualState } from "@/components/how-bitcoin-works/exhibi
 import type { UtxoVisualState } from "@/components/how-bitcoin-works/exhibits/UtxoExhibit3D"
 import type { MempoolVisualState } from "@/components/how-bitcoin-works/exhibits/MempoolExhibit3D"
 import type { MiningVisualState } from "@/components/how-bitcoin-works/exhibits/MiningExhibit3D"
+import type { BlockchainVisualState } from "@/components/how-bitcoin-works/exhibits/BlockchainExhibit3D"
+import type { DifficultyHalvingVisualState } from "@/components/how-bitcoin-works/exhibits/DifficultyHalvingExhibit3D"
+import type { NodeConsensusVisualState } from "@/components/how-bitcoin-works/exhibits/NodeConsensusExhibit3D"
 import { Button } from "@/components/ui/button"
 import {
   getHowBitcoinWorksLessonRoute,
@@ -85,6 +88,24 @@ const MempoolExhibit3D = lazy(() =>
 const MiningExhibit3D = lazy(() =>
   import("@/components/how-bitcoin-works/exhibits/MiningExhibit3D").then(
     (m) => ({ default: m.MiningExhibit3D })
+  )
+)
+
+const BlockchainExhibit3D = lazy(() =>
+  import("@/components/how-bitcoin-works/exhibits/BlockchainExhibit3D").then(
+    (m) => ({ default: m.BlockchainExhibit3D })
+  )
+)
+
+const DifficultyHalvingExhibit3D = lazy(() =>
+  import("@/components/how-bitcoin-works/exhibits/DifficultyHalvingExhibit3D").then(
+    (m) => ({ default: m.DifficultyHalvingExhibit3D })
+  )
+)
+
+const NodeConsensusExhibit3D = lazy(() =>
+  import("@/components/how-bitcoin-works/exhibits/NodeConsensusExhibit3D").then(
+    (m) => ({ default: m.NodeConsensusExhibit3D })
   )
 )
 
@@ -347,6 +368,37 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
     currentHashPrefix: "000000",
   })
 
+  const [blockchainVisualState, setBlockchainVisualState] =
+    useState<BlockchainVisualState>({
+      validFlags: [true, true, true, true],
+      firstBrokenIndex: -1,
+      allValid: true,
+      networkBlocksAhead: 0,
+      blockHashes: ["00...", "00...", "00...", "00..."],
+    })
+
+  const [difficultyHalvingVisualState, setDifficultyHalvingVisualState] =
+    useState<DifficultyHalvingVisualState>({
+      hashrateFactor: 1,
+      preRetargetBlockMinutes: 10,
+      postRetargetBlockMinutes: 10,
+      adjustmentPercent: 0,
+      selectedEpoch: 4,
+      subsidyBtc: 3.125,
+      percentOfCap: 93.75,
+      approxYear: 2024,
+    })
+
+  const [nodeConsensusVisualState, setNodeConsensusVisualState] =
+    useState<NodeConsensusVisualState>({
+      lastWave: null,
+      lastCorrect: null,
+      lastBlockId: null,
+      solvedCount: 0,
+      totalCandidates: 3,
+      allSolved: false,
+    })
+
   const matchedLesson = findHowBitcoinWorksLesson(lessonSlug)
   const isPotvrda = lessonSlug === HOW_BITCOIN_POTVRDA_SLUG
 
@@ -523,6 +575,24 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
             <MiningExhibit3D visualState={miningVisualState} />
           </Suspense>
         )
+      case "blockchain":
+        return (
+          <Suspense fallback={<ExhibitFallbackCard chapter={chapter} />}>
+            <BlockchainExhibit3D visualState={blockchainVisualState} />
+          </Suspense>
+        )
+      case "difficulty-halving":
+        return (
+          <Suspense fallback={<ExhibitFallbackCard chapter={chapter} />}>
+            <DifficultyHalvingExhibit3D visualState={difficultyHalvingVisualState} />
+          </Suspense>
+        )
+      case "nodes":
+        return (
+          <Suspense fallback={<ExhibitFallbackCard chapter={chapter} />}>
+            <NodeConsensusExhibit3D visualState={nodeConsensusVisualState} />
+          </Suspense>
+        )
       default:
         return undefined
     }
@@ -598,6 +668,8 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
             unlocked={isUnlocked("blockchain")}
             customTxData={progress.signedTxSummary}
             onUnlock={() => unlockSeal("blockchain")}
+            onVisualStateChange={setBlockchainVisualState}
+            hideInlineStage
           />
         )
       case "difficulty-halving":
@@ -606,6 +678,7 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
             unlocked={isUnlocked("difficulty-halving")}
             snapshot={snapshot}
             onUnlock={() => unlockSeal("difficulty-halving")}
+            onVisualStateChange={setDifficultyHalvingVisualState}
           />
         )
       case "nodes":
@@ -613,6 +686,7 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
           <NodeConsensusLab
             unlocked={isUnlocked("nodes")}
             onUnlock={() => unlockSeal("nodes")}
+            onVisualStateChange={setNodeConsensusVisualState}
           />
         )
     }

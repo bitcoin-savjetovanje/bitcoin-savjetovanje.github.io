@@ -6,11 +6,13 @@ import {
   buildHalvingSchedule,
   simulateDifficultyAdjustment,
 } from "@/lib/howBitcoinWorks"
+import type { DifficultyHalvingVisualState } from "./exhibits/DifficultyHalvingExhibit3D"
 
 type DifficultyHalvingLabProps = {
   unlocked: boolean
   snapshot: BitcoinSnapshot | null
   onUnlock: () => void
+  onVisualStateChange?: (state: DifficultyHalvingVisualState) => void
 }
 
 const HASHRATE_SCENARIOS = [
@@ -24,6 +26,7 @@ export function DifficultyHalvingLab({
   unlocked,
   snapshot,
   onUnlock,
+  onVisualStateChange,
 }: DifficultyHalvingLabProps) {
   const [hashrateFactor, setHashrateFactor] = useState(1)
   const [selectedEpoch, setSelectedEpoch] = useState(4)
@@ -35,6 +38,19 @@ export function DifficultyHalvingLab({
   )
   const schedule = useMemo(() => buildHalvingSchedule(), [])
   const currentEpoch = schedule.epochs[selectedEpoch] ?? schedule.epochs[4]
+
+  useEffect(() => {
+    onVisualStateChange?.({
+      hashrateFactor,
+      preRetargetBlockMinutes: sim.preRetargetBlockMinutes,
+      postRetargetBlockMinutes: sim.postRetargetBlockMinutes,
+      adjustmentPercent: sim.clampedAdjustmentPercent,
+      selectedEpoch,
+      subsidyBtc: currentEpoch.subsidyBtc,
+      percentOfCap: currentEpoch.percentOfCap,
+      approxYear: currentEpoch.approxYear,
+    })
+  }, [hashrateFactor, sim, selectedEpoch, currentEpoch, onVisualStateChange])
 
   useEffect(() => {
     if (!unlocked && testedShock && currentEpoch.percentOfCap >= 99) {

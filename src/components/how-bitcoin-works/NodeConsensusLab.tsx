@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { ArrowUpRight, CheckCircle2, Layers, Network, ShieldAlert, ShieldCheck, Zap } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import type { NodeConsensusVisualState } from "./exhibits/NodeConsensusExhibit3D"
 import {
   CANDIDATE_BLOCKS,
   validateCandidateBlock,
@@ -10,6 +11,7 @@ import {
 type NodeConsensusLabProps = {
   unlocked: boolean
   onUnlock: () => void
+  onVisualStateChange?: (state: NodeConsensusVisualState) => void
 }
 
 const PEER_NODES = [
@@ -37,11 +39,13 @@ const PEER_LINKS: readonly [number, number][] = [
 export function NodeConsensusLab({
   unlocked,
   onUnlock,
+  onVisualStateChange,
 }: NodeConsensusLabProps) {
   const [decisions, setDecisions] = useState<
     Record<string, { decision: "accept" | "reject"; correct: boolean; message: string }>
   >({})
   const [lastWave, setLastWave] = useState<"accept" | "reject" | null>(null)
+  const [lastCandidateId, setLastCandidateId] = useState<string | null>(null)
 
   const handleJudge = (
     blockId: (typeof CANDIDATE_BLOCKS)[number]["id"],
@@ -51,15 +55,31 @@ export function NodeConsensusLab({
     if (!scenario) return
     const result = validateCandidateBlock(scenario, decision)
     setLastWave(decision)
+    setLastCandidateId(blockId)
     setDecisions((prev) => ({
       ...prev,
       [blockId]: { decision, ...result },
     }))
   }
 
-  const allSolved = CANDIDATE_BLOCKS.every(
+  const solvedCount = CANDIDATE_BLOCKS.filter(
     (block) => decisions[block.id]?.correct === true
-  )
+  ).length
+  const allSolved = solvedCount === CANDIDATE_BLOCKS.length
+  const lastCorrect = lastCandidateId
+    ? (decisions[lastCandidateId]?.correct ?? null)
+    : null
+
+  useEffect(() => {
+    onVisualStateChange?.({
+      lastWave,
+      lastCorrect,
+      lastBlockId: lastCandidateId,
+      solvedCount,
+      totalCandidates: CANDIDATE_BLOCKS.length,
+      allSolved,
+    })
+  }, [lastWave, lastCorrect, lastCandidateId, solvedCount, allSolved, onVisualStateChange])
 
   useEffect(() => {
     if (!unlocked && allSolved) {

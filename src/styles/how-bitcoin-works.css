@@ -338,20 +338,43 @@ html.dark .hbw-seal-pill[data-unlocked="true"] .hbw-seal-pill__num {
 .hbw-stage-3d {
   position: relative;
   width: 100%;
-  min-height: 22rem;
+  min-height: 24rem;
   border-radius: 1.25rem;
   border: 1px solid var(--hbw-border);
-  background: linear-gradient(
-    145deg,
-    color-mix(in oklch, var(--hbw-well) 85%, var(--hbw-surface)),
-    var(--hbw-surface)
-  );
+  background:
+    radial-gradient(
+      circle at 65% 24%,
+      color-mix(in oklch, #f7e6c4 44%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(
+      155deg,
+      color-mix(in oklch, var(--hbw-well) 78%, #ebe3d3),
+      color-mix(in oklch, var(--hbw-surface) 92%, #dfd6c4)
+    );
   overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+html.dark .hbw-stage-3d,
+.dark .hbw-stage-3d {
+  background:
+    radial-gradient(
+      circle at 64% 24%,
+      color-mix(in oklch, #51371a 38%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(
+      155deg,
+      color-mix(in oklch, var(--hbw-well) 85%, #16222e),
+      var(--hbw-surface)
+    );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 @media (min-width: 768px) {
   .hbw-stage-3d {
-    min-height: 25rem;
+    min-height: 27.5rem;
   }
 }
 
@@ -359,7 +382,12 @@ html.dark .hbw-seal-pill[data-unlocked="true"] .hbw-seal-pill__num {
   display: block;
   width: 100%;
   height: 100%;
-  touch-action: pan-y;
+  touch-action: none;
+  cursor: grab;
+}
+
+.hbw-stage-3d canvas:active {
+  cursor: grabbing;
 }
 
 /* SHA-256 256-bit grid (16x16) */

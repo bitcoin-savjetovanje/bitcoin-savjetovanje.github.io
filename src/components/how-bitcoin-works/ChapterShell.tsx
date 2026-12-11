@@ -178,41 +178,36 @@ export function ChapterShell({
           </Button>
         </div>
 
-        {/* 3D Interactive Museum Exhibit (when upgraded) or Mediterranean Metaphor Card */}
-        {stage3d ? (
-          <>
-            <div className="mt-6">{stage3d}</div>
-            <div className="hbw-metaphor-box mt-5">
-              <p className="hbw-eyebrow">{chapter.metaphorTitle}</p>
-              <p className="mt-2 text-sm leading-7 text-foreground/90 sm:text-base">
-                {chapter.metaphorBody}
-              </p>
-            </div>
-          </>
-        ) : (
-          <div className="hbw-metaphor-box hbw-metaphor-grid mt-6">
-            <div className="flex flex-col justify-center">
-              <p className="hbw-eyebrow">{chapter.metaphorTitle}</p>
-              <p className="mt-2.5 text-base leading-7 text-foreground/90 sm:text-[1.04rem] sm:leading-8">
-                {chapter.metaphorBody}
-              </p>
-            </div>
-            <figure className="hbw-metaphor-figure">
-              <img
-                src={chapter.metaphorImage.src}
-                alt={chapter.metaphorImage.alt}
-                width={1200}
-                height={800}
-                loading={stepIndex === 0 ? "eager" : "lazy"}
-                decoding="async"
-                className="aspect-[3/2] w-full rounded-xl object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
-              />
-              <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">
-                {chapter.metaphorImage.caption}
-              </figcaption>
-            </figure>
+        {/* 3D Interactive Museum Exhibit */}
+        {stage3d ? <div className="mt-6">{stage3d}</div> : null}
+
+        {/* Mediterranean Metaphor Illustration Card */}
+        <div
+          className={`hbw-metaphor-box hbw-metaphor-grid ${
+            stage3d ? "mt-5" : "mt-6"
+          }`}
+        >
+          <div className="flex flex-col justify-center">
+            <p className="hbw-eyebrow">{chapter.metaphorTitle}</p>
+            <p className="mt-2.5 text-base leading-7 text-foreground/90 sm:text-[1.04rem] sm:leading-8">
+              {chapter.metaphorBody}
+            </p>
           </div>
-        )}
+          <figure className="hbw-metaphor-figure">
+            <img
+              src={chapter.metaphorImage.src}
+              alt={chapter.metaphorImage.alt}
+              width={1200}
+              height={800}
+              loading={!stage3d && stepIndex === 0 ? "eager" : "lazy"}
+              decoding="async"
+              className="aspect-[3/2] w-full rounded-xl object-cover outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+            />
+            <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">
+              {chapter.metaphorImage.caption}
+            </figcaption>
+          </figure>
+        </div>
 
         {storyRibbon ? (
           <div className="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--hbw-copper-border)] bg-[var(--hbw-copper-soft)]/70 px-4 py-2.5 text-xs">

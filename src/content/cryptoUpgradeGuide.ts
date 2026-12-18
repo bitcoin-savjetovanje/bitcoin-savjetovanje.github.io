@@ -30,19 +30,19 @@ export const cryptoUpgradeGuide: Guide = {
   order: 998,
   readingMinutes: 5,
   publishedAt: "2026-12-08",
-  updatedAt: "2026-12-17",
+  updatedAt: "2026-12-18",
   practicalQuestion:
     "Je li Bitcoin danas ugrožen i kako se rasprava o novoj kriptografiji odražava na tržište i cijenu?",
   relatedSlugs: ["bitcoin-kao-novac", "bitcoin-core-standard"],
   statusNotes: [
-    "Zadnje ažuriranje: 17. prosinca 2026. u 09:05 CET · Status: 🟡 Novi AI-podržani rad o eliptičkim krivuljama u praksi bezopasan za secp256k1; Pieter Wuille izmjerio brzu P-521 provjeru; BTC oko 44.000–45.100 USD.",
+    "Zadnje ažuriranje: 18. prosinca 2026. u 09:50 CET · Status: 🔴 Veliki zaokret: autori objavili revidirani prijedlog Waystone (#3789) i potpuno uklonili sporni „prekidač za gašenje“ (Tripwire); BTC oko 44.000–45.600 USD.",
   ],
   summary: {
     title: "U 60 sekundi",
     items: [
-      "🛡️ Je li Bitcoin danas u opasnosti? Ne — nijedan bitcoin nije ukraden niti je brava probijena; novi teorijski rad istraživača Kaiyija Zhanga (uz pomoć OpenAI-jeva modela) pokazuje da AI već može pomagati u matematici eliptičkih krivulja, no kriptografi potvrđuju da je za secp256k1 potpuno neupotrebljiv u praksi.",
-      "⚙️ Što se događa među programerima? Pieter Wuille objavio je prve brojke svoje nove C implementacije krivulje P-521 — provjera potpisa traje samo 73,36 mikrosekundi (~3,5× sporije od današnje brave), dok se kod za BIP-363 (SHRINCS) i BIP-360 nastavlja brusiti.",
-      "📈 Što to znači za cijenu? BTC se 17. prosinca drži u rasponu oko 44.000–45.100 USD — tržište je mirno apsorbiralo i novi matematički rad i TV intervju šefa Anthropica, a cijenu i dalje vode predblagdanski makro oprez i derivati.",
+      "🛡️ Je li Bitcoin danas u opasnosti? Ne — nijedan bitcoin nije ukraden niti je brava probijena; ni nedavni AI-podržani matematički rad Kaiyija Zhanga ne ugrožava secp256k1 u praksi, a autori prijedloga fokusiraju se na mirnu, dugoročnu nadogradnju.",
+      "⚙️ Što se događa među programerima? Desetero autora objavilo je potpuno revidirani nacrt pod imenom Waystone (#3789): potpuno su izbacili sporni „prekidač za gašenje“ (Tripwire) i obveznu kvantno-otpornu rezervu, stavljajući u prvi plan lakši prijelaz na veću krivulju P-521 (Schnorr) uz opcionalni SHRINCS (BIP-363).",
+      "📈 Što to znači za cijenu? BTC se 18. prosinca drži u rasponu oko 44.000–45.600 USD — uklanjanje najveće točke razdora među developerima smiruje dugoročni rizik raskola, dok dnevnu cijenu i dalje pritišće predblagdanski makro oprez.",
     ],
   },
   sections: [
@@ -57,9 +57,9 @@ export const cryptoUpgradeGuide: Guide = {
         alt: "Visokotehnološki tablet na kamenoj terasi uz mjedeni pješčani sat i dalekozor okrenut prema maglovitom jadranskom horizontu",
       },
       body: [
-        "Sve je počelo 5. prosinca 2026., kada su Anthropic i OpenAI u neuobičajenom [zajedničkom priopćenju](https://www.anthropic.com/news/joint-statement-cryptography) objavili da su njihovi javnosti nedostupni AI modeli otkrili matematičke slabosti u dijelu zaštite na kojoj počiva internet. Nakon što su Google, Microsoft i Cloudflare ubrzali gašenje povjerenja u web certifikate na krivulji ECDSA P-256 za ožujak 2027., šef Anthropica Dario Amodei u emisiji *60 Minutes* (13. prosinca) ponovio je kako je AI otkrio postojeće matematičke rupe te upozorio da bi konkurentski modeli mogli doći do istoga za 6 do 12 mjeseci — premda ni tada nije izričito imenovao eliptičke krivulje.",
-        "Zbog zaključavanja AI modela i izostanka javnih dokaza, otvoreno pismo protiv tajnovitosti sada potpisuje gotovo 200 stručnjaka (uz podršku Scotta Aaronsona i organizacije EFF). Dodatnu prašinu podigao je novi preprint istraživača Kaiyija Zhanga sa sveučilišta Tsinghua ([kzoacn/math](https://github.com/kzoacn/math)) od 16. prosinca, nastao uz pomoć OpenAI-jeva modela: opisuje prvi teorijski sub-eksponencijalni napad na opće eliptičke krivulje.",
-        "No kriptografi — uključujući [Matta Coralla](https://delvingbitcoin.org/u/MattCorallo) ([X](https://x.com/TheBlueMatt)) i [Robina Linusa](https://delvingbitcoin.org/u/RobinLinus) ([X](https://x.com/robin_linus)) — odmah su pokazali ključnu stvar: Zhangova metoda u praksi traži „galaktički” broj operacija i daleko je sporija od desetljećima poznatih napada, pa ne ugrožava Bitcoinovu bravu. Ipak, kako u analizi ([#3588](https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588)) upozorava [Tim Ruffing](https://delvingbitcoin.org/u/real-or-random) ([X](https://x.com/real_or_random)), takvi radovi potvrđuju da AI može brzo otvarati nove smjerove napada na krivulju `secp256k1` brže nego na NIST P-krivulje.",
+        "Sve je počelo 5. prosinca 2026., kada su Anthropic i OpenAI u neuobičajenom [zajedničkom priopćenju](https://www.anthropic.com/news/joint-statement-cryptography) objavili da su njihovi javnosti nedostupni AI modeli otkrili matematičke slabosti u dijelu zaštite na kojoj počiva internet. Nakon što su Google, Microsoft i Cloudflare ubrzali gašenje povjerenja u web certifikate na krivulji ECDSA P-256 za ožujak 2027., šef Anthropica Dario Amodei u emisiji *60 Minutes* ponovio je kako je AI otkrio postojeće matematičke rupe te upozorio da bi konkurentski modeli mogli doći do istoga za 6 do 12 mjeseci.",
+        "Zbog zaključavanja AI modela i izostanka javnih dokaza, otvoreno pismo protiv tajnovitosti sada potpisuje gotovo 200 stručnjaka (uz podršku Scotta Aaronsona i organizacije EFF). Dodatnu raspravu potaknuo je preprint Kaiyija Zhanga ([kzoacn/math](https://github.com/kzoacn/math)) izrađen uz pomoć OpenAI-jeva modela o teorijskom napadu na eliptičke krivulje — no kriptografi poput [Matta Coralla](https://delvingbitcoin.org/u/MattCorallo) ([X](https://x.com/TheBlueMatt)) i [Robina Linusa](https://delvingbitcoin.org/u/RobinLinus) ([X](https://x.com/robin_linus)) odmah su potvrdili da je metoda „galaktički” neupotrebljiva u stvarnosti i daleko sporija od postojećih napada.",
+        "Iako dakle nijedan dokaz za proboj Bitcoinove brave u praksi ne postoji, analize poput one [Tima Ruffinga](https://delvingbitcoin.org/u/real-or-random) ([X](https://x.com/real_or_random), [#3588](https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588)) učvrstile su stav među ključnim programerima da Bitcoin treba pripremiti čišći i lakši prijelaz na veću krivulju i post-kvantne potpise prije nego što nastane stvarna žurba.",
       ],
     },
     {
@@ -77,12 +77,16 @@ export const cryptoUpgradeGuide: Guide = {
       ],
       items: [
         "🔑 Današnja brava (ECDSA i Schnorr na krivulji secp256k1): već 15 godina dokazuje vlasništvo pomoću tajnog i javnog ključa (problem diskretnog logaritma na eliptičkoj krivulji, ECDLP). Nikad nije popustila, ali na starijim adresama velik dio novčića već ima javno vidljive ključeve na mreži.",
-        "🧱 Novi „neprozirni“ sef (P2MR / BIP-360): novi tip adrese (Pay-to-Merkle-Root) skriva sve uvjete trošenja iza kriptografskog sažetka sve do samog trenutka plaćanja, uklanjajući izravno izložen ključ kakav koristi današnji Taproot (key-path).",
-        "🚪 Lakša vrata za svaki dan (P-521 / secp521r1): znatno veća standardizirana eliptička krivulja koja čuva niske naknade i uobičajeno stvaranje adresa u novčanicima (BIP-32 i xpub), a njezina provjera iz 1997. nije pokazala skrivene zamke.",
-        "🛡️ Teška kvantno-otporna vrata (SHRINCS / BIP-363 na SHA-256): potpis otporan i na kvantna računala i na napade na eliptičke krivulje jer se oslanja isključivo na istu sažetnu funkciju koja pokreće cijeli Bitcoin (SHA-256). Štedljivi način rada s pamćenjem stanja (stateful) vrlo je malen i brz, dok je rezervni način bez stanja (stateless) veći (~5.777 bajtova).",
-        "🔀 Hibridne brave, Tripwire i Hashcover: spajanjem stare i nove brave novac ostaje siguran ako makar jedna izdrži. Glavni prijedlog dodaje prekidač za gašenje (Tripwire / NUMS) koji zaključava lakša vrata čim se na mreži pojavi dokaz proboja, dok minimalistička alternativa (Hashcover) želi uvesti samo P2MR i SHRINCS bez P-521 i bez prisilnog gašenja.",
+        "🧱 Novi „neprozirni“ sef (P2MR / BIP-360 / Waystone): novi tip adrese (`bc1z`, Pay-to-Merkle-Root) skriva sve uvjete trošenja iza kriptografskog sažetka sve do samog trenutka plaćanja, uklanjajući izravno izložen ključ kakav koristi današnji Taproot (key-path).",
+        "🚪 Lakša vrata za svaki dan (P-521 / secp521r1 Schnorr): znatno veća standardizirana eliptička krivulja s ključem od 66 i potpisom od 131 bajta (odbačena je sporija ECDSA varijanta). Čuva niske naknade i navike novčanika (BIP-32), a brza provjera već je izmjerena na samo 73,36 mikrosekundi.",
+        "🛡️ Teška kvantno-otporna vrata (SHRINCS / BIP-363 na SHA-256): potpis otporan i na kvantna računala i na napade na eliptičke krivulje jer se oslanja isključivo na istu sažetnu funkciju koja pokreće cijeli Bitcoin (SHA-256). Štedljivi način rada sa stanjem (stateful) iznosi 548–4.615 bajtova, dok je rezervni način bez stanja (stateless) 5.777 bajtova.",
+        "🔀 Hibridi bez „prekidača za gašenje“ (Waystone vs. Hashcover): u novom prijedlogu Waystone novčanik može koristiti P-521, SHRINCS ili njihov hibrid — po želji i u paru sa starom bravom `secp256k1`, ali bez samostalnog `secp256k1`. Prisilni prekidač za gašenje (Tripwire) izbačen je i ostavljen za eventualnu dobrovoljnu (opt-in) nadogradnju kasnije, dok alternativa Hashcover zagovara samo P2MR + SHRINCS bez P-521.",
       ],
       links: [
+        {
+          label: "Delving Bitcoin — Novi prijedlog Waystone (#3789)",
+          href: "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+        },
         {
           label: "GitHub — Službeni BIP-363 (SHRINCS) prijedlog (PR #2407)",
           href: "https://github.com/bitcoin/bips/pull/2407",
@@ -96,11 +100,6 @@ export const cryptoUpgradeGuide: Guide = {
           label:
             "GitHub — BIP-360 / P2MR izmjene stabla i testovi (PR #2408 i #2415)",
           href: "https://github.com/bitcoin/bips/pull/2408",
-        },
-        {
-          label:
-            "GitHub — BIP-360 testni vektori (PR #2396 i #2387)",
-          href: "https://github.com/bitcoin/bips/pull/2396",
         },
         {
           label:
@@ -130,14 +129,14 @@ export const cryptoUpgradeGuide: Guide = {
         alt: "Dvije brave na isklesanim kamenim postoljima u dalmatinskom dvorištu: masivni mjedeni lokot i novi safirno plavi optički lokot povezani mjedenom vagom",
       },
       body: [
-        "Skupina od desetero vodećih Bitcoin programera — među kojima su [Antoine Poinsot](https://delvingbitcoin.org/u/AntoineP) ([X](https://x.com/darosior)), [Pieter Wuille](https://delvingbitcoin.org/u/sipa) ([X](https://x.com/pwuille)), [Matt Corallo](https://delvingbitcoin.org/u/MattCorallo) ([X](https://x.com/TheBlueMatt)) i [Tim Ruffing](https://delvingbitcoin.org/u/real-or-random) ([X](https://x.com/real_or_random)) — pokrenula je na [Delving Bitcoinu (#3338)](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338) nacrt nove adrese kako bi mreža imala spremnu obranu. Nakon prvog vala kritika zbog izbacivanja stare brave, autori su vratili `secp256k1` u hibridne kombinacije ([objava #65](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/65)), a dio tehničkih dijelova sada već dobiva službeni oblik: **SHRINCS je dobio svoj službeni broj BIP-363** ([PR #2407](https://github.com/bitcoin/bips/pull/2407)), jedna izmjena za BIP-360 već je prihvaćena ([PR #2406](https://github.com/bitcoin/bips/pull/2406)), dok je raniji prijedlog za novčanike ([PR #2409](https://github.com/bitcoin/bips/pull/2409)) zatvoren bez spajanja dok se ne usuglase novi standardi izvođenja ključeva.",
-        "U međuvremenu se rasprava izoštrila oko četiri ključna pitanja:",
+        "Skupina vodećih Bitcoin programera — predvođena [Pieterom Wuilleom](https://delvingbitcoin.org/u/sipa) ([X](https://x.com/pwuille)), [Antoineom Poinsotom](https://delvingbitcoin.org/u/AntoineP) ([X](https://x.com/darosior)), [Mattom Corallom](https://delvingbitcoin.org/u/MattCorallo) ([X](https://x.com/TheBlueMatt)) i [Timom Ruffingom](https://delvingbitcoin.org/u/real-or-random) ([X](https://x.com/real_or_random)) — napravila je dosad najveći kompromis od početka krize. Nakon intenzivne dvotjedne rasprave u temi [#3338](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338), prihvaćanja broja **BIP-363** za SHRINCS ([PR #2407](https://github.com/bitcoin/bips/pull/2407)) i prvih izmjena za BIP-360 ([PR #2406](https://github.com/bitcoin/bips/pull/2406)), autori su 17. prosinca navečer objavili potpuno prerađeni prijedlog pod nazivom **[Waystone (#3789)](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789)**.",
+        "U novoj verziji napušten je najsporniji dio starog nacrta, pa rasprava sada stoji na četiri jasne točke:",
       ],
       items: [
-        "⚖️ Veliki zaokret oko cilja nadogradnje (P-521 u prvom planu): [Pieter Wuille](https://delvingbitcoin.org/u/sipa) u najnovijem istupu ([objava #225](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/225)) otvoreno je poručio da cjeloviti prelazak Bitcoina na post-kvantne potpise danas nije izvediv jer bi razbio većinu funkcija novčanika, pa prijedlog treba gledati kao **„selidbu na P-521, uz SHRINCS isključivo kao rezervu za nuždu”** — pri čemu nije protiv ni izbacivanja štedljivog (stateful) načina SHRINCS-a. Paralelno, [Olaoluwa Osuntokun (`roasbeef`)](https://delvingbitcoin.org/u/roasbeef) ([X](https://x.com/roasbeef)) već razrađuje BIP-32, Schnorr i MuSig2 za P-521 ([#3723](https://delvingbitcoin.org/t/exploring-p-521-for-bitcoin-bip-32-schnorr-and-musig2/3723)).",
-        "⚡ Koliko je hitno napustiti staru bravu i Tripwire: Tim Ruffing ([tema #3588](https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588)), Pieter Wuille, Matt Corallo i [Michael Ford (`fanquake`)](https://x.com/fanquake) traže što brži prijelaz sa `secp256k1`, dok [Sjors Provoost](https://delvingbitcoin.org/u/sjors) napominje kako izbor ovisi o roku i paralelno predlaže podračune za sigurnu obnovu SHRINCS stanja ([#3666](https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666)). Nasuprot glavnom nacrtu s obveznim prekidačem za gašenje (Tripwire, [#3485](https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485)), jačaju alternative bez prisile poput minimalističkog Hashcovera ([James O'Beirne](https://delvingbitcoin.org/u/jamesob), [#3567](https://delvingbitcoin.org/t/hashcover-and-beyond-a-three-tier-path-with-shrincs-bigger-curves-and-tripwires/3567)), modularnog prijedloga Golditree ([#3663](https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663)) i P2QOP-a ([#3650](https://delvingbitcoin.org/t/p2qop-a-gated-schnorr-leaf-and-a-hash-based-one-time-key-in-one-output/3650)).",
-        "🚀 Skokovi u brzini i uštedi prostora: [Pieter Wuille](https://delvingbitcoin.org/u/sipa) objavio je prve brojke svoje nove čiste C implementacije 521-bitnog Schnorra ([#3723/7](https://delvingbitcoin.org/t/exploring-p-521-for-bitcoin-bip-32-schnorr-and-musig2/3723/7)) s vremenom provjere od samo **73,36 mikrosekundi** (tek ~3,5× sporije od `secp256k1`), što je odmah potaknulo recenzente iz Vinteuma. Uz to, [Antoine Poinsot](https://x.com/darosior) skratio je najgoru provjeru bloka (~20 s na ~2 s), [Faycal](https://delvingbitcoin.org/u/Faycal) je izračunao 87–91 % uštede prostora pri skupnom čišćenju, a Hashcoverov x86 prototip potvrdio je 1,75× bržu provjeru SHRINCS potpisa od današnjeg Schnorra.",
-        "🏠 Samostalno čuvanje, privatnost i stari novčići: [Ava Chow](https://delvingbitcoin.org/u/achow101) upozorila je na mogući 10× veći trošak ako korisnici s običnih 12/24 riječi budu prisiljeni koristiti veći SHRINCS potpis, [Dan Gould](https://delvingbitcoin.org/u/bitgould) i [Connoravila1](https://delvingbitcoin.org/u/Connoravila1) na rizike privatnosti i curenja seeda iz kompromitiranih uređaja, dok Ledger već testira SHRINCS, a paralelno se traži rješenje za ugrožene stare adrese bez zamrzavanja novčića ([#3615](https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615)).",
+        "🏳️ Izbačen „prekidač za gašenje“ (Tripwire) i obvezna rezerva: Waystone u potpunosti uklanja prisilni Tripwire iz glavnog prijedloga — što znači da SHRINCS više nije obvezan u svakoj novoj adresi, čime se olakšava brža selidba na lakšu krivulju P-521 (Schnorr). Taj su potez odmah pozdravili i raniji glasni kritičari poput [Brandona Blacka (`reardencode`)](https://delvingbitcoin.org/u/reardencode) i [Bena Carmana (`benthecarman`)](https://x.com/benthecarman), dok dobrovoljno gašenje ostaje za kasnije (opt-in).",
+        "⚖️ Što ostaje sporno oko stare brave i alternativa: Waystone dopušta staru bravu `secp256k1` u paru s P-521 ili SHRINCS-om, ali i dalje zabranjuje samostalni `secp256k1` kako bi svaka nova `bc1z` adresa jamčila veću sigurnost. Dio sudionika ipak i dalje traži samostalni `secp256k1`, dok s druge strane niču minimalističke ili modularne alternative poput Hashcovera ([James O'Beirne](https://delvingbitcoin.org/u/jamesob), [#3567](https://delvingbitcoin.org/t/hashcover-and-beyond-a-three-tier-path-with-shrincs-bigger-curves-and-tripwires/3567)), Golditreeja ([#3663](https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663)) i P2QOP-a ([#3650](https://delvingbitcoin.org/t/p2qop-a-gated-schnorr-leaf-and-a-hash-based-one-time-key-in-one-output/3650)).",
+        "🚀 Brzina provjere i optimizacije za novčanike: [Pieter Wuille](https://delvingbitcoin.org/u/sipa) izmjerio je provjeru 521-bitnog Schnorra u čistom C kodu na samo **73,36 mikrosekundi** ([#3723/7](https://delvingbitcoin.org/t/exploring-p-521-for-bitcoin-bip-32-schnorr-and-musig2/3723/7)), [Olaoluwa Osuntokun (`roasbeef`)](https://delvingbitcoin.org/u/roasbeef) ([X](https://x.com/roasbeef)) razrađuje P-521 BIP-32/MuSig2 alate (`Roasbeef/libp521`), [Antoine Poinsot](https://x.com/darosior) ubrzao je najgoru provjeru bloka (~20 s na ~2 s), a Hashcoverov x86 prototip potvrdio je 1,75× bržu provjeru SHRINCS potpisa od današnjeg Schnorra.",
+        "🏠 Samostalno čuvanje, hardver i stari novčići: [Ava Chow](https://delvingbitcoin.org/u/achow101) i dalje upozorava na troškove za korisnike koji čuvaju samo 12/24 riječi ako odaberu SHRINCS, [Sjors Provoost](https://delvingbitcoin.org/u/sjors) istražuje podračune za obnovu stanja ([#3666](https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666)), Ledger već testira SHRINCS, a paralelno se traži i rješenje za ugrožene stare adrese bez zamrzavanja novčića ([#3615](https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615)).",
       ],
     },
     {
@@ -150,18 +149,18 @@ export const cryptoUpgradeGuide: Guide = {
         alt: "Prozirni kobaltno plavi i mjedeni trezor pokraj pomorskog kompasa na kamenom zidiću iznad mirnog Jadranskog mora u zalazak sunca",
       },
       body: [
-        "Za ulagače je najvažija razlika između medijskih nagađanja i stvarnog stanja na mreži: nijedna postojeća adresa nije probijena, a svaka promjena pravila mreže zahtijeva dugotrajno testiranje. Početkom prosinca nejasan ton prvih objava i prisilne likvidacije zaduženih pozicija nakratko su srušili Bitcoin s oko 59.500 USD sve ispod 42.000 USD.",
-        "Nakon privremenog povratka iznad 50.000 USD i zadržavanja oko 48.000 USD tijekom vikenda, Bitcoin je sredinom prosinca skliznuo do 43.646 USD i 17. prosinca kreće se u rasponu oko 44.000–45.100 USD (uz pojačanu aktivnost na derivatima i tržištima predviđanja oko praga 43.700–44.000 USD). Tržište je pritom ostalo potpuno mirno i na vijest o novom matematičkom preprintu (kako su stručnjaci odmah potvrdili da je u praksi bezopasan) i na TV intervju šefa Anthropica, što pokazuje da cijenu u završnici godine prvenstveno vode makro oprez i tokovi kapitala.",
+        "Za ulagače je najvažnija razlika između medijskih nagađanja i stvarnog stanja na mreži: nijedna postojeća adresa nije probijena, a svaka promjena pravila mreže zahtijeva dugotrajno testiranje. Početkom prosinca nejasan ton prvih objava i prisilne likvidacije zaduženih pozicija nakratko su srušili Bitcoin s oko 59.500 USD sve ispod 42.000 USD.",
+        "Do 18. prosinca Bitcoin se kreće u stabilnom, ali pritisnutom rasponu oko 44.000–45.600 USD. Vijest da su autori u revidiranom prijedlogu Waystone uklonili najkontroverzniju točku razdora — prisilni prekidač za gašenje (Tripwire) — smanjuje rizik dugotrajnog raskola među developerima, pa smjer cijene pred kraj godine ponovno prvenstveno određuju makroekonomija, kamate i institucionalni tokovi kapitala.",
       ],
       items: [
         "🏛️ Institucionalna podloga: veliki skrbnici, proizvođači uređaja (Ledger) i institucije (BlackRock, Fidelity, Coinbase, Strategy, Blockstream) podržavaju pravovremenu pripremu, dok američki spot ETF-ovi i makro likvidnost diktiraju dnevni tempo cijene.",
-        "⏳ Očekivani rokovi: iako je SHRINCS dobio broj BIP-363, sama dodjela broja ne mijenja pravila mreže; tržišta predviđanja procjenjuju oko 31 % šanse za aktivaciju kvantne nadogradnje do kraja 2027. i 67 % do kraja 2028.",
-        "🟢 Pozitivni scenarij (najvjerojatniji): brza optimizacija koda (poput Wuilleove P-521 implementacije od 73 µs i ubrzane SHRINCS provjere) olakšava kompromis bez prisilnog gašenja, a Bitcoin dugoročno uklanja „kvantni upitnik“ kod velikih fondova.",
-        "🔴 Rizični scenarij: jedino bi javni dokaz o praktičnom proboju današnje brave ili duboki raskol među developerima oko prisilnih pravila kratkoročno vratili novu paničnu rasprodaju.",
+        "⏳ Očekivani rokovi: iako je SHRINCS dobio broj BIP-363, a Waystone pročistio nacrt za lakše usvajanje, sama aktivacija na mreži tek je pred tehničkom raspravom; tržišta predviđanja procjenjuju oko 31 % šanse do kraja 2027. i 67 % do kraja 2028.",
+        "🟢 Pozitivni scenarij (najvjerojatniji): uklanjanje Tripwirea u Waystoneu otvara najbrži put prema širokom dogovoru oko P-521 + opcionalnog SHRINCS-a, čime Bitcoin dugoročno uklanja „kvantni upitnik“ kod velikih fondova.",
+        "🔴 Rizični scenarij: jedino bi javni dokaz o praktičnom proboju današnje brave ili novi zastoj oko izostanka samostalne opcije za `secp256k1` mogli kratkoročno pojačati nesigurnost na tržištu.",
       ],
       calloutTitle: "Zaključak u jednoj rečenici",
       callout:
-        "Ni novi AI-podržani matematički rad ni TV istupi ne ugrožavaju današnju bravu Bitcoina u praksi, dok brze inženjerske optimizacije krivulje P-521 i BIP-363 napreduju u kodu, a cijenu oko 44.000–45.100 USD vode makro uvjeti.",
+        "Objavom revidiranog prijedloga Waystone i izbacivanjem prisilnog Tripwirea programeri su uklonili glavnu prepreku prema konsenzusu, dok cijenu Bitcoina oko 44.000–45.600 USD u završnici godine prvenstveno vode makro uvjeti.",
     },
     {
       heading: "Dnevnik promjena",
@@ -169,6 +168,7 @@ export const cryptoUpgradeGuide: Guide = {
         "Sažetak ključnih prekretnica od početka priče — članak iznad uvijek je cjelovito osvježen prema najnovijem stanju.",
       ],
       items: [
+        "18. prosinca 2026. (09:50 CET): Velika promjena dizajna — autori su objavili revidirani prijedlog pod imenom Waystone (#3789) u kojem su potpuno izbacili sporni prisilni „prekidač za gašenje“ (Tripwire) i obveznu SHRINCS rezervu, stavljajući fokus na lakši prijelaz na P-521 Schnorr uz opcionalni SHRINCS (BIP-363) i bez samostalnog secp256k1; rani kritičari (reardencode, benthecarman) pozdravili zaokret, a BTC se drži oko 44.000–45.600 USD.",
         "17. prosinca 2026. (09:05 CET): Objavljen AI-podržani preprint Kaiyija Zhanga (kzoacn/math) o teorijskom napadu na eliptičke krivulje koji se na secp256k1 spušta na eksponent √6, no kriptografi potvrđuju da je u praksi „galaktički“ neupotrebljiv; Pieter Wuille izmjerio brzu C implementaciju P-521 Schnorra (73,36 µs, #3723/7); nakon TV intervjua Darija Amodeija (60 Minutes) i pojačane borbe na derivatima, BTC se kreće oko 44.000–45.100 USD.",
         "16. prosinca 2026. (09:05 CET): SHRINCS dobio službeni broj BIP-363 (PR #2407), prihvaćen PR #2406 za BIP-360, a PR #2409 zatvoren bez spajanja; Pieter Wuille (#3338/225) otvoreno poručio da je glavni prijedlog zapravo „selidba na P-521 uz SHRINCS rezervu“, dok niču alternative poput Golditreeja (#3663) i P2QOP-a (#3650); BTC pao do 43.646 USD i kreće se oko 44.280–44.400 USD.",
         "13. prosinca 2026. (09:05 CET): Kriptograf Tim Ruffing (#3588) upozorio na hitnost napuštanja krivulje secp256k1 uz podršku Pietera Wuillea i Michaela Forda (fanquake); James O'Beirne predstavio 1,75× brži x86 prototip SHRINCS provjere u sklopu minimalističkog Hashcovera, otvoreno pismo protiv AI zabrana naraslo na gotovo 200 potpisa, a BTC se drži oko 47.650–48.000 USD uz prekid šestotjedne serije odljeva iz spot ETF-ova.",
@@ -188,7 +188,12 @@ export const cryptoUpgradeGuide: Guide = {
       links: [
         {
           label:
-            "Delving Bitcoin — Glavni prijedlog nadogradnje Bitcoin kriptografije (#3338)",
+            "Delving Bitcoin — Waystone: revidirani prijedlog nadogradnje bez Tripwirea (#3789)",
+          href: "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+        },
+        {
+          label:
+            "Delving Bitcoin — Početni prijedlog nadogradnje Bitcoin kriptografije (#3338)",
           href: "https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338",
         },
         {

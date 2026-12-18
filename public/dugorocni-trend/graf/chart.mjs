@@ -72,7 +72,8 @@ function priceAxisTitle() {
   return scale === "log" ? "Cijena (USD, log)" : "Cijena ^ (1/5,4)"
 }
 const LOG_MIN_EXPONENT = -4 // 0.0001 USD
-const COMPACT_LEFT_MARGIN = 62
+const COMPACT_LEFT_MARGIN = 50
+const COMPACT_DEFAULT_RANGE = Object.freeze([0.22, 5.08])
 const FULL_RANGE = Object.freeze([0, PARAMETERS.finalHalving])
 const LABELS = Object.freeze({
   btcPrice: "Cijena BTC-a",
@@ -543,9 +544,9 @@ function responsiveLayoutParts() {
   return compact
     ? {
         compact: true,
-        margin: { l: COMPACT_LEFT_MARGIN, r: 20, t: 112, b: 48 },
+        margin: { l: COMPACT_LEFT_MARGIN, r: 14, t: 54, b: 32 },
         yTitle: "",
-        yTickSize: 12,
+        yTickSize: 11,
         legend: {
           orientation: "h",
           xref: "container",
@@ -661,7 +662,7 @@ function buildLayout() {
       separators: ",.",
       hoverdistance: -1,
       spikedistance: -1,
-      dragmode: "zoom",
+      dragmode: responsive.compact ? "pan" : "zoom",
       margin: responsive.margin,
       legend: responsive.legend,
       showlegend: !responsive.compact,
@@ -782,6 +783,73 @@ function showError(error) {
   document
     .querySelector("#retry-chart")
     ?.addEventListener("click", () => window.location.reload())
+}
+
+function computeVisibleYRange(rangeH) {
+  const [startH, endH] = rangeH
+  const visible = plot.data.filter(
+    (trace) =>
+      trace.name &&
+      trace.visible !== false &&
+      trace.visible !== "legendonly" &&
+      Array.isArray(trace.x) &&
+      Array.isArray(trace.y)
+  )
+  let minY = Infinity
+  let maxY = -Infinity
+  for (const trace of visible) {
+    for (let i = 0; i < trace.x.length; i += 1) {
+      const x = trace.x[i]
+      const y = trace.y[i]
+      if (x < startH || x > endH || !Number.isFinite(y)) continue
+      if (scale === "log" && y <= 0) continue
+      if (y < minY) minY = y
+      if (y > maxY) maxY = y
+    }
+  }
+  if (!Number.isFinite(minY) || !Number.isFinite(maxY) || minY >= maxY) {
+    return null
+  }
+  if (scale === "log") {
+    const lo = Math.log10(minY)
+    const hi = Math.log10(maxY)
+    const pad = Math.max(0.15, (hi - lo) * 0.08)
+    return [Math.max(LOG_MIN_EXPONENT, lo - pad), hi + pad]
+  }
+  const pad = Math.max(0.1, (maxY - minY) * 0.08)
+  return [Math.max(0, minY - pad), maxY + pad]
+}
+
+async function applyMobileRange(rangeH) {
+  const yRange = computeVisibleYRange(rangeH)
+  const update = { "xaxis.range": [...rangeH] }
+  if (yRange) {
+    update["yaxis.range"] = yRange
+    update["yaxis.autorange"] = false
+  } else {
+    update["yaxis.autorange"] = true
+  }
+  await Plotly.relayout(plot, update)
+  scheduleGuideUpdate({ "xaxis.range": [...rangeH] })
+}
+
+function installMobileRangeBar() {
+  const bar = document.querySelector(".mobile-range-bar")
+  if (!bar) return
+  const buttons = [...bar.querySelectorAll("button[data-range]")]
+  const setPressed = (activeBtn) => {
+    for (const btn of buttons) {
+      btn.setAttribute("aria-pressed", String(btn === activeBtn))
+    }
+  }
+  for (const btn of buttons) {
+    btn.addEventListener("click", () => {
+      const parsed = btn.dataset.range.split(",").map(Number)
+      if (parsed.length !== 2 || !parsed.every(Number.isFinite)) return
+      setPressed(btn)
+      void applyMobileRange(parsed)
+    })
+  }
 }
 
 function installMobileLegend() {
@@ -1046,9 +1114,13 @@ async function initializeChart() {
     window.parent.postMessage({type:"trend-chart-ready"}, location.origin)
   }
   status.hidden = true
+  installMobileRangeBar()
   installMobileLegend()
   installChartTooltip()
   localizeModebar()
+  if (window.innerWidth < 820) {
+    void applyMobileRange(COMPACT_DEFAULT_RANGE)
+  }
   plot.addEventListener("wheel", handleWheelZoom, {
     capture: true,
     passive: true,
@@ -1082,6 +1154,7 @@ async function initializeChart() {
       lastCompact = compact
       const responsive = responsiveLayoutParts()
       void Plotly.relayout(plot, {
+        dragmode: compact ? "pan" : "zoom",
         "yaxis.title.text": responsive.yTitle,
         "yaxis.tickfont.size": responsive.yTickSize,
         "yaxis.tickmode": priceAxis(responsive).tickmode,

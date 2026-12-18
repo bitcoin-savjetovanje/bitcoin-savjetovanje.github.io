@@ -67,8 +67,8 @@
         window.addEventListener("storage", syncTheme)
       })()
     </script>
-    <link rel="stylesheet" href="../trend.css?v=20261209-delight-5" />
-    <link rel="stylesheet" href="./styles.css?v=20261209-pl-5-w2" />
+    <link rel="stylesheet" href="../trend.css?v=20261218-mobile-ux-3" />
+    <link rel="stylesheet" href="./styles.css?v=20261218-mobile-ux-3" />
     <title>
       Dugoročni trend Bitcoina — graf preko cijelog zaslona | Bitcoin
       Savjetovanje
@@ -89,6 +89,12 @@
           <button type="button" value="log" aria-pressed="false">Logaritamska</button>
         </div>
       </details>
+      <div class="mobile-range-bar" role="group" aria-label="Vremenski raspon">
+        <button type="button" data-range="0.22,5.08" aria-pressed="true">Povijest + H5</button>
+        <button type="button" data-range="3.85,5.08" aria-pressed="false">Ovaj ciklus</button>
+        <button type="button" data-range="3,7.05" aria-pressed="false">Do H7</button>
+        <button type="button" data-range="0,12" aria-pressed="false">Sve H0–H12</button>
+      </div>
       <section
         class="chart-stage"
         aria-label="Interaktivni graf Bitcoin ciklusa"
@@ -108,12 +114,12 @@
           Učitavanje interaktivnog grafa…
         </div>
       </section>
-      <details class="mobile-legend" open>
+      <details class="mobile-legend">
         <summary>Legenda <span class="legend-count"></span></summary>
         <div class="legend-options" role="group" aria-label="Linije i ispune grafa"></div>
       </details>
     </main>
     <script src="./plotly.min.js?v=3.3.0"></script>
-    <script type="module" src="./chart.mjs?v=20261209-clean-xaxis"></script>
+    <script type="module" src="./chart.mjs?v=20261218-mobile-ux-3"></script>
   </body>
 </html>

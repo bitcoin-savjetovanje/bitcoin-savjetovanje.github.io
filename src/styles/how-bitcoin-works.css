@@ -17,8 +17,11 @@
   --hbw-invalid-soft: color-mix(in srgb, var(--hbw-invalid) 10%, var(--hbw-surface));
   --hbw-invalid-border: color-mix(in srgb, var(--hbw-invalid) 35%, var(--hbw-border));
   --hbw-navy: var(--btcp-navy, #20374c);
-  overflow-x: clip;
   color: var(--hbw-ink);
+}
+
+.how-bitcoin-works-page > :is(header, section) {
+  overflow-x: clip;
 }
 
 html.dark .how-bitcoin-works-page,
@@ -64,15 +67,26 @@ html.dark .how-bitcoin-works-page,
 /* Sticky gamified progress rail */
 .hbw-progress-rail {
   position: sticky;
-  top: var(--site-header-offset, var(--site-header-h, 4.55rem));
+  top: var(--site-header-h, 4.55rem);
   z-index: 30;
   border-bottom: 1px solid var(--hbw-border);
   background: color-mix(in oklch, var(--background) 94%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  transition-property: top;
-  transition-duration: 220ms;
-  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transition-property: transform;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 1023px) {
+  html[data-header-hidden="true"]:not([data-mobile-nav-open="true"]):not([data-subnav-open="true"])
+    .hbw-progress-rail {
+    transform: translate3d(0, calc(-1 * var(--site-header-h, 3.5rem)), 0);
+  }
 }
 
 .hbw-touch-target::after {

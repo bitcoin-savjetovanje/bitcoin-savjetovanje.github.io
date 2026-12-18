@@ -17,13 +17,16 @@ export function HistoryPeriods({
   const frame = () =>
     document.querySelector<HTMLIFrameElement>("#trend-chart-frame")
   useEffect(() => {
+    const ranges = periods.map((p) => [p.firstH, p.lastH] as [number, number])
+    window.dispatchEvent(
+      new CustomEvent("trend-periods-sync", { detail: { ranges, focus: null } })
+    )
     const target = frame()?.contentWindow
-    if (!target) return
     const send = (focus: number[] | null) =>
-      target.postMessage(
+      target?.postMessage(
         {
           type: "trend-periods",
-          ranges: periods.map((p) => [p.firstH, p.lastH]),
+          ranges,
           focus,
         },
         location.origin
@@ -40,19 +43,35 @@ export function HistoryPeriods({
     send(null)
     return () => {
       window.removeEventListener("message", ready)
-      target.postMessage({ type: "trend-periods", ranges: [] }, location.origin)
+      window.dispatchEvent(
+        new CustomEvent("trend-periods-sync", {
+          detail: { ranges: [], focus: null },
+        })
+      )
+      target?.postMessage({ type: "trend-periods", ranges: [] }, location.origin)
     }
   }, [periods])
   function show(firstH: number, lastH: number) {
-    const focus = [firstH, lastH]
+    const focus: [number, number] = [firstH, lastH]
     focusRange.current = focus
-    frame()?.contentWindow?.postMessage(
-      { type: "trend-period-focus", focus },
-      location.origin
+    const ranges = periods.map((p) => [p.firstH, p.lastH] as [number, number])
+    window.dispatchEvent(
+      new CustomEvent("trend-periods-sync", { detail: { ranges, focus } })
     )
-    onOpenChart()
-    frame()?.scrollIntoView({ block: "center" })
-    frame()?.focus({ preventScroll: true })
+    const iframe = frame()
+    if (iframe && iframe.offsetParent !== null) {
+      iframe.contentWindow?.postMessage(
+        { type: "trend-period-focus", focus },
+        location.origin
+      )
+      onOpenChart()
+      iframe.scrollIntoView({ block: "center" })
+      iframe.focus({ preventScroll: true })
+    } else {
+      document
+        .getElementById("interaktivni-graf")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" })
+    }
   }
   return (
     <section

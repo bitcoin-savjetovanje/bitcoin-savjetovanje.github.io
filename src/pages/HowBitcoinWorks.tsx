@@ -927,6 +927,16 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
       <Seo {...howBitcoinWorksRoute} />
 
       <div className="how-bitcoin-works-page" key={resetVersion}>
+        <ProgressRail
+          unlockedSeals={progress.unlockedSeals}
+          completedQuizzes={progress.completedQuizzes}
+          activeStepIndex={progress.activeStepIndex}
+          mode="hub"
+          soundEnabled={progress.soundEnabled}
+          onToggleSound={handleToggleSound}
+          onReset={handleReset}
+        />
+
         <header className="border-b border-border/70 bg-background">
           <div className="hbw-shell grid items-center gap-8 py-10 sm:py-14 xl:grid-cols-[minmax(0,0.48fr)_minmax(0,0.52fr)] xl:gap-12">
             <div className="max-w-2xl min-w-0">
@@ -1024,16 +1034,6 @@ export function HowBitcoinWorks({ lessonSlug }: { lessonSlug?: string }) {
             </div>
           </div>
         </header>
-
-        <ProgressRail
-          unlockedSeals={progress.unlockedSeals}
-          completedQuizzes={progress.completedQuizzes}
-          activeStepIndex={progress.activeStepIndex}
-          mode="hub"
-          soundEnabled={progress.soundEnabled}
-          onToggleSound={handleToggleSound}
-          onReset={handleReset}
-        />
 
         {/* Course Museum Rooms Grid */}
         <section

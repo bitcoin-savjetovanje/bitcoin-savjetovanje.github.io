@@ -16,13 +16,14 @@ import {
 import { Seo } from "@/components/Seo"
 import { LongTermTrendAnalysis } from "@/components/long-term-trend/HTimeCalculator"
 import { ReadingEssay } from "@/components/long-term-trend/ReadingEssay"
+import { MobileTrendExplorer } from "@/components/long-term-trend/MobileTrendExplorer"
 import { TrendMark } from "@/components/long-term-trend/TrendMark"
 import { Button } from "@/components/ui/button"
 import { longTermTrendRoute } from "@/content/clientRoutes"
 import { LONG_TERM_TREND_GUIDE_PATH } from "@/content/site"
 
 const FULLSCREEN_CHART_PATH = "/dugorocni-trend/graf/"
-const EMBEDDED_CHART_PATH = `${FULLSCREEN_CHART_PATH}?v=20261209-clean-xaxis`
+const EMBEDDED_CHART_PATH = `${FULLSCREEN_CHART_PATH}?v=20261218-mobile-ux-3`
 
 const chartKeys = [
   {
@@ -185,8 +186,23 @@ function TrendChapterNav() {
 
 export function LongTermTrend() {
   const [chartInteractive, setChartInteractive] = useState(false)
+  const [isDesktopChart, setIsDesktopChart] = useState(false)
   const chartFrame = useRef<HTMLIFrameElement>(null)
   const frameRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      typeof window.matchMedia !== "function"
+    ) {
+      return
+    }
+    const desktopQuery = window.matchMedia("(min-width: 900px)")
+    const syncDesktop = () => setIsDesktopChart(desktopQuery.matches)
+    syncDesktop()
+    desktopQuery.addEventListener("change", syncDesktop)
+    return () => desktopQuery.removeEventListener("change", syncDesktop)
+  }, [])
 
   useEffect(() => {
     if (
@@ -366,123 +382,98 @@ export function LongTermTrend() {
               className="trend-frame"
               data-interactive={chartInteractive ? "true" : "false"}
             >
-              <div className="trend-mobile-chart-bar flex items-center justify-between gap-2 border-b border-border/75 bg-card/95 px-3.5 py-2 backdrop-blur-md min-[900px]:hidden">
-                <button
-                  type="button"
-                  aria-controls="trend-chart-frame"
-                  aria-pressed={chartInteractive}
-                  onClick={() => setChartInteractive((prev) => !prev)}
-                  className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-[background-color,border-color,color,scale] duration-150 active:scale-[0.96] ${
-                    chartInteractive
-                      ? "trend-main-action"
-                      : "border border-border bg-background text-foreground"
-                  }`}
-                >
-                  {chartInteractive ? (
-                    <>
-                      <LockKeyhole className="size-3.5 shrink-0" aria-hidden="true" />
-                      <span>Završite interakciju (otključaj skrolanje)</span>
-                    </>
-                  ) : (
-                    <>
-                      <MousePointer2 className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
-                      <span>Aktivirajte zumiranje grafa</span>
-                    </>
-                  )}
-                </button>
-                <a
-                  href={FULLSCREEN_CHART_PATH}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-link="long-term-trend-fullscreen-bar"
-                  className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-border bg-background px-3 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
-                >
-                  <Expand className="size-3.5 shrink-0" aria-hidden="true" />
-                  <span>Puni zaslon</span>
-                </a>
+              <div className="min-[900px]:hidden">
+                <MobileTrendExplorer />
               </div>
-              <div
-                className="relative flex flex-col"
-                onPointerEnter={(event) => {
-                  if (
-                    event.pointerType === "mouse" &&
-                    typeof window !== "undefined" &&
-                    window.innerWidth >= 1024
-                  ) {
-                    setChartInteractive(true)
-                  }
-                }}
-              >
-                <iframe
-                  id="trend-chart-frame"
-                  ref={chartFrame}
-                  className={`block h-[clamp(420px,62svh,500px)] w-full border-0 sm:h-[580px] md:h-[760px] lg:h-[min(78vh,900px)] lg:min-h-[720px] ${
-                    chartInteractive ? "" : "pointer-events-none select-none"
-                  }`}
-                  src={EMBEDDED_CHART_PATH}
-                  title="Interaktivni graf dugoročnog trenda Bitcoina"
-                  loading="eager"
-                  tabIndex={chartInteractive ? 0 : -1}
-                  allowFullScreen
-                />
 
+              <div className="hidden min-[900px]:block">
                 <div
-                  className={
-                    chartInteractive
-                      ? "pointer-events-none z-10 hidden min-[900px]:block min-[900px]:absolute min-[900px]:inset-0 min-[900px]:p-6"
-                      : "trend-activation-backdrop absolute inset-0 z-10"
-                  }
+                  className="relative flex flex-col"
+                  onPointerEnter={(event) => {
+                    if (
+                      event.pointerType === "mouse" &&
+                      typeof window !== "undefined" &&
+                      window.innerWidth >= 1024
+                    ) {
+                      setChartInteractive(true)
+                    }
+                  }}
                 >
-                  <button
-                    type="button"
+                  {isDesktopChart ? (
+                    <iframe
+                      id="trend-chart-frame"
+                      ref={chartFrame}
+                      className={`block h-[min(78vh,900px)] min-h-[720px] w-full border-0 ${
+                        chartInteractive ? "" : "pointer-events-none select-none"
+                      }`}
+                      src={EMBEDDED_CHART_PATH}
+                      title="Interaktivni graf dugoročnog trenda Bitcoina"
+                      loading="eager"
+                      tabIndex={chartInteractive ? 0 : -1}
+                      allowFullScreen
+                    />
+                  ) : (
+                    <div className="h-[min(78vh,900px)] min-h-[720px] w-full bg-card" />
+                  )}
+
+                  <div
                     className={
                       chartInteractive
-                        ? "trend-activation pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-foreground min-[900px]:sticky min-[900px]:top-32"
-                        : "absolute inset-0 flex cursor-pointer items-center justify-center p-4 text-center focus-visible:ring-3 focus-visible:ring-primary focus-visible:ring-inset"
+                        ? "pointer-events-none absolute inset-0 z-10 block p-6"
+                        : "trend-activation-backdrop absolute inset-0 z-10"
                     }
-                    aria-controls="trend-chart-frame"
-                    aria-pressed={chartInteractive}
-                    aria-label={
-                      chartInteractive
-                        ? "Završite interakciju"
-                        : "Aktivirajte interaktivni graf"
-                    }
-                    onClick={(event) => {
-                      if (!chartInteractive && event.detail === 0) {
-                        requestAnimationFrame(() => chartFrame.current?.focus())
-                      }
-                      setChartInteractive(!chartInteractive)
-                    }}
                   >
-                    {chartInteractive ? (
-                      <>
-                        <span className="icon-morph" aria-hidden="true">
-                          <LockKeyhole
-                            className="icon-morph__item size-4"
-                            data-visible="true"
-                          />
-                        </span>
-                        Završite interakciju
-                      </>
-                    ) : (
-                      <span className="trend-activation flex max-w-[310px] items-start gap-3 rounded-xl px-5 py-4 text-left">
-                        <span className="icon-morph mt-0.5 size-5" aria-hidden="true">
-                          <MousePointer2
-                            className="icon-morph__item size-5 text-primary"
-                            data-visible="true"
-                          />
-                        </span>
-                        <span>
-                          <strong className="block text-sm font-semibold text-foreground">
-                            Aktivirajte graf
-                          </strong>
-                          <span className="mt-1 block text-xs leading-5 text-pretty text-muted-foreground">
-                            Aktivirajte graf za zumiranje i odabir linija.
+                    <button
+                      type="button"
+                      className={
+                        chartInteractive
+                          ? "trend-activation pointer-events-auto sticky top-32 inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-foreground"
+                          : "absolute inset-0 flex cursor-pointer items-center justify-center p-4 text-center focus-visible:ring-3 focus-visible:ring-primary focus-visible:ring-inset"
+                      }
+                      aria-controls="trend-chart-frame"
+                      aria-pressed={chartInteractive}
+                      aria-label={
+                        chartInteractive
+                          ? "Završite interakciju"
+                          : "Aktivirajte interaktivni graf"
+                      }
+                      onClick={(event) => {
+                        if (!chartInteractive && event.detail === 0) {
+                          requestAnimationFrame(() => chartFrame.current?.focus())
+                        }
+                        setChartInteractive(!chartInteractive)
+                      }}
+                    >
+                      {chartInteractive ? (
+                        <>
+                          <span className="icon-morph" aria-hidden="true">
+                            <LockKeyhole
+                              className="icon-morph__item size-4"
+                              data-visible="true"
+                            />
+                          </span>
+                          Završite interakciju
+                        </>
+                      ) : (
+                        <span className="trend-activation flex max-w-[310px] items-start gap-3 rounded-xl px-5 py-4 text-left">
+                          <span className="icon-morph mt-0.5 size-5" aria-hidden="true">
+                            <MousePointer2
+                              className="icon-morph__item size-5 text-primary"
+                              data-visible="true"
+                            />
+                          </span>
+                          <span>
+                            <strong className="block text-sm font-semibold text-foreground">
+                              Aktivirajte graf
+                            </strong>
+                            <span className="mt-1 block text-xs leading-5 text-pretty text-muted-foreground">
+                              Aktivirajte graf za zumiranje i odabir linija.
+                            </span>
                           </span>
                         </span>
-                      </span>
-                    )}
-                  </button>
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
 

@@ -585,23 +585,30 @@ export function App({
     rootEl.dataset.scrollDir = "up"
 
     let rafId = 0
-    let lastY = Math.max(
-      0,
-      Math.min(
-        window.scrollY,
-        Math.max(0, rootEl.scrollHeight - window.innerHeight)
-      )
-    )
+    let prevY = Math.max(0, window.scrollY)
+    let anchorY = prevY
+    let dir: -1 | 0 | 1 = -1
+    let lastToggleAt = 0
 
     const updateDirection = () => {
       rafId = 0
-      const maxScroll = Math.max(0, rootEl.scrollHeight - window.innerHeight)
-      const y = Math.max(0, Math.min(window.scrollY, maxScroll))
+      const rawY = window.scrollY
 
-      if (y <= 56) {
+      if (rawY < 0) {
         delete rootEl.dataset.headerHidden
         rootEl.dataset.scrollDir = "up"
-        lastY = y
+        prevY = 0
+        anchorY = 0
+        dir = 0
+        return
+      }
+
+      if (rawY <= 48) {
+        delete rootEl.dataset.headerHidden
+        rootEl.dataset.scrollDir = "up"
+        prevY = rawY
+        anchorY = rawY
+        dir = -1
         return
       }
 
@@ -610,18 +617,55 @@ export function App({
         rootEl.dataset.subnavOpen === "true"
       ) {
         delete rootEl.dataset.headerHidden
-        lastY = y
+        prevY = rawY
+        anchorY = rawY
         return
       }
 
-      if (y - lastY >= 10 && y > 88) {
+      if (
+        rawY > prevY &&
+        rawY + window.innerHeight >= rootEl.scrollHeight - 6
+      ) {
+        return
+      }
+
+      const delta = rawY - prevY
+      if (Math.abs(delta) < 1.5) {
+        return
+      }
+
+      if (delta > 0 && dir !== 1) {
+        dir = 1
+        anchorY = prevY
+      } else if (delta < 0 && dir !== -1) {
+        dir = -1
+        anchorY = prevY
+      }
+
+      prevY = rawY
+
+      const now = performance.now()
+      if (
+        dir === 1 &&
+        rawY > 112 &&
+        rawY - anchorY >= 28 &&
+        rootEl.dataset.headerHidden !== "true" &&
+        now - lastToggleAt >= 220
+      ) {
         rootEl.dataset.headerHidden = "true"
         rootEl.dataset.scrollDir = "down"
-        lastY = y
-      } else if (lastY - y >= 8) {
+        lastToggleAt = now
+        anchorY = rawY
+      } else if (
+        dir === -1 &&
+        anchorY - rawY >= 22 &&
+        rootEl.dataset.headerHidden === "true" &&
+        now - lastToggleAt >= 220
+      ) {
         delete rootEl.dataset.headerHidden
         rootEl.dataset.scrollDir = "up"
-        lastY = y
+        lastToggleAt = now
+        anchorY = rawY
       }
     }
 

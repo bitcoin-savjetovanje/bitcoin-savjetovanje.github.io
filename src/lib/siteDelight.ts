@@ -35,7 +35,6 @@ const REVEAL_SELECTOR = [
   ".founder-final",
   ".guide-takeaways",
   ".guide-toc-details",
-  ".guide-content-section",
   ".guide-mid-break",
   ".guide-mid-v4v",
   ".guide-question-card",
@@ -44,7 +43,6 @@ const REVEAL_SELECTOR = [
   ".guide-related-section",
   ".guide-final-cta-card",
   ".case-panel",
-  ".trend-reveal-section",
 ].join(", ")
 
 const STAGGER_CHILD_SELECTOR = [
@@ -72,6 +70,9 @@ export function initSiteDelight() {
 
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
+  )
+  const isMobileOrTouch = window.matchMedia(
+    "(max-width: 767px), (pointer: coarse)"
   )
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)")
 
@@ -107,7 +108,7 @@ export function initSiteDelight() {
   }
 
   function registerRevealTargets(root: ParentNode) {
-    if (prefersReducedMotion.matches) {
+    if (prefersReducedMotion.matches || isMobileOrTouch.matches) {
       root.querySelectorAll<HTMLElement>("[data-delight-reveal]").forEach((el) => {
         el.classList.add("is-revealed")
       })
@@ -134,14 +135,15 @@ export function initSiteDelight() {
     })
 
     applyStaggerIndices(root)
+    sweepVisibleTargets()
   }
 
   function sweepVisibleTargets() {
     scrollSweepRaf = 0
-    const viewportBottom = window.innerHeight * 1.05
+    const viewportBottom = window.innerHeight + 64
     for (const el of pendingReveal) {
       const rect = el.getBoundingClientRect()
-      if (rect.top <= viewportBottom) {
+      if (rect.top <= viewportBottom && rect.bottom >= -64) {
         revealElement(el)
       }
     }
@@ -154,7 +156,11 @@ export function initSiteDelight() {
     scrollSweepRaf = window.requestAnimationFrame(sweepVisibleTargets)
   }
 
-  if (!prefersReducedMotion.matches && "IntersectionObserver" in window) {
+  if (
+    !prefersReducedMotion.matches &&
+    !isMobileOrTouch.matches &&
+    "IntersectionObserver" in window
+  ) {
     intersectionObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -164,8 +170,8 @@ export function initSiteDelight() {
         }
       },
       {
-        rootMargin: "0px 0px -4% 0px",
-        threshold: 0.02,
+        rootMargin: "0px 0px 48px 0px",
+        threshold: 0,
       }
     )
   }
@@ -184,6 +190,7 @@ export function initSiteDelight() {
 
   window.addEventListener("scroll", scheduleSweep, { passive: true })
   window.addEventListener("resize", scheduleSweep, { passive: true })
+  window.addEventListener("hashchange", scheduleSweep)
 
   // Desktop-only cursor spotlight (rAF-throttled)
   let spotlightRaf = 0
@@ -226,6 +233,7 @@ export function initSiteDelight() {
     mutationObserver?.disconnect()
     window.removeEventListener("scroll", scheduleSweep)
     window.removeEventListener("resize", scheduleSweep)
+    window.removeEventListener("hashchange", scheduleSweep)
     document.removeEventListener("pointermove", handlePointerMove)
     if (scrollSweepRaf) {
       window.cancelAnimationFrame(scrollSweepRaf)

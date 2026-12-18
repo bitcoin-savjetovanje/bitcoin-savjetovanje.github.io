@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react"
 import {
   ArrowLeft,
   ArrowRight,
@@ -90,6 +91,7 @@ export function BookChapterNav({
   currentPart,
   variant = "top",
 }: BookChapterNavProps) {
+  const listRef = useRef<HTMLOListElement>(null)
   const currentIndex = BOOK_PARTS.findIndex((item) => item.part === currentPart)
   const current = BOOK_PARTS[currentIndex] ?? BOOK_PARTS[0]
   const previous = currentIndex > 0 ? BOOK_PARTS[currentIndex - 1] : null
@@ -97,6 +99,25 @@ export function BookChapterNav({
     currentIndex >= 0 && currentIndex < BOOK_PARTS.length - 1
       ? BOOK_PARTS[currentIndex + 1]
       : null
+
+  useEffect(() => {
+    if (variant !== "top") {
+      return
+    }
+    const list = listRef.current
+    if (!list || list.scrollWidth <= list.clientWidth) {
+      return
+    }
+    const activeLink = list.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!activeLink) {
+      return
+    }
+    const targetLeft = Math.max(
+      0,
+      activeLink.offsetLeft - list.clientWidth / 2 + activeLink.offsetWidth / 2
+    )
+    list.scrollTo({ left: targetLeft, behavior: "auto" })
+  }, [currentPart, variant])
 
   if (variant === "top") {
     return (
@@ -108,7 +129,7 @@ export function BookChapterNav({
           <span className="book-chapter-nav__eyebrow">
             Knjiga · 7 dijelova
           </span>
-          <ol className="book-chapter-nav__list">
+          <ol ref={listRef} className="book-chapter-nav__list">
             {BOOK_PARTS.map((item) => {
               const isActive = item.part === currentPart
 

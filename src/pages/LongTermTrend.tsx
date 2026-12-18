@@ -76,41 +76,95 @@ const chapters = [
 
 function TrendChapterNav() {
   const [activeId, setActiveId] = useState<string>(chapters[0].id)
+  const listRef = useRef<HTMLUListElement>(null)
 
   useEffect(() => {
-    if (
-      typeof window === "undefined" ||
-      typeof IntersectionObserver === "undefined"
-    ) {
+    if (typeof window === "undefined") {
       return
     }
-    const elements = chapters
-      .map((chapter) => document.getElementById(chapter.id))
-      .filter((el): el is HTMLElement => el !== null)
-    if (elements.length === 0) return
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (left, right) =>
-              left.boundingClientRect.top - right.boundingClientRect.top
-          )
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id)
+    let rafId = 0
+
+    const updateActiveChapter = () => {
+      rafId = 0
+      const thresholdPx = Math.max(220, Math.round(window.innerHeight * 0.36))
+      let candidate: string = chapters[0].id
+
+      for (const chapter of chapters) {
+        const el = document.getElementById(chapter.id)
+        if (el && el.getBoundingClientRect().top <= thresholdPx) {
+          candidate = chapter.id
         }
-      },
-      { rootMargin: "-22% 0px -60% 0px", threshold: [0, 0.2] }
-    )
-    for (const element of elements) observer.observe(element)
-    return () => observer.disconnect()
+      }
+
+      const hashId = window.location.hash.slice(1)
+      if (hashId && chapters.some((chapter) => chapter.id === hashId)) {
+        const hashEl = document.getElementById(hashId)
+        if (hashEl) {
+          const top = hashEl.getBoundingClientRect().top
+          if (top >= -40 && top <= window.innerHeight * 0.55) {
+            candidate = hashId
+          }
+        }
+      }
+
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 48
+      ) {
+        candidate = chapters[chapters.length - 1].id
+      }
+
+      setActiveId((prev) => (prev === candidate ? prev : candidate))
+    }
+
+    const scheduleUpdate = () => {
+      if (rafId) return
+      rafId = window.requestAnimationFrame(updateActiveChapter)
+    }
+
+    updateActiveChapter()
+    window.addEventListener("scroll", scheduleUpdate, { passive: true })
+    window.addEventListener("resize", scheduleUpdate, { passive: true })
+    window.addEventListener("hashchange", scheduleUpdate)
+
+    let resizeObserver: ResizeObserver | null = null
+    if ("ResizeObserver" in window && document.body) {
+      resizeObserver = new ResizeObserver(scheduleUpdate)
+      resizeObserver.observe(document.body)
+    }
+
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate)
+      window.removeEventListener("resize", scheduleUpdate)
+      window.removeEventListener("hashchange", scheduleUpdate)
+      resizeObserver?.disconnect()
+      if (rafId) {
+        window.cancelAnimationFrame(rafId)
+      }
+    }
   }, [])
+
+  useEffect(() => {
+    const list = listRef.current
+    if (!list || list.scrollWidth <= list.clientWidth) {
+      return
+    }
+    const activeLink = list.querySelector<HTMLElement>('[aria-current="true"]')
+    if (!activeLink) {
+      return
+    }
+    const targetLeft = Math.max(
+      0,
+      activeLink.offsetLeft - list.clientWidth / 2 + activeLink.offsetWidth / 2
+    )
+    list.scrollTo({ left: targetLeft, behavior: "smooth" })
+  }, [activeId])
 
   return (
     <nav className="trend-chapter-nav" aria-label="Poglavlja stranice">
       <div className={trendSectionWidth}>
-        <ul className="trend-chapter-list">
+        <ul ref={listRef} className="trend-chapter-list">
           {chapters.map((chapter) => (
             <li key={chapter.id}>
               <a
@@ -132,6 +186,7 @@ function TrendChapterNav() {
 export function LongTermTrend() {
   const [chartInteractive, setChartInteractive] = useState(false)
   const chartFrame = useRef<HTMLIFrameElement>(null)
+  const frameRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     if (
@@ -140,16 +195,43 @@ export function LongTermTrend() {
     ) {
       return
     }
-    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)")
+    const mediaQuery = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (min-width: 1024px)"
+    )
     const syncPointerMode = () => {
-      if (mediaQuery.matches) {
-        setChartInteractive(true)
-      }
+      setChartInteractive(mediaQuery.matches)
     }
     syncPointerMode()
     mediaQuery.addEventListener("change", syncPointerMode)
     return () => mediaQuery.removeEventListener("change", syncPointerMode)
   }, [])
+
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      typeof window.matchMedia !== "function" ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      return
+    }
+    const coarseQuery = window.matchMedia("(pointer: coarse), (max-width: 1023px)")
+    const frameEl = frameRef.current
+    if (!frameEl || !coarseQuery.matches || !chartInteractive) {
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0]
+        if (entry && !entry.isIntersecting) {
+          setChartInteractive(false)
+        }
+      },
+      { threshold: 0.05 }
+    )
+    observer.observe(frameEl)
+    return () => observer.disconnect()
+  }, [chartInteractive])
 
   return (
     <>
@@ -157,7 +239,7 @@ export function LongTermTrend() {
 
       <link
         rel="stylesheet"
-        href="/dugorocni-trend/trend.css?v=20261209-delight-5"
+        href="/dugorocni-trend/trend.css?v=20261218-mobile-ux-2"
         precedence="trend"
       />
       <div className="trend-page group/trend">
@@ -280,13 +362,53 @@ export function LongTermTrend() {
             </div>
 
             <figure
+              ref={frameRef}
               className="trend-frame"
               data-interactive={chartInteractive ? "true" : "false"}
             >
+              <div className="trend-mobile-chart-bar flex items-center justify-between gap-2 border-b border-border/75 bg-card/95 px-3.5 py-2 backdrop-blur-md min-[900px]:hidden">
+                <button
+                  type="button"
+                  aria-controls="trend-chart-frame"
+                  aria-pressed={chartInteractive}
+                  onClick={() => setChartInteractive((prev) => !prev)}
+                  className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-[background-color,border-color,color,scale] duration-150 active:scale-[0.96] ${
+                    chartInteractive
+                      ? "trend-main-action"
+                      : "border border-border bg-background text-foreground"
+                  }`}
+                >
+                  {chartInteractive ? (
+                    <>
+                      <LockKeyhole className="size-3.5 shrink-0" aria-hidden="true" />
+                      <span>Završite interakciju (otključaj skrolanje)</span>
+                    </>
+                  ) : (
+                    <>
+                      <MousePointer2 className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+                      <span>Aktivirajte zumiranje grafa</span>
+                    </>
+                  )}
+                </button>
+                <a
+                  href={FULLSCREEN_CHART_PATH}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-link="long-term-trend-fullscreen-bar"
+                  className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-border bg-background px-3 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
+                >
+                  <Expand className="size-3.5 shrink-0" aria-hidden="true" />
+                  <span>Puni zaslon</span>
+                </a>
+              </div>
               <div
                 className="relative flex flex-col"
                 onPointerEnter={(event) => {
-                  if (event.pointerType !== "touch") {
+                  if (
+                    event.pointerType === "mouse" &&
+                    typeof window !== "undefined" &&
+                    window.innerWidth >= 1024
+                  ) {
                     setChartInteractive(true)
                   }
                 }}
@@ -294,7 +416,7 @@ export function LongTermTrend() {
                 <iframe
                   id="trend-chart-frame"
                   ref={chartFrame}
-                  className={`block h-[clamp(620px,90svh,760px)] w-full border-0 md:h-[820px] lg:h-[min(78vh,900px)] lg:min-h-[720px] ${
+                  className={`block h-[clamp(420px,62svh,500px)] w-full border-0 sm:h-[580px] md:h-[760px] lg:h-[min(78vh,900px)] lg:min-h-[720px] ${
                     chartInteractive ? "" : "pointer-events-none select-none"
                   }`}
                   src={EMBEDDED_CHART_PATH}
@@ -307,7 +429,7 @@ export function LongTermTrend() {
                 <div
                   className={
                     chartInteractive
-                      ? "pointer-events-none z-10 order-first self-start px-4 pt-4 pb-1 min-[900px]:absolute min-[900px]:inset-0 min-[900px]:self-auto min-[900px]:p-6"
+                      ? "pointer-events-none z-10 hidden min-[900px]:block min-[900px]:absolute min-[900px]:inset-0 min-[900px]:p-6"
                       : "trend-activation-backdrop absolute inset-0 z-10"
                   }
                 >

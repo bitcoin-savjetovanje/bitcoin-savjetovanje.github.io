@@ -64,11 +64,21 @@ html.dark .how-bitcoin-works-page,
 /* Sticky gamified progress rail */
 .hbw-progress-rail {
   position: sticky;
-  top: 4rem;
+  top: var(--site-header-offset, var(--site-header-h, 4.55rem));
   z-index: 30;
   border-bottom: 1px solid var(--hbw-border);
-  background: color-mix(in oklch, var(--background) 92%, transparent);
-  backdrop-filter: blur(10px);
+  background: color-mix(in oklch, var(--background) 94%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition-property: top;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hbw-touch-target::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
 }
 
 .hbw-progress-rail__stack {
@@ -364,7 +374,7 @@ html.dark .hbw-syllabus-card,
 .hbw-stage-3d {
   position: relative;
   width: 100%;
-  min-height: 24rem;
+  min-height: 17.5rem;
   border-radius: 0.875rem;
   border: 1px solid var(--hbw-border);
   background:
@@ -398,6 +408,12 @@ html.dark .hbw-stage-3d,
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
+@media (min-width: 640px) {
+  .hbw-stage-3d {
+    min-height: 22rem;
+  }
+}
+
 @media (min-width: 768px) {
   .hbw-stage-3d {
     min-height: 27.5rem;
@@ -416,6 +432,14 @@ html.dark .hbw-stage-3d,
   height: 100%;
   touch-action: none;
   cursor: grab;
+}
+
+.hbw-stage-3d[data-canvas-interactive="false"] canvas {
+  touch-action: pan-y;
+}
+
+.hbw-stage-3d[data-canvas-interactive="true"] canvas {
+  touch-action: none;
 }
 
 .hbw-stage-3d canvas:active {

@@ -196,6 +196,24 @@ export function Header({ currentPath }: HeaderProps) {
     }
   }, [openGroupId])
 
+  useEffect(() => {
+    const rootEl = document.documentElement
+    const prevRootOverflow = rootEl.style.overflow
+
+    if (mobileMenuOpen) {
+      rootEl.dataset.mobileNavOpen = "true"
+      delete rootEl.dataset.headerHidden
+      rootEl.style.overflow = "hidden"
+    } else {
+      delete rootEl.dataset.mobileNavOpen
+    }
+
+    return () => {
+      delete rootEl.dataset.mobileNavOpen
+      rootEl.style.overflow = prevRootOverflow
+    }
+  }, [mobileMenuOpen])
+
   function handleMobileMenuToggle() {
     setOpenGroupId(null)
     setMobileMenuOpen((open) => {
@@ -212,7 +230,8 @@ export function Header({ currentPath }: HeaderProps) {
   }
 
   return (
-    <header className={`site-header ${onHomePage ? "site-header--home" : ""}`}>
+    <>
+      <header className={`site-header ${onHomePage ? "site-header--home" : ""}`}>
       <div className="site-header__shell">
         <div className="site-header__inner">
           <a className="site-header__brand" href="/">
@@ -423,6 +442,7 @@ export function Header({ currentPath }: HeaderProps) {
           </div>
         </div>
       </div>
+    </header>
 
       {mobileMenuOpen ? (
         <nav
@@ -445,10 +465,9 @@ export function Header({ currentPath }: HeaderProps) {
                     aria-controls={mobilePanelId}
                     data-active={groupActive ? "true" : undefined}
                     onClick={() =>
-                      setOpenMobileGroups((current) => ({
-                        ...current,
-                        [group.id]: !current[group.id],
-                      }))
+                      setOpenMobileGroups((current) =>
+                        current[group.id] ? {} : { [group.id]: true }
+                      )
                     }
                   >
                     <span>{group.mobileLabel ?? group.label}</span>
@@ -501,37 +520,39 @@ export function Header({ currentPath }: HeaderProps) {
             })}
           </div>
 
-          <div className="mobile-nav-direct">
-            {directNavLinks.map((link) => {
-              const active = activeState.activeHref === link.href
+          <div className="mobile-nav-footer">
+            <div className="mobile-nav-direct">
+              {directNavLinks.map((link) => {
+                const active = activeState.activeHref === link.href
 
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="mobile-nav-link"
-                  data-active={active ? "true" : undefined}
-                  aria-current={active ? "page" : undefined}
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {link.label}
-                </a>
-              )
-            })}
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    className="mobile-nav-link"
+                    data-active={active ? "true" : undefined}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {link.label}
+                  </a>
+                )
+              })}
+            </div>
+
+            {!onConversationPage ? (
+              <a
+                href={CONVERSATION_PATH}
+                className="cta-primary mt-1 rounded-lg border border-border/70 px-4 py-3.5 text-center text-sm font-semibold shadow-sm"
+                onClick={() => setMobileMenuOpen(false)}
+                data-cta="mobile-menu-intro-call"
+              >
+                Rezervirajte razgovor
+              </a>
+            ) : null}
           </div>
-
-          {!onConversationPage ? (
-            <a
-              href={CONVERSATION_PATH}
-              className="cta-primary mt-1 rounded-lg border border-border/70 px-4 py-3.5 text-center text-sm font-semibold shadow-sm"
-              onClick={() => setMobileMenuOpen(false)}
-              data-cta="mobile-menu-intro-call"
-            >
-              Rezervirajte razgovor
-            </a>
-          ) : null}
         </nav>
       ) : null}
-    </header>
+    </>
   )
 }

@@ -14,7 +14,6 @@ import { CONVERSATION_PATH, SUPPORT_WORK_PATH } from "@/content/site"
 const LONG_FORM_PATHS = new Set([
   "/bitcoin-kao-novac",
   "/proracun",
-  "/proracun/nulta-razina",
   "/dug",
   "/davanje",
   "/bitcoin-i-neto-imovina",
@@ -37,9 +36,11 @@ function isV4VReaderPath(path: string) {
 export function V4VReaderPill({
   currentPath,
   stickyMobileCtaVisible = false,
+  suppressOnMobile = false,
 }: {
   currentPath: string
   stickyMobileCtaVisible?: boolean
+  suppressOnMobile?: boolean
 }) {
   const enabled = isV4VReaderPath(currentPath)
   const [visible, setVisible] = useState(false)
@@ -202,9 +203,10 @@ export function V4VReaderPill({
     <div
       ref={containerRef}
       data-has-sticky-cta={stickyMobileCtaVisible ? "true" : undefined}
+      data-popover-open={open ? "true" : undefined}
       className={`v4v-reader ${alignRight ? "v4v-reader--right" : "v4v-reader--left"} ${
         visible ? "is-visible" : ""
-      }`}
+      } ${suppressOnMobile ? "hidden lg:block" : ""}`}
       aria-hidden={!visible}
     >
       {open ? (

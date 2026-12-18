@@ -133,6 +133,8 @@ export function MuseumStage3D<TState>({
   const [isolatedPartId, setIsolatedPartId] = useState<string | null>(null)
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [webGLReady, setWebGLReady] = useState(false)
+  const [isCoarsePointer, setIsCoarsePointer] = useState(false)
+  const [touchOrbitActive, setTouchOrbitActive] = useState(false)
 
   const stateRef = useRef(visualState)
   const selectedRef = useRef(selectedPartId)
@@ -178,6 +180,41 @@ export function MuseumStage3D<TState>({
       document.body.style.overflow = prevOverflow
     }
   }, [isFullscreen])
+
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      typeof window.matchMedia !== "function"
+    ) {
+      return
+    }
+    const coarseQuery = window.matchMedia("(pointer: coarse), (max-width: 1023px)")
+    const syncCoarse = () => setIsCoarsePointer(coarseQuery.matches)
+    syncCoarse()
+    coarseQuery.addEventListener("change", syncCoarse)
+    return () => coarseQuery.removeEventListener("change", syncCoarse)
+  }, [])
+
+  useEffect(() => {
+    const stageEl = stageRef.current
+    if (
+      !stageEl ||
+      !touchOrbitActive ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0] && !entries[0].isIntersecting) {
+          setTouchOrbitActive(false)
+        }
+      },
+      { threshold: 0.05 }
+    )
+    observer.observe(stageEl)
+    return () => observer.disconnect()
+  }, [touchOrbitActive])
 
   useEffect(() => {
     if (typeof window === "undefined") return
@@ -749,6 +786,8 @@ export function MuseumStage3D<TState>({
       : "right-3 sm:right-4 bottom-14"
   }
 
+  const canvasInteractive = isFullscreen || !isCoarsePointer || touchOrbitActive
+
   return (
     <div
       onKeyDown={handleKeyNavigation}
@@ -758,10 +797,10 @@ export function MuseumStage3D<TState>({
           : "hbw-card flex flex-col gap-4"
       } ${className}`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <span className="hbw-eyebrow">{eyebrow}</span>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-1.5 overflow-x-auto">
           <Button
             type="button"
             variant="outline"
@@ -769,7 +808,7 @@ export function MuseumStage3D<TState>({
             onClick={() =>
               setIsolatedPartId((prev) => (prev ? null : selectedPartId))
             }
-            className="min-h-10 gap-1.5 rounded-full px-3 text-xs"
+            className="min-h-10 shrink-0 gap-1.5 rounded-full px-2.5 text-xs sm:px-3"
           >
             <Focus className="size-3.5" aria-hidden="true" />
             {isolatedPartId ? "Cijeli eksponat" : "Izdvoji dio"}
@@ -785,7 +824,7 @@ export function MuseumStage3D<TState>({
                 ? "Zatvori prikaz preko cijelog zaslona"
                 : "Otvori 3D model preko cijelog zaslona"
             }
-            className="min-h-10 gap-1.5 rounded-full px-3 text-xs"
+            className="min-h-10 shrink-0 gap-1.5 rounded-full px-2.5 text-xs sm:px-3"
           >
             {isFullscreen ? (
               <>
@@ -802,8 +841,16 @@ export function MuseumStage3D<TState>({
         </div>
       </div>
 
-      <div ref={stageRef} className="hbw-stage-3d">
-        <div ref={mountRef} className="absolute inset-0" aria-hidden="true" />
+      <div
+        ref={stageRef}
+        className="hbw-stage-3d"
+        data-canvas-interactive={canvasInteractive ? "true" : "false"}
+      >
+        <div
+          ref={mountRef}
+          className={`absolute inset-0 ${canvasInteractive ? "" : "pointer-events-none"}`}
+          aria-hidden="true"
+        />
 
         {webGLReady && statusBadge && !isolatedSpec ? (
           <div
@@ -937,7 +984,13 @@ export function MuseumStage3D<TState>({
 
         {webGLReady ? (
           <>
-            <div className="absolute bottom-3 left-3 z-20 flex items-center gap-1 rounded-full border border-border/75 bg-background/85 p-1 shadow-sm backdrop-blur-md">
+            <div
+              className={`absolute bottom-3 left-3 z-20 items-center gap-1 rounded-full border border-border/75 bg-background/85 p-1 shadow-sm backdrop-blur-md ${
+                isCoarsePointer && !touchOrbitActive && !isFullscreen
+                  ? "hidden sm:flex"
+                  : "flex"
+              }`}
+            >
               <button
                 type="button"
                 onClick={() => controlsApiRef.current?.zoomIn()}
@@ -963,6 +1016,23 @@ export function MuseumStage3D<TState>({
                 <RotateCcw className="size-4" aria-hidden="true" />
               </button>
             </div>
+
+            {isCoarsePointer && !isFullscreen ? (
+              <button
+                type="button"
+                aria-pressed={touchOrbitActive}
+                onClick={() => setTouchOrbitActive((prev) => !prev)}
+                className={`absolute right-3 bottom-3 z-20 inline-flex min-h-10 items-center rounded-full border px-3.5 text-xs font-semibold shadow-sm backdrop-blur-md transition-[background-color,border-color,color,transform] active:scale-[0.96] ${
+                  touchOrbitActive
+                    ? "border-[var(--hbw-copper)] bg-[var(--hbw-copper)] text-white"
+                    : "border-border/80 bg-background/90 text-foreground"
+                }`}
+              >
+                {touchOrbitActive
+                  ? "Zaključaj za skrolanje"
+                  : "360° Rotiraj model"}
+              </button>
+            ) : null}
 
             <div className="pointer-events-none absolute right-3 bottom-3 z-10 hidden rounded-full border border-border/70 bg-background/80 px-3 py-1.5 text-[11px] font-medium text-muted-foreground backdrop-blur-sm sm:block">
               {isFullscreen

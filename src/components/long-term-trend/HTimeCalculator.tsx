@@ -52,6 +52,46 @@ const DATASET_PATH =
   "/dugorocni-trend/graf/bitcoin-wave-daily-v2.json"
 const SNAPSHOT_REFRESH_INTERVAL_MS = 60_000
 const FIRST_RETRY_MS = 3_000
+const FALLBACK_DAYS_PER_H = BLOCKS_PER_HALVING / 144
+const FALLBACK_MAX_DATE = "2057-01-01"
+const MILLISECONDS_PER_DAY = 86_400_000
+
+function createFallbackDateMapper(): BitcoinWaveDateMapper {
+  const genesisMs = Date.parse(`${GENESIS_DATE}T00:00:00Z`)
+  const toIso = (ms: number) => new Date(ms).toISOString().slice(0, 10)
+  const clampMs = (ms: number) => Math.max(genesisMs, ms)
+  const maxDays = Math.round(
+    (Date.parse(`${FALLBACK_MAX_DATE}T00:00:00Z`) - genesisMs) /
+      MILLISECONDS_PER_DAY
+  )
+
+  return {
+    dateForH: (rawH: number) => {
+      const h = clamp(rawH, 0, MAX_H_VALUE)
+      return toIso(genesisMs + h * FALLBACK_DAYS_PER_H * MILLISECONDS_PER_DAY)
+    },
+    hForDate: (date: string) => {
+      const ms = Date.parse(`${date}T00:00:00Z`)
+      if (!Number.isFinite(ms)) return 0
+      const days = Math.max(0, (clampMs(ms) - genesisMs) / MILLISECONDS_PER_DAY)
+      return clamp(days / FALLBACK_DAYS_PER_H, 0, MAX_H_VALUE)
+    },
+    dateForDays: (rawDays: number) =>
+      toIso(
+        genesisMs +
+          clamp(Math.round(rawDays), 0, maxDays) * MILLISECONDS_PER_DAY
+      ),
+    daysForDate: (date: string) => {
+      const ms = Date.parse(`${date}T00:00:00Z`)
+      if (!Number.isFinite(ms)) return 0
+      return Math.round((clampMs(ms) - genesisMs) / MILLISECONDS_PER_DAY)
+    },
+    maxDate: FALLBACK_MAX_DATE,
+    maxDays,
+  }
+}
+
+const FALLBACK_DATE_MAPPER = createFallbackDateMapper()
 
 const PROJECTION_HORIZONS = [
   { years: 1, label: "1 godina" },
@@ -356,10 +396,11 @@ export function LongTermTrendAnalysis({
   const [snapshot, setSnapshot] = useState<BitcoinSnapshot | null>(null)
   const [modelFailed, setModelFailed] = useState(false)
   const [snapshotFailed, setSnapshotFailed] = useState(false)
-  const mapper = useMemo(
-    () => dataset && createBitcoinWaveDateMapper(dataset.modelDates),
+  const realMapper = useMemo(
+    () => (dataset ? createBitcoinWaveDateMapper(dataset.modelDates) : null),
     [dataset]
   )
+  const mapper = realMapper ?? FALLBACK_DATE_MAPPER
 
   useEffect(() => {
     const controller = new AbortController()
@@ -431,31 +472,23 @@ export function LongTermTrendAnalysis({
     }
   }, [])
 
-  const { history, failed } = usePl0History({ dataset, mapper, snapshot })
+  const { history, failed } = usePl0History({
+    dataset,
+    mapper: realMapper,
+    snapshot,
+  })
   return (
     <>
-      {dataset && mapper ? (
-        <TrendCalculator
-          onOpenChart={onOpenChart}
-          dataset={dataset}
-          mapper={mapper}
-          snapshot={snapshot}
-          snapshotFailed={snapshotFailed}
-          history={history}
-          historyFailed={failed}
-        />
-      ) : (
-        <section
-          id="trenutna-interpretacija"
-          className={trendSectionWidth + " py-16"}
-        >
-          <p role="status">
-            {modelFailed
-              ? "Podaci modela trenutačno nisu dostupni. Dohvat će se ponoviti."
-              : "Učitavanje podataka modela…"}
-          </p>
-        </section>
-      )}
+      <TrendCalculator
+        onOpenChart={onOpenChart}
+        dataset={dataset}
+        mapper={mapper}
+        modelFailed={modelFailed}
+        snapshot={snapshot}
+        snapshotFailed={snapshotFailed}
+        history={history}
+        historyFailed={failed}
+      />
       <TrendModelLesson />
       <ModelLineDetails
         history={history}
@@ -469,14 +502,16 @@ function TrendCalculator({
   onOpenChart,
   dataset,
   mapper,
+  modelFailed,
   snapshot,
   snapshotFailed,
   history,
   historyFailed,
 }: {
   onOpenChart: () => void
-  dataset: BitcoinWaveDataset
+  dataset: BitcoinWaveDataset | null
   mapper: BitcoinWaveDateMapper
+  modelFailed: boolean
   snapshot: BitcoinSnapshot | null
   snapshotFailed: boolean
   history: Pl0HistorySummary | null
@@ -529,10 +564,9 @@ function TrendCalculator({
             : "Posljednja dostupna Bitcoin snimka"
 
   const results = useMemo(() => {
-    const historicalPrice = closestHistoricalPrice(
-      dataset.observations,
-      selection.h
-    )
+    const historicalPrice = dataset
+      ? closestHistoricalPrice(dataset.observations, selection.h)
+      : null
     const isCurrentLivePoint =
       selection.date === liveState.date && selection.block === liveState.block
     const marketPrice = isCurrentLivePoint ? liveState.price : historicalPrice
@@ -666,14 +700,19 @@ function TrendCalculator({
             priceIsLive={liveState.priceIsLive}
           />
         ) : (
-          <div id="trenutna-interpretacija" className="scroll-mt-24">
+          <div
+            id="trenutna-interpretacija"
+            className="min-h-[18rem] scroll-mt-32 rounded-2xl border border-border/75 bg-card p-6 sm:p-8"
+          >
             <h3 className="text-2xl font-semibold text-foreground">
               Trenutačna interpretacija cijene prema dugoročnom trendu
             </h3>
             <p className="mt-3 text-muted-foreground" role="status">
-              {snapshot || snapshotFailed
-                ? "Za usporedbu su potrebni tržišna cijena i visina bloka. Ponovno dohvaćamo podatke."
-                : "Dohvaćamo aktualnu cijenu i visinu bloka…"}
+              {modelFailed
+                ? "Podaci modela trenutačno nisu dostupni. Dohvat će se ponoviti."
+                : snapshot || snapshotFailed
+                  ? "Za usporedbu su potrebni tržišna cijena i visina bloka. Ponovno dohvaćamo podatke."
+                  : "Dohvaćamo aktualnu cijenu i visinu bloka…"}
             </p>
           </div>
         )}

@@ -1,0 +1,393 @@
+/* ==========================================================================
+   Unified Mobile Experience & iPhone Scroll Polish
+   Imported LAST in src/entry-client.tsx so mobile rules override legacy styles.
+   ========================================================================== */
+
+:root {
+  --site-header-h: 4.55rem;
+  --site-header-offset: 4.55rem;
+}
+
+html {
+  scroll-padding-top: calc(var(--site-header-h) + 1rem);
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --site-header-h: 3.5rem;
+    --site-header-offset: 3.5rem;
+  }
+
+  html[data-header-hidden="true"] {
+    --site-header-offset: 0px;
+  }
+
+  html {
+    scroll-padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .site-header,
+  .site-header__inner {
+    min-height: var(--site-header-h);
+    padding-top: 0;
+  }
+
+  .site-header {
+    transition-property: transform;
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .site-header__shell {
+    width: min(100% - 2rem, 1280px);
+  }
+
+  .site-header__inner {
+    gap: 0.5rem;
+    padding-inline: 0;
+  }
+
+  .site-header__brand {
+    min-width: 0;
+    min-height: 2.5rem;
+    flex: 1 1 auto;
+    gap: 0.5rem;
+    padding: 0.25rem 0.25rem 0.25rem 0;
+  }
+
+  .site-header__logo {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .site-header__brand span {
+    display: inline;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .site-header__actions {
+    gap: 0.3rem;
+  }
+
+  .site-search__trigger,
+  .site-theme-toggle,
+  .site-header__menu-button {
+    position: relative;
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border-radius: 0.72rem !important;
+  }
+
+  html[data-header-hidden="true"]:not([data-mobile-nav-open="true"]):not([data-subnav-open="true"])
+    .site-header:not(:focus-within) {
+    transform: translateY(-100%);
+    pointer-events: none;
+  }
+
+  html[data-mobile-nav-open="true"] .site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 80 !important;
+    transform: none !important;
+  }
+
+  html[data-mobile-nav-open="true"] body {
+    padding-top: var(--site-header-h);
+  }
+
+  /* Native Full-Screen Mobile Navigation Sheet */
+  .mobile-nav-panel {
+    position: fixed;
+    inset: var(--site-header-h) 0 0 0;
+    z-index: 79;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: none;
+    height: calc(100dvh - var(--site-header-h));
+    max-height: none;
+    margin: 0;
+    padding: 0.85rem 1rem calc(1.1rem + env(safe-area-inset-bottom, 0px));
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    background: var(--background);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mobile-nav-footer {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: auto;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border);
+  }
+
+  html[data-mobile-nav-open="true"]
+    :is(.sticky-mobile-cta, .v4v-reader, .back-to-top-button) {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Single-Row Bottom Chrome & Auto-Hide on Scroll Down */
+  .site-footer--has-sticky-cta {
+    padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .sticky-mobile-cta {
+    left: max(0.85rem, env(safe-area-inset-left));
+    right: auto;
+    bottom: max(0.75rem, calc(env(safe-area-inset-bottom, 0px) + 0.35rem));
+    width: min(14.75rem, calc(100vw - 4.9rem));
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transform: translate(0, calc(0.75rem + var(--mobile-cta-visual-shift, 0px)));
+    transition-property: opacity, transform;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .sticky-mobile-cta.is-visible {
+    transform: translate(0, var(--mobile-cta-visual-shift, 0px));
+  }
+
+  .sticky-mobile-cta a {
+    min-height: 2.75rem;
+    height: 2.75rem;
+    font-size: 0.86rem;
+    box-shadow: 0 10px 26px rgba(24, 20, 14, 0.22);
+  }
+
+  .back-to-top-button,
+  .back-to-top-button[data-has-sticky-cta="true"] {
+    right: max(0.85rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, calc(env(safe-area-inset-bottom, 0px) + 0.35rem));
+    width: 2.75rem;
+    height: 2.75rem;
+    transition-property:
+      opacity,
+      transform,
+      background-color,
+      box-shadow,
+      color,
+      scale;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .v4v-reader,
+  .v4v-reader[data-has-sticky-cta="true"] {
+    bottom: max(0.75rem, calc(env(safe-area-inset-bottom, 0px) + 0.35rem));
+    transition-property: opacity, transform;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .v4v-reader--left {
+    left: max(0.85rem, env(safe-area-inset-left));
+  }
+
+  .v4v-reader--right {
+    right: max(0.85rem, env(safe-area-inset-right));
+  }
+
+  .v4v-reader-pill {
+    min-height: 2.65rem;
+    padding: 0 0.85rem 0 0.55rem;
+    font-size: 0.8rem;
+  }
+
+  html[data-header-hidden="true"] .sticky-mobile-cta.is-visible,
+  html[data-header-hidden="true"]
+    .v4v-reader.is-visible:not([data-popover-open="true"]),
+  html[data-header-hidden="true"] .back-to-top-button {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(calc(100% + 1.5rem));
+  }
+
+  dialog.site-search__dialog {
+    inset: calc(var(--site-header-h) + 0.5rem) 0.75rem auto 0.75rem;
+    width: calc(100vw - 1.5rem);
+    max-width: calc(100vw - 1.5rem);
+    max-height: calc(100dvh - var(--site-header-h) - 1rem);
+  }
+}
+
+@media (max-width: 345px) {
+  .site-header__brand span {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Crisp Mobile Typography & Above-the-Fold Rhythm */
+  body :where(h1) {
+    letter-spacing: -0.035em !important;
+  }
+
+  :is(
+    .op-hero__copy h1,
+    .op-support-hero__copy h1,
+    .op-booking-copy h1,
+    .family-hero__copy h1,
+    .personal-v2-hero h1,
+    .entrepreneurs-hero h1,
+    .business-hero h1,
+    .business-one-pager-hero h1,
+    .bitcoin-money-hero h1,
+    .custody-v3-hero h1,
+    .missed-hero__copy h1,
+    .sample-proof-hero__copy h1,
+    .canon-hero h1,
+    .security-v2-hero h1,
+    .bitcoin-today-hero h1,
+    .bitcoin-today-hero-stage h1,
+    .bitcoin-gold-hero h1,
+    .self-custody-hub__hero h1,
+    .hero-title,
+    .how-bitcoin-works-page h1,
+    .trend-page h1
+  ) {
+    font-size: clamp(1.9rem, 8vw, 2.3rem) !important;
+    line-height: 1.08 !important;
+  }
+
+  .hero-title--long {
+    font-size: clamp(1.7rem, 7.2vw, 2.05rem) !important;
+    line-height: 1.1 !important;
+  }
+
+  :is(
+    .op-hero,
+    .op-support-hero,
+    .op-booking-hero,
+    .family-hero,
+    .personal-v2-hero,
+    .canon-hero
+  ) {
+    padding-top: 1.65rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .hero-shell {
+    padding-top: 1.65rem;
+    padding-bottom: 2.25rem;
+  }
+
+  .business-hero__copy {
+    padding: 1.75rem 0 1.4rem;
+  }
+
+  :is(
+    .op-heading h2,
+    .op-fit h2,
+    .op-about h2,
+    .op-faq h2,
+    .op-final h2,
+    .op-value-section h2,
+    .op-booking-after h2,
+    .personal-v2-heading h2,
+    .bitcoin-money-section-heading h2,
+    .business-section-heading h2
+  ) {
+    font-size: clamp(1.62rem, 6.6vw, 2.05rem);
+    line-height: 1.12;
+  }
+
+  :is(
+    .op-section,
+    .op-value-section,
+    .op-final,
+    .op-booking-after,
+    .personal-v2-section,
+    .bitcoin-money-section,
+    .family-section,
+    .section-shell
+  ) {
+    padding-block: clamp(2.75rem, 8vw, 3.5rem);
+  }
+
+  /* Horizontal Book Chapter Pill Strip Affordance */
+  .book-chapter-nav__shell {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    width: calc(100% - 2rem);
+    padding-block: 0.55rem;
+  }
+
+  .book-chapter-nav__list {
+    padding-right: 1.5rem;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      #000 0,
+      #000 calc(100% - 1.75rem),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      #000 0,
+      #000 calc(100% - 1.75rem),
+      transparent 100%
+    );
+  }
+
+  /* Compact /bitcoin-danas/ Mobile Hero & Refresh Bar */
+  .bitcoin-today-hero,
+  .bitcoin-today-hero-stage {
+    padding-block: 1.65rem 1.75rem;
+  }
+
+  .bitcoin-today-hero__lead {
+    margin-top: 0.85rem;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .bitcoin-today-refresh-panel {
+    margin-top: 1.15rem;
+    min-height: 54px;
+    padding: 0.55rem 0.65rem 0.55rem 0.85rem;
+  }
+
+  .bitcoin-today-hero__visual img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bitcoin-today-hero-stage > .bitcoin-today-hero__layout.bitcoin-today-shell,
+  .bitcoin-gold-hero-stage > .bitcoin-gold-hero__grid.bitcoin-gold-shell {
+    padding-inline: clamp(1.5rem, 4vw, 2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .sticky-mobile-cta,
+  .back-to-top-button,
+  .v4v-reader,
+  .hbw-progress-rail,
+  .trend-page .trend-chapter-nav,
+  .trend-page .trend-mobile-chart-bar {
+    transition-duration: 0.01ms !important;
+  }
+}

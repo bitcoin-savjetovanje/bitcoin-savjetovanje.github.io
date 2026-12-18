@@ -320,20 +320,20 @@ export function LongTermTrendGuide() {
 
       <link
         rel="stylesheet"
-        href="/dugorocni-trend/trend.css?v=20261209-delight-5"
+        href="/dugorocni-trend/trend.css?v=20261218-mobile-ux-2"
         precedence="trend"
       />
       <link
         rel="stylesheet"
-        href="/dugorocni-trend/tutorial.css?v=20261210-2"
+        href="/dugorocni-trend/tutorial.css?v=20261218-mobile-ux-2"
         precedence="trend-tutorial"
       />
 
       <div className="trend-page trend-tutorial">
         {/* Hero */}
         <section className="trend-hero-stage relative border-b border-border/70 bg-background">
-          <div className="mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-            <div className="trend-hero-topbar flex flex-wrap items-center justify-between gap-3">
+          <div className="mx-auto w-full max-w-[1600px] px-4 py-5 sm:px-6 sm:py-10 lg:px-8">
+            <div className="trend-hero-topbar flex flex-wrap items-center justify-between gap-2 sm:gap-3">
               <a
                 href={LONG_TERM_TREND_PATH}
                 className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-4 hover:text-foreground"
@@ -342,20 +342,24 @@ export function LongTermTrendGuide() {
                 Natrag na Dugoročni trend
               </a>
 
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground tabular-nums shadow-[var(--shadow-border)]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-[11px] font-medium text-muted-foreground tabular-nums shadow-[var(--shadow-border)] sm:px-3.5 sm:py-1.5 sm:text-xs">
                 <RefreshCw
                   className={`size-3.5 ${isLiveData ? "text-[var(--trend-pl0)]" : ""}`}
                   aria-hidden="true"
                 />
                 <span>
                   {isLiveData ? "Podaci uživo" : "Ogledni podaci"} ·{" "}
-                  {formatDate(liveDate)} · Blok {fmtNum(liveBlock, 0)} ·{" "}
-                  {fmtUsd(livePrice)}
+                  {formatDate(liveDate)}
+                  <span className="hidden min-[420px]:inline">
+                    {" "}
+                    · Blok {fmtNum(liveBlock, 0)}
+                  </span>{" "}
+                  · {fmtUsd(livePrice)}
                 </span>
               </div>
             </div>
 
-            <div className="mt-6 grid items-center gap-8 xl:grid-cols-[minmax(0,0.36fr)_minmax(0,0.64fr)] xl:gap-12">
+            <div className="mt-4 grid items-center gap-6 sm:mt-6 sm:gap-8 xl:grid-cols-[minmax(0,0.36fr)_minmax(0,0.64fr)] xl:gap-12">
               <div className="trend-hero-copy max-w-3xl min-w-0">
                 <p className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
                   <GraduationCap className="size-4" aria-hidden="true" />

@@ -537,19 +537,19 @@ export function App({
   const [familyCtaInView, setFamilyCtaInView] = useState(false)
   const [homeStickyConversation, setHomeStickyConversation] = useState(false)
   const currentPath = getInitialPath(path)
-  const isGuideDetail = currentPath.startsWith("/vodici/")
-  const hasStickyMobileCta =
-    !isGuideDetail &&
-    currentPath !== "/razgovor" &&
-    currentPath !== "/podrzite-rad" &&
-    currentPath !== "/provjera-bitcoin-standarda" &&
-    currentPath !== "/dugorocni-trend" &&
-    currentPath !== "/dugorocni-trend/vodic" &&
-    currentPath !== "/dugorocni-trend/zlato" &&
-    !currentPath.startsWith("/kako-bitcoin-radi") &&
-    currentPath !== "/bitcoin-danas" &&
-    currentPath !== "/mogao-sam-kupiti-bitcoin-ranije" &&
-    currentPath !== "/proracun/nulta-razina"
+  const STICKY_CTA_PATHS = new Set([
+    "/",
+    "/osobno",
+    "/obitelj",
+    "/poduzetnici",
+    "/za-tvrtke",
+    "/za-tvrtke/one-pager",
+    "/primjer-osobnog-bitcoin-standarda",
+    "/osobni-bitcoin-standard/primjer",
+    "/pavao-pahljina",
+    "/vodici",
+  ])
+  const hasStickyMobileCta = STICKY_CTA_PATHS.has(currentPath)
   const hasBackToTop = currentPath !== "/proracun/nulta-razina"
   const stickyMobileCtaVisible =
     hasStickyMobileCta && showStickyMobileCta && !familyCtaInView
@@ -576,6 +576,71 @@ export function App({
 
     return () => {
       window.removeEventListener("scroll", handleScroll)
+    }
+  }, [currentPath])
+
+  useEffect(() => {
+    const rootEl = document.documentElement
+    delete rootEl.dataset.headerHidden
+    rootEl.dataset.scrollDir = "up"
+
+    let rafId = 0
+    let lastY = Math.max(
+      0,
+      Math.min(
+        window.scrollY,
+        Math.max(0, rootEl.scrollHeight - window.innerHeight)
+      )
+    )
+
+    const updateDirection = () => {
+      rafId = 0
+      const maxScroll = Math.max(0, rootEl.scrollHeight - window.innerHeight)
+      const y = Math.max(0, Math.min(window.scrollY, maxScroll))
+
+      if (y <= 56) {
+        delete rootEl.dataset.headerHidden
+        rootEl.dataset.scrollDir = "up"
+        lastY = y
+        return
+      }
+
+      if (
+        rootEl.dataset.mobileNavOpen === "true" ||
+        rootEl.dataset.subnavOpen === "true"
+      ) {
+        delete rootEl.dataset.headerHidden
+        lastY = y
+        return
+      }
+
+      if (y - lastY >= 10 && y > 88) {
+        rootEl.dataset.headerHidden = "true"
+        rootEl.dataset.scrollDir = "down"
+        lastY = y
+      } else if (lastY - y >= 8) {
+        delete rootEl.dataset.headerHidden
+        rootEl.dataset.scrollDir = "up"
+        lastY = y
+      }
+    }
+
+    const onScroll = () => {
+      if (rafId) {
+        return
+      }
+      rafId = window.requestAnimationFrame(updateDirection)
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      if (rafId) {
+        window.cancelAnimationFrame(rafId)
+      }
+      delete rootEl.dataset.headerHidden
+      delete rootEl.dataset.scrollDir
     }
   }, [currentPath])
 
@@ -707,6 +772,7 @@ export function App({
       <V4VReaderPill
         currentPath={currentPath}
         stickyMobileCtaVisible={stickyMobileCtaVisible}
+        suppressOnMobile={hasStickyMobileCta}
       />
 
       {showBackToTop && hasBackToTop ? (

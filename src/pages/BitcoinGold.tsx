@@ -142,17 +142,7 @@ async function fetchJsonWithTimeout(
   }
 }
 
-async function loadGoldData(signal: AbortSignal): Promise<LoadResult> {
-  try {
-    const apiPayload = await fetchJsonWithTimeout(API_PATH, signal, 12_000)
-    return {
-      dataset: normalizeGoldDataset(apiPayload),
-      source: "api",
-    }
-  } catch (apiError) {
-    if (signal.aborted) throw apiError
-  }
-
+async function loadFallbackGoldData(signal: AbortSignal): Promise<LoadResult> {
   const [dataResult, fxResult] = await Promise.allSettled([
     fetchJsonWithTimeout(FALLBACK_DATA_PATH, signal, 15_000),
     fetchJsonWithTimeout(FALLBACK_FX_PATH, signal, 10_000),
@@ -177,6 +167,14 @@ async function loadGoldData(signal: AbortSignal): Promise<LoadResult> {
   return {
     dataset: normalizeGoldDataset(dataResult.value, fallbackRates),
     source: "fallback",
+  }
+}
+
+async function loadApiGoldData(signal: AbortSignal): Promise<LoadResult> {
+  const apiPayload = await fetchJsonWithTimeout(API_PATH, signal, 12_000)
+  return {
+    dataset: normalizeGoldDataset(apiPayload),
+    source: "api",
   }
 }
 
@@ -554,6 +552,64 @@ function GoldLogChart({
   )
 }
 
+function startGoldLoad(
+  activeRequest: { current: AbortController | null },
+  callbacks: {
+    onData: (dataset: GoldDataset, source: "api" | "fallback") => void
+    onError: (message: string) => void
+    onDone: () => void
+  }
+) {
+  activeRequest.current?.abort()
+  const controller = new AbortController()
+  activeRequest.current = controller
+
+  let apiResolved = false
+
+  const fallbackPromise = loadFallbackGoldData(controller.signal)
+    .then((result) => {
+      if (controller.signal.aborted || activeRequest.current !== controller) {
+        return { ok: true as const }
+      }
+      if (!apiResolved) {
+        callbacks.onData(result.dataset, result.source)
+      }
+      return { ok: true as const }
+    })
+    .catch((err: unknown) => ({ ok: false as const, error: err }))
+
+  const apiPromise = loadApiGoldData(controller.signal)
+    .then((result) => {
+      if (controller.signal.aborted || activeRequest.current !== controller) {
+        return { ok: true as const }
+      }
+      apiResolved = true
+      callbacks.onData(result.dataset, result.source)
+      return { ok: true as const }
+    })
+    .catch((err: unknown) => ({ ok: false as const, error: err }))
+
+  void Promise.all([fallbackPromise, apiPromise]).then(
+    ([fallbackOutcome, apiOutcome]) => {
+      if (controller.signal.aborted || activeRequest.current !== controller) {
+        return
+      }
+      if (!fallbackOutcome.ok && !apiOutcome.ok) {
+        const loadError = apiOutcome.error ?? fallbackOutcome.error
+        callbacks.onError(
+          loadError instanceof Error
+            ? loadError.message
+            : "Podaci za graf trenutačno nisu dostupni."
+        )
+      }
+      activeRequest.current = null
+      callbacks.onDone()
+    }
+  )
+
+  return controller
+}
+
 export function BitcoinGold() {
   const [dataset, setDataset] = useState<GoldDataset | null>(null)
   const [dataSource, setDataSource] = useState<"api" | "fallback" | null>(null)
@@ -561,43 +617,33 @@ export function BitcoinGold() {
   const [error, setError] = useState<string | null>(null)
   const activeRequest = useRef<AbortController | null>(null)
 
-  const runLoad = useCallback(async () => {
-    activeRequest.current?.abort()
-    const controller = new AbortController()
-    activeRequest.current = controller
-
-    try {
-      const result = await loadGoldData(controller.signal)
-      if (activeRequest.current !== controller) return
-      setDataset(result.dataset)
-      setDataSource(result.source)
+  const handleData = useCallback(
+    (nextDataset: GoldDataset, nextSource: "api" | "fallback") => {
+      setDataset(nextDataset)
+      setDataSource(nextSource)
       setError(null)
-    } catch (loadError) {
-      if (controller.signal.aborted || activeRequest.current !== controller) {
-        return
-      }
-      setError(
-        loadError instanceof Error
-          ? loadError.message
-          : "Podaci za graf trenutačno nisu dostupni."
-      )
-    } finally {
-      if (activeRequest.current === controller) {
-        activeRequest.current = null
-        setLoading(false)
-      }
-    }
-  }, [])
+      setLoading(false)
+    },
+    []
+  )
 
   useEffect(() => {
-    void runLoad()
-    return () => activeRequest.current?.abort()
-  }, [runLoad])
+    const controller = startGoldLoad(activeRequest, {
+      onData: handleData,
+      onError: setError,
+      onDone: () => setLoading(false),
+    })
+    return () => controller.abort()
+  }, [handleData])
 
   const handleReload = () => {
     setLoading(true)
     setError(null)
-    void runLoad()
+    startGoldLoad(activeRequest, {
+      onData: handleData,
+      onError: setError,
+      onDone: () => setLoading(false),
+    })
   }
 
   const analysis = useMemo<{

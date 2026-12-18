@@ -1556,6 +1556,14 @@ dialog.site-search__dialog .site-search__panel {
   }
 }
 
+@media (max-width: 767px), (pointer: coarse) {
+  [data-delight-reveal="true"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-delight-reveal="true"] {
     opacity: 1 !important;

@@ -1357,7 +1357,7 @@
 
 @media (max-width: 360px) {
   .bitcoin-today-shell {
-    padding-inline: 0.85rem;
+    padding-inline: 1rem;
   }
 
   .bitcoin-today-hero h1,

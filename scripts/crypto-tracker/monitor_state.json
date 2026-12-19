@@ -61,9 +61,8 @@
       "id": "3266",
       "title": "Making Bitcoin and Elliptic-Curve Assets Quantum-Safe: A Comprehensive Migration Roadmap",
       "url": "https://delvingbitcoin.org/t/making-bitcoin-and-elliptic-curve-assets-quantum-safe-a-comprehensive-migration-roadmap/3266",
-      "posts_count": 2,
-      "last_posted_at": "2026-12-19T11:53:26.282Z",
-      "delta_posts": 1
+      "posts_count": 1,
+      "last_posted_at": "2026-12-06T12:12:03.890Z"
     },
     "3099": {
       "id": "3099",
@@ -219,7 +218,8 @@
       "title": "Why Bitcoin needs to move off secp256k1 quickly",
       "url": "https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588",
       "posts_count": 83,
-      "last_posted_at": "2026-12-18T20:25:22.267Z"
+      "last_posted_at": "2026-12-18T20:25:22.267Z",
+      "delta_posts": 1
     },
     "3607": {
       "id": "3607",
@@ -263,14 +263,16 @@
       "title": "Exploring P-521 for Bitcoin: BIP 32, Schnorr, and MuSig2",
       "url": "https://delvingbitcoin.org/t/exploring-p-521-for-bitcoin-bip-32-schnorr-and-musig2/3723",
       "posts_count": 16,
-      "last_posted_at": "2026-12-18T15:21:33.410Z"
+      "last_posted_at": "2026-12-18T15:21:33.410Z",
+      "delta_posts": 1
     },
     "3666": {
       "id": "3666",
       "title": "SHRINCS: subaccounts for stateful signatures after a seed restore",
       "url": "https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666",
       "posts_count": 24,
-      "last_posted_at": "2026-12-18T17:46:05.770Z"
+      "last_posted_at": "2026-12-18T17:46:05.770Z",
+      "delta_posts": 2
     },
     "3710": {
       "id": "3710",
@@ -339,8 +341,9 @@
       "id": "3789",
       "title": "Waystone: Bitcoin cryptography upgrade proposal",
       "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
-      "posts_count": 99,
-      "last_posted_at": "2026-12-19T11:16:21.671Z"
+      "posts_count": 101,
+      "last_posted_at": "2026-12-19T09:27:29.157Z",
+      "delta_posts": 70
     },
     "3810": {
       "id": "3810",
@@ -854,7 +857,7 @@
     "216": {
       "title": "docs: add plaintext graphics",
       "state": "open",
-      "updated_at": "2026-12-19T12:32:05Z",
+      "updated_at": "2026-12-19T09:02:44Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/216"
     },
     "201": {
@@ -1023,9 +1026,7 @@
     "urn:uuid:1700f9c5-dbbd-a13a-84d7-df1adc286af1",
     "urn:uuid:5b69ee12-3806-463d-a2b8-6b35d2627389",
     "urn:uuid:241ad414-ae69-740c-7fdc-cb49ae63d9d7",
-    "urn:uuid:651c45b9-34ae-573c-5346-4ff26bda6dcf",
-    "urn:uuid:6627c84c-f87a-050e-a36b-a9ad2b7fc24f",
-    "urn:uuid:79de7d7a-2f01-2140-3033-b195b3a75c4d"
+    "urn:uuid:651c45b9-34ae-573c-5346-4ff26bda6dcf"
   ],
-  "last_checked_utc": "2026-12-19T12:32:52Z"
+  "last_checked_utc": "2026-12-19T09:37:56Z"
 }

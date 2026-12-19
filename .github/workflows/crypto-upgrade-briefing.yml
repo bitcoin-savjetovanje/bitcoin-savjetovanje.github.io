@@ -40,6 +40,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install Python dependencies (google-genai)
+        if: github.event_name == 'workflow_dispatch' || steps.tz_check.outputs.run == 'true'
+        run: pip install --quiet --upgrade "google-genai>=3.8.0"
+
       - name: Setup Node
         if: github.event_name == 'workflow_dispatch' || steps.tz_check.outputs.run == 'true'
         uses: actions/setup-node@v4
@@ -47,7 +51,7 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Run cloud briefing (Delving Bitcoin + GitHub + xAI Grok X + Gemini)
+      - name: Run cloud briefing (Tracker + xAI Grok X + Gemini 4 Hydrogen/Neon)
         if: github.event_name == 'workflow_dispatch' || steps.tz_check.outputs.run == 'true'
         env:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
@@ -58,23 +62,46 @@ jobs:
         id: git_diff
         if: github.event_name == 'workflow_dispatch' || steps.tz_check.outputs.run == 'true'
         run: |
-          if [ -n "$(git status --porcelain src/content/cryptoUpgradeGuide.ts scripts/crypto-tracker/monitor_state.json)" ]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
+          if [ -n "$(git status --porcelain src/content/cryptoUpgradeGuide.ts)" ]; then
+            echo "guide_changed=true" >> "$GITHUB_OUTPUT"
           else
-            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "guide_changed=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -n "$(git status --porcelain src/content/cryptoUpgradeGuide.ts scripts/crypto-tracker/monitor_state.json scripts/crypto-tracker/state.json)" ]; then
+            echo "any_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "any_changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Verify build, commit & push
-        if: steps.git_diff.outputs.changed == 'true'
+      - name: Build & verify guide changes
+        if: steps.git_diff.outputs.guide_changed == 'true'
         run: |
-          if [ -n "$(git status --porcelain src/content/cryptoUpgradeGuide.ts)" ]; then
-            npm ci
-            npm run build
-            npm run verify:dist
-          fi
+          npm ci
+          npm run build
+          npm run verify:dist
+
+      - name: Commit & push changes
+        if: steps.git_diff.outputs.any_changed == 'true'
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/content/cryptoUpgradeGuide.ts scripts/crypto-tracker/monitor_state.json
+          git add src/content/cryptoUpgradeGuide.ts scripts/crypto-tracker/monitor_state.json scripts/crypto-tracker/state.json
           DATE=$(TZ=Europe/Zagreb date +%Y-%m-%d)
-          git commit -m "Update Bitcoin cryptography upgrade guide (${DATE})"
+          if [ "${{ steps.git_diff.outputs.guide_changed }}" = "true" ]; then
+            git commit -m "Update Bitcoin cryptography upgrade guide (${DATE})"
+          else
+            git commit -m "Update crypto tracker state (${DATE})"
+          fi
           git push origin main
+
+      - name: Deploy to Cloudflare Pages
+        if: steps.git_diff.outputs.guide_changed == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 306aea79aacfa6f8a500716d0a78c189
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN nije postavljen u GitHub Secrets — preskačem live deploy na Cloudflare Pages."
+            exit 0
+          fi
+          npx wrangler pages deploy dist --project-name bitcoin-savjetovanje --branch main

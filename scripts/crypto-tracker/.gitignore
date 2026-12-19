@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+delta_*.md
+latest_*.md
+thread_*.md

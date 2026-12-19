@@ -1,0 +1,1032 @@
+{
+  "initialized": true,
+  "delving_topics": {
+    "3128": {
+      "id": "3128",
+      "title": "Handling PQ signatures on the stack",
+      "url": "https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128",
+      "posts_count": 21,
+      "last_posted_at": "2026-12-11T19:07:16.632Z"
+    },
+    "3261": {
+      "id": "3261",
+      "title": "Post-quantum succession for outputs that cannot migrate: heirs, delegates and the BIP-361 cutoff",
+      "url": "https://delvingbitcoin.org/t/post-quantum-succession-for-outputs-that-cannot-migrate-heirs-delegates-and-the-bip-361-cutoff/3261",
+      "posts_count": 2,
+      "last_posted_at": "2026-12-08T13:30:02.642Z"
+    },
+    "3197": {
+      "id": "3197",
+      "title": "After the joint statement: what wallets should tell everyday users about quantum exposure right now",
+      "url": "https://delvingbitcoin.org/t/after-the-joint-statement-what-wallets-should-tell-everyday-users-about-quantum-exposure-right-now/3197",
+      "posts_count": 11,
+      "last_posted_at": "2026-12-17T03:24:30.257Z"
+    },
+    "3306": {
+      "id": "3306",
+      "title": "PQOP: Preserving Historical Bitcoin Ownership Through Confidential Pre-Quantum Commitments",
+      "url": "https://delvingbitcoin.org/t/pqop-preserving-historical-bitcoin-ownership-through-confidential-pre-quantum-commitments/3306",
+      "posts_count": 5,
+      "last_posted_at": "2026-12-08T08:07:05.888Z"
+    },
+    "2749": {
+      "id": "2749",
+      "title": "PQC output type discussion",
+      "url": "https://delvingbitcoin.org/t/pqc-output-type-discussion/2749",
+      "posts_count": 48,
+      "last_posted_at": "2026-12-09T00:21:21.137Z"
+    },
+    "3166": {
+      "id": "3166",
+      "title": "Joint statement on post-quantum signature prioritization",
+      "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
+      "posts_count": 8,
+      "last_posted_at": "2026-12-07T08:53:49.971Z"
+    },
+    "3228": {
+      "id": "3228",
+      "title": "Practical Quantum Safe Bitcoin",
+      "url": "https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228",
+      "posts_count": 5,
+      "last_posted_at": "2026-12-11T03:31:41.617Z"
+    },
+    "3265": {
+      "id": "3265",
+      "title": "[Discussion] A pre-announced, opt-in chain split as the endgame for quantum-vulnerable legacy outputs",
+      "url": "https://delvingbitcoin.org/t/discussion-a-pre-announced-opt-in-chain-split-as-the-endgame-for-quantum-vulnerable-legacy-outputs/3265",
+      "posts_count": 2,
+      "last_posted_at": "2026-12-06T12:56:52.179Z"
+    },
+    "3266": {
+      "id": "3266",
+      "title": "Making Bitcoin and Elliptic-Curve Assets Quantum-Safe: A Comprehensive Migration Roadmap",
+      "url": "https://delvingbitcoin.org/t/making-bitcoin-and-elliptic-curve-assets-quantum-safe-a-comprehensive-migration-roadmap/3266",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-06T12:12:03.890Z"
+    },
+    "3099": {
+      "id": "3099",
+      "title": "Post Quantum Recovery Framework",
+      "url": "https://delvingbitcoin.org/t/post-quantum-recovery-framework/3099",
+      "posts_count": 5,
+      "last_posted_at": "2026-12-17T11:01:11.121Z"
+    },
+    "3116": {
+      "id": "3116",
+      "title": "676-Byte Knowledge-Asymmetry UTXO Rescue and Stateless Lattice PQ-MPC for Legacy Supply Migration",
+      "url": "https://delvingbitcoin.org/t/676-byte-knowledge-asymmetry-utxo-rescue-and-stateless-lattice-pq-mpc-for-legacy-supply-migration/3116",
+      "posts_count": 3,
+      "last_posted_at": "2026-12-06T00:57:23.763Z"
+    },
+    "3122": {
+      "id": "3122",
+      "title": "A Bitcoin Quantum Roadmap: Combining BIP-361 and PACTs to Preserve Ownership Rights",
+      "url": "https://delvingbitcoin.org/t/a-bitcoin-quantum-roadmap-combining-bip-361-and-pacts-to-preserve-ownership-rights/3122",
+      "posts_count": 4,
+      "last_posted_at": "2026-12-05T18:33:23.143Z"
+    },
+    "3139": {
+      "id": "3139",
+      "title": "Introducing NAEST: Watch-Only Wallets and Stealth Addresses for Post-Quantum Bitcoin",
+      "url": "https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139",
+      "posts_count": 7,
+      "last_posted_at": "2026-12-04T21:47:35.183Z"
+    },
+    "3173": {
+      "id": "3173",
+      "title": "Ownership-continuity attestations for post-quantum migration (hash-based, no consensus changes)",
+      "url": "https://delvingbitcoin.org/t/ownership-continuity-attestations-for-post-quantum-migration-hash-based-no-consensus-changes/3173",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-04T09:13:15.605Z"
+    },
+    "3459": {
+      "id": "3459",
+      "title": "Simply Modernized Bitcoin Cryptography",
+      "url": "https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459",
+      "posts_count": 13,
+      "last_posted_at": "2026-12-10T16:47:34.652Z"
+    },
+    "3473": {
+      "id": "3473",
+      "title": "Hybrid Post Quantum Onion Routing for Lightning Network",
+      "url": "https://delvingbitcoin.org/t/hybrid-post-quantum-onion-routing-for-lightning-network/3473",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-10T02:36:38.628Z"
+    },
+    "3446": {
+      "id": "3446",
+      "title": "Empirical Block-Space & Latency Benchmarks for Post-Quantum Signatures Under BIP-360 Depth-1 P2MR (Reproducible Offline Rust CLI)",
+      "url": "https://delvingbitcoin.org/t/empirical-block-space-latency-benchmarks-for-post-quantum-signatures-under-bip-360-depth-1-p2mr-reproducible-offline-rust-cli/3446",
+      "posts_count": 28,
+      "last_posted_at": "2026-12-17T17:22:15.765Z"
+    },
+    "3454": {
+      "id": "3454",
+      "title": "Reducing the stateless SHRINCS signature size: constructions, trade-offs, and open research",
+      "url": "https://delvingbitcoin.org/t/reducing-the-stateless-shrincs-signature-size-constructions-trade-offs-and-open-research/3454",
+      "posts_count": 16,
+      "last_posted_at": "2026-12-16T19:38:04.005Z"
+    },
+    "3495": {
+      "id": "3495",
+      "title": "A two phases approach to the potential cryptography upgrade",
+      "url": "https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495",
+      "posts_count": 11,
+      "last_posted_at": "2026-12-11T16:59:52.733Z"
+    },
+    "3527": {
+      "id": "3527",
+      "title": "Some thoughts on Tripwire",
+      "url": "https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527",
+      "posts_count": 13,
+      "last_posted_at": "2026-12-15T08:46:36.524Z",
+      "delta_posts": 6
+    },
+    "3514": {
+      "id": "3514",
+      "title": "Why users won’t migrate from secp256k1",
+      "url": "https://delvingbitcoin.org/t/why-users-won-t-migrate-from-secp256k1/3514",
+      "posts_count": 3,
+      "last_posted_at": "2026-12-11T11:48:32.932Z"
+    },
+    "2158": {
+      "id": "2158",
+      "title": "SHRINCS: 324-byte stateful post-quantum signatures with static backups",
+      "url": "https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158",
+      "posts_count": 34,
+      "last_posted_at": "2026-12-18T01:36:15.581Z"
+    },
+    "3493": {
+      "id": "3493",
+      "title": "Shorter combined secp256k1+p-521 signatures",
+      "url": "https://delvingbitcoin.org/t/shorter-combined-secp256k1-p-521-signatures/3493",
+      "posts_count": 10,
+      "last_posted_at": "2026-12-12T14:51:06.167Z"
+    },
+    "3489": {
+      "id": "3489",
+      "title": "Covenants can smooth a PQ migration, but cannot make it cheap",
+      "url": "https://delvingbitcoin.org/t/covenants-can-smooth-a-pq-migration-but-cannot-make-it-cheap/3489",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-10T15:38:19.888Z"
+    },
+    "3574": {
+      "id": "3574",
+      "title": "The Squeezing Effect of Post-Quantum Signatures on Bitcoin Block Capacity",
+      "url": "https://delvingbitcoin.org/t/the-squeezing-effect-of-post-quantum-signatures-on-bitcoin-block-capacity/3574",
+      "posts_count": 6,
+      "last_posted_at": "2026-12-12T10:27:18.327Z"
+    },
+    "3575": {
+      "id": "3575",
+      "title": "Hybrid Post Quantum Lightning Channels",
+      "url": "https://delvingbitcoin.org/t/hybrid-post-quantum-lightning-channels/3575",
+      "posts_count": 2,
+      "last_posted_at": "2026-12-15T03:59:45.660Z",
+      "delta_posts": 1
+    },
+    "3571": {
+      "id": "3571",
+      "title": "Tripwire work factor and two-phase opt-in-then-mandatory tripwire",
+      "url": "https://delvingbitcoin.org/t/tripwire-work-factor-and-two-phase-opt-in-then-mandatory-tripwire/3571",
+      "posts_count": 4,
+      "last_posted_at": "2026-12-15T17:09:00.709Z"
+    },
+    "3567": {
+      "id": "3567",
+      "title": "Hashcover and beyond: a three-tier path with SHRINCS, bigger curves, and tripwires",
+      "url": "https://delvingbitcoin.org/t/hashcover-and-beyond-a-three-tier-path-with-shrincs-bigger-curves-and-tripwires/3567",
+      "posts_count": 2,
+      "last_posted_at": "2026-12-12T20:55:39.453Z"
+    },
+    "3544": {
+      "id": "3544",
+      "title": "QuHash: An efficient hash-based UTXO commitment",
+      "url": "https://delvingbitcoin.org/t/quhash-an-efficient-hash-based-utxo-commitment/3544",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-11T13:41:53.520Z"
+    },
+    "3615": {
+      "id": "3615",
+      "title": "Evidence-graded settlement: handling quantum-vulnerable coins without a freeze (spec, prototype, second implementation)",
+      "url": "https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615",
+      "posts_count": 11,
+      "last_posted_at": "2026-12-14T05:03:56.471Z"
+    },
+    "3588": {
+      "id": "3588",
+      "title": "Why Bitcoin needs to move off secp256k1 quickly",
+      "url": "https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588",
+      "posts_count": 83,
+      "last_posted_at": "2026-12-18T20:25:22.267Z",
+      "delta_posts": 1
+    },
+    "3607": {
+      "id": "3607",
+      "title": "QSAVE No burn, Quantum Migration Proposal, Quantum Secure Asset Verification & Escrow (QSAVE)",
+      "url": "https://delvingbitcoin.org/t/qsave-no-burn-quantum-migration-proposal-quantum-secure-asset-verification-escrow-qsave/3607",
+      "posts_count": 3,
+      "last_posted_at": "2026-12-13T00:28:08.283Z"
+    },
+    "3583": {
+      "id": "3583",
+      "title": "Deriving SHRINCS keys from a BIP39 seed phrase",
+      "url": "https://delvingbitcoin.org/t/deriving-shrincs-keys-from-a-bip39-seed-phrase/3583",
+      "posts_count": 4,
+      "last_posted_at": "2026-12-16T20:12:38.950Z"
+    },
+    "3654": {
+      "id": "3654",
+      "title": "Subject: Question About the Technical Direction of Bitcoin’s Post-Quantum Upgrade",
+      "url": "https://delvingbitcoin.org/t/subject-question-about-the-technical-direction-of-bitcoin-s-post-quantum-upgrade/3654",
+      "posts_count": 6,
+      "last_posted_at": "2026-12-16T20:16:07.815Z"
+    },
+    "3650": {
+      "id": "3650",
+      "title": "P2QOP: a gated Schnorr leaf and a hash-based one-time key in one output",
+      "url": "https://delvingbitcoin.org/t/p2qop-a-gated-schnorr-leaf-and-a-hash-based-one-time-key-in-one-output/3650",
+      "posts_count": 3,
+      "last_posted_at": "2026-12-14T12:23:11.664Z",
+      "delta_posts": 2
+    },
+    "2498": {
+      "id": "2498",
+      "title": "QCAP: A Bitcoin-Native Quantum Canary Alert",
+      "url": "https://delvingbitcoin.org/t/qcap-a-bitcoin-native-quantum-canary-alert/2498",
+      "posts_count": 12,
+      "last_posted_at": "2026-12-15T12:15:56.480Z",
+      "delta_posts": 2
+    },
+    "3723": {
+      "id": "3723",
+      "title": "Exploring P-521 for Bitcoin: BIP 32, Schnorr, and MuSig2",
+      "url": "https://delvingbitcoin.org/t/exploring-p-521-for-bitcoin-bip-32-schnorr-and-musig2/3723",
+      "posts_count": 16,
+      "last_posted_at": "2026-12-18T15:21:33.410Z",
+      "delta_posts": 1
+    },
+    "3666": {
+      "id": "3666",
+      "title": "SHRINCS: subaccounts for stateful signatures after a seed restore",
+      "url": "https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666",
+      "posts_count": 24,
+      "last_posted_at": "2026-12-18T17:46:05.770Z",
+      "delta_posts": 2
+    },
+    "3710": {
+      "id": "3710",
+      "title": "Could someone run a paired SHRINCS benchmark on a Jade Plus?",
+      "url": "https://delvingbitcoin.org/t/could-someone-run-a-paired-shrincs-benchmark-on-a-jade-plus/3710",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-15T13:06:52.424Z"
+    },
+    "3709": {
+      "id": "3709",
+      "title": "Quality Assurance in Bitcoin's Post-Quantum Efforts",
+      "url": "https://delvingbitcoin.org/t/quality-assurance-in-bitcoins-post-quantum-efforts/3709",
+      "posts_count": 3,
+      "last_posted_at": "2026-12-16T11:26:10.113Z"
+    },
+    "3703": {
+      "id": "3703",
+      "title": "A directory of post-quantum proposals and prototypes (pqbitcoin.fans)",
+      "url": "https://delvingbitcoin.org/t/a-directory-of-post-quantum-proposals-and-prototypes-pqbitcoin-fans/3703",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-15T09:07:22.121Z"
+    },
+    "3698": {
+      "id": "3698",
+      "title": "Tripwire Vault - An application-layer, opt-in mechanism for disabling ECC spending paths",
+      "url": "https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-15T06:14:14.186Z"
+    },
+    "3686": {
+      "id": "3686",
+      "title": "OP_ROTATEKEYVERIFY: Making address reuse safe against slow quantum/ai attacks",
+      "url": "https://delvingbitcoin.org/t/op-rotatekeyverify-making-address-reuse-safe-against-slow-quantum-ai-attacks/3686",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-14T20:03:09.717Z"
+    },
+    "3665": {
+      "id": "3665",
+      "title": "Hiding PQC delegation in EC private keys",
+      "url": "https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-14T12:31:17.174Z"
+    },
+    "3663": {
+      "id": "3663",
+      "title": "Golditree: A modular, non-coercive soft-fork proposal for hardening Bitcoin cryptography (6 Draft BIPs + BIP-54)",
+      "url": "https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-14T11:18:43.723Z"
+    },
+    "3754": {
+      "id": "3754",
+      "title": "CRABS: An idea for dealerless coalition signatures for SHRINCS",
+      "url": "https://delvingbitcoin.org/t/crabs-an-idea-for-dealerless-coalition-signatures-for-shrincs/3754",
+      "posts_count": 6,
+      "last_posted_at": "2026-12-17T19:01:16.810Z"
+    },
+    "3757": {
+      "id": "3757",
+      "title": "A small SHRINCS signature verification lab with fixed test vectors (regtest, offline)",
+      "url": "https://delvingbitcoin.org/t/a-small-shrincs-signature-verification-lab-with-fixed-test-vectors-regtest-offline/3757",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-16T19:58:11.320Z"
+    },
+    "3789": {
+      "id": "3789",
+      "title": "Waystone: Bitcoin cryptography upgrade proposal",
+      "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+      "posts_count": 101,
+      "last_posted_at": "2026-12-19T09:27:29.157Z",
+      "delta_posts": 70
+    },
+    "3810": {
+      "id": "3810",
+      "title": "SHRINCS/SLH-DSA: How to 'Splain your RandGen",
+      "url": "https://delvingbitcoin.org/t/shrincs-slh-dsa-how-to-splain-your-randgen/3810",
+      "posts_count": 3,
+      "last_posted_at": "2026-12-18T22:25:57.162Z"
+    },
+    "3808": {
+      "id": "3808",
+      "title": "SHRINCS SF+SL Key Review",
+      "url": "https://delvingbitcoin.org/t/shrincs-sf-sl-key-review/3808",
+      "posts_count": 5,
+      "last_posted_at": "2026-12-18T19:46:41.760Z"
+    },
+    "3809": {
+      "id": "3809",
+      "title": "SHRINCS Signing Performance on Hardware Wallets",
+      "url": "https://delvingbitcoin.org/t/shrincs-signing-performance-on-hardware-wallets/3809",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-18T19:15:45.603Z"
+    }
+  },
+  "github_bips_prs": {
+    "2387": {
+      "title": "bip360: accept empty leaf scripts and bound sibling depth in p2mr.py",
+      "state": "closed",
+      "updated_at": "2026-12-18T05:56:50Z",
+      "url": "https://github.com/bitcoin/bips/pull/2387"
+    },
+    "2388": {
+      "title": "BIP 360: restore depth-zero Script execution",
+      "state": "closed",
+      "updated_at": "2026-12-09T16:59:44Z",
+      "url": "https://github.com/bitcoin/bips/pull/2388"
+    },
+    "2395": {
+      "title": "bip360: Improvement proposal - P2MR with Post-Quantum Signatures",
+      "state": "closed",
+      "updated_at": "2026-12-09T17:28:21Z",
+      "url": "https://github.com/bitcoin/bips/pull/2395"
+    },
+    "2403": {
+      "title": "bip360: cite source for Shor gate count, link BIP 361 instead of QBIP",
+      "state": "open",
+      "updated_at": "2026-12-09T19:21:31Z",
+      "url": "https://github.com/bitcoin/bips/pull/2403"
+    },
+    "2398": {
+      "title": "BIP draft: P2MR ML-DSA-65 Transaction Authorization",
+      "state": "open",
+      "updated_at": "2026-12-12T15:27:01Z",
+      "url": "https://github.com/bitcoin/bips/pull/2398"
+    },
+    "2397": {
+      "title": "bip360: resolve construction vectors relative to p2mr.py",
+      "state": "open",
+      "updated_at": "2026-12-12T02:48:04Z",
+      "url": "https://github.com/bitcoin/bips/pull/2397"
+    },
+    "2396": {
+      "title": "bip360: run the spend-path vectors in p2mr.py",
+      "state": "open",
+      "updated_at": "2026-12-18T04:34:56Z",
+      "url": "https://github.com/bitcoin/bips/pull/2396"
+    },
+    "2382": {
+      "title": "bip360: follow-ups to the spend-path test vectors",
+      "state": "open",
+      "updated_at": "2026-12-19T01:30:36Z",
+      "url": "https://github.com/bitcoin/bips/pull/2382"
+    },
+    "2406": {
+      "title": "BIP 360: Minor change to P2MR witness detail size explanation",
+      "state": "closed",
+      "updated_at": "2026-12-15T18:22:06Z",
+      "url": "https://github.com/bitcoin/bips/pull/2406"
+    },
+    "2409": {
+      "title": "BIP PQDESC: Post Quantum Key Derivation, Descriptors and PSBT Fields",
+      "state": "closed",
+      "updated_at": "2026-12-15T03:31:56Z",
+      "url": "https://github.com/bitcoin/bips/pull/2409"
+    },
+    "2407": {
+      "title": "BIP 363: SHRINCS: a hash-based semi-stateful signature scheme",
+      "state": "open",
+      "updated_at": "2026-12-18T21:21:48Z",
+      "url": "https://github.com/bitcoin/bips/pull/2407"
+    },
+    "2408": {
+      "title": "bip360: Allow empty leaf scripts, bound sibling depth of leaves, and make depth a required parameter",
+      "state": "open",
+      "updated_at": "2026-12-15T03:32:58Z",
+      "url": "https://github.com/bitcoin/bips/pull/2408"
+    },
+    "2394": {
+      "title": "bip360: validate leafVersion and path bounds in p2mr.py",
+      "state": "open",
+      "updated_at": "2026-12-12T02:48:07Z",
+      "url": "https://github.com/bitcoin/bips/pull/2394"
+    },
+    "2390": {
+      "title": "bip360: keep test vector checks active under python -O",
+      "state": "closed",
+      "updated_at": "2026-12-18T16:55:47Z",
+      "url": "https://github.com/bitcoin/bips/pull/2390"
+    },
+    "2414": {
+      "title": "bip360: clarify PQC construction vector labels",
+      "state": "open",
+      "updated_at": "2026-12-12T15:43:16Z",
+      "url": "https://github.com/bitcoin/bips/pull/2414"
+    },
+    "2413": {
+      "title": "bip360: clarify tree hashing and script validation",
+      "state": "closed",
+      "updated_at": "2026-12-18T15:34:24Z",
+      "url": "https://github.com/bitcoin/bips/pull/2413"
+    },
+    "2415": {
+      "title": "bip360: test the CompactSize boundary for TapLeaf script lengths",
+      "state": "open",
+      "updated_at": "2026-12-15T20:07:11Z",
+      "url": "https://github.com/bitcoin/bips/pull/2415"
+    },
+    "2418": {
+      "title": "Add P2MR missing-output sighash vector",
+      "state": "closed",
+      "updated_at": "2026-12-14T17:35:53Z",
+      "url": "https://github.com/bitcoin/bips/pull/2418"
+    },
+    "2423": {
+      "title": "Add draft BIP: Post-Quantum Migration Safety Envelope (MSE-1)",
+      "state": "closed",
+      "updated_at": "2026-12-18T18:54:34Z",
+      "url": "https://github.com/bitcoin/bips/pull/2423"
+    },
+    "2420": {
+      "title": "BIP360: allow empty leaf scripts in the reference implementation",
+      "state": "open",
+      "updated_at": "2026-12-18T15:57:00Z",
+      "url": "https://github.com/bitcoin/bips/pull/2420"
+    },
+    "2393": {
+      "title": "BIP360: Fix incorrect CompactSize boundary comment",
+      "state": "closed",
+      "updated_at": "2026-12-18T16:41:49Z",
+      "url": "https://github.com/bitcoin/bips/pull/2393"
+    },
+    "2428": {
+      "title": "bip360: count depth-m witness bytes in order",
+      "state": "open",
+      "updated_at": "2026-12-18T06:06:18Z",
+      "url": "https://github.com/bitcoin/bips/pull/2428"
+    }
+  },
+  "shrincs_commits": [
+    "d1c8fdcb6afe40efa4bd81b935373dd69a2cf591",
+    "39f6b8bcb355eec76f9a4ab3e998e59cb7dfaf87",
+    "62716841afc95b748e92885d081d8fa4f54bc009",
+    "c7cf4f5d6ba4cfe048058834b895ecbfd5b1f104",
+    "e6cef3b0b5c704df2708db7f947fdcc43fbb221b",
+    "09b2ec632a962a4b106c9d90ba6f2fe9cf14660f",
+    "59d434cf9962720cf980f65e7b9a9e6f7bedd5f4",
+    "883a1c8c49e4641f014230b523178d6c5c047c2a",
+    "754310e1bc4634b05f3e7539e9778d8056c32b77",
+    "f6ec72bce4835a4b881a759c464c34c1aeb6d7a8",
+    "bb0ed46019c936b6e8cecf79eb11321330a3daac",
+    "4797e22e2a8484952173995f1275dae96877eca9",
+    "d0efccc21ca6df22f339ec7e65c9ee68acdb4f3c",
+    "cfc4ea642bafec5fa441f64904e312fec03469c5",
+    "a79b4f97e14c3def38c635174db71e26f4ca5ea3",
+    "671735262d887a43d140227c245d1e7f776e2953",
+    "814cbe011116177ca77e5a79e0342f844d4ef305",
+    "0097c95ec040a6d555263f8f0c42a105a87f8cae",
+    "1daa02efcd40a528038b69abf6551e91ee20fb54",
+    "5e6f55a1d52e51f93db298874f1284cbf58e6e29",
+    "5a6878a03bb9e7be713b310f3d7ca31d8a05ec14",
+    "89ea48dee896b92c300ac61d4ef29e607430cc00",
+    "bf57c1bdb515d77a920998d667c75335289e5e78",
+    "5ecae95aa1a2c1bfed2491dfd7647e07f3b0c559",
+    "2b2fb9acf928d789935b848ac8560439be21beb7",
+    "0c9d7fc7271ae1d77197466ff2bd46c7083e5036",
+    "470ee073b9566fdadd912aad52004634df1d1b71",
+    "8d52eca07945922faf1f41f215d2ddda3598156e",
+    "182764a4fc38627796e20dbb19578a9ea02e93df",
+    "c08ba9129fb8d5e1ecffbf3b99505390257db586",
+    "4a01ad55578d83931ffa4b29f6a8931691725a12",
+    "0870b893a94af9d55f43df511c8bbe05242d31bc",
+    "dca921a87d3829b432669bca73ca5086ef8f8b5f",
+    "9a04e765197b8699ba694a9e4be7e29d257aae34",
+    "79962e21b81903ed4942ce6a0e2b74a4460c3049",
+    "7bd23b8af51788cf97d12f35743bdb4385cc733d",
+    "8d3aa1ece5215a732fa010d6ce706663a1c70f12",
+    "aba7b302fbd97059a52f06c3feb2acde9d3f56e0",
+    "70c9cf08a3e183a4e572e2f13f7ae9345261c9be",
+    "e53fecc6a3c84e89ecf370c503acece19d7848bf",
+    "6f05f91836457bd099a1a8c000f0b3fea5d12acf",
+    "508d58a0b1a4782ff9ba544dce250b44d5858ded",
+    "d5a2efc4edd4f67f34e87acddcd5633645f874df",
+    "11a5c9cbd68fb5b97fd5e4c59b41942c4e9f42e1",
+    "74180e30ced6011b30c0c728dfad5a0fc21370a4",
+    "1800bbfda3be52cd4f054e96c64b8353ba0b3345",
+    "b1bcde4d41451292019052929d19f97a39579ba9",
+    "c0cccc61c02ab0973f7e33aa88db2a12091b5439",
+    "cf5d53e9b57870b40a850fa82cabab056f9c66f9",
+    "a7db0370e26692f2a005f214591c05bd7456e05a",
+    "a6c85dd2b7ba40c54161a624051e71c7d7b8a3bc",
+    "7db1be7e8bfcedfa5542a44baf8faf33f43e112a",
+    "b424215e9c0b2c022aec6b4fc5884f45d403741c",
+    "932eb21c32f9c7bd7a2f4b5d6ffb1384818e4984",
+    "4a62487cf6c31c85b736274501047adc8654b644",
+    "cd5a7f96b950672368ef55ba5f4ce85265eec27b",
+    "18b81873c9cf4a21c6446f58de38c6b06431bb65",
+    "e31cdfe6a60d6724878326d94710e38836d0ffcb",
+    "cfe0bffc6f5135c135374138729a360ee22b9051",
+    "ba9fb1ad7e82d3d69c2b578b97c1ae51072962a7",
+    "8b89c26587dd35f22b20fa4a44003c855140476e",
+    "ddcefe0525aeb7b26fb2819618f1f2ab181db293",
+    "e55707e9b749cad658e078e82b4074eb7a039a6a",
+    "dc21029619d75b5a73e5804f21cbd2d8666f9a98",
+    "cf793b6d9458a4ca55bbd45a6a258865f5ca0529",
+    "d54de6e368a2b4236dc93763070e85fc60a62c10",
+    "42ab497420e5319e35835c2b38a4ed91e70346d1",
+    "72c56c18557e030ac49fe7ade8ba054685540d03"
+  ],
+  "shrincs_prs": {
+    "141": {
+      "title": "Test that UXMSS counters select distinct leaves",
+      "state": "closed",
+      "updated_at": "2026-12-09T18:09:43Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/141"
+    },
+    "105": {
+      "title": "explain the point of a unified stateful+stateless scheme",
+      "state": "open",
+      "updated_at": "2026-12-09T00:28:44Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/105"
+    },
+    "128": {
+      "title": "Review: editorial changes",
+      "state": "closed",
+      "updated_at": "2026-12-10T17:40:38Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/128"
+    },
+    "104": {
+      "title": "unit and integration testing framework",
+      "state": "closed",
+      "updated_at": "2026-12-07T20:50:14Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/104"
+    },
+    "101": {
+      "title": "prepare BIP submission package script",
+      "state": "closed",
+      "updated_at": "2026-12-07T20:48:14Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/101"
+    },
+    "131": {
+      "title": "add signature test vectors for leaves deeper than 64 levels",
+      "state": "closed",
+      "updated_at": "2026-12-07T16:52:06Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/131"
+    },
+    "126": {
+      "title": "make SLH-DSA relationship clearer",
+      "state": "closed",
+      "updated_at": "2026-12-07T16:38:46Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/126"
+    },
+    "108": {
+      "title": "Clarify Merkle state proofs",
+      "state": "open",
+      "updated_at": "2026-12-14T19:03:17Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/108"
+    },
+    "127": {
+      "title": "CHECKSIGMUX: clarify sighash epoch and message hash",
+      "state": "closed",
+      "updated_at": "2026-12-06T22:17:06Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/127"
+    },
+    "106": {
+      "title": "Fix Makefile targets, pre-commit cleanup, and script/test-harness bugs",
+      "state": "closed",
+      "updated_at": "2026-12-06T19:38:22Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/106"
+    },
+    "142": {
+      "title": "add text on stateful key tampering and stateless fault attacks",
+      "state": "closed",
+      "updated_at": "2026-12-10T17:03:07Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/142"
+    },
+    "143": {
+      "title": "define requirements for FXMSS custom shapes",
+      "state": "closed",
+      "updated_at": "2026-12-10T16:42:33Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/143"
+    },
+    "145": {
+      "title": "Clarify signing state after importing a SHRINCS key",
+      "state": "closed",
+      "updated_at": "2026-12-09T18:56:06Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/145"
+    },
+    "144": {
+      "title": "derive negative test vectors for signature verification",
+      "state": "open",
+      "updated_at": "2026-12-19T01:29:50Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/144"
+    },
+    "157": {
+      "title": "return an error for depth zero BXMSS/UXMSS tree keygen",
+      "state": "open",
+      "updated_at": "2026-12-10T01:27:43Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/157"
+    },
+    "151": {
+      "title": "represent shape byte as a byte internally instead of a bool",
+      "state": "closed",
+      "updated_at": "2026-12-10T01:10:20Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/151"
+    },
+    "150": {
+      "title": "shrincs_verify: state each input condition once.",
+      "state": "open",
+      "updated_at": "2026-12-10T00:31:20Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/150"
+    },
+    "152": {
+      "title": "Replace method calls on built-in values with helper functions",
+      "state": "closed",
+      "updated_at": "2026-12-10T00:00:09Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/152"
+    },
+    "156": {
+      "title": "Test the stateless path against SLH-DSA",
+      "state": "open",
+      "updated_at": "2026-12-12T22:53:09Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/156"
+    },
+    "59": {
+      "title": "Cache Management",
+      "state": "open",
+      "updated_at": "2026-12-13T03:34:35Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/59"
+    },
+    "158": {
+      "title": "Tidy the repository root and run tests in CI",
+      "state": "closed",
+      "updated_at": "2026-12-10T17:31:29Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/158"
+    },
+    "160": {
+      "title": "Minor improvements before bips submission",
+      "state": "closed",
+      "updated_at": "2026-12-10T17:18:40Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/160"
+    },
+    "82": {
+      "title": "Easy formalization 2",
+      "state": "closed",
+      "updated_at": "2026-12-10T16:53:06Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/82"
+    },
+    "159": {
+      "title": "Easy formalization 2 no ci",
+      "state": "closed",
+      "updated_at": "2026-12-10T16:52:27Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/159"
+    },
+    "166": {
+      "title": "rephrase claims about state reuse under fresh addresses",
+      "state": "closed",
+      "updated_at": "2026-12-13T01:10:14Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/166"
+    },
+    "168": {
+      "title": "Reject commits with an out-of-date staged SHRINCS.md",
+      "state": "closed",
+      "updated_at": "2026-12-12T22:41:36Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/168"
+    },
+    "167": {
+      "title": "Change FXMSS leaf index to a 32-bit integer",
+      "state": "closed",
+      "updated_at": "2026-12-15T16:18:10Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/167"
+    },
+    "173": {
+      "title": "Test SHA-256 compression counts for SHRINCS key generation",
+      "state": "closed",
+      "updated_at": "2026-12-18T04:37:44Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/173"
+    },
+    "170": {
+      "title": "Add a WOTS+C verifier-only vector with a non-minimal counter",
+      "state": "closed",
+      "updated_at": "2026-12-12T22:47:00Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/170"
+    },
+    "171": {
+      "title": "Add sections to clarify security claims, BUFF/SUF",
+      "state": "closed",
+      "updated_at": "2026-12-15T13:00:02Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/171"
+    },
+    "175": {
+      "title": "impl: simplify zero padding in the Python reference",
+      "state": "open",
+      "updated_at": "2026-12-15T18:09:30Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/175"
+    },
+    "185": {
+      "title": "consistency: node_index in FXMSS should also be 32 bits",
+      "state": "closed",
+      "updated_at": "2026-12-17T23:37:08Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/185"
+    },
+    "182": {
+      "title": "Clarify FORS public key derivation and its use in the hypertree",
+      "state": "open",
+      "updated_at": "2026-12-17T23:09:50Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/182"
+    },
+    "183": {
+      "title": "Clarify how SHRINCS uses the pure SLH-DSA interface",
+      "state": "open",
+      "updated_at": "2026-12-16T13:35:40Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/183"
+    },
+    "181": {
+      "title": "Fuzz-test failure labels report incorrect case indexes on repeated iterations",
+      "state": "open",
+      "updated_at": "2026-12-15T18:15:19Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/181"
+    },
+    "180": {
+      "title": "admin: use assigned number BIP-363",
+      "state": "closed",
+      "updated_at": "2026-12-15T17:21:47Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/180"
+    },
+    "178": {
+      "title": "describe how signers should handle state increment failures",
+      "state": "closed",
+      "updated_at": "2026-12-15T12:59:56Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/178"
+    },
+    "198": {
+      "title": "clarify remote media auth/enc requirements for multiple counters",
+      "state": "open",
+      "updated_at": "2026-12-17T07:40:16Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/198"
+    },
+    "197": {
+      "title": "tighten normative language in the spec documents and code",
+      "state": "open",
+      "updated_at": "2026-12-19T08:43:35Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/197"
+    },
+    "190": {
+      "title": "recommend UXMSS-254 for 1-byte state counters",
+      "state": "open",
+      "updated_at": "2026-12-16T15:58:57Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/190"
+    },
+    "188": {
+      "title": "Test the maximum valid context length on both signing paths",
+      "state": "open",
+      "updated_at": "2026-12-16T12:29:25Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/188"
+    },
+    "187": {
+      "title": "Handle whitespace in specification template markers and values",
+      "state": "closed",
+      "updated_at": "2026-12-17T23:36:25Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/187"
+    },
+    "200": {
+      "title": "test: cover UXMSS leaf-index encoding at depth 33",
+      "state": "open",
+      "updated_at": "2026-12-18T07:49:47Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/200"
+    },
+    "203": {
+      "title": "impl: reuse the fixed SHA-256 seed padding",
+      "state": "open",
+      "updated_at": "2026-12-18T07:49:44Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/203"
+    },
+    "199": {
+      "title": "Document how either SHRINCS signing component can be disabled",
+      "state": "closed",
+      "updated_at": "2026-12-18T04:37:09Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/199"
+    },
+    "207": {
+      "title": "Clarify the stateless signing cost estimate",
+      "state": "open",
+      "updated_at": "2026-12-18T04:01:56Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/207"
+    },
+    "206": {
+      "title": "impl: pack SHRINCS reference addresses in one operation",
+      "state": "closed",
+      "updated_at": "2026-12-18T18:10:10Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/206"
+    },
+    "216": {
+      "title": "docs: add plaintext graphics",
+      "state": "open",
+      "updated_at": "2026-12-19T09:02:44Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/216"
+    },
+    "201": {
+      "title": "docs: show the SLH-DSA signature layout in plain text",
+      "state": "closed",
+      "updated_at": "2026-12-19T08:41:15Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/201"
+    },
+    "209": {
+      "title": "use 3 signatures in the 2-bit state example",
+      "state": "closed",
+      "updated_at": "2026-12-18T19:23:38Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/209"
+    },
+    "210": {
+      "title": "Add stateful verification performance tests",
+      "state": "open",
+      "updated_at": "2026-12-18T18:57:52Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/210"
+    },
+    "212": {
+      "title": "docs: clarify FXMSS index shifts in fixed-width code (Addresses part of #140, item 4)",
+      "state": "closed",
+      "updated_at": "2026-12-18T18:43:15Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/212"
+    },
+    "211": {
+      "title": "docs: clarify stateless key-generation cost comparison (Addresses #140, item 7)",
+      "state": "closed",
+      "updated_at": "2026-12-18T18:14:22Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/211"
+    },
+    "202": {
+      "title": "test: compare reference HMAC-SHA256 with the standard library",
+      "state": "closed",
+      "updated_at": "2026-12-18T18:13:15Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/202"
+    }
+  },
+  "bitcoindev_ids": [
+    "urn:uuid:20ca6df8-ee44-1715-1bb1-54458511cc62",
+    "urn:uuid:3eebe15d-5165-adf6-4d8f-84fdc6713f35",
+    "urn:uuid:10c0f0a6-88fd-f2e3-e91b-26922715c561",
+    "urn:uuid:89fcd8a1-0115-859a-2acd-cb05c5419498",
+    "urn:uuid:83e50ef5-89ba-542c-74e4-33c92a214549",
+    "urn:uuid:48aebd46-1837-0cb1-a419-63c318900c4b",
+    "urn:uuid:bdbe51f9-97e9-0cca-3a17-37711f4f2fe8",
+    "urn:uuid:9a28be12-d4cf-eff1-8ae6-50f9e922b4b7",
+    "urn:uuid:d1c0d7bc-ddcd-6a1e-76a6-0e8c211d9a60",
+    "urn:uuid:f0ed462e-5c09-6761-00a5-5e6e1abb8107",
+    "urn:uuid:2f1cd5f7-e900-cbc4-0d69-7bbd77437e12",
+    "urn:uuid:1c53c516-0484-999d-1d22-dd5b21748722",
+    "urn:uuid:a6f2f090-5e5f-fd4b-b347-3de15360ad04",
+    "urn:uuid:16ab2fdb-f193-84f8-d709-60cb8fdf1e09",
+    "urn:uuid:14f8fce8-5709-21a2-9acb-97bfae8c8500",
+    "urn:uuid:5ef3180f-4f0f-73b6-6b5a-297a88aad915",
+    "urn:uuid:149c59d1-bd4f-77f1-ae9f-72706a5981e2",
+    "urn:uuid:a2f2a65d-e8c8-14fa-6cff-e9abe67c6b30",
+    "urn:uuid:ba387d6d-3b4e-0a9e-e284-beb40fad5b98",
+    "urn:uuid:ae8af955-526b-3290-20ec-ad1d179a52b4",
+    "urn:uuid:24394d06-028a-dd26-d718-753cb0c8380e",
+    "urn:uuid:5f0fb8a9-c5ad-9eda-055a-c6f7bd111b45",
+    "urn:uuid:580ed76a-1504-9a73-5c5d-25bb1e6538c0",
+    "urn:uuid:1c6b5a45-0dc6-3087-032d-77fb5b836bda",
+    "urn:uuid:1c9c452c-4a73-8046-00a5-0ceab5c64ee1",
+    "urn:uuid:c3e80964-0820-a43d-05ed-64d5a3f7a4a2",
+    "urn:uuid:d8cf18b9-80ee-e57a-40d4-e09118b37fb1",
+    "urn:uuid:685d6516-bf7f-9023-0b87-005d61c21608",
+    "urn:uuid:d89945ba-9c88-9c11-256e-a4edc8fcf380",
+    "urn:uuid:6d1aec6d-5309-5c83-548b-09df7a0b4131",
+    "urn:uuid:21a20cad-161f-bd2a-826c-beffa2b2802e",
+    "urn:uuid:81e3046e-29d2-1ef9-e4da-3078e088eebd",
+    "urn:uuid:e7c33f7d-1ce0-1f22-54b6-39e070483d05",
+    "urn:uuid:af317836-4c49-b6a6-7959-3d5f5f311e1c",
+    "urn:uuid:32973959-7715-79de-940d-990d404bca55",
+    "urn:uuid:aba80e1c-2d35-14e8-8a5f-59c52b540b66",
+    "urn:uuid:a755b456-2ed1-47e5-cac5-8de9a1adca17",
+    "urn:uuid:c867313e-6d96-9044-a1b7-0219849fb12b",
+    "urn:uuid:04d55df3-e4d2-cc66-152e-f66afc399be9",
+    "urn:uuid:b343a79c-f6c0-4d75-bc50-cc19f0d82ac5",
+    "urn:uuid:6b4f2ff0-eb77-df51-4f69-3c0892d18894",
+    "urn:uuid:249ac5ef-c5e6-044c-5488-e022126d5cf8",
+    "urn:uuid:95919350-fc9e-382e-c6bf-18232b7a4e56",
+    "urn:uuid:a45b5c93-84e9-13e7-fd5f-6575859d9598",
+    "urn:uuid:b57b9d94-016a-28c6-15c3-4e6682c63079",
+    "urn:uuid:83633ea4-273f-0b5d-ee54-66624776130f",
+    "urn:uuid:8a03f727-9376-4347-f5d2-ed027bffb3c2",
+    "urn:uuid:9c2de722-363e-c5e6-8cb3-331ba9eba623",
+    "urn:uuid:7c3f20f6-3a45-e55c-da4e-8df5afd0f4bb",
+    "urn:uuid:84ee3aa0-abbe-c6ce-e479-e68e52160d58",
+    "urn:uuid:31edacde-992b-87a8-fa04-785f95c7c381",
+    "urn:uuid:9c7d0e38-dee2-0a78-24df-6e3dca7ddbf7",
+    "urn:uuid:d636cd80-b9d9-112a-0479-7778e5a479cc",
+    "urn:uuid:bfe431c2-a8f7-ab46-6a21-34101858bce5",
+    "urn:uuid:b4de4e77-baf0-d5b7-ca68-e65aa2564182",
+    "urn:uuid:2527fb2c-ce9b-71ec-0b7f-7ba782e886d4",
+    "urn:uuid:d12fee55-f4e6-43de-59fe-e9de09ac0ae9",
+    "urn:uuid:726544ef-b547-acc7-c070-a6aceb757dbf",
+    "urn:uuid:7d32908c-f520-2615-5e19-26f92cd2d938",
+    "urn:uuid:35b5af12-00fe-1664-0671-668c94a30f17",
+    "urn:uuid:97937473-b21b-d180-d090-721e5ee3c6b5",
+    "urn:uuid:bf5e6324-ab7c-70ba-1bd6-6e65ea4f7195",
+    "urn:uuid:f6bf0255-5907-bfba-0323-7c5948ed29d3",
+    "urn:uuid:d8c15865-e30f-2350-b221-a9f9a7efae4c",
+    "urn:uuid:4eee962b-e152-313c-621c-00ba02a6d80c",
+    "urn:uuid:de6d21e5-e8cc-1700-ea2d-387939a3b9bf",
+    "urn:uuid:b0eec76b-27e7-2ff9-5f31-5daeff01e145",
+    "urn:uuid:4da698f8-90a5-4c07-a93e-aa3b6fc5edda",
+    "urn:uuid:1cfd49ec-a1d3-e949-50dc-0530f9e5969b",
+    "urn:uuid:c0d0c7eb-0bc6-3da1-3a86-d926b2f00602",
+    "urn:uuid:9d4a17ba-ef18-d831-c96b-583de6da6e82",
+    "urn:uuid:4c9d83ac-f564-cb11-c3d6-8b91dfc1f1fe",
+    "urn:uuid:404a6ebe-8952-d6da-0b87-fd4a0d662505",
+    "urn:uuid:919037e6-0c51-986e-fa28-c942a61d962a",
+    "urn:uuid:fd4c3948-e297-0322-ddf9-d16dfd3f97e3",
+    "urn:uuid:e0676ed5-7da8-e106-ff89-070f73134e09",
+    "urn:uuid:05176c33-6434-3708-cb21-f96b2c363889",
+    "urn:uuid:10c7032f-36f0-f4ce-d7cf-7c2605090fd5",
+    "urn:uuid:858c07bb-9e5e-2e18-3bb8-876bdeabaecf",
+    "urn:uuid:f6d0eadc-6324-7ae8-db5c-d49a18f6a3a7",
+    "urn:uuid:a2174979-3f14-1de0-1921-e4d53831a085",
+    "urn:uuid:fbccf669-4133-8085-590b-816fd54ad5cf",
+    "urn:uuid:1d72affe-f05a-45bb-6aa7-015dd447f567",
+    "urn:uuid:2f7c1942-78d9-8c6f-698f-e55ab76bf658",
+    "urn:uuid:98018bbf-ffb3-9985-5fba-171eaaff7c81",
+    "urn:uuid:5e4888db-8cfd-6718-796b-6c030dea71db",
+    "urn:uuid:fc5b9e76-b25e-d7e8-8bdc-45316a683844",
+    "urn:uuid:d03264fa-a53b-bc88-3e0a-e67ec5471d53",
+    "urn:uuid:09b7198d-0c31-d183-4ac3-f61d167d87d6",
+    "urn:uuid:366f6010-58d8-a691-b8cd-62ca7ccfe691",
+    "urn:uuid:c541f4e5-8a18-cb80-7d24-34859afaed29",
+    "urn:uuid:3e4a91e4-1030-dfee-c095-8cbb1f456315",
+    "urn:uuid:e69d40e7-9336-0c4a-f92f-7f48f889b77d",
+    "urn:uuid:c0f5fa12-60ec-0707-e755-875cc023fe45",
+    "urn:uuid:11638762-8370-e25d-475b-9bbb4ff340ed",
+    "urn:uuid:1ca8a450-0133-2e2f-7592-e15d74db8e8c",
+    "urn:uuid:9d4937cc-c613-2303-9781-80217b997bf6",
+    "urn:uuid:8478fb3f-5ee5-fead-cbad-b47dc1e96517",
+    "urn:uuid:24bff826-b968-a6bb-38ac-8c7523c1d678",
+    "urn:uuid:7d12b0f5-8a7f-76dd-bb00-453472bfc9c4",
+    "urn:uuid:b3e8b471-15ed-2d6f-9318-ca9994ee9022",
+    "urn:uuid:56659c93-7162-f60f-2cf8-e701302a50a4",
+    "urn:uuid:d6539884-c736-054b-96a1-2561160ce6a1",
+    "urn:uuid:733bed40-18a9-a1a6-7948-3ffbd4214e87",
+    "urn:uuid:0a329a47-d925-c26a-c0cd-d763864e68a3",
+    "urn:uuid:7ca24162-e366-57a6-f3e2-efbf9bfcf943",
+    "urn:uuid:ace1f3a7-493c-05f1-882e-a76bf18b1de3",
+    "urn:uuid:2177d234-51e6-41aa-73c6-a8648c8a2abe",
+    "urn:uuid:1624fa69-2f2e-61c8-ed7e-57badfff8283",
+    "urn:uuid:99452ce2-b7b7-8916-d0c8-2328568bb371",
+    "urn:uuid:8b3c2a7c-72c1-c19a-f586-72d5d76a1a63",
+    "urn:uuid:4aec7de3-e77d-7b95-6d39-6c9b33194fae",
+    "urn:uuid:183a67c5-6455-5229-c1dc-c193335b2e19",
+    "urn:uuid:076e4976-1c02-1b02-2e0f-1864b11bc061",
+    "urn:uuid:23827f69-892f-f83e-edd7-080744ff952f",
+    "urn:uuid:9da52234-c02c-4513-742c-25d996619982",
+    "urn:uuid:b5f19293-9634-802d-7819-255cb32ecb6d",
+    "urn:uuid:d4e0c6f3-cf52-f3d2-c235-066687b6265b",
+    "urn:uuid:43f08346-1904-5eee-3c9a-6333381f171e",
+    "urn:uuid:4fc41fa1-a66d-1ace-8eb7-3fbcd880c687",
+    "urn:uuid:9e33910f-50dd-b7d8-4079-948782c6b2e7",
+    "urn:uuid:f02d13ff-1c18-59b0-b938-733eac5f1a42",
+    "urn:uuid:dd8a9daa-e3f5-fb98-9cd7-105f89b074bd",
+    "urn:uuid:1db24ad1-2542-c73d-641f-75bd8a37c19f",
+    "urn:uuid:e2edf724-d63a-bbc7-05c4-0c473a98eb23",
+    "urn:uuid:1700f9c5-dbbd-a13a-84d7-df1adc286af1",
+    "urn:uuid:5b69ee12-3806-463d-a2b8-6b35d2627389",
+    "urn:uuid:241ad414-ae69-740c-7fdc-cb49ae63d9d7",
+    "urn:uuid:651c45b9-34ae-573c-5346-4ff26bda6dcf"
+  ],
+  "last_checked_utc": "2026-12-19T09:37:56Z"
+}

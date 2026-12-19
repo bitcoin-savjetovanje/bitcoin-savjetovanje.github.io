@@ -75,22 +75,30 @@ def fetch_x_updates_via_grok() -> str:
 
     payload = {
         "model": XAI_MODEL,
-        "messages": [
+        "input": [
             {
                 "role": "system",
                 "content": "You are a concise, factual Bitcoin cryptography research assistant. Never invent URLs or posts.",
             },
             {"role": "user", "content": prompt},
         ],
-        "search_parameters": {"mode": "auto"},
+        "tools": [{"type": "x_search"}],
     }
     try:
         res = http_post_json(
-            "https://api.x.ai/v1/chat/completions",
+            "https://api.x.ai/v1/responses",
             {"Authorization": f"Bearer {XAI_API_KEY}"},
             payload,
         )
-        return res["choices"][0]["message"]["content"].strip()
+        # Extract assistant text from Responses API output array
+        parts = []
+        for item in res.get("output", []):
+            if item.get("type") == "message":
+                for c in item.get("content", []):
+                    if c.get("type") in ("output_text", "text") and c.get("text"):
+                        parts.append(c["text"])
+        text = "\n".join(parts).strip()
+        return text or res.get("output_text", "").strip() or "(Prazan odgovor s xAI Responses API-ja.)"
     except Exception as exc:
         return f"(xAI Grok pretraga nije uspjela: {exc})"
 

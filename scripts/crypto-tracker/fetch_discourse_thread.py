@@ -406,7 +406,7 @@ def sync_thread(
     state = load_state(state_path)
     prev = state["threads"].get(thread_key, {})
 
-    if full_refresh or not main_md_path.exists():
+    if full_refresh or (not main_md_path.exists() and not prev.get("fetched_post_ids")):
         existing_ids: set[int] = set()
         existing_numbers: set[int] = set()
         is_initial_write = True
@@ -451,10 +451,13 @@ def sync_thread(
         )
         main_md_path.write_text(header + rendered_new_posts, encoding="utf-8")
     elif rendered_new_posts:
-        existing_text = main_md_path.read_text(encoding="utf-8")
-        separator = "" if existing_text.endswith("\n") else "\n"
-        with main_md_path.open("a", encoding="utf-8") as fh:
-            fh.write(separator + rendered_new_posts)
+        if main_md_path.exists():
+            existing_text = main_md_path.read_text(encoding="utf-8")
+            separator = "" if existing_text.endswith("\n") else "\n"
+            with main_md_path.open("a", encoding="utf-8") as fh:
+                fh.write(separator + rendered_new_posts)
+        else:
+            main_md_path.write_text(rendered_new_posts, encoding="utf-8")
 
     # Write latest_delta.md
     if new_posts:

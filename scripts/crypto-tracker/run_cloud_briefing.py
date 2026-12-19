@@ -27,7 +27,7 @@ GUIDE_PATH = REPO_ROOT / "src" / "content" / "cryptoUpgradeGuide.ts"
 XAI_API_KEY = os.environ.get("XAI_API_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 XAI_MODEL = os.environ.get("XAI_MODEL", "grok-3-mini")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 
 def http_post_json(url: str, headers: dict[str, str], payload: dict) -> dict:

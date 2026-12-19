@@ -30,19 +30,19 @@ export const cryptoUpgradeGuide: Guide = {
   order: 998,
   readingMinutes: 5,
   publishedAt: "2026-12-08",
-  updatedAt: "2026-12-18",
+  updatedAt: "2026-12-19",
   practicalQuestion:
     "Je li Bitcoin danas ugrožen i kako se rasprava o novoj kriptografiji odražava na tržište i cijenu?",
   relatedSlugs: ["bitcoin-kao-novac", "bitcoin-core-standard"],
   statusNotes: [
-    "Zadnje ažuriranje: 18. prosinca 2026. u 09:50 CET · Status: 🔴 Veliki zaokret: autori objavili revidirani prijedlog Waystone (#3789) i potpuno uklonili sporni „prekidač za gašenje“ (Tripwire); BTC oko 44.000–45.600 USD.",
+    "Zadnje ažuriranje: 19. prosinca 2026. u 10:40 CET · Status: 🟡 Greg Maxwell uključio se u raspravu o Waystoneu (#3789 prešao 100 objava); BTC snažno odskočio do ~47.279 USD.",
   ],
   summary: {
     title: "U 60 sekundi",
     items: [
-      "🛡️ Je li Bitcoin danas u opasnosti? Ne — nijedan bitcoin nije ukraden niti je brava probijena; ni nedavni AI-podržani matematički rad Kaiyija Zhanga ne ugrožava secp256k1 u praksi, a autori prijedloga fokusiraju se na mirnu, dugoročnu nadogradnju.",
-      "⚙️ Što se događa među programerima? Desetero autora objavilo je potpuno revidirani nacrt pod imenom Waystone (#3789): potpuno su izbacili sporni „prekidač za gašenje“ (Tripwire) i obveznu kvantno-otpornu rezervu, stavljajući u prvi plan lakši prijelaz na veću krivulju P-521 (Schnorr) uz opcionalni SHRINCS (BIP-363).",
-      "📈 Što to znači za cijenu? BTC se 18. prosinca drži u rasponu oko 44.000–45.600 USD — uklanjanje najveće točke razdora među developerima smiruje dugoročni rizik raskola, dok dnevnu cijenu i dalje pritišće predblagdanski makro oprez.",
+      "🛡️ Je li Bitcoin danas u opasnosti? Ne — nijedan bitcoin nije ukraden niti je brava probijena; ni AI-podržani rad Kaiyija Zhanga ne ugrožava secp256k1 u praksi, a uklanjanje prisilnog Tripwirea u prijedlogu Waystone smirilo je napetosti.",
+      "⚙️ Što se događa među programerima? Tema o prijedlogu Waystone (#3789) u 24 sata prešla je 100 objava, a raspravi se izravno priključio i veteran Greg Maxwell braneći čistu bc1z adresu (i kombinaciju P-521 + secp256k1), dok se SHRINCS (BIP-363) intenzivno testira za hardverske novčanike.",
+      "📈 Što to znači za cijenu? Nakon ovotjednog pada do ~43.800 USD, BTC je 18.–19. prosinca probio 46.000 USD i skočio do ~47.279 USD — snažan short squeeze uz oporavak tehnoloških dionica i manje straha od raskola oko Waystonea.",
     ],
   },
   sections: [
@@ -129,14 +129,14 @@ export const cryptoUpgradeGuide: Guide = {
         alt: "Dvije brave na isklesanim kamenim postoljima u dalmatinskom dvorištu: masivni mjedeni lokot i novi safirno plavi optički lokot povezani mjedenom vagom",
       },
       body: [
-        "Skupina vodećih Bitcoin programera — predvođena [Pieterom Wuilleom](https://delvingbitcoin.org/u/sipa) ([X](https://x.com/pwuille)), [Antoineom Poinsotom](https://delvingbitcoin.org/u/AntoineP) ([X](https://x.com/darosior)), [Mattom Corallom](https://delvingbitcoin.org/u/MattCorallo) ([X](https://x.com/TheBlueMatt)) i [Timom Ruffingom](https://delvingbitcoin.org/u/real-or-random) ([X](https://x.com/real_or_random)) — napravila je dosad najveći kompromis od početka krize. Nakon intenzivne dvotjedne rasprave u temi [#3338](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338), prihvaćanja broja **BIP-363** za SHRINCS ([PR #2407](https://github.com/bitcoin/bips/pull/2407)) i prvih izmjena za BIP-360 ([PR #2406](https://github.com/bitcoin/bips/pull/2406)), autori su 17. prosinca navečer objavili potpuno prerađeni prijedlog pod nazivom **[Waystone (#3789)](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789)**.",
+        "Skupina vodećih Bitcoin programera — predvođena [Pieterom Wuilleom](https://delvingbitcoin.org/u/sipa) ([X](https://x.com/pwuille)), [Antoineom Poinsotom](https://delvingbitcoin.org/u/AntoineP) ([X](https://x.com/darosior)), [Mattom Corallom](https://delvingbitcoin.org/u/MattCorallo) ([X](https://x.com/TheBlueMatt)) i [Timom Ruffingom](https://delvingbitcoin.org/u/real-or-random) ([X](https://x.com/real_or_random)) — napravila je dosad najveći kompromis od početka krize. Nakon intenzivne dvotjedne rasprave u temi [#3338](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338), dodjele broja **BIP-363** za SHRINCS ([PR #2407](https://github.com/bitcoin/bips/pull/2407)) i prihvaćanja prvih izmjena za BIP-360 ([PR #2406](https://github.com/bitcoin/bips/pull/2406)), autori su objavili potpuno prerađeni prijedlog **[Waystone (#3789)](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789)** — koji je za jedan dan prikupio preko stotinu objava.",
         "U novoj verziji napušten je najsporniji dio starog nacrta, pa rasprava sada stoji na četiri jasne točke:",
       ],
       items: [
-        "🏳️ Izbačen „prekidač za gašenje“ (Tripwire) i obvezna rezerva: Waystone u potpunosti uklanja prisilni Tripwire iz glavnog prijedloga — što znači da SHRINCS više nije obvezan u svakoj novoj adresi, čime se olakšava brža selidba na lakšu krivulju P-521 (Schnorr). Taj su potez odmah pozdravili i raniji glasni kritičari poput [Brandona Blacka (`reardencode`)](https://delvingbitcoin.org/u/reardencode) i [Bena Carmana (`benthecarman`)](https://x.com/benthecarman), dok dobrovoljno gašenje ostaje za kasnije (opt-in).",
-        "⚖️ Što ostaje sporno oko stare brave i alternativa: Waystone dopušta staru bravu `secp256k1` u paru s P-521 ili SHRINCS-om, ali i dalje zabranjuje samostalni `secp256k1` kako bi svaka nova `bc1z` adresa jamčila veću sigurnost. Dio sudionika ipak i dalje traži samostalni `secp256k1`, dok s druge strane niču minimalističke ili modularne alternative poput Hashcovera ([James O'Beirne](https://delvingbitcoin.org/u/jamesob), [#3567](https://delvingbitcoin.org/t/hashcover-and-beyond-a-three-tier-path-with-shrincs-bigger-curves-and-tripwires/3567)), Golditreeja ([#3663](https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663)) i P2QOP-a ([#3650](https://delvingbitcoin.org/t/p2qop-a-gated-schnorr-leaf-and-a-hash-based-one-time-key-in-one-output/3650)).",
+        "🏳️ Izbačen „prekidač za gašenje“ (Tripwire) i ulazak Grega Maxwella: Waystone u potpunosti uklanja prisilni Tripwire iz glavnog prijedloga — što znači da SHRINCS više nije obvezan, čime se olakšava brža selidba na lakšu krivulju P-521 (Schnorr). Potez su pozdravili raniji kritičari ([Brandon Black](https://delvingbitcoin.org/u/reardencode), [Ben Carman](https://x.com/benthecarman)), a u raspravu su se uključili i [Neha Narula](https://delvingbitcoin.org/u/neha) te legendarni kriptograf [Greg Maxwell](https://delvingbitcoin.org/u/gmaxwell) ([objava #63](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/63)), koji brani čistu `bc1z` adresu i kombinaciju `P-521 + secp256k1` te upozorava na patentne zamke kod alternativnih potpisa s oporavkom ključa.",
+        "⚖️ Što ostaje sporno oko stare brave i alternativa: Waystone dopušta `secp256k1` u paru s P-521 ili SHRINCS-om, ali zabranjuje samostalni `secp256k1` kako bi svaka nova `bc1z` adresa jamčila veću sigurnost. Upravo sukob osobnog izbora i sustavnog rizika sada je glavna točka spora između [Pietera Wuillea](https://delvingbitcoin.org/u/sipa), [Sjorsa Provoosta](https://delvingbitcoin.org/u/sjors) i [hodlinatora](https://delvingbitcoin.org/u/hodlinator), dok paralelno postoje i alternativni nacrti poput Hashcovera ([James O'Beirne](https://delvingbitcoin.org/u/jamesob), [#3567](https://delvingbitcoin.org/t/hashcover-and-beyond-a-three-tier-path-with-shrincs-bigger-curves-and-tripwires/3567)), Golditreeja ([#3663](https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663)) i P2QOP-a ([#3650](https://delvingbitcoin.org/t/p2qop-a-gated-schnorr-leaf-and-a-hash-based-one-time-key-in-one-output/3650)).",
         "🚀 Brzina provjere i optimizacije za novčanike: [Pieter Wuille](https://delvingbitcoin.org/u/sipa) izmjerio je provjeru 521-bitnog Schnorra u čistom C kodu na samo **73,36 mikrosekundi** ([#3723/7](https://delvingbitcoin.org/t/exploring-p-521-for-bitcoin-bip-32-schnorr-and-musig2/3723/7)), [Olaoluwa Osuntokun (`roasbeef`)](https://delvingbitcoin.org/u/roasbeef) ([X](https://x.com/roasbeef)) razrađuje P-521 BIP-32/MuSig2 alate (`Roasbeef/libp521`), [Antoine Poinsot](https://x.com/darosior) ubrzao je najgoru provjeru bloka (~20 s na ~2 s), a Hashcoverov x86 prototip potvrdio je 1,75× bržu provjeru SHRINCS potpisa od današnjeg Schnorra.",
-        "🏠 Samostalno čuvanje, hardver i stari novčići: [Ava Chow](https://delvingbitcoin.org/u/achow101) i dalje upozorava na troškove za korisnike koji čuvaju samo 12/24 riječi ako odaberu SHRINCS, [Sjors Provoost](https://delvingbitcoin.org/u/sjors) istražuje podračune za obnovu stanja ([#3666](https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666)), Ledger već testira SHRINCS, a paralelno se traži i rješenje za ugrožene stare adrese bez zamrzavanja novčića ([#3615](https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615)).",
+        "🏠 Samostalno čuvanje, hardver i stari novčići: [Ava Chow](https://delvingbitcoin.org/u/achow101) i dalje upozorava na troškove za korisnike sa zapisom od 12/24 riječi ako odaberu SHRINCS, [Sjors Provoost](https://delvingbitcoin.org/u/sjors) istražuje podračune za obnovu stanja ([#3666](https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666)), Ledger i novi testovi mjere brzinu SHRINCS-a na hardverskim novčanicima ([#3809](https://delvingbitcoin.org/t/shrincs-signing-performance-on-hardware-wallets/3809)), a paralelno se traži i rješenje za ugrožene stare adrese bez zamrzavanja novčića ([#3615](https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615)).",
       ],
     },
     {
@@ -150,17 +150,17 @@ export const cryptoUpgradeGuide: Guide = {
       },
       body: [
         "Za ulagače je najvažnija razlika između medijskih nagađanja i stvarnog stanja na mreži: nijedna postojeća adresa nije probijena, a svaka promjena pravila mreže zahtijeva dugotrajno testiranje. Početkom prosinca nejasan ton prvih objava i prisilne likvidacije zaduženih pozicija nakratko su srušili Bitcoin s oko 59.500 USD sve ispod 42.000 USD.",
-        "Do 18. prosinca Bitcoin se kreće u stabilnom, ali pritisnutom rasponu oko 44.000–45.600 USD. Vijest da su autori u revidiranom prijedlogu Waystone uklonili najkontroverzniju točku razdora — prisilni prekidač za gašenje (Tripwire) — smanjuje rizik dugotrajnog raskola među developerima, pa smjer cijene pred kraj godine ponovno prvenstveno određuju makroekonomija, kamate i institucionalni tokovi kapitala.",
+        "Nakon srednjotjednog spuštanja prema ~43.800 USD, tržište je između 18. i 19. prosinca snažno odskočilo: Bitcoin je probio granicu od 46.000 USD i dosegnuo oko 47.279 USD, pokrenuvši masovni short squeeze koji je izbrisao stotine milijuna dolara oklada na pad. Oporavku su pridonijeli i zeleni val na američkim tehnološkim dionicama (Nasdaq) te olakšanje što su autori u prijedlogu Waystone uklonili prisilni Tripwire i tako smanjili rizik raskola među developerima.",
       ],
       items: [
         "🏛️ Institucionalna podloga: veliki skrbnici, proizvođači uređaja (Ledger) i institucije (BlackRock, Fidelity, Coinbase, Strategy, Blockstream) podržavaju pravovremenu pripremu, dok američki spot ETF-ovi i makro likvidnost diktiraju dnevni tempo cijene.",
         "⏳ Očekivani rokovi: iako je SHRINCS dobio broj BIP-363, a Waystone pročistio nacrt za lakše usvajanje, sama aktivacija na mreži tek je pred tehničkom raspravom; tržišta predviđanja procjenjuju oko 31 % šanse do kraja 2027. i 67 % do kraja 2028.",
-        "🟢 Pozitivni scenarij (najvjerojatniji): uklanjanje Tripwirea u Waystoneu otvara najbrži put prema širokom dogovoru oko P-521 + opcionalnog SHRINCS-a, čime Bitcoin dugoročno uklanja „kvantni upitnik“ kod velikih fondova.",
-        "🔴 Rizični scenarij: jedino bi javni dokaz o praktičnom proboju današnje brave ili novi zastoj oko izostanka samostalne opcije za `secp256k1` mogli kratkoročno pojačati nesigurnost na tržištu.",
+        "🟢 Pozitivni scenarij (najvjerojatniji): uklanjanje Tripwirea u Waystoneu i uključivanje veterana poput Grega Maxwella ubrzavaju put prema dogovoru oko P-521 + opcionalnog SHRINCS-a, čime Bitcoin dugoročno uklanja „kvantni upitnik“ kod velikih fondova.",
+        "🔴 Rizični scenarij: jedino bi javni dokaz o praktičnom proboju današnje brave ili novi zastoj oko izostanka samostalne opcije za `secp256k1` mogli kratkoročno vratiti nesigurnost na tržište.",
       ],
       calloutTitle: "Zaključak u jednoj rečenici",
       callout:
-        "Objavom revidiranog prijedloga Waystone i izbacivanjem prisilnog Tripwirea programeri su uklonili glavnu prepreku prema konsenzusu, dok cijenu Bitcoina oko 44.000–45.600 USD u završnici godine prvenstveno vode makro uvjeti.",
+        "Uklanjanje spornog Tripwirea u Waystoneu i uključivanje Grega Maxwella u raspravu smiruju tehničke tenzije, dok Bitcoinov skok iznad 47.000 USD potvrđuje da tržištem ponovno upravljaju likvidnost i makro optimizam.",
     },
     {
       heading: "Dnevnik promjena",
@@ -168,6 +168,7 @@ export const cryptoUpgradeGuide: Guide = {
         "Sažetak ključnih prekretnica od početka priče — članak iznad uvijek je cjelovito osvježen prema najnovijem stanju.",
       ],
       items: [
+        "19. prosinca 2026. (10:40 CET): Tema o prijedlogu Waystone (#3789) u 24 sata prešla 100 objava; u raspravu se sa sedam istupa uključio Greg Maxwell braneći čistu bc1z adresu i kombinaciju P-521 + secp256k1, a SHRINCS (BIP-363) dobio je 10 novih commita i testove performansi za hardverske novčanike (#3809); BTC je u snažnom short squeezeu probio 46.000 USD i dosegnuo ~47.279 USD.",
         "18. prosinca 2026. (09:50 CET): Velika promjena dizajna — autori su objavili revidirani prijedlog pod imenom Waystone (#3789) u kojem su potpuno izbacili sporni prisilni „prekidač za gašenje“ (Tripwire) i obveznu SHRINCS rezervu, stavljajući fokus na lakši prijelaz na P-521 Schnorr uz opcionalni SHRINCS (BIP-363) i bez samostalnog secp256k1; rani kritičari (reardencode, benthecarman) pozdravili zaokret, a BTC se drži oko 44.000–45.600 USD.",
         "17. prosinca 2026. (09:05 CET): Objavljen AI-podržani preprint Kaiyija Zhanga (kzoacn/math) o teorijskom napadu na eliptičke krivulje koji se na secp256k1 spušta na eksponent √6, no kriptografi potvrđuju da je u praksi „galaktički“ neupotrebljiv; Pieter Wuille izmjerio brzu C implementaciju P-521 Schnorra (73,36 µs, #3723/7); nakon TV intervjua Darija Amodeija (60 Minutes) i pojačane borbe na derivatima, BTC se kreće oko 44.000–45.100 USD.",
         "16. prosinca 2026. (09:05 CET): SHRINCS dobio službeni broj BIP-363 (PR #2407), prihvaćen PR #2406 za BIP-360, a PR #2409 zatvoren bez spajanja; Pieter Wuille (#3338/225) otvoreno poručio da je glavni prijedlog zapravo „selidba na P-521 uz SHRINCS rezervu“, dok niču alternative poput Golditreeja (#3663) i P2QOP-a (#3650); BTC pao do 43.646 USD i kreće se oko 44.280–44.400 USD.",
@@ -190,6 +191,16 @@ export const cryptoUpgradeGuide: Guide = {
           label:
             "Delving Bitcoin — Waystone: revidirani prijedlog nadogradnje bez Tripwirea (#3789)",
           href: "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
+        },
+        {
+          label:
+            "Delving Bitcoin — Greg Maxwell o bc1z adresama u raspravi o Waystoneu (#3789/63)",
+          href: "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/63",
+        },
+        {
+          label:
+            "Delving Bitcoin — SHRINCS performanse na hardverskim novčanicima (#3809)",
+          href: "https://delvingbitcoin.org/t/shrincs-signing-performance-on-hardware-wallets/3809",
         },
         {
           label:

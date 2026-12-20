@@ -2,9 +2,10 @@ name: Bitcoin Cryptography Upgrade Briefing
 
 on:
   schedule:
-    # 07:00 UTC = 09:00 CEST (ljeto), 08:00 UTC = 09:00 CET (zima)
-    - cron: "0 7 * * *"
-    - cron: "0 8 * * *"
+    # 07:07 UTC = 09:07 CEST (ljeto, +0200), 08:07 UTC = 09:07 CET (zima, +0100)
+    # Neparna minuta izbjegava gužvu na :00; provjera po +%z otporna je na kašnjenje GitHuba.
+    - cron: "7 7 * * *"
+    - cron: "7 8 * * *"
   workflow_dispatch:
 
 permissions:
@@ -18,13 +19,15 @@ jobs:
   briefing:
     runs-on: ubuntu-latest
     steps:
-      - name: Check Europe/Zagreb hour (09:00)
+      - name: Check Europe/Zagreb DST offset (09:07)
         id: tz_check
         if: github.event_name == 'schedule'
         run: |
-          HOUR=$(TZ=Europe/Zagreb date +%H)
-          echo "Trenutni sat u Europe/Zagreb: $HOUR"
-          if [ "$HOUR" = "09" ]; then
+          OFFSET=$(TZ=Europe/Zagreb date +%z)
+          SCHED="${{ github.event.schedule }}"
+          echo "Europe/Zagreb offset: $OFFSET, schedule: $SCHED"
+          if { [ "$OFFSET" = "+0100" ] && [ "$SCHED" = "7 8 * * *" ]; } || \
+             { [ "$OFFSET" = "+0200" ] && [ "$SCHED" = "7 7 * * *" ]; }; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"

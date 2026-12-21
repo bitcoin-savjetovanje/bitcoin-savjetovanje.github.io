@@ -62,8 +62,7 @@
       "title": "Making Bitcoin and Elliptic-Curve Assets Quantum-Safe: A Comprehensive Migration Roadmap",
       "url": "https://delvingbitcoin.org/t/making-bitcoin-and-elliptic-curve-assets-quantum-safe-a-comprehensive-migration-roadmap/3266",
       "posts_count": 2,
-      "last_posted_at": "2026-12-19T11:53:26.282Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-19T11:53:26.282Z"
     },
     "3099": {
       "id": "3099",
@@ -125,8 +124,9 @@
       "id": "3454",
       "title": "Reducing the stateless SHRINCS signature size: constructions, trade-offs, and open research",
       "url": "https://delvingbitcoin.org/t/reducing-the-stateless-shrincs-signature-size-constructions-trade-offs-and-open-research/3454",
-      "posts_count": 16,
-      "last_posted_at": "2026-12-16T19:38:04.005Z"
+      "posts_count": 18,
+      "last_posted_at": "2026-12-19T17:56:43.031Z",
+      "delta_posts": 2
     },
     "3495": {
       "id": "3495",
@@ -211,15 +211,17 @@
       "id": "3615",
       "title": "Evidence-graded settlement: handling quantum-vulnerable coins without a freeze (spec, prototype, second implementation)",
       "url": "https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615",
-      "posts_count": 11,
-      "last_posted_at": "2026-12-14T05:03:56.471Z"
+      "posts_count": 12,
+      "last_posted_at": "2026-12-20T07:04:18.949Z",
+      "delta_posts": 1
     },
     "3588": {
       "id": "3588",
       "title": "Why Bitcoin needs to move off secp256k1 quickly",
       "url": "https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588",
-      "posts_count": 83,
-      "last_posted_at": "2026-12-18T20:25:22.267Z"
+      "posts_count": 84,
+      "last_posted_at": "2026-12-19T21:25:44.048Z",
+      "delta_posts": 1
     },
     "3607": {
       "id": "3607",
@@ -262,15 +264,17 @@
       "id": "3723",
       "title": "Exploring P-521 for Bitcoin: BIP 32, Schnorr, and MuSig2",
       "url": "https://delvingbitcoin.org/t/exploring-p-521-for-bitcoin-bip-32-schnorr-and-musig2/3723",
-      "posts_count": 16,
-      "last_posted_at": "2026-12-18T15:21:33.410Z"
+      "posts_count": 18,
+      "last_posted_at": "2026-12-21T15:39:26.900Z",
+      "delta_posts": 2
     },
     "3666": {
       "id": "3666",
       "title": "SHRINCS: subaccounts for stateful signatures after a seed restore",
       "url": "https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666",
-      "posts_count": 24,
-      "last_posted_at": "2026-12-18T17:46:05.770Z"
+      "posts_count": 28,
+      "last_posted_at": "2026-12-21T12:56:16.286Z",
+      "delta_posts": 4
     },
     "3710": {
       "id": "3710",
@@ -339,8 +343,9 @@
       "id": "3789",
       "title": "Waystone: Bitcoin cryptography upgrade proposal",
       "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
-      "posts_count": 99,
-      "last_posted_at": "2026-12-19T11:16:21.671Z"
+      "posts_count": 130,
+      "last_posted_at": "2026-12-21T15:32:54.141Z",
+      "delta_posts": 31
     },
     "3810": {
       "id": "3810",
@@ -353,8 +358,9 @@
       "id": "3808",
       "title": "SHRINCS SF+SL Key Review",
       "url": "https://delvingbitcoin.org/t/shrincs-sf-sl-key-review/3808",
-      "posts_count": 5,
-      "last_posted_at": "2026-12-18T19:46:41.760Z"
+      "posts_count": 7,
+      "last_posted_at": "2026-12-21T11:15:52.919Z",
+      "delta_posts": 2
     },
     "3809": {
       "id": "3809",
@@ -362,6 +368,62 @@
       "url": "https://delvingbitcoin.org/t/shrincs-signing-performance-on-hardware-wallets/3809",
       "posts_count": 1,
       "last_posted_at": "2026-12-18T19:15:45.603Z"
+    },
+    "3835": {
+      "id": "3835",
+      "title": "Hashstone: Hashcover + P-521",
+      "url": "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
+      "posts_count": 46,
+      "last_posted_at": "2026-12-21T16:51:32.804Z"
+    },
+    "3838": {
+      "id": "3838",
+      "title": "Stonehedge: secp256k1 on Waystone with spend-time-optional Tripwire",
+      "url": "https://delvingbitcoin.org/t/stonehedge-secp256k1-on-waystone-with-spend-time-optional-tripwire/3838",
+      "posts_count": 14,
+      "last_posted_at": "2026-12-21T16:37:49.070Z"
+    },
+    "3867": {
+      "id": "3867",
+      "title": "Bitcoin quantum upgrade",
+      "url": "https://delvingbitcoin.org/t/bitcoin-quantum-upgrade/3867",
+      "posts_count": 5,
+      "last_posted_at": "2026-12-21T16:04:56.080Z"
+    },
+    "3881": {
+      "id": "3881",
+      "title": "Fixed-SHRINCS-key with HD-ECC keys: good combo for HD and PQ?",
+      "url": "https://delvingbitcoin.org/t/fixed-shrincs-key-with-hd-ecc-keys-good-combo-for-hd-and-pq/3881",
+      "posts_count": 2,
+      "last_posted_at": "2026-12-21T15:50:45.685Z"
+    },
+    "3885": {
+      "id": "3885",
+      "title": "Q-Day: a simulator for teaching post-quantum signatures and Bitcoin migration trade-offs",
+      "url": "https://delvingbitcoin.org/t/q-day-a-simulator-for-teaching-post-quantum-signatures-and-bitcoin-migration-trade-offs/3885",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-21T14:34:11.562Z"
+    },
+    "3868": {
+      "id": "3868",
+      "title": "UR3: repair frames for animated QR codes, for post-quantum PSBTs",
+      "url": "https://delvingbitcoin.org/t/ur3-repair-frames-for-animated-qr-codes-for-post-quantum-psbts/3868",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-21T01:43:42.324Z"
+    },
+    "3863": {
+      "id": "3863",
+      "title": "[BIP drafts] Opcode-free hash locks + Trifold hash-based signatures — running on a live fork",
+      "url": "https://delvingbitcoin.org/t/bip-drafts-opcode-free-hash-locks-trifold-hash-based-signatures-running-on-a-live-fork/3863",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-20T20:56:36.826Z"
+    },
+    "3861": {
+      "id": "3861",
+      "title": "Private proofs of P2MR spending rules before the first deposit",
+      "url": "https://delvingbitcoin.org/t/private-proofs-of-p2mr-spending-rules-before-the-first-deposit/3861",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-20T20:31:32.075Z"
     }
   },
   "github_bips_prs": {
@@ -404,7 +466,7 @@
     "2396": {
       "title": "bip360: run the spend-path vectors in p2mr.py",
       "state": "open",
-      "updated_at": "2026-12-18T04:34:56Z",
+      "updated_at": "2026-12-20T13:10:33Z",
       "url": "https://github.com/bitcoin/bips/pull/2396"
     },
     "2382": {
@@ -428,7 +490,7 @@
     "2407": {
       "title": "BIP 363: SHRINCS: a hash-based semi-stateful signature scheme",
       "state": "open",
-      "updated_at": "2026-12-18T21:21:48Z",
+      "updated_at": "2026-12-20T00:47:54Z",
       "url": "https://github.com/bitcoin/bips/pull/2407"
     },
     "2408": {
@@ -476,13 +538,13 @@
     "2423": {
       "title": "Add draft BIP: Post-Quantum Migration Safety Envelope (MSE-1)",
       "state": "closed",
-      "updated_at": "2026-12-18T18:54:34Z",
+      "updated_at": "2026-12-19T13:23:33Z",
       "url": "https://github.com/bitcoin/bips/pull/2423"
     },
     "2420": {
       "title": "BIP360: allow empty leaf scripts in the reference implementation",
       "state": "open",
-      "updated_at": "2026-12-18T15:57:00Z",
+      "updated_at": "2026-12-21T00:39:12Z",
       "url": "https://github.com/bitcoin/bips/pull/2420"
     },
     "2393": {
@@ -496,6 +558,18 @@
       "state": "open",
       "updated_at": "2026-12-18T06:06:18Z",
       "url": "https://github.com/bitcoin/bips/pull/2428"
+    },
+    "2431": {
+      "title": "bip360: note the tapscript sigops budget difference and leaf version 0x50",
+      "state": "open",
+      "updated_at": "2026-12-21T05:11:37Z",
+      "url": "https://github.com/bitcoin/bips/pull/2431"
+    },
+    "2430": {
+      "title": "bip360: harden p2mr.py structure checks and empty expectations",
+      "state": "open",
+      "updated_at": "2026-12-21T05:11:34Z",
+      "url": "https://github.com/bitcoin/bips/pull/2430"
     }
   },
   "shrincs_commits": [
@@ -650,7 +724,7 @@
     "144": {
       "title": "derive negative test vectors for signature verification",
       "state": "open",
-      "updated_at": "2026-12-19T01:29:50Z",
+      "updated_at": "2026-12-19T23:46:25Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/144"
     },
     "157": {
@@ -776,7 +850,7 @@
     "181": {
       "title": "Fuzz-test failure labels report incorrect case indexes on repeated iterations",
       "state": "open",
-      "updated_at": "2026-12-15T18:15:19Z",
+      "updated_at": "2026-12-20T12:53:13Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/181"
     },
     "180": {
@@ -812,7 +886,7 @@
     "188": {
       "title": "Test the maximum valid context length on both signing paths",
       "state": "open",
-      "updated_at": "2026-12-16T12:29:25Z",
+      "updated_at": "2026-12-20T13:48:23Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/188"
     },
     "187": {
@@ -824,7 +898,7 @@
     "200": {
       "title": "test: cover UXMSS leaf-index encoding at depth 33",
       "state": "open",
-      "updated_at": "2026-12-18T07:49:47Z",
+      "updated_at": "2026-12-20T11:46:49Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/200"
     },
     "203": {
@@ -898,6 +972,36 @@
       "state": "open",
       "updated_at": "2026-12-19T12:40:38Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/217"
+    },
+    "228": {
+      "title": "impl: reject non-buffer sha256 inputs and check stateless sig length early",
+      "state": "open",
+      "updated_at": "2026-12-21T11:48:13Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/228"
+    },
+    "227": {
+      "title": "jeremy: permit pseudorandom derivation of the keygen seed",
+      "state": "open",
+      "updated_at": "2026-12-21T11:02:58Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/227"
+    },
+    "224": {
+      "title": "docs: clarify which hash functions return 16 bytes",
+      "state": "open",
+      "updated_at": "2026-12-20T13:02:38Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/224"
+    },
+    "223": {
+      "title": "test: check that long-message signing uses the stateful path",
+      "state": "open",
+      "updated_at": "2026-12-20T12:59:56Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/223"
+    },
+    "222": {
+      "title": "tests: pass explicit byteorder to int.to_bytes in test_addresses",
+      "state": "open",
+      "updated_at": "2026-12-20T09:06:18Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/222"
     }
   },
   "bitcoindev_ids": [
@@ -1031,7 +1135,12 @@
     "urn:uuid:241ad414-ae69-740c-7fdc-cb49ae63d9d7",
     "urn:uuid:651c45b9-34ae-573c-5346-4ff26bda6dcf",
     "urn:uuid:6627c84c-f87a-050e-a36b-a9ad2b7fc24f",
-    "urn:uuid:79de7d7a-2f01-2140-3033-b195b3a75c4d"
+    "urn:uuid:79de7d7a-2f01-2140-3033-b195b3a75c4d",
+    "urn:uuid:01fef3dd-19ca-57bc-b803-f2fbf25548ad",
+    "urn:uuid:c0e0634e-0b59-2842-14c4-01d5bbbe2d0d",
+    "urn:uuid:ba657bfc-fecf-acde-e1aa-acb05db9c8d6",
+    "urn:uuid:034f015c-b6a0-560b-b85a-53bb03f6e7a6",
+    "urn:uuid:d1f35ece-3187-b0fb-dd73-1a307ebff568"
   ],
-  "last_checked_utc": "2026-12-19T12:43:12Z"
+  "last_checked_utc": "2026-12-21T17:50:36Z"
 }

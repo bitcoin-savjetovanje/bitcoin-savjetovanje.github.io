@@ -6,9 +6,9 @@
       "topic_id": 3338,
       "title": "Design for a Bitcoin cryptography upgrade",
       "markdown_file": "thread_3338.md",
-      "last_post_id": 10794,
-      "last_post_number": 235,
-      "highest_post_number": 235,
+      "last_post_id": 10976,
+      "last_post_number": 237,
+      "highest_post_number": 237,
       "fetched_post_ids": [
         9507,
         9510,
@@ -242,7 +242,9 @@
         10779,
         10790,
         10791,
-        10794
+        10794,
+        10972,
+        10976
       ],
       "fetched_post_numbers": [
         1,
@@ -477,10 +479,12 @@
         232,
         233,
         234,
-        235
+        235,
+        236,
+        237
       ],
-      "updated_at": "2026-12-19T12:43:12Z",
-      "last_checked_at": "2026-12-19T12:43:12Z"
+      "updated_at": "2026-12-21T17:50:36Z",
+      "last_checked_at": "2026-12-21T17:50:36Z"
     },
     "https://delvingbitcoin.org/t/3288": {
       "url": "https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288",
@@ -542,7 +546,7 @@
         23
       ],
       "updated_at": "2026-12-19T12:43:21Z",
-      "last_checked_at": "2026-12-19T12:43:21Z"
+      "last_checked_at": "2026-12-21T17:50:36Z"
     }
   }
 }

@@ -40,8 +40,9 @@
       "id": "3166",
       "title": "Joint statement on post-quantum signature prioritization",
       "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
-      "posts_count": 8,
-      "last_posted_at": "2026-12-07T08:53:49.971Z"
+      "posts_count": 9,
+      "last_posted_at": "2026-12-22T12:20:51.582Z",
+      "delta_posts": 1
     },
     "3228": {
       "id": "3228",
@@ -265,16 +266,14 @@
       "title": "Exploring P-521 for Bitcoin: BIP 32, Schnorr, and MuSig2",
       "url": "https://delvingbitcoin.org/t/exploring-p-521-for-bitcoin-bip-32-schnorr-and-musig2/3723",
       "posts_count": 18,
-      "last_posted_at": "2026-12-21T15:39:26.900Z",
-      "delta_posts": 2
+      "last_posted_at": "2026-12-21T15:39:26.900Z"
     },
     "3666": {
       "id": "3666",
       "title": "SHRINCS: subaccounts for stateful signatures after a seed restore",
       "url": "https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666",
       "posts_count": 28,
-      "last_posted_at": "2026-12-21T12:56:16.286Z",
-      "delta_posts": 4
+      "last_posted_at": "2026-12-21T12:56:16.286Z"
     },
     "3710": {
       "id": "3710",
@@ -287,8 +286,9 @@
       "id": "3709",
       "title": "Quality Assurance in Bitcoin's Post-Quantum Efforts",
       "url": "https://delvingbitcoin.org/t/quality-assurance-in-bitcoins-post-quantum-efforts/3709",
-      "posts_count": 3,
-      "last_posted_at": "2026-12-16T11:26:10.113Z"
+      "posts_count": 7,
+      "last_posted_at": "2026-12-22T13:59:40.371Z",
+      "delta_posts": 4
     },
     "3703": {
       "id": "3703",
@@ -343,9 +343,9 @@
       "id": "3789",
       "title": "Waystone: Bitcoin cryptography upgrade proposal",
       "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
-      "posts_count": 130,
-      "last_posted_at": "2026-12-21T15:32:54.141Z",
-      "delta_posts": 31
+      "posts_count": 145,
+      "last_posted_at": "2026-12-22T14:12:06.370Z",
+      "delta_posts": 15
     },
     "3810": {
       "id": "3810",
@@ -358,9 +358,9 @@
       "id": "3808",
       "title": "SHRINCS SF+SL Key Review",
       "url": "https://delvingbitcoin.org/t/shrincs-sf-sl-key-review/3808",
-      "posts_count": 7,
-      "last_posted_at": "2026-12-21T11:15:52.919Z",
-      "delta_posts": 2
+      "posts_count": 8,
+      "last_posted_at": "2026-12-22T00:19:14.575Z",
+      "delta_posts": 1
     },
     "3809": {
       "id": "3809",
@@ -373,29 +373,33 @@
       "id": "3835",
       "title": "Hashstone: Hashcover + P-521",
       "url": "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
-      "posts_count": 46,
-      "last_posted_at": "2026-12-21T16:51:32.804Z"
+      "posts_count": 214,
+      "last_posted_at": "2026-12-22T15:00:36.883Z",
+      "delta_posts": 168
     },
     "3838": {
       "id": "3838",
       "title": "Stonehedge: secp256k1 on Waystone with spend-time-optional Tripwire",
       "url": "https://delvingbitcoin.org/t/stonehedge-secp256k1-on-waystone-with-spend-time-optional-tripwire/3838",
-      "posts_count": 14,
-      "last_posted_at": "2026-12-21T16:37:49.070Z"
+      "posts_count": 16,
+      "last_posted_at": "2026-12-22T01:01:56.112Z",
+      "delta_posts": 2
     },
     "3867": {
       "id": "3867",
       "title": "Bitcoin quantum upgrade",
       "url": "https://delvingbitcoin.org/t/bitcoin-quantum-upgrade/3867",
-      "posts_count": 5,
-      "last_posted_at": "2026-12-21T16:04:56.080Z"
+      "posts_count": 7,
+      "last_posted_at": "2026-12-22T00:49:51.789Z",
+      "delta_posts": 2
     },
     "3881": {
       "id": "3881",
       "title": "Fixed-SHRINCS-key with HD-ECC keys: good combo for HD and PQ?",
       "url": "https://delvingbitcoin.org/t/fixed-shrincs-key-with-hd-ecc-keys-good-combo-for-hd-and-pq/3881",
-      "posts_count": 2,
-      "last_posted_at": "2026-12-21T15:50:45.685Z"
+      "posts_count": 6,
+      "last_posted_at": "2026-12-22T13:05:54.882Z",
+      "delta_posts": 4
     },
     "3885": {
       "id": "3885",
@@ -424,6 +428,27 @@
       "url": "https://delvingbitcoin.org/t/private-proofs-of-p2mr-spending-rules-before-the-first-deposit/3861",
       "posts_count": 1,
       "last_posted_at": "2026-12-20T20:31:32.075Z"
+    },
+    "3942": {
+      "id": "3942",
+      "title": "Washstone: secp160k1/192k1 canary wallets for pre-quantum alignment",
+      "url": "https://delvingbitcoin.org/t/washstone-secp160k1-192k1-canary-wallets-for-pre-quantum-alignment/3942",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-22T12:47:22.987Z"
+    },
+    "3921": {
+      "id": "3921",
+      "title": "Hybrid Post-Quantum BOLT 8",
+      "url": "https://delvingbitcoin.org/t/hybrid-post-quantum-bolt-8/3921",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-22T05:56:25.988Z"
+    },
+    "3898": {
+      "id": "3898",
+      "title": "Security/cryptographic design considerations for PQ/AI",
+      "url": "https://delvingbitcoin.org/t/security-cryptographic-design-considerations-for-pq-ai/3898",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-21T19:29:25.401Z"
     }
   },
   "github_bips_prs": {
@@ -538,7 +563,7 @@
     "2423": {
       "title": "Add draft BIP: Post-Quantum Migration Safety Envelope (MSE-1)",
       "state": "closed",
-      "updated_at": "2026-12-19T13:23:33Z",
+      "updated_at": "2026-12-22T01:18:52Z",
       "url": "https://github.com/bitcoin/bips/pull/2423"
     },
     "2420": {
@@ -562,14 +587,26 @@
     "2431": {
       "title": "bip360: note the tapscript sigops budget difference and leaf version 0x50",
       "state": "open",
-      "updated_at": "2026-12-21T05:11:37Z",
+      "updated_at": "2026-12-22T13:15:27Z",
       "url": "https://github.com/bitcoin/bips/pull/2431"
     },
     "2430": {
       "title": "bip360: harden p2mr.py structure checks and empty expectations",
       "state": "open",
-      "updated_at": "2026-12-21T05:11:34Z",
+      "updated_at": "2026-12-22T05:19:09Z",
       "url": "https://github.com/bitcoin/bips/pull/2430"
+    },
+    "2435": {
+      "title": "BIP Draft: Scoped Authorization Delegation for P2MR",
+      "state": "open",
+      "updated_at": "2026-12-22T14:42:31Z",
+      "url": "https://github.com/bitcoin/bips/pull/2435"
+    },
+    "2434": {
+      "title": "Add draft BIP: Post-Quantum Migration Safety Envelope (MSE-1)",
+      "state": "open",
+      "updated_at": "2026-12-22T11:24:23Z",
+      "url": "https://github.com/bitcoin/bips/pull/2434"
     }
   },
   "shrincs_commits": [
@@ -688,7 +725,7 @@
     "108": {
       "title": "Clarify Merkle state proofs",
       "state": "open",
-      "updated_at": "2026-12-14T19:03:17Z",
+      "updated_at": "2026-12-22T00:50:49Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/108"
     },
     "127": {
@@ -946,7 +983,7 @@
     "210": {
       "title": "Add stateful verification performance tests",
       "state": "open",
-      "updated_at": "2026-12-18T18:57:52Z",
+      "updated_at": "2026-12-22T12:50:43Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/210"
     },
     "212": {
@@ -982,7 +1019,7 @@
     "227": {
       "title": "jeremy: permit pseudorandom derivation of the keygen seed",
       "state": "open",
-      "updated_at": "2026-12-21T11:02:58Z",
+      "updated_at": "2026-12-21T18:51:27Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/227"
     },
     "224": {
@@ -1140,7 +1177,23 @@
     "urn:uuid:c0e0634e-0b59-2842-14c4-01d5bbbe2d0d",
     "urn:uuid:ba657bfc-fecf-acde-e1aa-acb05db9c8d6",
     "urn:uuid:034f015c-b6a0-560b-b85a-53bb03f6e7a6",
-    "urn:uuid:d1f35ece-3187-b0fb-dd73-1a307ebff568"
+    "urn:uuid:d1f35ece-3187-b0fb-dd73-1a307ebff568",
+    "urn:uuid:1554244f-1bf0-7a17-38e3-df44e2014a05",
+    "urn:uuid:45663273-b234-d0b0-bd64-d982c14c86a1",
+    "urn:uuid:33848445-675a-e66a-522a-ea3545c91942",
+    "urn:uuid:99c25891-174d-16fb-28f4-f56155222759",
+    "urn:uuid:edb4f7ef-a3ce-6f3d-d593-4a3c0deee963",
+    "urn:uuid:0f781e03-956b-aa25-8a5f-a594efe7fdc2",
+    "urn:uuid:90e001e9-9291-e4a6-b870-6d3f49f2763f",
+    "urn:uuid:0604fce0-42dc-4929-a775-09ea24dfe65a",
+    "urn:uuid:a651ab0d-bfff-dc3e-18ca-64117a223aec",
+    "urn:uuid:6e2c7003-b69c-c12f-88c6-bd61fcbe5b1b",
+    "urn:uuid:9d49b965-00b6-065f-7845-42c4bdd89dde",
+    "urn:uuid:9c380430-80c7-850c-654f-95cc6d733a29",
+    "urn:uuid:98994e61-3c43-c0c2-cb3d-a4357b58cf78",
+    "urn:uuid:e3f7b802-b9f0-4fa5-4abd-133fa6da6a3a",
+    "urn:uuid:8e090804-8971-ce56-f9aa-fdfb52958834",
+    "urn:uuid:9ea37025-6342-0cb3-e08e-b69e6fba1809"
   ],
-  "last_checked_utc": "2026-12-21T17:50:36Z"
+  "last_checked_utc": "2026-12-22T15:48:00Z"
 }

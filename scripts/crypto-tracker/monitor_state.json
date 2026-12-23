@@ -41,8 +41,7 @@
       "title": "Joint statement on post-quantum signature prioritization",
       "url": "https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166",
       "posts_count": 9,
-      "last_posted_at": "2026-12-22T12:20:51.582Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-22T12:20:51.582Z"
     },
     "3228": {
       "id": "3228",
@@ -220,8 +219,8 @@
       "id": "3588",
       "title": "Why Bitcoin needs to move off secp256k1 quickly",
       "url": "https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588",
-      "posts_count": 84,
-      "last_posted_at": "2026-12-19T21:25:44.048Z",
+      "posts_count": 85,
+      "last_posted_at": "2026-12-22T19:03:18.342Z",
       "delta_posts": 1
     },
     "3607": {
@@ -242,8 +241,9 @@
       "id": "3654",
       "title": "Subject: Question About the Technical Direction of Bitcoin’s Post-Quantum Upgrade",
       "url": "https://delvingbitcoin.org/t/subject-question-about-the-technical-direction-of-bitcoin-s-post-quantum-upgrade/3654",
-      "posts_count": 6,
-      "last_posted_at": "2026-12-16T20:16:07.815Z"
+      "posts_count": 7,
+      "last_posted_at": "2026-12-23T13:58:15.933Z",
+      "delta_posts": 1
     },
     "3650": {
       "id": "3650",
@@ -287,8 +287,7 @@
       "title": "Quality Assurance in Bitcoin's Post-Quantum Efforts",
       "url": "https://delvingbitcoin.org/t/quality-assurance-in-bitcoins-post-quantum-efforts/3709",
       "posts_count": 7,
-      "last_posted_at": "2026-12-22T13:59:40.371Z",
-      "delta_posts": 4
+      "last_posted_at": "2026-12-22T13:59:40.371Z"
     },
     "3703": {
       "id": "3703",
@@ -343,8 +342,8 @@
       "id": "3789",
       "title": "Waystone: Bitcoin cryptography upgrade proposal",
       "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
-      "posts_count": 145,
-      "last_posted_at": "2026-12-22T14:12:06.370Z",
+      "posts_count": 160,
+      "last_posted_at": "2026-12-23T15:35:55.701Z",
       "delta_posts": 15
     },
     "3810": {
@@ -366,16 +365,17 @@
       "id": "3809",
       "title": "SHRINCS Signing Performance on Hardware Wallets",
       "url": "https://delvingbitcoin.org/t/shrincs-signing-performance-on-hardware-wallets/3809",
-      "posts_count": 1,
-      "last_posted_at": "2026-12-18T19:15:45.603Z"
+      "posts_count": 2,
+      "last_posted_at": "2026-12-23T13:19:21.628Z",
+      "delta_posts": 1
     },
     "3835": {
       "id": "3835",
       "title": "Hashstone: Hashcover + P-521",
       "url": "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
-      "posts_count": 214,
-      "last_posted_at": "2026-12-22T15:00:36.883Z",
-      "delta_posts": 168
+      "posts_count": 242,
+      "last_posted_at": "2026-12-23T12:19:56.186Z",
+      "delta_posts": 28
     },
     "3838": {
       "id": "3838",
@@ -389,17 +389,16 @@
       "id": "3867",
       "title": "Bitcoin quantum upgrade",
       "url": "https://delvingbitcoin.org/t/bitcoin-quantum-upgrade/3867",
-      "posts_count": 7,
-      "last_posted_at": "2026-12-22T00:49:51.789Z",
-      "delta_posts": 2
+      "posts_count": 10,
+      "last_posted_at": "2026-12-23T14:23:26.247Z",
+      "delta_posts": 3
     },
     "3881": {
       "id": "3881",
       "title": "Fixed-SHRINCS-key with HD-ECC keys: good combo for HD and PQ?",
       "url": "https://delvingbitcoin.org/t/fixed-shrincs-key-with-hd-ecc-keys-good-combo-for-hd-and-pq/3881",
       "posts_count": 6,
-      "last_posted_at": "2026-12-22T13:05:54.882Z",
-      "delta_posts": 4
+      "last_posted_at": "2026-12-22T13:05:54.882Z"
     },
     "3885": {
       "id": "3885",
@@ -433,15 +432,17 @@
       "id": "3942",
       "title": "Washstone: secp160k1/192k1 canary wallets for pre-quantum alignment",
       "url": "https://delvingbitcoin.org/t/washstone-secp160k1-192k1-canary-wallets-for-pre-quantum-alignment/3942",
-      "posts_count": 1,
-      "last_posted_at": "2026-12-22T12:47:22.987Z"
+      "posts_count": 4,
+      "last_posted_at": "2026-12-23T14:43:42.862Z",
+      "delta_posts": 3
     },
     "3921": {
       "id": "3921",
       "title": "Hybrid Post-Quantum BOLT 8",
       "url": "https://delvingbitcoin.org/t/hybrid-post-quantum-bolt-8/3921",
-      "posts_count": 1,
-      "last_posted_at": "2026-12-22T05:56:25.988Z"
+      "posts_count": 2,
+      "last_posted_at": "2026-12-22T18:17:14.234Z",
+      "delta_posts": 1
     },
     "3898": {
       "id": "3898",
@@ -449,6 +450,41 @@
       "url": "https://delvingbitcoin.org/t/security-cryptographic-design-considerations-for-pq-ai/3898",
       "posts_count": 1,
       "last_posted_at": "2026-12-21T19:29:25.401Z"
+    },
+    "3977": {
+      "id": "3977",
+      "title": "How much of the UTXO set could pay for its own SHRINCS spend?",
+      "url": "https://delvingbitcoin.org/t/how-much-of-the-utxo-set-could-pay-for-its-own-shrincs-spend/3977",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-23T02:58:45.345Z"
+    },
+    "3967": {
+      "id": "3967",
+      "title": "Waycover: a stricter P2MR wallet default for the next few years",
+      "url": "https://delvingbitcoin.org/t/waycover-a-stricter-p2mr-wallet-default-for-the-next-few-years/3967",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-22T21:42:54.631Z"
+    },
+    "3958": {
+      "id": "3958",
+      "title": "Bitcoin Quantum Parachute (BQP): a dormant emergency plan for the quantum transition",
+      "url": "https://delvingbitcoin.org/t/bitcoin-quantum-parachute-bqp-a-dormant-emergency-plan-for-the-quantum-transition/3958",
+      "posts_count": 3,
+      "last_posted_at": "2026-12-22T20:02:31.480Z"
+    },
+    "3953": {
+      "id": "3953",
+      "title": "Freestone: opt-in Tripwire per leaf on top of Hashstone?",
+      "url": "https://delvingbitcoin.org/t/freestone-opt-in-tripwire-per-leaf-on-top-of-hashstone/3953",
+      "posts_count": 2,
+      "last_posted_at": "2026-12-22T19:01:26.491Z"
+    },
+    "3951": {
+      "id": "3951",
+      "title": "Exact blockspace lower bounds for mainnet P2MR migration (block 961,000 census)",
+      "url": "https://delvingbitcoin.org/t/exact-blockspace-lower-bounds-for-mainnet-p2mr-migration-block-961-000-census/3951",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-22T16:01:39.699Z"
     }
   },
   "github_bips_prs": {
@@ -515,13 +551,13 @@
     "2407": {
       "title": "BIP 363: SHRINCS: a hash-based semi-stateful signature scheme",
       "state": "open",
-      "updated_at": "2026-12-20T00:47:54Z",
+      "updated_at": "2026-12-22T19:18:48Z",
       "url": "https://github.com/bitcoin/bips/pull/2407"
     },
     "2408": {
       "title": "bip360: Allow empty leaf scripts, bound sibling depth of leaves, and make depth a required parameter",
       "state": "open",
-      "updated_at": "2026-12-15T03:32:58Z",
+      "updated_at": "2026-12-23T00:52:47Z",
       "url": "https://github.com/bitcoin/bips/pull/2408"
     },
     "2394": {
@@ -593,7 +629,7 @@
     "2430": {
       "title": "bip360: harden p2mr.py structure checks and empty expectations",
       "state": "open",
-      "updated_at": "2026-12-22T05:19:09Z",
+      "updated_at": "2026-12-22T19:08:35Z",
       "url": "https://github.com/bitcoin/bips/pull/2430"
     },
     "2435": {
@@ -607,6 +643,12 @@
       "state": "open",
       "updated_at": "2026-12-22T11:24:23Z",
       "url": "https://github.com/bitcoin/bips/pull/2434"
+    },
+    "2437": {
+      "title": "BIP 77: add optional post-quantum encryption",
+      "state": "open",
+      "updated_at": "2026-12-23T00:28:01Z",
+      "url": "https://github.com/bitcoin/bips/pull/2437"
     }
   },
   "shrincs_commits": [
@@ -677,7 +719,17 @@
     "cf793b6d9458a4ca55bbd45a6a258865f5ca0529",
     "d54de6e368a2b4236dc93763070e85fc60a62c10",
     "42ab497420e5319e35835c2b38a4ed91e70346d1",
-    "72c56c18557e030ac49fe7ade8ba054685540d03"
+    "72c56c18557e030ac49fe7ade8ba054685540d03",
+    "c3463bb30f47abd56b6f998a996941c9cb72f8ca",
+    "d28a84eba009afd787511aca765f4c07f76848ea",
+    "2e2c8853fd9a31bcd5181f53f21d61cf80fff699",
+    "7ff87f79f101a91352a7fcd318c2282742797ec4",
+    "b5759cbf4a1af712607a6c5c63658163c55c9b7c",
+    "5cdc6f1e2cd8d3e8b491a09e8342c2bce496f8fb",
+    "a340d130ee09d8978c625b5de319dc63717e733d",
+    "ec456b9011056b5e9045d92a22477df9d1265b2b",
+    "bcdd758438ff33a07984ecca7d406f3b91c327e6",
+    "56e24e31ad9d62ff1835130ae0b685f4da84dd3c"
   ],
   "shrincs_prs": {
     "141": {
@@ -724,8 +776,8 @@
     },
     "108": {
       "title": "Clarify Merkle state proofs",
-      "state": "open",
-      "updated_at": "2026-12-22T00:50:49Z",
+      "state": "closed",
+      "updated_at": "2026-12-23T14:40:06Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/108"
     },
     "127": {
@@ -797,7 +849,7 @@
     "59": {
       "title": "Cache Management",
       "state": "open",
-      "updated_at": "2026-12-13T03:34:35Z",
+      "updated_at": "2026-12-23T14:41:45Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/59"
     },
     "158": {
@@ -981,9 +1033,9 @@
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/209"
     },
     "210": {
-      "title": "Add stateful verification performance tests",
-      "state": "open",
-      "updated_at": "2026-12-22T12:50:43Z",
+      "title": "test: check the stateful verification cost against the model",
+      "state": "closed",
+      "updated_at": "2026-12-23T15:01:39Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/210"
     },
     "212": {
@@ -1007,13 +1059,13 @@
     "217": {
       "title": "test: check generated test vectors against committed fingerprints",
       "state": "open",
-      "updated_at": "2026-12-19T12:40:38Z",
+      "updated_at": "2026-12-23T13:55:15Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/217"
     },
     "228": {
       "title": "impl: reject non-buffer sha256 inputs and check stateless sig length early",
-      "state": "open",
-      "updated_at": "2026-12-21T11:48:13Z",
+      "state": "closed",
+      "updated_at": "2026-12-23T13:50:28Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/228"
     },
     "227": {
@@ -1024,21 +1076,33 @@
     },
     "224": {
       "title": "docs: clarify which hash functions return 16 bytes",
-      "state": "open",
-      "updated_at": "2026-12-20T13:02:38Z",
+      "state": "closed",
+      "updated_at": "2026-12-23T14:12:01Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/224"
     },
     "223": {
       "title": "test: check that long-message signing uses the stateful path",
-      "state": "open",
-      "updated_at": "2026-12-20T12:59:56Z",
+      "state": "closed",
+      "updated_at": "2026-12-23T14:04:49Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/223"
     },
     "222": {
       "title": "tests: pass explicit byteorder to int.to_bytes in test_addresses",
-      "state": "open",
-      "updated_at": "2026-12-20T09:06:18Z",
+      "state": "closed",
+      "updated_at": "2026-12-23T14:45:04Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/222"
+    },
+    "213": {
+      "title": "impl: check the stateless digest prefix fits",
+      "state": "closed",
+      "updated_at": "2026-12-23T14:23:35Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/213"
+    },
+    "214": {
+      "title": "test: check that both WOTS-TW message maps agree",
+      "state": "closed",
+      "updated_at": "2026-12-23T14:22:03Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/214"
     }
   },
   "bitcoindev_ids": [
@@ -1193,7 +1257,13 @@
     "urn:uuid:98994e61-3c43-c0c2-cb3d-a4357b58cf78",
     "urn:uuid:e3f7b802-b9f0-4fa5-4abd-133fa6da6a3a",
     "urn:uuid:8e090804-8971-ce56-f9aa-fdfb52958834",
-    "urn:uuid:9ea37025-6342-0cb3-e08e-b69e6fba1809"
+    "urn:uuid:9ea37025-6342-0cb3-e08e-b69e6fba1809",
+    "urn:uuid:b95bac52-a5e4-96e5-edad-87ad915aca10",
+    "urn:uuid:56f4c73e-c6e8-bcb3-7261-6cfe02acd385",
+    "urn:uuid:2a9bdd35-2ba0-9ffa-5003-587172d4366c",
+    "urn:uuid:b03613b6-bd77-d525-43b2-787a47e6394e",
+    "urn:uuid:f6c6e14b-f9da-cac8-70fe-94dccd201ca8",
+    "urn:uuid:3bf9697a-9156-7800-564e-b9b0710d2b54"
   ],
-  "last_checked_utc": "2026-12-22T15:48:00Z"
+  "last_checked_utc": "2026-12-23T15:43:05Z"
 }

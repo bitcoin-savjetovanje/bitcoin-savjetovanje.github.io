@@ -117,8 +117,9 @@
       "id": "3446",
       "title": "Empirical Block-Space & Latency Benchmarks for Post-Quantum Signatures Under BIP-360 Depth-1 P2MR (Reproducible Offline Rust CLI)",
       "url": "https://delvingbitcoin.org/t/empirical-block-space-latency-benchmarks-for-post-quantum-signatures-under-bip-360-depth-1-p2mr-reproducible-offline-rust-cli/3446",
-      "posts_count": 28,
-      "last_posted_at": "2026-12-17T17:22:15.765Z"
+      "posts_count": 29,
+      "last_posted_at": "2026-12-23T18:49:22.875Z",
+      "delta_posts": 1
     },
     "3454": {
       "id": "3454",
@@ -182,9 +183,9 @@
       "id": "3575",
       "title": "Hybrid Post Quantum Lightning Channels",
       "url": "https://delvingbitcoin.org/t/hybrid-post-quantum-lightning-channels/3575",
-      "posts_count": 2,
-      "last_posted_at": "2026-12-15T03:59:45.660Z",
-      "delta_posts": 1
+      "posts_count": 4,
+      "last_posted_at": "2026-12-24T12:45:19.936Z",
+      "delta_posts": 2
     },
     "3571": {
       "id": "3571",
@@ -220,8 +221,7 @@
       "title": "Why Bitcoin needs to move off secp256k1 quickly",
       "url": "https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588",
       "posts_count": 85,
-      "last_posted_at": "2026-12-22T19:03:18.342Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-22T19:03:18.342Z"
     },
     "3607": {
       "id": "3607",
@@ -242,8 +242,7 @@
       "title": "Subject: Question About the Technical Direction of Bitcoin’s Post-Quantum Upgrade",
       "url": "https://delvingbitcoin.org/t/subject-question-about-the-technical-direction-of-bitcoin-s-post-quantum-upgrade/3654",
       "posts_count": 7,
-      "last_posted_at": "2026-12-23T13:58:15.933Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-23T13:58:15.933Z"
     },
     "3650": {
       "id": "3650",
@@ -342,9 +341,9 @@
       "id": "3789",
       "title": "Waystone: Bitcoin cryptography upgrade proposal",
       "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
-      "posts_count": 160,
-      "last_posted_at": "2026-12-23T15:35:55.701Z",
-      "delta_posts": 15
+      "posts_count": 164,
+      "last_posted_at": "2026-12-24T06:04:53.635Z",
+      "delta_posts": 4
     },
     "3810": {
       "id": "3810",
@@ -365,17 +364,17 @@
       "id": "3809",
       "title": "SHRINCS Signing Performance on Hardware Wallets",
       "url": "https://delvingbitcoin.org/t/shrincs-signing-performance-on-hardware-wallets/3809",
-      "posts_count": 2,
-      "last_posted_at": "2026-12-23T13:19:21.628Z",
+      "posts_count": 3,
+      "last_posted_at": "2026-12-23T20:28:14.575Z",
       "delta_posts": 1
     },
     "3835": {
       "id": "3835",
       "title": "Hashstone: Hashcover + P-521",
       "url": "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
-      "posts_count": 242,
-      "last_posted_at": "2026-12-23T12:19:56.186Z",
-      "delta_posts": 28
+      "posts_count": 244,
+      "last_posted_at": "2026-12-24T14:12:56.638Z",
+      "delta_posts": 2
     },
     "3838": {
       "id": "3838",
@@ -389,9 +388,9 @@
       "id": "3867",
       "title": "Bitcoin quantum upgrade",
       "url": "https://delvingbitcoin.org/t/bitcoin-quantum-upgrade/3867",
-      "posts_count": 10,
-      "last_posted_at": "2026-12-23T14:23:26.247Z",
-      "delta_posts": 3
+      "posts_count": 11,
+      "last_posted_at": "2026-12-23T17:22:59.450Z",
+      "delta_posts": 1
     },
     "3881": {
       "id": "3881",
@@ -433,15 +432,14 @@
       "title": "Washstone: secp160k1/192k1 canary wallets for pre-quantum alignment",
       "url": "https://delvingbitcoin.org/t/washstone-secp160k1-192k1-canary-wallets-for-pre-quantum-alignment/3942",
       "posts_count": 4,
-      "last_posted_at": "2026-12-23T14:43:42.862Z",
-      "delta_posts": 3
+      "last_posted_at": "2026-12-23T14:43:42.862Z"
     },
     "3921": {
       "id": "3921",
       "title": "Hybrid Post-Quantum BOLT 8",
       "url": "https://delvingbitcoin.org/t/hybrid-post-quantum-bolt-8/3921",
-      "posts_count": 2,
-      "last_posted_at": "2026-12-22T18:17:14.234Z",
+      "posts_count": 3,
+      "last_posted_at": "2026-12-24T04:31:29.214Z",
       "delta_posts": 1
     },
     "3898": {
@@ -476,8 +474,9 @@
       "id": "3953",
       "title": "Freestone: opt-in Tripwire per leaf on top of Hashstone?",
       "url": "https://delvingbitcoin.org/t/freestone-opt-in-tripwire-per-leaf-on-top-of-hashstone/3953",
-      "posts_count": 2,
-      "last_posted_at": "2026-12-22T19:01:26.491Z"
+      "posts_count": 3,
+      "last_posted_at": "2026-12-23T19:05:15.931Z",
+      "delta_posts": 1
     },
     "3951": {
       "id": "3951",
@@ -485,6 +484,27 @@
       "url": "https://delvingbitcoin.org/t/exact-blockspace-lower-bounds-for-mainnet-p2mr-migration-block-961-000-census/3951",
       "posts_count": 1,
       "last_posted_at": "2026-12-22T16:01:39.699Z"
+    },
+    "3995": {
+      "id": "3995",
+      "title": "Implementing Opt-In Tripwire via UTXO Existence (`OP_UTXOEXISTS` / Canary Outpoints)",
+      "url": "https://delvingbitcoin.org/t/implementing-opt-in-tripwire-via-utxo-existence-op-utxoexists-canary-outpoints/3995",
+      "posts_count": 4,
+      "last_posted_at": "2026-12-24T15:17:04.048Z"
+    },
+    "3997": {
+      "id": "3997",
+      "title": "Satp521d1: a transparently generated replacement for P-521 in Hashstone and Waystone",
+      "url": "https://delvingbitcoin.org/t/satp521d1-a-transparently-generated-replacement-for-p-521-in-hashstone-and-waystone/3997",
+      "posts_count": 6,
+      "last_posted_at": "2026-12-24T06:33:10.812Z"
+    },
+    "3992": {
+      "id": "3992",
+      "title": "JPEG-resistance bounds for PQ witness data: ML-DSA-65, SLH-DSA-128f and SHRINCS, with a consensus-verifiable ML-DSA public-key check",
+      "url": "https://delvingbitcoin.org/t/jpeg-resistance-bounds-for-pq-witness-data-ml-dsa-65-slh-dsa-128f-and-shrincs-with-a-consensus-verifiable-ml-dsa-public-key-check/3992",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-23T16:18:11.707Z"
     }
   },
   "github_bips_prs": {
@@ -551,13 +571,13 @@
     "2407": {
       "title": "BIP 363: SHRINCS: a hash-based semi-stateful signature scheme",
       "state": "open",
-      "updated_at": "2026-12-22T19:18:48Z",
+      "updated_at": "2026-12-24T12:55:54Z",
       "url": "https://github.com/bitcoin/bips/pull/2407"
     },
     "2408": {
-      "title": "bip360: Allow empty leaf scripts, bound sibling depth of leaves, and make depth a required parameter",
+      "title": "bip360: make depth a required parameter in `compute_merkle_root`",
       "state": "open",
-      "updated_at": "2026-12-23T00:52:47Z",
+      "updated_at": "2026-12-24T03:40:44Z",
       "url": "https://github.com/bitcoin/bips/pull/2408"
     },
     "2394": {
@@ -629,13 +649,13 @@
     "2430": {
       "title": "bip360: harden p2mr.py structure checks and empty expectations",
       "state": "open",
-      "updated_at": "2026-12-22T19:08:35Z",
+      "updated_at": "2026-12-24T09:49:08Z",
       "url": "https://github.com/bitcoin/bips/pull/2430"
     },
     "2435": {
       "title": "BIP Draft: Scoped Authorization Delegation for P2MR",
       "state": "open",
-      "updated_at": "2026-12-22T14:42:31Z",
+      "updated_at": "2026-12-24T08:18:31Z",
       "url": "https://github.com/bitcoin/bips/pull/2435"
     },
     "2434": {
@@ -647,7 +667,7 @@
     "2437": {
       "title": "BIP 77: add optional post-quantum encryption",
       "state": "open",
-      "updated_at": "2026-12-23T00:28:01Z",
+      "updated_at": "2026-12-23T22:27:28Z",
       "url": "https://github.com/bitcoin/bips/pull/2437"
     }
   },
@@ -729,7 +749,12 @@
     "a340d130ee09d8978c625b5de319dc63717e733d",
     "ec456b9011056b5e9045d92a22477df9d1265b2b",
     "bcdd758438ff33a07984ecca7d406f3b91c327e6",
-    "56e24e31ad9d62ff1835130ae0b685f4da84dd3c"
+    "56e24e31ad9d62ff1835130ae0b685f4da84dd3c",
+    "8d8bbcb83a582d1f9363771ac9b9fcf1647a5f3d",
+    "dfc45086c920748175e4bd1c92fb6e7aa50b7ab0",
+    "e653f0db1b266b8532b194e319fcf8133f12c33f",
+    "0abff2b7e7d3accab0f2c63d85cd166d16a94405",
+    "f1af5a76edaec3dc7330bad2a237c08b0f78fc1b"
   ],
   "shrincs_prs": {
     "141": {
@@ -777,7 +802,7 @@
     "108": {
       "title": "Clarify Merkle state proofs",
       "state": "closed",
-      "updated_at": "2026-12-23T14:40:06Z",
+      "updated_at": "2026-12-24T02:18:23Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/108"
     },
     "127": {
@@ -867,7 +892,7 @@
     "82": {
       "title": "Easy formalization 2",
       "state": "closed",
-      "updated_at": "2026-12-10T16:53:06Z",
+      "updated_at": "2026-12-23T16:07:17Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/82"
     },
     "159": {
@@ -1069,9 +1094,9 @@
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/228"
     },
     "227": {
-      "title": "jeremy: permit pseudorandom derivation of the keygen seed",
-      "state": "open",
-      "updated_at": "2026-12-21T18:51:27Z",
+      "title": "require a cryptographically random keygen seed",
+      "state": "closed",
+      "updated_at": "2026-12-23T18:19:15Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/227"
     },
     "224": {
@@ -1103,6 +1128,36 @@
       "state": "closed",
       "updated_at": "2026-12-23T14:22:03Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/214"
+    },
+    "231": {
+      "title": "Count the top-layer XMSS root in the stateless signing cost",
+      "state": "open",
+      "updated_at": "2026-12-23T19:46:03Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/231"
+    },
+    "98": {
+      "title": "Remove shrincs_extract_pubkey, only called in tests",
+      "state": "closed",
+      "updated_at": "2026-12-23T16:07:40Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/98"
+    },
+    "96": {
+      "title": "Align SHRINCS function documentation with the code",
+      "state": "closed",
+      "updated_at": "2026-12-23T16:07:38Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/96"
+    },
+    "99": {
+      "title": "Document SHRINCS public key extraction",
+      "state": "closed",
+      "updated_at": "2026-12-23T16:07:22Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/99"
+    },
+    "154": {
+      "title": "Require the smallest valid WOTS+C grinding counter",
+      "state": "closed",
+      "updated_at": "2026-12-23T16:07:18Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/154"
     }
   },
   "bitcoindev_ids": [
@@ -1263,7 +1318,13 @@
     "urn:uuid:2a9bdd35-2ba0-9ffa-5003-587172d4366c",
     "urn:uuid:b03613b6-bd77-d525-43b2-787a47e6394e",
     "urn:uuid:f6c6e14b-f9da-cac8-70fe-94dccd201ca8",
-    "urn:uuid:3bf9697a-9156-7800-564e-b9b0710d2b54"
+    "urn:uuid:3bf9697a-9156-7800-564e-b9b0710d2b54",
+    "urn:uuid:c94731e4-bf59-5cf9-89f8-68b325e2e87e",
+    "urn:uuid:e48b52a4-bcfe-06ea-269c-a3bb7ede189c",
+    "urn:uuid:44329993-8a2d-1e27-2b66-5252d2ea25f7",
+    "urn:uuid:9b8a9897-dba0-6345-063f-9d9d7f90a18b",
+    "urn:uuid:a1ea7893-3ab0-c43b-d97e-82a0ab3b5f04",
+    "urn:uuid:88ed02c4-9a65-93ef-e340-2e61153d1cd5"
   ],
-  "last_checked_utc": "2026-12-23T15:43:05Z"
+  "last_checked_utc": "2026-12-24T15:38:21Z"
 }

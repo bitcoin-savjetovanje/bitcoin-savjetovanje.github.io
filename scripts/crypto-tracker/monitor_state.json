@@ -118,8 +118,7 @@
       "title": "Empirical Block-Space & Latency Benchmarks for Post-Quantum Signatures Under BIP-360 Depth-1 P2MR (Reproducible Offline Rust CLI)",
       "url": "https://delvingbitcoin.org/t/empirical-block-space-latency-benchmarks-for-post-quantum-signatures-under-bip-360-depth-1-p2mr-reproducible-offline-rust-cli/3446",
       "posts_count": 29,
-      "last_posted_at": "2026-12-23T18:49:22.875Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-23T18:49:22.875Z"
     },
     "3454": {
       "id": "3454",
@@ -184,8 +183,7 @@
       "title": "Hybrid Post Quantum Lightning Channels",
       "url": "https://delvingbitcoin.org/t/hybrid-post-quantum-lightning-channels/3575",
       "posts_count": 4,
-      "last_posted_at": "2026-12-24T12:45:19.936Z",
-      "delta_posts": 2
+      "last_posted_at": "2026-12-24T12:45:19.936Z"
     },
     "3571": {
       "id": "3571",
@@ -327,8 +325,9 @@
       "id": "3754",
       "title": "CRABS: An idea for dealerless coalition signatures for SHRINCS",
       "url": "https://delvingbitcoin.org/t/crabs-an-idea-for-dealerless-coalition-signatures-for-shrincs/3754",
-      "posts_count": 6,
-      "last_posted_at": "2026-12-17T19:01:16.810Z"
+      "posts_count": 7,
+      "last_posted_at": "2026-12-24T15:38:14.305Z",
+      "delta_posts": 1
     },
     "3757": {
       "id": "3757",
@@ -341,9 +340,9 @@
       "id": "3789",
       "title": "Waystone: Bitcoin cryptography upgrade proposal",
       "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
-      "posts_count": 164,
-      "last_posted_at": "2026-12-24T06:04:53.635Z",
-      "delta_posts": 4
+      "posts_count": 235,
+      "last_posted_at": "2026-12-25T14:32:25.999Z",
+      "delta_posts": 71
     },
     "3810": {
       "id": "3810",
@@ -365,16 +364,15 @@
       "title": "SHRINCS Signing Performance on Hardware Wallets",
       "url": "https://delvingbitcoin.org/t/shrincs-signing-performance-on-hardware-wallets/3809",
       "posts_count": 3,
-      "last_posted_at": "2026-12-23T20:28:14.575Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-23T20:28:14.575Z"
     },
     "3835": {
       "id": "3835",
       "title": "Hashstone: Hashcover + P-521",
       "url": "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
-      "posts_count": 244,
-      "last_posted_at": "2026-12-24T14:12:56.638Z",
-      "delta_posts": 2
+      "posts_count": 248,
+      "last_posted_at": "2026-12-24T20:31:38.965Z",
+      "delta_posts": 4
     },
     "3838": {
       "id": "3838",
@@ -389,8 +387,7 @@
       "title": "Bitcoin quantum upgrade",
       "url": "https://delvingbitcoin.org/t/bitcoin-quantum-upgrade/3867",
       "posts_count": 11,
-      "last_posted_at": "2026-12-23T17:22:59.450Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-23T17:22:59.450Z"
     },
     "3881": {
       "id": "3881",
@@ -439,8 +436,7 @@
       "title": "Hybrid Post-Quantum BOLT 8",
       "url": "https://delvingbitcoin.org/t/hybrid-post-quantum-bolt-8/3921",
       "posts_count": 3,
-      "last_posted_at": "2026-12-24T04:31:29.214Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-24T04:31:29.214Z"
     },
     "3898": {
       "id": "3898",
@@ -475,8 +471,7 @@
       "title": "Freestone: opt-in Tripwire per leaf on top of Hashstone?",
       "url": "https://delvingbitcoin.org/t/freestone-opt-in-tripwire-per-leaf-on-top-of-hashstone/3953",
       "posts_count": 3,
-      "last_posted_at": "2026-12-23T19:05:15.931Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-23T19:05:15.931Z"
     },
     "3951": {
       "id": "3951",
@@ -489,14 +484,15 @@
       "id": "3995",
       "title": "Implementing Opt-In Tripwire via UTXO Existence (`OP_UTXOEXISTS` / Canary Outpoints)",
       "url": "https://delvingbitcoin.org/t/implementing-opt-in-tripwire-via-utxo-existence-op-utxoexists-canary-outpoints/3995",
-      "posts_count": 4,
-      "last_posted_at": "2026-12-24T15:17:04.048Z"
+      "posts_count": 5,
+      "last_posted_at": "2026-12-25T05:30:35.274Z",
+      "delta_posts": 1
     },
     "3997": {
       "id": "3997",
       "title": "Satp521d1: a transparently generated replacement for P-521 in Hashstone and Waystone",
       "url": "https://delvingbitcoin.org/t/satp521d1-a-transparently-generated-replacement-for-p-521-in-hashstone-and-waystone/3997",
-      "posts_count": 6,
+      "posts_count": 5,
       "last_posted_at": "2026-12-24T06:33:10.812Z"
     },
     "3992": {
@@ -571,13 +567,13 @@
     "2407": {
       "title": "BIP 363: SHRINCS: a hash-based semi-stateful signature scheme",
       "state": "open",
-      "updated_at": "2026-12-24T12:55:54Z",
+      "updated_at": "2026-12-25T05:02:13Z",
       "url": "https://github.com/bitcoin/bips/pull/2407"
     },
     "2408": {
       "title": "bip360: make depth a required parameter in `compute_merkle_root`",
       "state": "open",
-      "updated_at": "2026-12-24T03:40:44Z",
+      "updated_at": "2026-12-24T20:46:59Z",
       "url": "https://github.com/bitcoin/bips/pull/2408"
     },
     "2394": {
@@ -643,13 +639,13 @@
     "2431": {
       "title": "bip360: note the tapscript sigops budget difference and leaf version 0x50",
       "state": "open",
-      "updated_at": "2026-12-22T13:15:27Z",
+      "updated_at": "2026-12-24T20:24:32Z",
       "url": "https://github.com/bitcoin/bips/pull/2431"
     },
     "2430": {
       "title": "bip360: harden p2mr.py structure checks and empty expectations",
       "state": "open",
-      "updated_at": "2026-12-24T09:49:08Z",
+      "updated_at": "2026-12-24T23:45:55Z",
       "url": "https://github.com/bitcoin/bips/pull/2430"
     },
     "2435": {
@@ -661,7 +657,7 @@
     "2434": {
       "title": "Add draft BIP: Post-Quantum Migration Safety Envelope (MSE-1)",
       "state": "open",
-      "updated_at": "2026-12-22T11:24:23Z",
+      "updated_at": "2026-12-24T22:41:10Z",
       "url": "https://github.com/bitcoin/bips/pull/2434"
     },
     "2437": {
@@ -1158,6 +1154,12 @@
       "state": "closed",
       "updated_at": "2026-12-23T16:07:18Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/154"
+    },
+    "232": {
+      "title": "test: reject a valid public key with trailing bytes",
+      "state": "open",
+      "updated_at": "2026-12-24T19:25:30Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/232"
     }
   },
   "bitcoindev_ids": [
@@ -1324,7 +1326,8 @@
     "urn:uuid:44329993-8a2d-1e27-2b66-5252d2ea25f7",
     "urn:uuid:9b8a9897-dba0-6345-063f-9d9d7f90a18b",
     "urn:uuid:a1ea7893-3ab0-c43b-d97e-82a0ab3b5f04",
-    "urn:uuid:88ed02c4-9a65-93ef-e340-2e61153d1cd5"
+    "urn:uuid:88ed02c4-9a65-93ef-e340-2e61153d1cd5",
+    "urn:uuid:2d35855c-bc88-c703-4e8c-5b3cdc00c505"
   ],
-  "last_checked_utc": "2026-12-24T15:38:21Z"
+  "last_checked_utc": "2026-12-25T15:38:37Z"
 }

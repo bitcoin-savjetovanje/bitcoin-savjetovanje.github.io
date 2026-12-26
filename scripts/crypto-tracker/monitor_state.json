@@ -239,8 +239,9 @@
       "id": "3654",
       "title": "Subject: Question About the Technical Direction of Bitcoin’s Post-Quantum Upgrade",
       "url": "https://delvingbitcoin.org/t/subject-question-about-the-technical-direction-of-bitcoin-s-post-quantum-upgrade/3654",
-      "posts_count": 7,
-      "last_posted_at": "2026-12-23T13:58:15.933Z"
+      "posts_count": 8,
+      "last_posted_at": "2026-12-26T10:09:11.474Z",
+      "delta_posts": 1
     },
     "3650": {
       "id": "3650",
@@ -326,8 +327,7 @@
       "title": "CRABS: An idea for dealerless coalition signatures for SHRINCS",
       "url": "https://delvingbitcoin.org/t/crabs-an-idea-for-dealerless-coalition-signatures-for-shrincs/3754",
       "posts_count": 7,
-      "last_posted_at": "2026-12-24T15:38:14.305Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-24T15:38:14.305Z"
     },
     "3757": {
       "id": "3757",
@@ -340,9 +340,9 @@
       "id": "3789",
       "title": "Waystone: Bitcoin cryptography upgrade proposal",
       "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
-      "posts_count": 235,
-      "last_posted_at": "2026-12-25T14:32:25.999Z",
-      "delta_posts": 71
+      "posts_count": 255,
+      "last_posted_at": "2026-12-26T14:14:39.396Z",
+      "delta_posts": 20
     },
     "3810": {
       "id": "3810",
@@ -363,16 +363,16 @@
       "id": "3809",
       "title": "SHRINCS Signing Performance on Hardware Wallets",
       "url": "https://delvingbitcoin.org/t/shrincs-signing-performance-on-hardware-wallets/3809",
-      "posts_count": 3,
-      "last_posted_at": "2026-12-23T20:28:14.575Z"
+      "posts_count": 4,
+      "last_posted_at": "2026-12-25T19:33:29.321Z",
+      "delta_posts": 1
     },
     "3835": {
       "id": "3835",
       "title": "Hashstone: Hashcover + P-521",
       "url": "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
       "posts_count": 248,
-      "last_posted_at": "2026-12-24T20:31:38.965Z",
-      "delta_posts": 4
+      "last_posted_at": "2026-12-24T20:31:38.965Z"
     },
     "3838": {
       "id": "3838",
@@ -484,9 +484,9 @@
       "id": "3995",
       "title": "Implementing Opt-In Tripwire via UTXO Existence (`OP_UTXOEXISTS` / Canary Outpoints)",
       "url": "https://delvingbitcoin.org/t/implementing-opt-in-tripwire-via-utxo-existence-op-utxoexists-canary-outpoints/3995",
-      "posts_count": 5,
-      "last_posted_at": "2026-12-25T05:30:35.274Z",
-      "delta_posts": 1
+      "posts_count": 9,
+      "last_posted_at": "2026-12-26T11:51:43.121Z",
+      "delta_posts": 4
     },
     "3997": {
       "id": "3997",
@@ -567,7 +567,7 @@
     "2407": {
       "title": "BIP 363: SHRINCS: a hash-based semi-stateful signature scheme",
       "state": "open",
-      "updated_at": "2026-12-25T05:02:13Z",
+      "updated_at": "2026-12-26T02:58:20Z",
       "url": "https://github.com/bitcoin/bips/pull/2407"
     },
     "2408": {
@@ -1160,6 +1160,24 @@
       "state": "open",
       "updated_at": "2026-12-24T19:25:30Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/232"
+    },
+    "235": {
+      "title": "tools: keep the pre-commit hook in LF line endings",
+      "state": "open",
+      "updated_at": "2026-12-25T17:42:10Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/235"
+    },
+    "234": {
+      "title": "test: cover WOTS+C grinding boundaries and exhaustion propagation",
+      "state": "open",
+      "updated_at": "2026-12-25T17:04:44Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/234"
+    },
+    "233": {
+      "title": "tools: reject missing constant markers",
+      "state": "open",
+      "updated_at": "2026-12-25T16:38:10Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/233"
     }
   },
   "bitcoindev_ids": [
@@ -1329,5 +1347,5 @@
     "urn:uuid:88ed02c4-9a65-93ef-e340-2e61153d1cd5",
     "urn:uuid:2d35855c-bc88-c703-4e8c-5b3cdc00c505"
   ],
-  "last_checked_utc": "2026-12-25T15:38:37Z"
+  "last_checked_utc": "2026-12-26T14:51:42Z"
 }

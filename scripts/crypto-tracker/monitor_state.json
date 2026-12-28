@@ -276,8 +276,9 @@
       "id": "3710",
       "title": "Could someone run a paired SHRINCS benchmark on a Jade Plus?",
       "url": "https://delvingbitcoin.org/t/could-someone-run-a-paired-shrincs-benchmark-on-a-jade-plus/3710",
-      "posts_count": 1,
-      "last_posted_at": "2026-12-15T13:06:52.424Z"
+      "posts_count": 2,
+      "last_posted_at": "2026-12-27T21:54:45.407Z",
+      "delta_posts": 1
     },
     "3709": {
       "id": "3709",
@@ -339,9 +340,9 @@
       "id": "3789",
       "title": "Waystone: Bitcoin cryptography upgrade proposal",
       "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
-      "posts_count": 272,
-      "last_posted_at": "2026-12-27T13:29:46.311Z",
-      "delta_posts": 17
+      "posts_count": 296,
+      "last_posted_at": "2026-12-28T17:55:06.257Z",
+      "delta_posts": 24
     },
     "3810": {
       "id": "3810",
@@ -362,16 +363,17 @@
       "id": "3809",
       "title": "SHRINCS Signing Performance on Hardware Wallets",
       "url": "https://delvingbitcoin.org/t/shrincs-signing-performance-on-hardware-wallets/3809",
-      "posts_count": 4,
-      "last_posted_at": "2026-12-25T19:33:29.321Z"
+      "posts_count": 5,
+      "last_posted_at": "2026-12-27T19:37:54.619Z",
+      "delta_posts": 1
     },
     "3835": {
       "id": "3835",
       "title": "Hashstone: Hashcover + P-521",
       "url": "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
-      "posts_count": 259,
-      "last_posted_at": "2026-12-27T13:40:35.810Z",
-      "delta_posts": 11
+      "posts_count": 264,
+      "last_posted_at": "2026-12-28T18:53:43.742Z",
+      "delta_posts": 5
     },
     "3838": {
       "id": "3838",
@@ -385,8 +387,8 @@
       "id": "3867",
       "title": "Bitcoin quantum upgrade",
       "url": "https://delvingbitcoin.org/t/bitcoin-quantum-upgrade/3867",
-      "posts_count": 12,
-      "last_posted_at": "2026-12-26T21:54:56.723Z",
+      "posts_count": 13,
+      "last_posted_at": "2026-12-27T17:37:53.672Z",
       "delta_posts": 1
     },
     "3881": {
@@ -470,8 +472,9 @@
       "id": "3953",
       "title": "Freestone: opt-in Tripwire per leaf on top of Hashstone?",
       "url": "https://delvingbitcoin.org/t/freestone-opt-in-tripwire-per-leaf-on-top-of-hashstone/3953",
-      "posts_count": 3,
-      "last_posted_at": "2026-12-23T19:05:15.931Z"
+      "posts_count": 11,
+      "last_posted_at": "2026-12-28T13:57:27.696Z",
+      "delta_posts": 8
     },
     "3951": {
       "id": "3951",
@@ -485,8 +488,7 @@
       "title": "Implementing Opt-In Tripwire via UTXO Existence (`OP_UTXOEXISTS` / Canary Outpoints)",
       "url": "https://delvingbitcoin.org/t/implementing-opt-in-tripwire-via-utxo-existence-op-utxoexists-canary-outpoints/3995",
       "posts_count": 13,
-      "last_posted_at": "2026-12-27T03:00:04.329Z",
-      "delta_posts": 4
+      "last_posted_at": "2026-12-27T03:00:04.329Z"
     },
     "3997": {
       "id": "3997",
@@ -506,15 +508,38 @@
       "id": "4040",
       "title": "Qsecp512k1: A 512-bit alternative to P-521 for Bitcoin",
       "url": "https://delvingbitcoin.org/t/qsecp512k1-a-512-bit-alternative-to-p-521-for-bitcoin/4040",
-      "posts_count": 6,
-      "last_posted_at": "2026-12-27T14:10:33.798Z"
+      "posts_count": 10,
+      "last_posted_at": "2026-12-28T13:39:05.824Z",
+      "delta_posts": 4
     },
     "4041": {
       "id": "4041",
       "title": "Case for VAULT in the Post-Quantum migration era",
       "url": "https://delvingbitcoin.org/t/case-for-vault-in-the-post-quantum-migration-era/4041",
-      "posts_count": 4,
-      "last_posted_at": "2026-12-27T00:15:19.842Z"
+      "posts_count": 11,
+      "last_posted_at": "2026-12-28T17:23:25.097Z",
+      "delta_posts": 7
+    },
+    "4061": {
+      "id": "4061",
+      "title": "Completing Waystone (P2MR): Post-Quantum Non-Aggregation, Two TRUC Policy Cliffs, and a Pure-Hash Fix for OP_CCV",
+      "url": "https://delvingbitcoin.org/t/completing-waystone-p2mr-post-quantum-non-aggregation-two-truc-policy-cliffs-and-a-pure-hash-fix-for-op-ccv/4061",
+      "posts_count": 2,
+      "last_posted_at": "2026-12-28T17:22:54.855Z"
+    },
+    "4052": {
+      "id": "4052",
+      "title": "RegScript: A formally verified, register-based Bitcoin Script upgrade for post-quantum signatures",
+      "url": "https://delvingbitcoin.org/t/regscript-a-formally-verified-register-based-bitcoin-script-upgrade-for-post-quantum-signatures/4052",
+      "posts_count": 3,
+      "last_posted_at": "2026-12-28T16:06:56.171Z"
+    },
+    "4051": {
+      "id": "4051",
+      "title": "[BIP Draft] P2MR fields for PSBT",
+      "url": "https://delvingbitcoin.org/t/bip-draft-p2mr-fields-for-psbt/4051",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-28T00:12:01.720Z"
     }
   },
   "github_bips_prs": {
@@ -679,6 +704,12 @@
       "state": "open",
       "updated_at": "2026-12-23T22:27:28Z",
       "url": "https://github.com/bitcoin/bips/pull/2437"
+    },
+    "2442": {
+      "title": "Add unnumbered draft: Trifold Hash-Based One-Time Signatures",
+      "state": "open",
+      "updated_at": "2026-12-28T18:49:03Z",
+      "url": "https://github.com/bitcoin/bips/pull/2442"
     }
   },
   "shrincs_commits": [
@@ -1112,7 +1143,7 @@
     "224": {
       "title": "docs: clarify which hash functions return 16 bytes",
       "state": "closed",
-      "updated_at": "2026-12-23T14:12:01Z",
+      "updated_at": "2026-12-28T16:39:21Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/224"
     },
     "223": {
@@ -1136,13 +1167,13 @@
     "214": {
       "title": "test: check that both WOTS-TW message maps agree",
       "state": "closed",
-      "updated_at": "2026-12-23T14:22:03Z",
+      "updated_at": "2026-12-28T16:43:34Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/214"
     },
     "231": {
       "title": "Count the top-layer XMSS root in the stateless signing cost",
       "state": "open",
-      "updated_at": "2026-12-23T19:46:03Z",
+      "updated_at": "2026-12-28T15:14:11Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/231"
     },
     "98": {
@@ -1196,7 +1227,7 @@
     "236": {
       "title": "Make the reference implementation installable",
       "state": "open",
-      "updated_at": "2026-12-26T22:54:11Z",
+      "updated_at": "2026-12-27T18:09:39Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/236"
     }
   },
@@ -1377,7 +1408,12 @@
     "urn:uuid:2b9ab3e6-19c5-462b-7fd7-f256bf1bf5a9",
     "urn:uuid:e3704bbc-6977-51ee-fa6f-7dbf08c255d0",
     "urn:uuid:b4f06abc-d863-73ad-f1a3-ca7be29667da",
-    "urn:uuid:7f4d5fca-b08f-fe82-b33b-8b23ad7afa42"
+    "urn:uuid:7f4d5fca-b08f-fe82-b33b-8b23ad7afa42",
+    "urn:uuid:932d56df-d032-134a-7abb-8f5d42a6af92",
+    "urn:uuid:2044d32b-cd2c-d893-e576-86d224aecb29",
+    "urn:uuid:afb6f7cf-14bc-f271-70c9-c69bad5da4ef",
+    "urn:uuid:49e75e97-53e6-81e3-fe56-f71c2902e496",
+    "urn:uuid:0a9e270a-42f1-9112-f40a-3eeeea70c54c"
   ],
-  "last_checked_utc": "2026-12-27T15:16:03Z"
+  "last_checked_utc": "2026-12-28T18:54:45Z"
 }

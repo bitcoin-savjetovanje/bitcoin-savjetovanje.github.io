@@ -210,8 +210,8 @@
       "id": "3615",
       "title": "Evidence-graded settlement: handling quantum-vulnerable coins without a freeze (spec, prototype, second implementation)",
       "url": "https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615",
-      "posts_count": 12,
-      "last_posted_at": "2026-12-20T07:04:18.949Z",
+      "posts_count": 13,
+      "last_posted_at": "2026-12-29T10:53:40.142Z",
       "delta_posts": 1
     },
     "3588": {
@@ -269,16 +269,16 @@
       "id": "3666",
       "title": "SHRINCS: subaccounts for stateful signatures after a seed restore",
       "url": "https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666",
-      "posts_count": 28,
-      "last_posted_at": "2026-12-21T12:56:16.286Z"
+      "posts_count": 29,
+      "last_posted_at": "2026-12-28T23:50:57.134Z",
+      "delta_posts": 1
     },
     "3710": {
       "id": "3710",
       "title": "Could someone run a paired SHRINCS benchmark on a Jade Plus?",
       "url": "https://delvingbitcoin.org/t/could-someone-run-a-paired-shrincs-benchmark-on-a-jade-plus/3710",
       "posts_count": 2,
-      "last_posted_at": "2026-12-27T21:54:45.407Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-27T21:54:45.407Z"
     },
     "3709": {
       "id": "3709",
@@ -340,9 +340,8 @@
       "id": "3789",
       "title": "Waystone: Bitcoin cryptography upgrade proposal",
       "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
-      "posts_count": 296,
-      "last_posted_at": "2026-12-28T17:55:06.257Z",
-      "delta_posts": 24
+      "posts_count": 295,
+      "last_posted_at": "2026-12-28T17:37:40.684Z"
     },
     "3810": {
       "id": "3810",
@@ -355,25 +354,24 @@
       "id": "3808",
       "title": "SHRINCS SF+SL Key Review",
       "url": "https://delvingbitcoin.org/t/shrincs-sf-sl-key-review/3808",
-      "posts_count": 8,
-      "last_posted_at": "2026-12-22T00:19:14.575Z",
-      "delta_posts": 1
+      "posts_count": 10,
+      "last_posted_at": "2026-12-29T14:51:39.813Z",
+      "delta_posts": 2
     },
     "3809": {
       "id": "3809",
       "title": "SHRINCS Signing Performance on Hardware Wallets",
       "url": "https://delvingbitcoin.org/t/shrincs-signing-performance-on-hardware-wallets/3809",
       "posts_count": 5,
-      "last_posted_at": "2026-12-27T19:37:54.619Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-27T19:37:54.619Z"
     },
     "3835": {
       "id": "3835",
       "title": "Hashstone: Hashcover + P-521",
       "url": "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
-      "posts_count": 264,
-      "last_posted_at": "2026-12-28T18:53:43.742Z",
-      "delta_posts": 5
+      "posts_count": 268,
+      "last_posted_at": "2026-12-29T14:00:36.054Z",
+      "delta_posts": 4
     },
     "3838": {
       "id": "3838",
@@ -388,8 +386,7 @@
       "title": "Bitcoin quantum upgrade",
       "url": "https://delvingbitcoin.org/t/bitcoin-quantum-upgrade/3867",
       "posts_count": 13,
-      "last_posted_at": "2026-12-27T17:37:53.672Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-27T17:37:53.672Z"
     },
     "3881": {
       "id": "3881",
@@ -416,8 +413,9 @@
       "id": "3863",
       "title": "[BIP drafts] Opcode-free hash locks + Trifold hash-based signatures — running on a live fork",
       "url": "https://delvingbitcoin.org/t/bip-drafts-opcode-free-hash-locks-trifold-hash-based-signatures-running-on-a-live-fork/3863",
-      "posts_count": 1,
-      "last_posted_at": "2026-12-20T20:56:36.826Z"
+      "posts_count": 2,
+      "last_posted_at": "2026-12-29T06:43:02.220Z",
+      "delta_posts": 1
     },
     "3861": {
       "id": "3861",
@@ -472,9 +470,9 @@
       "id": "3953",
       "title": "Freestone: opt-in Tripwire per leaf on top of Hashstone?",
       "url": "https://delvingbitcoin.org/t/freestone-opt-in-tripwire-per-leaf-on-top-of-hashstone/3953",
-      "posts_count": 11,
-      "last_posted_at": "2026-12-28T13:57:27.696Z",
-      "delta_posts": 8
+      "posts_count": 12,
+      "last_posted_at": "2026-12-28T19:41:09.897Z",
+      "delta_posts": 1
     },
     "3951": {
       "id": "3951",
@@ -508,17 +506,16 @@
       "id": "4040",
       "title": "Qsecp512k1: A 512-bit alternative to P-521 for Bitcoin",
       "url": "https://delvingbitcoin.org/t/qsecp512k1-a-512-bit-alternative-to-p-521-for-bitcoin/4040",
-      "posts_count": 10,
-      "last_posted_at": "2026-12-28T13:39:05.824Z",
-      "delta_posts": 4
+      "posts_count": 11,
+      "last_posted_at": "2026-12-28T21:00:39.004Z",
+      "delta_posts": 1
     },
     "4041": {
       "id": "4041",
       "title": "Case for VAULT in the Post-Quantum migration era",
       "url": "https://delvingbitcoin.org/t/case-for-vault-in-the-post-quantum-migration-era/4041",
       "posts_count": 11,
-      "last_posted_at": "2026-12-28T17:23:25.097Z",
-      "delta_posts": 7
+      "last_posted_at": "2026-12-28T17:23:25.097Z"
     },
     "4061": {
       "id": "4061",
@@ -606,7 +603,7 @@
     "2407": {
       "title": "BIP 363: SHRINCS: a hash-based semi-stateful signature scheme",
       "state": "open",
-      "updated_at": "2026-12-27T12:19:22Z",
+      "updated_at": "2026-12-29T03:30:41Z",
       "url": "https://github.com/bitcoin/bips/pull/2407"
     },
     "2408": {
@@ -707,8 +704,8 @@
     },
     "2442": {
       "title": "Add unnumbered draft: Trifold Hash-Based One-Time Signatures",
-      "state": "open",
-      "updated_at": "2026-12-28T18:49:03Z",
+      "state": "closed",
+      "updated_at": "2026-12-28T19:01:04Z",
       "url": "https://github.com/bitcoin/bips/pull/2442"
     }
   },
@@ -795,7 +792,17 @@
     "dfc45086c920748175e4bd1c92fb6e7aa50b7ab0",
     "e653f0db1b266b8532b194e319fcf8133f12c33f",
     "0abff2b7e7d3accab0f2c63d85cd166d16a94405",
-    "f1af5a76edaec3dc7330bad2a237c08b0f78fc1b"
+    "f1af5a76edaec3dc7330bad2a237c08b0f78fc1b",
+    "8ba0e11c3c2a758e0cac23451e668eb835da9be4",
+    "9c946e86a03d45fdfd22cb3efa05719b2c6bb0e6",
+    "3eac887133677c8f939958a4adbc941e38ed3777",
+    "c1b55c01b8b17a87015318d540e225a148a83eda",
+    "c69a36bdf2fb6575f8772a78442d8e31186a54a2",
+    "391db843ae010c9eda74dfd9d04fb45c17603ec5",
+    "936c178a61a198b6b38018a5e1f5b74062aacd42",
+    "fab3b9de88f94274241c3950ecacf843ad1bcb05",
+    "94051cc13d5c213c75baa80f0b6fac9dccfd6a52",
+    "3aae5b8a307882fc32872cc18fcb2242eda9a552"
   ],
   "shrincs_prs": {
     "141": {
@@ -879,7 +886,7 @@
     "144": {
       "title": "derive negative test vectors for signature verification",
       "state": "open",
-      "updated_at": "2026-12-19T23:46:25Z",
+      "updated_at": "2026-12-29T15:48:46Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/144"
     },
     "157": {
@@ -915,7 +922,7 @@
     "59": {
       "title": "Cache Management",
       "state": "open",
-      "updated_at": "2026-12-23T14:41:45Z",
+      "updated_at": "2026-12-29T09:35:16Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/59"
     },
     "158": {
@@ -1028,8 +1035,8 @@
     },
     "197": {
       "title": "tighten normative language in the spec documents and code",
-      "state": "open",
-      "updated_at": "2026-12-19T08:43:35Z",
+      "state": "closed",
+      "updated_at": "2026-12-29T15:35:34Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/197"
     },
     "190": {
@@ -1124,8 +1131,8 @@
     },
     "217": {
       "title": "test: check generated test vectors against committed fingerprints",
-      "state": "open",
-      "updated_at": "2026-12-23T13:55:15Z",
+      "state": "closed",
+      "updated_at": "2026-12-28T23:22:35Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/217"
     },
     "228": {
@@ -1202,14 +1209,14 @@
     },
     "232": {
       "title": "test: reject a valid public key with trailing bytes",
-      "state": "open",
-      "updated_at": "2026-12-24T19:25:30Z",
+      "state": "closed",
+      "updated_at": "2026-12-29T15:47:09Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/232"
     },
     "235": {
       "title": "tools: keep the pre-commit hook in LF line endings",
       "state": "open",
-      "updated_at": "2026-12-25T17:42:10Z",
+      "updated_at": "2026-12-29T02:53:20Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/235"
     },
     "234": {
@@ -1229,6 +1236,12 @@
       "state": "open",
       "updated_at": "2026-12-27T18:09:39Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/236"
+    },
+    "238": {
+      "title": "remove normative language around hypertree pruning",
+      "state": "open",
+      "updated_at": "2026-12-29T15:44:50Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/238"
     }
   },
   "bitcoindev_ids": [
@@ -1413,7 +1426,14 @@
     "urn:uuid:2044d32b-cd2c-d893-e576-86d224aecb29",
     "urn:uuid:afb6f7cf-14bc-f271-70c9-c69bad5da4ef",
     "urn:uuid:49e75e97-53e6-81e3-fe56-f71c2902e496",
-    "urn:uuid:0a9e270a-42f1-9112-f40a-3eeeea70c54c"
+    "urn:uuid:0a9e270a-42f1-9112-f40a-3eeeea70c54c",
+    "urn:uuid:9bc29a87-1f23-e5ab-752d-cbf18a78bdc4",
+    "urn:uuid:bdc84756-e27b-1a02-7e77-236ba468f196",
+    "urn:uuid:3bd7cdf3-0f8e-4b09-98d8-79b19396f55f",
+    "urn:uuid:810716d2-67d8-2188-f7e5-8fb2c728c3cf",
+    "urn:uuid:6ebdf95e-a5f5-1050-ff5b-d4ebb2b9990b",
+    "urn:uuid:91af470c-6c19-adce-5eb2-c04e6dcbea8c",
+    "urn:uuid:2d84b19f-133f-59cd-9150-58e16dea7b5d"
   ],
-  "last_checked_utc": "2026-12-28T18:54:45Z"
+  "last_checked_utc": "2026-12-29T16:27:49Z"
 }

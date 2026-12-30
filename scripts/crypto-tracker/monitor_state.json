@@ -211,8 +211,7 @@
       "title": "Evidence-graded settlement: handling quantum-vulnerable coins without a freeze (spec, prototype, second implementation)",
       "url": "https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615",
       "posts_count": 13,
-      "last_posted_at": "2026-12-29T10:53:40.142Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-29T10:53:40.142Z"
     },
     "3588": {
       "id": "3588",
@@ -270,8 +269,7 @@
       "title": "SHRINCS: subaccounts for stateful signatures after a seed restore",
       "url": "https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666",
       "posts_count": 29,
-      "last_posted_at": "2026-12-28T23:50:57.134Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-28T23:50:57.134Z"
     },
     "3710": {
       "id": "3710",
@@ -354,8 +352,8 @@
       "id": "3808",
       "title": "SHRINCS SF+SL Key Review",
       "url": "https://delvingbitcoin.org/t/shrincs-sf-sl-key-review/3808",
-      "posts_count": 10,
-      "last_posted_at": "2026-12-29T14:51:39.813Z",
+      "posts_count": 12,
+      "last_posted_at": "2026-12-29T18:57:47.497Z",
       "delta_posts": 2
     },
     "3809": {
@@ -369,9 +367,9 @@
       "id": "3835",
       "title": "Hashstone: Hashcover + P-521",
       "url": "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
-      "posts_count": 268,
-      "last_posted_at": "2026-12-29T14:00:36.054Z",
-      "delta_posts": 4
+      "posts_count": 273,
+      "last_posted_at": "2026-12-30T07:46:54.359Z",
+      "delta_posts": 5
     },
     "3838": {
       "id": "3838",
@@ -414,8 +412,7 @@
       "title": "[BIP drafts] Opcode-free hash locks + Trifold hash-based signatures — running on a live fork",
       "url": "https://delvingbitcoin.org/t/bip-drafts-opcode-free-hash-locks-trifold-hash-based-signatures-running-on-a-live-fork/3863",
       "posts_count": 2,
-      "last_posted_at": "2026-12-29T06:43:02.220Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-29T06:43:02.220Z"
     },
     "3861": {
       "id": "3861",
@@ -471,8 +468,7 @@
       "title": "Freestone: opt-in Tripwire per leaf on top of Hashstone?",
       "url": "https://delvingbitcoin.org/t/freestone-opt-in-tripwire-per-leaf-on-top-of-hashstone/3953",
       "posts_count": 12,
-      "last_posted_at": "2026-12-28T19:41:09.897Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-28T19:41:09.897Z"
     },
     "3951": {
       "id": "3951",
@@ -507,8 +503,7 @@
       "title": "Qsecp512k1: A 512-bit alternative to P-521 for Bitcoin",
       "url": "https://delvingbitcoin.org/t/qsecp512k1-a-512-bit-alternative-to-p-521-for-bitcoin/4040",
       "posts_count": 11,
-      "last_posted_at": "2026-12-28T21:00:39.004Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-28T21:00:39.004Z"
     },
     "4041": {
       "id": "4041",
@@ -535,8 +530,23 @@
       "id": "4051",
       "title": "[BIP Draft] P2MR fields for PSBT",
       "url": "https://delvingbitcoin.org/t/bip-draft-p2mr-fields-for-psbt/4051",
+      "posts_count": 2,
+      "last_posted_at": "2026-12-30T14:34:05.892Z",
+      "delta_posts": 1
+    },
+    "4092": {
+      "id": "4092",
+      "title": "Evaluating SHRINCS on DIY Hardware Wallets (Part 1): Signing Performance, Optimizations, and Stateful Counter Constraints",
+      "url": "https://delvingbitcoin.org/t/evaluating-shrincs-on-diy-hardware-wallets-part-1-signing-performance-optimizations-and-stateful-counter-constraints/4092",
+      "posts_count": 2,
+      "last_posted_at": "2026-12-30T14:02:13.614Z"
+    },
+    "4090": {
+      "id": "4090",
+      "title": "Post-Quantum Payjoin Message Encryption",
+      "url": "https://delvingbitcoin.org/t/post-quantum-payjoin-message-encryption/4090",
       "posts_count": 1,
-      "last_posted_at": "2026-12-28T00:12:01.720Z"
+      "last_posted_at": "2026-12-29T17:30:40.129Z"
     }
   },
   "github_bips_prs": {
@@ -579,13 +589,13 @@
     "2396": {
       "title": "bip360: run the spend-path vectors in p2mr.py",
       "state": "open",
-      "updated_at": "2026-12-20T13:10:33Z",
+      "updated_at": "2026-12-30T12:57:31Z",
       "url": "https://github.com/bitcoin/bips/pull/2396"
     },
     "2382": {
       "title": "bip360: follow-ups to the spend-path test vectors",
       "state": "open",
-      "updated_at": "2026-12-19T01:30:36Z",
+      "updated_at": "2026-12-30T15:34:19Z",
       "url": "https://github.com/bitcoin/bips/pull/2382"
     },
     "2406": {
@@ -603,13 +613,13 @@
     "2407": {
       "title": "BIP 363: SHRINCS: a hash-based semi-stateful signature scheme",
       "state": "open",
-      "updated_at": "2026-12-29T03:30:41Z",
+      "updated_at": "2026-12-30T15:22:46Z",
       "url": "https://github.com/bitcoin/bips/pull/2407"
     },
     "2408": {
       "title": "bip360: make depth a required parameter in `compute_merkle_root`",
       "state": "open",
-      "updated_at": "2026-12-24T20:46:59Z",
+      "updated_at": "2026-12-30T09:14:35Z",
       "url": "https://github.com/bitcoin/bips/pull/2408"
     },
     "2394": {
@@ -657,7 +667,7 @@
     "2420": {
       "title": "BIP360: allow empty leaf scripts in the reference implementation",
       "state": "open",
-      "updated_at": "2026-12-21T00:39:12Z",
+      "updated_at": "2026-12-29T19:52:00Z",
       "url": "https://github.com/bitcoin/bips/pull/2420"
     },
     "2393": {
@@ -680,8 +690,8 @@
     },
     "2430": {
       "title": "bip360: harden p2mr.py structure checks and empty expectations",
-      "state": "open",
-      "updated_at": "2026-12-27T03:41:31Z",
+      "state": "closed",
+      "updated_at": "2026-12-29T18:07:00Z",
       "url": "https://github.com/bitcoin/bips/pull/2430"
     },
     "2435": {
@@ -699,7 +709,7 @@
     "2437": {
       "title": "BIP 77: add optional post-quantum encryption",
       "state": "open",
-      "updated_at": "2026-12-23T22:27:28Z",
+      "updated_at": "2026-12-30T14:49:56Z",
       "url": "https://github.com/bitcoin/bips/pull/2437"
     },
     "2442": {
@@ -707,6 +717,12 @@
       "state": "closed",
       "updated_at": "2026-12-28T19:01:04Z",
       "url": "https://github.com/bitcoin/bips/pull/2442"
+    },
+    "1670": {
+      "title": "BIP 360 - Pay to Merkle Root (P2MR)",
+      "state": "closed",
+      "updated_at": "2026-12-30T15:43:15Z",
+      "url": "https://github.com/bitcoin/bips/pull/1670"
     }
   },
   "shrincs_commits": [
@@ -802,7 +818,9 @@
     "936c178a61a198b6b38018a5e1f5b74062aacd42",
     "fab3b9de88f94274241c3950ecacf843ad1bcb05",
     "94051cc13d5c213c75baa80f0b6fac9dccfd6a52",
-    "3aae5b8a307882fc32872cc18fcb2242eda9a552"
+    "3aae5b8a307882fc32872cc18fcb2242eda9a552",
+    "e02d53ba30672e7d2c006201050700a0078421f2",
+    "3f17646d67910f6fe2b4e8db2f832008c234001d"
   ],
   "shrincs_prs": {
     "141": {
@@ -886,7 +904,7 @@
     "144": {
       "title": "derive negative test vectors for signature verification",
       "state": "open",
-      "updated_at": "2026-12-29T15:48:46Z",
+      "updated_at": "2026-12-29T19:49:10Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/144"
     },
     "157": {
@@ -1234,13 +1252,13 @@
     "236": {
       "title": "Make the reference implementation installable",
       "state": "open",
-      "updated_at": "2026-12-27T18:09:39Z",
+      "updated_at": "2026-12-30T14:40:55Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/236"
     },
     "238": {
       "title": "remove normative language around hypertree pruning",
-      "state": "open",
-      "updated_at": "2026-12-29T15:44:50Z",
+      "state": "closed",
+      "updated_at": "2026-12-30T00:45:12Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/238"
     }
   },
@@ -1433,7 +1451,8 @@
     "urn:uuid:810716d2-67d8-2188-f7e5-8fb2c728c3cf",
     "urn:uuid:6ebdf95e-a5f5-1050-ff5b-d4ebb2b9990b",
     "urn:uuid:91af470c-6c19-adce-5eb2-c04e6dcbea8c",
-    "urn:uuid:2d84b19f-133f-59cd-9150-58e16dea7b5d"
+    "urn:uuid:2d84b19f-133f-59cd-9150-58e16dea7b5d",
+    "urn:uuid:9811b964-3b05-8f8a-2bcd-db94da2434ee"
   ],
-  "last_checked_utc": "2026-12-29T16:27:49Z"
+  "last_checked_utc": "2026-12-30T15:58:59Z"
 }

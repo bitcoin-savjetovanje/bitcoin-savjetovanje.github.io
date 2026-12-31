@@ -124,9 +124,9 @@
       "id": "3454",
       "title": "Reducing the stateless SHRINCS signature size: constructions, trade-offs, and open research",
       "url": "https://delvingbitcoin.org/t/reducing-the-stateless-shrincs-signature-size-constructions-trade-offs-and-open-research/3454",
-      "posts_count": 18,
-      "last_posted_at": "2026-12-19T17:56:43.031Z",
-      "delta_posts": 2
+      "posts_count": 19,
+      "last_posted_at": "2026-12-30T20:11:54.187Z",
+      "delta_posts": 1
     },
     "3495": {
       "id": "3495",
@@ -310,8 +310,9 @@
       "id": "3665",
       "title": "Hiding PQC delegation in EC private keys",
       "url": "https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665",
-      "posts_count": 1,
-      "last_posted_at": "2026-12-14T12:31:17.174Z"
+      "posts_count": 3,
+      "last_posted_at": "2026-12-31T14:05:27.962Z",
+      "delta_posts": 2
     },
     "3663": {
       "id": "3663",
@@ -352,9 +353,9 @@
       "id": "3808",
       "title": "SHRINCS SF+SL Key Review",
       "url": "https://delvingbitcoin.org/t/shrincs-sf-sl-key-review/3808",
-      "posts_count": 12,
-      "last_posted_at": "2026-12-29T18:57:47.497Z",
-      "delta_posts": 2
+      "posts_count": 13,
+      "last_posted_at": "2026-12-30T23:00:42.286Z",
+      "delta_posts": 1
     },
     "3809": {
       "id": "3809",
@@ -367,9 +368,9 @@
       "id": "3835",
       "title": "Hashstone: Hashcover + P-521",
       "url": "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
-      "posts_count": 273,
-      "last_posted_at": "2026-12-30T07:46:54.359Z",
-      "delta_posts": 5
+      "posts_count": 282,
+      "last_posted_at": "2026-12-31T11:22:05.289Z",
+      "delta_posts": 9
     },
     "3838": {
       "id": "3838",
@@ -531,8 +532,7 @@
       "title": "[BIP Draft] P2MR fields for PSBT",
       "url": "https://delvingbitcoin.org/t/bip-draft-p2mr-fields-for-psbt/4051",
       "posts_count": 2,
-      "last_posted_at": "2026-12-30T14:34:05.892Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-30T14:34:05.892Z"
     },
     "4092": {
       "id": "4092",
@@ -547,6 +547,41 @@
       "url": "https://delvingbitcoin.org/t/post-quantum-payjoin-message-encryption/4090",
       "posts_count": 1,
       "last_posted_at": "2026-12-29T17:30:40.129Z"
+    },
+    "4111": {
+      "id": "4111",
+      "title": "Predicated SHRINCS",
+      "url": "https://delvingbitcoin.org/t/predicated-shrincs/4111",
+      "posts_count": 4,
+      "last_posted_at": "2026-12-31T14:16:24.887Z"
+    },
+    "4141": {
+      "id": "4141",
+      "title": "A Two-Stage Spending Mechanism for Quantum-Vulnerable Bitcoin UTXOs",
+      "url": "https://delvingbitcoin.org/t/a-two-stage-spending-mechanism-for-quantum-vulnerable-bitcoin-utxos/4141",
+      "posts_count": 4,
+      "last_posted_at": "2026-12-31T10:28:29.624Z"
+    },
+    "4135": {
+      "id": "4135",
+      "title": "What is the shape of Bitcoin's full PQ migration?",
+      "url": "https://delvingbitcoin.org/t/what-is-the-shape-of-bitcoins-full-pq-migration/4135",
+      "posts_count": 2,
+      "last_posted_at": "2026-12-31T09:35:54.434Z"
+    },
+    "4113": {
+      "id": "4113",
+      "title": "Introducing SHRINCS-ZK: Post-Quantum Bitcoin Upgrade (BIP Draft & Reference Implementation)",
+      "url": "https://delvingbitcoin.org/t/introducing-shrincs-zk-post-quantum-bitcoin-upgrade-bip-draft-reference-implementation/4113",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-30T21:31:46.408Z"
+    },
+    "4107": {
+      "id": "4107",
+      "title": "Should P2MR support odd-valued leaf versions?",
+      "url": "https://delvingbitcoin.org/t/should-p2mr-support-odd-valued-leaf-versions/4107",
+      "posts_count": 2,
+      "last_posted_at": "2026-12-30T20:53:50.896Z"
     }
   },
   "github_bips_prs": {
@@ -589,7 +624,7 @@
     "2396": {
       "title": "bip360: run the spend-path vectors in p2mr.py",
       "state": "open",
-      "updated_at": "2026-12-30T12:57:31Z",
+      "updated_at": "2026-12-30T22:30:15Z",
       "url": "https://github.com/bitcoin/bips/pull/2396"
     },
     "2382": {
@@ -613,7 +648,7 @@
     "2407": {
       "title": "BIP 363: SHRINCS: a hash-based semi-stateful signature scheme",
       "state": "open",
-      "updated_at": "2026-12-30T15:22:46Z",
+      "updated_at": "2026-12-31T10:59:32Z",
       "url": "https://github.com/bitcoin/bips/pull/2407"
     },
     "2408": {
@@ -665,9 +700,9 @@
       "url": "https://github.com/bitcoin/bips/pull/2423"
     },
     "2420": {
-      "title": "BIP360: allow empty leaf scripts in the reference implementation",
+      "title": "BIP360: specify handling of empty leaf scripts and add spend vectors",
       "state": "open",
-      "updated_at": "2026-12-29T19:52:00Z",
+      "updated_at": "2026-12-30T22:36:19Z",
       "url": "https://github.com/bitcoin/bips/pull/2420"
     },
     "2393": {
@@ -709,7 +744,7 @@
     "2437": {
       "title": "BIP 77: add optional post-quantum encryption",
       "state": "open",
-      "updated_at": "2026-12-30T14:49:56Z",
+      "updated_at": "2026-12-30T17:53:15Z",
       "url": "https://github.com/bitcoin/bips/pull/2437"
     },
     "2442": {
@@ -723,6 +758,12 @@
       "state": "closed",
       "updated_at": "2026-12-30T15:43:15Z",
       "url": "https://github.com/bitcoin/bips/pull/1670"
+    },
+    "2444": {
+      "title": "Add BIP draft: Schnorr Signatures for secp521r1",
+      "state": "closed",
+      "updated_at": "2026-12-30T20:58:28Z",
+      "url": "https://github.com/bitcoin/bips/pull/2444"
     }
   },
   "shrincs_commits": [
@@ -820,7 +861,9 @@
     "94051cc13d5c213c75baa80f0b6fac9dccfd6a52",
     "3aae5b8a307882fc32872cc18fcb2242eda9a552",
     "e02d53ba30672e7d2c006201050700a0078421f2",
-    "3f17646d67910f6fe2b4e8db2f832008c234001d"
+    "3f17646d67910f6fe2b4e8db2f832008c234001d",
+    "816bbbe8cac7e9117dbcd4a79be6a9115bc303c9",
+    "996038b14399a3ed4e28f4ebfdab2760dfd839d8"
   ],
   "shrincs_prs": {
     "141": {
@@ -904,7 +947,7 @@
     "144": {
       "title": "derive negative test vectors for signature verification",
       "state": "open",
-      "updated_at": "2026-12-29T19:49:10Z",
+      "updated_at": "2026-12-31T11:21:04Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/144"
     },
     "157": {
@@ -1234,7 +1277,7 @@
     "235": {
       "title": "tools: keep the pre-commit hook in LF line endings",
       "state": "open",
-      "updated_at": "2026-12-29T02:53:20Z",
+      "updated_at": "2026-12-31T15:52:38Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/235"
     },
     "234": {
@@ -1246,13 +1289,13 @@
     "233": {
       "title": "tools: reject missing constant markers",
       "state": "open",
-      "updated_at": "2026-12-25T16:38:10Z",
+      "updated_at": "2026-12-30T22:06:28Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/233"
     },
     "236": {
       "title": "Make the reference implementation installable",
-      "state": "open",
-      "updated_at": "2026-12-30T14:40:55Z",
+      "state": "closed",
+      "updated_at": "2026-12-30T20:47:29Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/236"
     },
     "238": {
@@ -1452,7 +1495,13 @@
     "urn:uuid:6ebdf95e-a5f5-1050-ff5b-d4ebb2b9990b",
     "urn:uuid:91af470c-6c19-adce-5eb2-c04e6dcbea8c",
     "urn:uuid:2d84b19f-133f-59cd-9150-58e16dea7b5d",
-    "urn:uuid:9811b964-3b05-8f8a-2bcd-db94da2434ee"
+    "urn:uuid:9811b964-3b05-8f8a-2bcd-db94da2434ee",
+    "urn:uuid:5372daf1-ccb3-974d-b0cb-e73968e92765",
+    "urn:uuid:dfd66fcf-f8ac-5d83-cd0f-c581ba613968",
+    "urn:uuid:e2845e5f-2415-7df2-ea28-5d67e970f221",
+    "urn:uuid:31d6ba08-c85f-fdfe-09ab-68563f26292f",
+    "urn:uuid:6fa186a8-619e-9b1d-239d-f8e807f9ddc5",
+    "urn:uuid:6f26470e-f742-3c9f-5928-940cb3dd79f3"
   ],
-  "last_checked_utc": "2026-12-30T15:58:59Z"
+  "last_checked_utc": "2026-12-31T16:18:33Z"
 }

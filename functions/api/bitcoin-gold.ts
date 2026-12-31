@@ -7,7 +7,7 @@ function edgeCache(): GoldCache | null {
 
 export const onRequestGet: PagesFunction<Env> = async context => {
   const assetUrl = new URL("/dugorocni-trend/zlato/btc-gold.json", context.request.url)
-  const cacheUrl = new URL("/__bitcoin-gold-cache/v2-daily", context.request.url)
+  const cacheUrl = new URL("/__bitcoin-gold-cache/v3-daily-2009", context.request.url)
   try {
     const dataset = await loadGoldDataset({
       loadBase: async () => validateGoldDataset(JSON.parse(await readGoldText(await context.env.ASSETS.fetch(new Request(assetUrl))))),

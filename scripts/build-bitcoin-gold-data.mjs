@@ -8,7 +8,7 @@
 import { readFile, writeFile } from "node:fs/promises"
 import { createHash } from "node:crypto"
 import { basename } from "node:path"
-import { fitPowerLaw, validatePoints, withGramEuroPrices } from "../public/dugorocni-trend/zlato/model.mjs"
+import { evaluatePl0GoldModel, validatePoints, withGramEuroPrices } from "../public/dugorocni-trend/zlato/model.mjs"
 
 const dir = process.argv[2]
 if (!dir) throw new Error("Provide source directory.")
@@ -120,4 +120,4 @@ const output = {
   points: displayPoints,
 }
 await writeFile("public/dugorocni-trend/zlato/btc-gold.json", JSON.stringify(output) + "\n")
-console.log({ first: points[0], last: points.at(-1), fit: fitPowerLaw(points) })
+console.log({ first: points[0], last: points.at(-1), evaluation: evaluatePl0GoldModel(displayPoints) })

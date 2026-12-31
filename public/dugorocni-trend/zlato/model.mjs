@@ -1,8 +1,19 @@
-export const ROOT_EXPONENT = 5.21
+export const ROOT_EXPONENT = 5.4
+export const PL0_INTERCEPT_LOG10 = 1.47
+export const PL0_SLOPE = 5.38
 export const BLOCKS_PER_H = 210_000
 export const GRAMS_PER_TROY_OUNCE = 31.1034768
 const DAY_MS = 86_400_000
 const PROJECTED_H_PER_DAY = 144 / BLOCKS_PER_H
+
+export function pl0UsdPrice(h) {
+  return h > 0 ? 10 ** (PL0_INTERCEPT_LOG10 + PL0_SLOPE * Math.log10(h)) : 0
+}
+
+export function pl0GramsAtGold(h, goldUsdPerOz) {
+  if (!(h > 0 && goldUsdPerOz > 0) || !Number.isFinite(h + goldUsdPerOz)) return 0
+  return (pl0UsdPrice(h) / goldUsdPerOz) * GRAMS_PER_TROY_OUNCE
+}
 
 // Historical dates retain their real daily block heights. Future dates assume
 // the protocol's target of one block per ten minutes, through the exact H limit.
@@ -49,29 +60,52 @@ export function withGramEuroPrices(points, rates) {
   })
 }
 
-// Ordinary least squares in log space, fitted to the ratio itself.
-export function fitPowerLaw(points, valueKey = "ounces") {
-  if (points.length < 3) throw new Error("Premalo zajedničkih opažanja.")
-  const pairs = points.map(point => {
-    const h = point.h, ounces = point[valueKey]
-    if (!(h > 0 && ounces > 0) || !Number.isFinite(h + ounces))
+// Evaluates the fixed USD PL0 formula (10^1.47 * H^5.38) divided by each day's
+// gold price in USD/g, in log10 space across the full historical sample.
+export function evaluatePl0GoldModel(points) {
+  if (!Array.isArray(points) || points.length < 3)
+    throw new Error("Premalo zajedničkih opažanja.")
+  const n = points.length
+  const xs = new Float64Array(n)
+  const ys = new Float64Array(n)
+  const preds = new Float64Array(n)
+  let sumX = 0, sumY = 0
+  for (let i = 0; i < n; i++) {
+    const { h, goldUsd, grams, ounces } = points[i]
+    const actualGrams = Number.isFinite(grams) && grams > 0 ? grams : ounces * GRAMS_PER_TROY_OUNCE
+    const predGrams = pl0GramsAtGold(h, goldUsd)
+    if (!(h > 0 && actualGrams > 0 && predGrams > 0) || !Number.isFinite(h + actualGrams + predGrams))
       throw new Error("Model zahtijeva pozitivne, konačne vrijednosti.")
-    return [Math.log10(h), Math.log10(ounces)]
-  })
-  const n = pairs.length
-  const meanX = pairs.reduce((s, p) => s + p[0], 0) / n
-  const meanY = pairs.reduce((s, p) => s + p[1], 0) / n
-  const xx = pairs.reduce((s, [x]) => s + (x - meanX) ** 2, 0)
-  if (!xx) throw new Error("Model zahtijeva različite vrijednosti vremena.")
-  const slope = pairs.reduce((s, [x, y]) => s + (x - meanX) * (y - meanY), 0) / xx
-  const intercept = meanY - slope * meanX
-  const residual = pairs.reduce((s, [x, y]) => s + (y - intercept - slope * x) ** 2, 0)
-  const total = pairs.reduce((s, [, y]) => s + (y - meanY) ** 2, 0)
-  return { slope, intercept, rSquared: total > 0 ? 1 - residual / total : 1, n }
+    xs[i] = Math.log10(h)
+    ys[i] = Math.log10(actualGrams)
+    preds[i] = Math.log10(predGrams)
+    sumX += xs[i]
+    sumY += ys[i]
+  }
+  const meanX = sumX / n
+  const meanY = sumY / n
+  const fixedSlopeIntercept = meanY - PL0_SLOPE * meanX
+  let total = 0, residual = 0, fixedSlopeResidual = 0
+  for (let i = 0; i < n; i++) {
+    const dy = ys[i] - meanY
+    total += dy * dy
+    const err = ys[i] - preds[i]
+    residual += err * err
+    const err538 = ys[i] - (fixedSlopeIntercept + PL0_SLOPE * xs[i])
+    fixedSlopeResidual += err538 * err538
+  }
+  return {
+    interceptLog10: PL0_INTERCEPT_LOG10,
+    slope: PL0_SLOPE,
+    rSquared: total > 0 ? 1 - residual / total : 1,
+    fixedSlopeIntercept,
+    fixedSlopeRSquared: total > 0 ? 1 - fixedSlopeResidual / total : 1,
+    n,
+  }
 }
 
-export function modelPrice(h, fit) {
-  return h > 0 ? 10 ** (fit.intercept + fit.slope * Math.log10(h)) : 0
+export function fixedSlopeModelPrice(h, fixedSlopeIntercept) {
+  return h > 0 ? 10 ** (fixedSlopeIntercept + PL0_SLOPE * Math.log10(h)) : 0
 }
 
 export function validatePoints(points) {

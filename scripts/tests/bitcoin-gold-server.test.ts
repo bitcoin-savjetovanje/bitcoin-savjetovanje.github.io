@@ -105,14 +105,16 @@ test("missing Bitcoin prices and gold quotes older than seven days fail instead 
   assert.throws(() => extendGoldDataset(base, far, new Map(), new Map([["2026-10-09", 1.2], ...fx]), Date.parse("2026-10-10T12:00:00Z")), /Missing recent gold reference/)
 })
 
-test("daily snapshots reject sparse dates, future gold references and the old cache schema", () => {
+test("daily snapshots reject sparse dates from 2010-07-19 onward, future gold references and old cache schemas", () => {
   const sparse = structuredClone(base)
-  sparse.points.splice(1, 1)
+  const continuousIndex = sparse.points.findIndex(p => p.date === "2010-07-20")
+  assert.ok(continuousIndex > 0)
+  sparse.points.splice(continuousIndex, 1)
   assert.throws(() => validateGoldDataset(sparse), /Invalid daily/)
   const future = structuredClone(base)
   future.points[0].goldDate = future.points[1].date
   assert.throws(() => validateGoldDataset(future), /Invalid daily/)
-  assert.throws(() => validateGoldDataset({ ...base, version: 2 }), /Invalid daily snapshot/)
+  assert.throws(() => validateGoldDataset({ ...base, version: 3 }), /Invalid daily snapshot/)
 })
 
 test("unsafe pagination is rejected without following a foreign URL", async () => {

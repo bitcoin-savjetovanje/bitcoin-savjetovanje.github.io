@@ -1,6 +1,9 @@
-export const ROOT_EXPONENT = 5.21
+export const ROOT_EXPONENT = 5.4
+export const PL0_INTERCEPT_LOG10 = 1.47
+export const PL0_SLOPE = 5.38
 export const BLOCKS_PER_H = 210_000
 export const GRAMS_PER_TROY_OUNCE = 31.1034768
+export const BITS_PER_BTC = 1_000_000
 export const SATS_PER_BTC = 100_000_000
 export const MAX_GOLD_MODEL_H = 12
 
@@ -56,14 +59,17 @@ export type ModelSeriesPoint = {
   projected: boolean
 }
 
-export type PowerLawFit = {
+export type Pl0GoldEvaluation = {
+  interceptLog10: number
   slope: number
-  intercept: number
   rSquared: number
+  fixedSlopeIntercept: number
+  fixedSlopeRSquared: number
   n: number
 }
 
 export type GoldChartPerspective = "btc-in-gold" | "gold-in-btc"
+export type GoldChartRangeMode = "history" | "recent" | "h12"
 
 export type GoldChartSamplePoint = {
   date: string
@@ -72,13 +78,17 @@ export type GoldChartSamplePoint = {
   logValue: number
   modelValue: number
   modelLogValue: number
+  pl0Usd: number
+  btcUsd: number
+  goldUsd: number
   btcEur: number
   goldEurPerGram: number
   goldDate: string
   fxDate: string
+  deviationRatio: number
 }
 
-export type GoldChartModelPoint = {
+export type GoldChartProjectedPoint = {
   date: string
   h: number
   value: number
@@ -99,17 +109,20 @@ export type GoldChartYearTick = {
 
 export type GoldChartPreparedData = {
   perspective: GoldChartPerspective
+  rangeMode: GoldChartRangeMode
   unitLabel: string
   seriesLabel: string
   minH: number
   maxH: number
+  lastHistoricalH: number
   minLogY: number
   maxLogY: number
   logTicks: GoldChartLogTick[]
   yearTicks: GoldChartYearTick[]
   halvingMarks: number[]
   historical: GoldChartSamplePoint[]
-  model: GoldChartModelPoint[]
+  projectedFlatGold: GoldChartProjectedPoint[]
+  fixedSlopeSeries: GoldChartProjectedPoint[]
 }
 
 function isFinitePositive(value: unknown): value is number {
@@ -118,6 +131,26 @@ function isFinitePositive(value: unknown): value is number {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value)
+}
+
+export function pl0UsdPrice(h: number): number {
+  return h > 0 && Number.isFinite(h)
+    ? 10 ** (PL0_INTERCEPT_LOG10 + PL0_SLOPE * Math.log10(h))
+    : 0
+}
+
+export function pl0GramsAtGold(h: number, goldUsdPerOz: number): number {
+  if (!isFinitePositive(h) || !isFinitePositive(goldUsdPerOz)) return 0
+  return (pl0UsdPrice(h) / goldUsdPerOz) * GRAMS_PER_TROY_OUNCE
+}
+
+export function fixedSlopeModelPrice(
+  h: number,
+  fixedSlopeIntercept: number
+): number {
+  return h > 0 && Number.isFinite(h) && Number.isFinite(fixedSlopeIntercept)
+    ? 10 ** (fixedSlopeIntercept + PL0_SLOPE * Math.log10(h))
+    : 0
 }
 
 /**
@@ -160,8 +193,6 @@ export function dailyModelSeries(
       h: endH,
       projected: true,
     }
-    // A partial final day shares a calendar date with its midnight sample.
-    // Keep the exact endpoint once, without duplicate dates in the tooltip.
     if (tail.projected && tail.date === endpoint.date) {
       series[series.length - 1] = endpoint
     } else {
@@ -201,54 +232,65 @@ export function withGramEuroPrices<T extends RawGoldPoint>(
 }
 
 /**
- * Ordinary least squares in log10 space, fitted to the selected ratio key.
+ * Evaluates the fixed USD PL0 formula (10^1.47 * H^5.38) divided by each day's
+ * observed gold price in USD/g, in log10 space across the full historical sample.
  */
-export function fitPowerLaw<
-  T extends Pick<RawGoldPoint, "h"> & Record<string, unknown>,
->(points: ReadonlyArray<T>, valueKey: keyof T | string = "ounces"): PowerLawFit {
+export function evaluatePl0GoldModel(
+  points: ReadonlyArray<Pick<GoldPoint, "h" | "goldUsd" | "grams">>
+): Pl0GoldEvaluation {
   if (points.length < 3) {
     throw new Error("Premalo zajedničkih opažanja.")
   }
 
-  const pairs = points.map((point) => {
-    const h = point.h
-    const value = Number(point[valueKey as keyof T])
-    if (!(h > 0 && value > 0) || !Number.isFinite(h + value)) {
+  const n = points.length
+  const xs = new Float64Array(n)
+  const ys = new Float64Array(n)
+  const preds = new Float64Array(n)
+  let sumX = 0
+  let sumY = 0
+
+  for (let i = 0; i < n; i++) {
+    const point = points[i]
+    const predGrams = pl0GramsAtGold(point.h, point.goldUsd)
+    if (
+      !isFinitePositive(point.h) ||
+      !isFinitePositive(point.grams) ||
+      !isFinitePositive(predGrams)
+    ) {
       throw new Error("Model zahtijeva pozitivne, konačne vrijednosti.")
     }
-    return [Math.log10(h), Math.log10(value)] as const
-  })
-
-  const n = pairs.length
-  const meanX = pairs.reduce((sum, pair) => sum + pair[0], 0) / n
-  const meanY = pairs.reduce((sum, pair) => sum + pair[1], 0) / n
-  const xx = pairs.reduce((sum, [x]) => sum + (x - meanX) ** 2, 0)
-  if (!xx) {
-    throw new Error("Model zahtijeva različite vrijednosti vremena.")
+    xs[i] = Math.log10(point.h)
+    ys[i] = Math.log10(point.grams)
+    preds[i] = Math.log10(predGrams)
+    sumX += xs[i]
+    sumY += ys[i]
   }
 
-  const slope =
-    pairs.reduce((sum, [x, y]) => sum + (x - meanX) * (y - meanY), 0) / xx
-  const intercept = meanY - slope * meanX
-  const residual = pairs.reduce(
-    (sum, [x, y]) => sum + (y - intercept - slope * x) ** 2,
-    0
-  )
-  const total = pairs.reduce((sum, [, y]) => sum + (y - meanY) ** 2, 0)
+  const meanX = sumX / n
+  const meanY = sumY / n
+  const fixedSlopeIntercept = meanY - PL0_SLOPE * meanX
+
+  let total = 0
+  let residual = 0
+  let fixedSlopeResidual = 0
+
+  for (let i = 0; i < n; i++) {
+    const dy = ys[i] - meanY
+    total += dy * dy
+    const err = ys[i] - preds[i]
+    residual += err * err
+    const err538 = ys[i] - (fixedSlopeIntercept + PL0_SLOPE * xs[i])
+    fixedSlopeResidual += err538 * err538
+  }
 
   return {
-    slope,
-    intercept,
+    interceptLog10: PL0_INTERCEPT_LOG10,
+    slope: PL0_SLOPE,
     rSquared: total > 0 ? 1 - residual / total : 1,
+    fixedSlopeIntercept,
+    fixedSlopeRSquared: total > 0 ? 1 - fixedSlopeResidual / total : 1,
     n,
   }
-}
-
-export function modelPrice(
-  h: number,
-  fit: Pick<PowerLawFit, "intercept" | "slope">
-): number {
-  return h > 0 ? 10 ** (fit.intercept + fit.slope * Math.log10(h)) : 0
 }
 
 export function validatePoints<T extends RawGoldPoint>(
@@ -337,7 +379,7 @@ export function normalizeGoldDataset(
   }
 
   return {
-    version: typeof incoming.version === "number" ? incoming.version : 3,
+    version: typeof incoming.version === "number" ? incoming.version : 4,
     capturedAt:
       typeof incoming.capturedAt === "string" ? incoming.capturedAt : "",
     points,
@@ -379,6 +421,14 @@ export function goldGramsToBtc(
   return goldGrams / gramsPerBtc
 }
 
+export function goldGramsToBits(
+  goldGrams: number,
+  gramsPerBtc: number
+): number | null {
+  const btc = goldGramsToBtc(goldGrams, gramsPerBtc)
+  return btc === null ? null : btc * BITS_PER_BTC
+}
+
 export function goldGramsToSats(
   goldGrams: number,
   gramsPerBtc: number
@@ -418,26 +468,40 @@ export function projectYearMarks(
 
 export function prepareGoldChartData(
   points: ReadonlyArray<GoldPoint>,
-  fit: PowerLawFit,
+  evaluation: Pl0GoldEvaluation,
   yearMarks: ReadonlyArray<readonly [number, number]>,
   perspective: GoldChartPerspective,
-  endH = MAX_GOLD_MODEL_H
+  options: {
+    rangeMode?: GoldChartRangeMode
+    showFlatGoldProjection?: boolean
+    showFixedSlope538?: boolean
+    endH?: number
+  } = {}
 ): GoldChartPreparedData {
   if (points.length === 0) {
     throw new Error("Nedostaju podaci za graf.")
   }
 
+  const rangeMode = options.rangeMode ?? "history"
+  const endH = options.endH ?? MAX_GOLD_MODEL_H
   const inverse = perspective === "gold-in-btc"
   const transform = (gramsValue: number) =>
     inverse ? 1 / gramsValue : gramsValue
 
   const firstH = points[0].h
   const lastPoint = points[points.length - 1]
-  const rawSeries = dailyModelSeries(points, endH)
+
+  const minH =
+    rangeMode === "recent"
+      ? (points.find((p) => p.date >= "2020-01-01")?.h ?? firstH)
+      : firstH
+  const maxH = rangeMode === "h12" ? endH : lastPoint.h + 0.08
 
   const historical: GoldChartSamplePoint[] = points.map((point) => {
+    const pl0U = pl0UsdPrice(point.h)
+    const modelGrams = pl0GramsAtGold(point.h, point.goldUsd)
     const value = transform(point.grams)
-    const modelVal = transform(modelPrice(point.h, fit))
+    const modelVal = transform(modelGrams)
     return {
       date: point.date,
       h: point.h,
@@ -445,69 +509,120 @@ export function prepareGoldChartData(
       logValue: Math.log10(value),
       modelValue: modelVal,
       modelLogValue: Math.log10(modelVal),
+      pl0Usd: pl0U,
+      btcUsd: point.btcUsd,
+      goldUsd: point.goldUsd,
       btcEur: point.btcEur,
       goldEurPerGram: point.goldEurPerGram,
       goldDate: point.goldDate,
       fxDate: point.fxDate,
+      deviationRatio: point.grams / modelGrams,
     }
   })
 
-  const model: GoldChartModelPoint[] = rawSeries.map((entry) => {
-    const value = transform(modelPrice(entry.h, fit))
-    return {
-      date: entry.date,
-      h: entry.h,
-      value,
-      logValue: Math.log10(value),
-      projected: entry.projected,
-    }
-  })
+  const rawSeries = dailyModelSeries(points, endH)
+  const projectedFlatGold: GoldChartProjectedPoint[] = rawSeries
+    .filter((entry) => entry.h >= lastPoint.h)
+    .map((entry) => {
+      const value = transform(pl0GramsAtGold(entry.h, lastPoint.goldUsd))
+      return {
+        date: entry.date,
+        h: entry.h,
+        value,
+        logValue: Math.log10(value),
+        projected: entry.projected,
+      }
+    })
 
-  const allValues = [
-    ...historical.map((point) => point.value),
-    model[0].value,
-    model[model.length - 1].value,
-  ]
-  const minValue = Math.min(...allValues) * 0.75
-  const maxValue = Math.max(...allValues) * 1.09
+  const fixedSlopeSeries: GoldChartProjectedPoint[] = rawSeries
+    .filter((entry) => rangeMode === "h12" || !entry.projected)
+    .map((entry) => {
+      const value = transform(
+        fixedSlopeModelPrice(entry.h, evaluation.fixedSlopeIntercept)
+      )
+      return {
+        date: entry.date,
+        h: entry.h,
+        value,
+        logValue: Math.log10(value),
+        projected: entry.projected,
+      }
+    })
+
+  const visibleValues: number[] = []
+  for (const pt of historical) {
+    if (pt.h >= minH && pt.h <= maxH) {
+      visibleValues.push(pt.value, pt.modelValue)
+    }
+  }
+  if (options.showFlatGoldProjection && rangeMode === "h12") {
+    for (const pt of projectedFlatGold) {
+      visibleValues.push(pt.value)
+    }
+  }
+  if (options.showFixedSlope538) {
+    for (const pt of fixedSlopeSeries) {
+      if (pt.h >= minH && pt.h <= maxH) visibleValues.push(pt.value)
+    }
+  }
+
+  const minValue = Math.min(...visibleValues) * 0.72
+  const maxValue = Math.max(...visibleValues) * 1.18
   const minLogY = Math.log10(minValue)
   const maxLogY = Math.log10(maxValue)
 
   const logTicks: GoldChartLogTick[] = []
-  for (
-    let exponent = Math.ceil(minLogY);
-    exponent <= Math.floor(maxLogY);
-    exponent++
-  ) {
+  const minExp = Math.ceil(minLogY)
+  const maxExp = Math.floor(maxLogY)
+  for (let exponent = minExp; exponent <= maxExp; exponent++) {
     logTicks.push({
       exponent,
       value: 10 ** exponent,
       logValue: exponent,
     })
   }
-
-  const halvingMarks: number[] = []
-  for (let h = 1; h <= Math.floor(endH); h++) {
-    halvingMarks.push(h)
+  if (logTicks.length < 2) {
+    // Tighter zoomed window (e.g. 2020-2026): include half-decade ticks for readability
+    logTicks.length = 0
+    for (
+      let step = Math.ceil(minLogY * 2);
+      step <= Math.floor(maxLogY * 2);
+      step++
+    ) {
+      const exponent = step / 2
+      logTicks.push({
+        exponent,
+        value: 10 ** exponent,
+        logValue: exponent,
+      })
+    }
   }
 
-  const yearTicks = projectYearMarks(yearMarks, lastPoint, endH).filter(
-    (tick) => tick.h >= firstH && tick.h <= endH
+  const halvingMarks: number[] = []
+  for (let h = 1; h <= Math.floor(maxH); h++) {
+    if (h >= minH && h <= maxH) halvingMarks.push(h)
+  }
+
+  const yearTicks = projectYearMarks(yearMarks, lastPoint, maxH).filter(
+    (tick) => tick.h >= minH && tick.h <= maxH
   )
 
   return {
     perspective,
+    rangeMode,
     unitLabel: inverse ? "BTC / g zlata" : "g zlata / BTC",
     seriesLabel: inverse ? "Zlato / BTC" : "BTC / zlato",
-    minH: firstH,
-    maxH: endH,
+    minH,
+    maxH,
+    lastHistoricalH: lastPoint.h,
     minLogY,
     maxLogY,
     logTicks,
     yearTicks,
     halvingMarks,
     historical,
-    model,
+    projectedFlatGold,
+    fixedSlopeSeries,
   }
 }
 

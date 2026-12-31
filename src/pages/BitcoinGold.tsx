@@ -14,20 +14,24 @@ import { Seo, type SeoProps } from "@/components/Seo"
 import { Button } from "@/components/ui/button"
 import { OG_IMAGE_URL, SITE_URL } from "@/content/site"
 import {
+  BITS_PER_BTC,
   MAX_GOLD_MODEL_H,
   SATS_PER_BTC,
+  evaluatePl0GoldModel,
   findNearestByH,
-  fitPowerLaw,
+  goldGramsToBits,
   goldGramsToBtc,
   goldGramsToSats,
-  modelPrice,
   normalizeGoldDataset,
+  pl0GramsAtGold,
+  pl0UsdPrice,
   prepareGoldChartData,
-  type GoldChartModelPoint,
   type GoldChartPreparedData,
+  type GoldChartProjectedPoint,
+  type GoldChartRangeMode,
   type GoldChartSamplePoint,
   type GoldDataset,
-  type PowerLawFit,
+  type Pl0GoldEvaluation,
 } from "@/lib/bitcoinGoldModel"
 import { formatDate } from "@/lib/formatDate"
 
@@ -41,7 +45,7 @@ const CONVERSATION_ASSET_PATH = "/razgovor/?tema=imovina"
 const bitcoinGoldSeo: SeoProps = {
   title: "Bitcoin i zlato: dugoročni trend demonetizacije | Bitcoin Savjetovanje",
   description:
-    "Dugoročni odnos Bitcoina i zlata u gramima zlata i satoshijima s modelom zakona potencije (power-law) na logaritamskoj skali do H12.",
+    "Dugoročni odnos Bitcoina i zlata od 5. 10. 2009. u gramima zlata i bitovima uz model PL0_USD podijeljen dnevnom cijenom zlata.",
   canonical: `${SITE_URL}/dugorocni-trend/zlato/`,
   ogType: "website",
   ogImage: OG_IMAGE_URL,
@@ -58,9 +62,9 @@ const percentFormatter = new Intl.NumberFormat("hr-HR", {
   maximumFractionDigits: 1,
 })
 
-const r2Formatter = new Intl.NumberFormat("hr-HR", {
-  minimumFractionDigits: 4,
-  maximumFractionDigits: 4,
+const r2PercentFormatter = new Intl.NumberFormat("hr-HR", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
 })
 
 function formatNumber(value: number, maximumFractionDigits = 2) {
@@ -80,11 +84,15 @@ function formatBtc(value: number) {
   return formatNumber(value, 10)
 }
 
-function formatLogTick(value: number, perspective: GoldChartPreparedData["perspective"]) {
+function formatLogTick(
+  value: number,
+  perspective: GoldChartPreparedData["perspective"]
+) {
   if (perspective === "btc-in-gold") {
     if (value >= 1000) return `${integerFormatter.format(value)} g`
     if (value >= 1) return `${formatNumber(value, 0)} g`
-    return `${formatNumber(value, 4)} g`
+    if (value >= 0.001) return `${formatNumber(value, 4)} g`
+    return `${formatNumber(value, 5)} g`
   }
   if (value >= 1) return `${formatNumber(value, 0)} BTC`
   const decimals = Math.min(8, Math.max(2, Math.ceil(-Math.log10(value))))
@@ -97,10 +105,11 @@ function formatDeviation(ratio: number) {
   return `${sign}${percentFormatter.format(Math.abs(pct))} %`
 }
 
-function downsamplePathPoints<T extends { h: number; logValue: number }>(
-  points: ReadonlyArray<T>,
-  maxPoints = 420
-): T[] {
+function formatR2Percent(rSquared: number) {
+  return `${r2PercentFormatter.format(rSquared * 100)} %`
+}
+
+function downsampleSeries<T>(points: ReadonlyArray<T>, maxPoints = 480): T[] {
   if (points.length <= maxPoints) return [...points]
   const sampled: T[] = [points[0]]
   const step = (points.length - 1) / (maxPoints - 1)
@@ -180,8 +189,9 @@ async function loadApiGoldData(signal: AbortSignal): Promise<LoadResult> {
 
 type ActiveTooltip = {
   h: number
-  modelPoint: GoldChartModelPoint
   historicalPoint: GoldChartSamplePoint | null
+  projectedPoint: GoldChartProjectedPoint | null
+  fixedSlopePoint: GoldChartProjectedPoint | null
 }
 
 function GoldLogChart({
@@ -190,12 +200,20 @@ function GoldLogChart({
   ariaLabel,
   fullscreenHref,
   prepared,
+  showFlatGoldProjection,
+  showFixedSlope538,
+  lastGoldUsd,
+  lastDate,
 }: {
   title: string
   subtitle: string
   ariaLabel: string
   fullscreenHref: string
   prepared: GoldChartPreparedData
+  showFlatGoldProjection: boolean
+  showFixedSlope538: boolean
+  lastGoldUsd: number
+  lastDate: string
 }) {
   const headingId = useId()
   const descId = useId()
@@ -203,11 +221,11 @@ function GoldLogChart({
   const [hoverH, setHoverH] = useState<number | null>(null)
 
   const width = 880
-  const height = 400
-  const padLeft = 86
-  const padRight = 22
-  const padTop = 28
-  const padBottom = 40
+  const height = 410
+  const padLeft = 92
+  const padRight = 24
+  const padTop = 30
+  const padBottom = 42
   const innerWidth = width - padLeft - padRight
   const innerHeight = height - padTop - padBottom
 
@@ -225,8 +243,16 @@ function GoldLogChart({
     [innerHeight, logSpan, padTop, prepared.minLogY]
   )
 
+  const visibleHistorical = useMemo(
+    () =>
+      prepared.historical.filter(
+        (point) => point.h >= prepared.minH && point.h <= prepared.maxH
+      ),
+    [prepared.historical, prepared.maxH, prepared.minH]
+  )
+
   const historicalPath = useMemo(() => {
-    const sampled = downsamplePathPoints(prepared.historical, 460)
+    const sampled = downsampleSeries(visibleHistorical, 520)
     return sampled
       .map((point, index) => {
         const x = toX(point.h).toFixed(2)
@@ -234,10 +260,22 @@ function GoldLogChart({
         return `${index === 0 ? "M" : "L"}${x} ${y}`
       })
       .join(" ")
-  }, [prepared.historical, toX, toY])
+  }, [toX, toY, visibleHistorical])
 
-  const modelPath = useMemo(() => {
-    const sampled = downsamplePathPoints(prepared.model, 360)
+  const pl0DailyModelPath = useMemo(() => {
+    const sampled = downsampleSeries(visibleHistorical, 520)
+    return sampled
+      .map((point, index) => {
+        const x = toX(point.h).toFixed(2)
+        const y = toY(point.modelLogValue).toFixed(2)
+        return `${index === 0 ? "M" : "L"}${x} ${y}`
+      })
+      .join(" ")
+  }, [toX, toY, visibleHistorical])
+
+  const projectedFlatGoldPath = useMemo(() => {
+    if (!showFlatGoldProjection || prepared.rangeMode !== "h12") return ""
+    const sampled = downsampleSeries(prepared.projectedFlatGold, 280)
     return sampled
       .map((point, index) => {
         const x = toX(point.h).toFixed(2)
@@ -245,26 +283,61 @@ function GoldLogChart({
         return `${index === 0 ? "M" : "L"}${x} ${y}`
       })
       .join(" ")
-  }, [prepared.model, toX, toY])
+  }, [prepared.projectedFlatGold, prepared.rangeMode, showFlatGoldProjection, toX, toY])
 
-  const lastHistoricalH =
-    prepared.historical[prepared.historical.length - 1]?.h ?? prepared.minH
+  const fixedSlopePath = useMemo(() => {
+    if (!showFixedSlope538) return ""
+    const visible = prepared.fixedSlopeSeries.filter(
+      (point) => point.h >= prepared.minH && point.h <= prepared.maxH
+    )
+    const sampled = downsampleSeries(visible, 360)
+    return sampled
+      .map((point, index) => {
+        const x = toX(point.h).toFixed(2)
+        const y = toY(point.logValue).toFixed(2)
+        return `${index === 0 ? "M" : "L"}${x} ${y}`
+      })
+      .join(" ")
+  }, [prepared.fixedSlopeSeries, prepared.maxH, prepared.minH, showFixedSlope538, toX, toY])
 
   const activeTooltip = useMemo<ActiveTooltip | null>(() => {
     if (hoverH === null) return null
     const clampedH = Math.min(prepared.maxH, Math.max(prepared.minH, hoverH))
-    const modelPoint = findNearestByH(prepared.model, clampedH)
-    if (!modelPoint) return null
     const historicalPoint =
-      clampedH <= lastHistoricalH + 0.015
-        ? findNearestByH(prepared.historical, clampedH)
+      clampedH <= prepared.lastHistoricalH + 0.015
+        ? findNearestByH(visibleHistorical, clampedH)
         : null
+    const projectedPoint =
+      !historicalPoint && showFlatGoldProjection && prepared.rangeMode === "h12"
+        ? findNearestByH(prepared.projectedFlatGold, clampedH)
+        : null
+    const fixedSlopePoint = showFixedSlope538
+      ? findNearestByH(prepared.fixedSlopeSeries, clampedH)
+      : null
+
+    if (!historicalPoint && !projectedPoint && !fixedSlopePoint) return null
     return {
-      h: historicalPoint ? historicalPoint.h : modelPoint.h,
-      modelPoint,
+      h:
+        historicalPoint?.h ??
+        projectedPoint?.h ??
+        fixedSlopePoint?.h ??
+        clampedH,
       historicalPoint,
+      projectedPoint,
+      fixedSlopePoint,
     }
-  }, [hoverH, lastHistoricalH, prepared.historical, prepared.maxH, prepared.minH, prepared.model])
+  }, [
+    hoverH,
+    prepared.fixedSlopeSeries,
+    prepared.lastHistoricalH,
+    prepared.maxH,
+    prepared.minH,
+    prepared.projectedFlatGold,
+    prepared.rangeMode,
+    showFixedSlope538,
+    showFlatGoldProjection,
+    visibleHistorical,
+  ])
 
   const updatePointer = (event: PointerEvent<SVGSVGElement>) => {
     const rect = event.currentTarget.getBoundingClientRect()
@@ -275,8 +348,8 @@ function GoldLogChart({
   }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const step = event.shiftKey ? 0.02 : 0.2
-    const current = hoverH ?? lastHistoricalH
+    const step = event.shiftKey ? 0.02 : 0.15
+    const current = hoverH ?? prepared.lastHistoricalH
     if (event.key === "ArrowLeft") {
       event.preventDefault()
       setHoverH(Math.max(prepared.minH, current - step))
@@ -297,15 +370,14 @@ function GoldLogChart({
   const formatMetric =
     prepared.perspective === "btc-in-gold" ? formatGrams : formatBtc
 
+  const yearStep =
+    prepared.rangeMode === "h12" ? 5 : prepared.rangeMode === "recent" ? 1 : 2
   const visibleYearTicks = prepared.yearTicks.filter(
-    (tick) => tick.year % 5 === 0
+    (tick) => tick.year % yearStep === 0
   )
 
   return (
-    <article
-      className="bitcoin-gold-chart-card"
-      aria-labelledby={headingId}
-    >
+    <article className="bitcoin-gold-chart-card" aria-labelledby={headingId}>
       <div className="bitcoin-gold-chart-header">
         <div>
           <h2 id={headingId}>{title}</h2>
@@ -369,6 +441,11 @@ function GoldLogChart({
 
           {prepared.halvingMarks.map((hMark) => {
             const x = toX(hMark)
+            const showLabel =
+              prepared.rangeMode !== "h12" ||
+              hMark % 2 === 0 ||
+              hMark === 1 ||
+              hMark === 5
             return (
               <g key={hMark}>
                 <line
@@ -380,7 +457,7 @@ function GoldLogChart({
                   strokeWidth={1}
                   strokeDasharray="4 4"
                 />
-                {hMark % 2 === 0 || hMark === 1 || hMark === 5 ? (
+                {showLabel ? (
                   <text
                     x={x}
                     y={padTop - 8}
@@ -393,6 +470,29 @@ function GoldLogChart({
               </g>
             )
           })}
+
+          {prepared.rangeMode === "h12" ? (
+            <g>
+              <line
+                x1={toX(prepared.lastHistoricalH)}
+                x2={toX(prepared.lastHistoricalH)}
+                y1={padTop}
+                y2={height - padBottom}
+                stroke="var(--bg-model-line)"
+                strokeOpacity={0.75}
+                strokeWidth={1.25}
+                strokeDasharray="3 3"
+              />
+              <text
+                x={toX(prepared.lastHistoricalH) + 6}
+                y={height - padBottom - 8}
+                textAnchor="start"
+                className="bitcoin-gold-cutoff-label"
+              >
+                Kraj poznate cijene zlata ({formatDate(lastDate)})
+              </text>
+            </g>
+          ) : null}
 
           {visibleYearTicks.map((tick) => {
             const x = toX(tick.h)
@@ -409,20 +509,44 @@ function GoldLogChart({
             )
           })}
 
-          <path
-            d={modelPath}
-            fill="none"
-            stroke="var(--bg-model-line)"
-            strokeWidth={2.2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          {fixedSlopePath ? (
+            <path
+              d={fixedSlopePath}
+              fill="none"
+              stroke="var(--bg-slope538-line)"
+              strokeWidth={1.85}
+              strokeDasharray="6 4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          ) : null}
+
+          {projectedFlatGoldPath ? (
+            <path
+              d={projectedFlatGoldPath}
+              fill="none"
+              stroke="var(--bg-model-line)"
+              strokeWidth={2.1}
+              strokeDasharray="4 4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          ) : null}
 
           <path
             d={historicalPath}
             fill="none"
             stroke="var(--bg-series-line)"
-            strokeWidth={1.7}
+            strokeWidth={1.65}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          <path
+            d={pl0DailyModelPath}
+            fill="none"
+            stroke="var(--bg-model-line)"
+            strokeWidth={2.35}
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -439,20 +563,42 @@ function GoldLogChart({
                 strokeWidth={1}
                 strokeDasharray="3 3"
               />
-              <circle
-                cx={toX(activeTooltip.modelPoint.h)}
-                cy={toY(activeTooltip.modelPoint.logValue)}
-                r={4.5}
-                fill="var(--bg-model-line)"
-                stroke="var(--paper)"
-                strokeWidth={2}
-              />
               {activeTooltip.historicalPoint ? (
+                <>
+                  <circle
+                    cx={toX(activeTooltip.historicalPoint.h)}
+                    cy={toY(activeTooltip.historicalPoint.modelLogValue)}
+                    r={4.5}
+                    fill="var(--bg-model-line)"
+                    stroke="var(--paper)"
+                    strokeWidth={2}
+                  />
+                  <circle
+                    cx={toX(activeTooltip.historicalPoint.h)}
+                    cy={toY(activeTooltip.historicalPoint.logValue)}
+                    r={5}
+                    fill="var(--bg-series-line)"
+                    stroke="var(--paper)"
+                    strokeWidth={2}
+                  />
+                </>
+              ) : null}
+              {activeTooltip.projectedPoint ? (
                 <circle
-                  cx={toX(activeTooltip.historicalPoint.h)}
-                  cy={toY(activeTooltip.historicalPoint.logValue)}
-                  r={5}
-                  fill="var(--bg-series-line)"
+                  cx={toX(activeTooltip.projectedPoint.h)}
+                  cy={toY(activeTooltip.projectedPoint.logValue)}
+                  r={4.5}
+                  fill="var(--bg-model-line)"
+                  stroke="var(--paper)"
+                  strokeWidth={2}
+                />
+              ) : null}
+              {activeTooltip.fixedSlopePoint ? (
+                <circle
+                  cx={toX(activeTooltip.fixedSlopePoint.h)}
+                  cy={toY(activeTooltip.fixedSlopePoint.logValue)}
+                  r={4}
+                  fill="var(--bg-slope538-line)"
                   stroke="var(--paper)"
                   strokeWidth={2}
                 />
@@ -469,7 +615,9 @@ function GoldLogChart({
                   <strong>
                     {formatDate(activeTooltip.historicalPoint.date)}
                   </strong>{" "}
-                  <span>· H {formatNumber(activeTooltip.historicalPoint.h, 2)}</span>
+                  <span>
+                    · H {formatNumber(activeTooltip.historicalPoint.h, 2)}
+                  </span>
                 </div>
                 <div>
                   <span>Tržišno: </span>
@@ -479,7 +627,7 @@ function GoldLogChart({
                   </strong>
                   <span>
                     {" "}
-                    · Model:{" "}
+                    · PL0_USD / zlato:{" "}
                     <strong>
                       {formatMetric(activeTooltip.historicalPoint.modelValue)}{" "}
                       {prepared.unitLabel}
@@ -494,36 +642,71 @@ function GoldLogChart({
                 </div>
                 <div>
                   <span>
-                    BTC: {formatNumber(activeTooltip.historicalPoint.btcEur, 0)} EUR ·
-                    Zlato:{" "}
-                    {formatNumber(activeTooltip.historicalPoint.goldEurPerGram, 2)}{" "}
-                    EUR/g · ESB tečaj:{" "}
-                    {formatDate(activeTooltip.historicalPoint.fxDate)}
+                    BTC:{" "}
+                    {formatNumber(
+                      activeTooltip.historicalPoint.btcUsd,
+                      activeTooltip.historicalPoint.btcUsd < 1 ? 4 : 0
+                    )}{" "}
+                    USD · PL0:{" "}
+                    {formatNumber(
+                      activeTooltip.historicalPoint.pl0Usd,
+                      activeTooltip.historicalPoint.pl0Usd < 1 ? 4 : 0
+                    )}{" "}
+                    USD · Zlato:{" "}
+                    {formatNumber(activeTooltip.historicalPoint.goldUsd, 0)}{" "}
+                    USD/oz (
+                    {formatNumber(
+                      activeTooltip.historicalPoint.goldEurPerGram,
+                      2
+                    )}{" "}
+                    EUR/g)
                   </span>
                 </div>
               </>
-            ) : (
+            ) : activeTooltip.projectedPoint ? (
               <>
                 <div>
-                  <strong>{formatDate(activeTooltip.modelPoint.date)}</strong>{" "}
+                  <strong>
+                    {formatDate(activeTooltip.projectedPoint.date)}
+                  </strong>{" "}
                   <span>
-                    · H {formatNumber(activeTooltip.modelPoint.h, 2)} · procjena
-                    datuma
+                    · H {formatNumber(activeTooltip.projectedPoint.h, 2)} ·
+                    procjena uz zlato ={" "}
+                    {integerFormatter.format(Math.round(lastGoldUsd))} USD/oz
                   </span>
                 </div>
                 <div>
-                  <span>Projekcija zakona potencije: </span>
+                  <span>Nastavak PL0_USD / fiksno zlato: </span>
                   <strong>
-                    {formatMetric(activeTooltip.modelPoint.value)}{" "}
+                    {formatMetric(activeTooltip.projectedPoint.value)}{" "}
                     {prepared.unitLabel}
                   </strong>
                 </div>
               </>
-            )
+            ) : activeTooltip.fixedSlopePoint ? (
+              <>
+                <div>
+                  <strong>
+                    {formatDate(activeTooltip.fixedSlopePoint.date)}
+                  </strong>{" "}
+                  <span>
+                    · H {formatNumber(activeTooltip.fixedSlopePoint.h, 2)} ·
+                    procjena datuma
+                  </span>
+                </div>
+                <div>
+                  <span>Fiksni nagib H^5,38: </span>
+                  <strong>
+                    {formatMetric(activeTooltip.fixedSlopePoint.value)}{" "}
+                    {prepared.unitLabel}
+                  </strong>
+                </div>
+              </>
+            ) : null
           ) : (
             <span>
               Prelaskom miša ili tipkama lijevo/desno istražite dnevne
-              vrijednosti i projekciju modela sve do H12.
+              vrijednosti od 5. 10. 2009. do {formatDate(lastDate)}
             </span>
           )}
         </div>
@@ -543,10 +726,319 @@ function GoldLogChart({
             aria-hidden="true"
           />
           {prepared.perspective === "btc-in-gold"
-            ? "Zakon potencije"
-            : "Obrnuti zakon potencije"}
+            ? "PL0_USD(H) / dnevno zlato"
+            : "Obrnuti PL0_USD(H) / dnevno zlato"}
         </span>
-        <span>Logaritamska skala · H1–H12</span>
+        {showFlatGoldProjection && prepared.rangeMode === "h12" ? (
+          <span className="bitcoin-gold-legend-item">
+            <span
+              className="bitcoin-gold-legend-swatch bitcoin-gold-legend-swatch--flat"
+              aria-hidden="true"
+            />
+            Nastavak uz zlato ={" "}
+            {integerFormatter.format(Math.round(lastGoldUsd))} USD/oz
+          </span>
+        ) : null}
+        {showFixedSlope538 ? (
+          <span className="bitcoin-gold-legend-item">
+            <span
+              className="bitcoin-gold-legend-swatch bitcoin-gold-legend-swatch--slope538"
+              aria-hidden="true"
+            />
+            Fiksni nagib H^5,38
+          </span>
+        ) : null}
+        <span>Logaritamska skala</span>
+      </div>
+    </article>
+  )
+}
+
+function GoldDeviationChart({
+  prepared,
+  lastDate,
+}: {
+  prepared: GoldChartPreparedData
+  lastDate: string
+}) {
+  const headingId = useId()
+  const descId = useId()
+  const [hoverH, setHoverH] = useState<number | null>(null)
+
+  const width = 880
+  const height = 310
+  const padLeft = 104
+  const padRight = 24
+  const padTop = 28
+  const padBottom = 40
+  const innerWidth = width - padLeft - padRight
+  const innerHeight = height - padTop - padBottom
+
+  const minH = prepared.minH
+  const maxH = Math.min(prepared.maxH, prepared.lastHistoricalH + 0.08)
+  const hSpan = Math.max(0.001, maxH - minH)
+
+  const visiblePoints = useMemo(
+    () =>
+      prepared.historical.filter((point) => point.h >= minH && point.h <= maxH),
+    [maxH, minH, prepared.historical]
+  )
+
+  const { minLogY, maxLogY } = useMemo(() => {
+    let minVal = 1
+    let maxVal = 1
+    for (const pt of visiblePoints) {
+      if (pt.deviationRatio < minVal) minVal = pt.deviationRatio
+      if (pt.deviationRatio > maxVal) maxVal = pt.deviationRatio
+    }
+    return {
+      minLogY: Math.log10(Math.min(0.2, minVal * 0.85)),
+      maxLogY: Math.log10(Math.max(2, maxVal * 1.15)),
+    }
+  }, [visiblePoints])
+
+  const logSpan = Math.max(0.001, maxLogY - minLogY)
+
+  const toX = useCallback(
+    (h: number) => padLeft + ((h - minH) / hSpan) * innerWidth,
+    [hSpan, innerWidth, minH, padLeft]
+  )
+
+  const toY = useCallback(
+    (logValue: number) =>
+      padTop + (1 - (logValue - minLogY) / logSpan) * innerHeight,
+    [innerHeight, logSpan, minLogY, padTop]
+  )
+
+  const path = useMemo(() => {
+    const sampled = downsampleSeries(visiblePoints, 520)
+    return sampled
+      .map((point, index) => {
+        const x = toX(point.h).toFixed(2)
+        const y = toY(Math.log10(point.deviationRatio)).toFixed(2)
+        return `${index === 0 ? "M" : "L"}${x} ${y}`
+      })
+      .join(" ")
+  }, [toX, toY, visiblePoints])
+
+  const activePoint = useMemo(() => {
+    if (hoverH === null) return null
+    const clampedH = Math.min(maxH, Math.max(minH, hoverH))
+    return findNearestByH(visiblePoints, clampedH)
+  }, [hoverH, maxH, minH, visiblePoints])
+
+  const updatePointer = (event: PointerEvent<SVGSVGElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect()
+    if (rect.width <= 0) return
+    const relX = ((event.clientX - rect.left) / rect.width) * width
+    const fraction = Math.min(1, Math.max(0, (relX - padLeft) / innerWidth))
+    setHoverH(minH + fraction * hSpan)
+  }
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const step = event.shiftKey ? 0.02 : 0.15
+    const current = hoverH ?? prepared.lastHistoricalH
+    if (event.key === "ArrowLeft") {
+      event.preventDefault()
+      setHoverH(Math.max(minH, current - step))
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault()
+      setHoverH(Math.min(maxH, current + step))
+    } else if (event.key === "Home") {
+      event.preventDefault()
+      setHoverH(minH)
+    } else if (event.key === "End") {
+      event.preventDefault()
+      setHoverH(maxH)
+    } else if (event.key === "Escape") {
+      setHoverH(null)
+    }
+  }
+
+  const ratioTicks = [0.2, 0.35, 0.5, 1, 2, 5, 10, 20].filter((ratio) => {
+    const lg = Math.log10(ratio)
+    return lg >= minLogY && lg <= maxLogY
+  })
+  const yearStep = prepared.rangeMode === "recent" ? 1 : 2
+  const visibleYearTicks = prepared.yearTicks.filter(
+    (tick) => tick.h >= minH && tick.h <= maxH && tick.year % yearStep === 0
+  )
+  const visibleHalvings = prepared.halvingMarks.filter(
+    (hMark) => hMark >= minH && hMark <= maxH
+  )
+
+  return (
+    <article className="bitcoin-gold-chart-card" aria-labelledby={headingId}>
+      <div className="bitcoin-gold-chart-header">
+        <div>
+          <h2 id={headingId}>
+            Odstupanje tržišne cijene od modela kroz vrijeme (%)
+          </h2>
+          <p className="bitcoin-gold-chart-subtitle">
+            Omjer tržišne cijene i modela PL0_USD / dnevno zlato (identično
+            odstupanju od dolarskog PL0)
+          </p>
+        </div>
+      </div>
+
+      <div
+        className="bitcoin-gold-chart-stage"
+        tabIndex={0}
+        role="group"
+        aria-label="Graf relativnog odstupanja tržišne cijene Bitcoina u zlatu od modela PL0_USD podijeljenog dnevnom cijenom zlata. Koristite miš ili tipke lijevo i desno."
+        onKeyDown={handleKeyDown}
+        onBlur={() => setHoverH(null)}
+      >
+        <svg
+          className="bitcoin-gold-svg bitcoin-gold-svg--compact"
+          viewBox={`0 0 ${width} ${height}`}
+          role="img"
+          aria-labelledby={`${headingId} ${descId}`}
+          onPointerMove={updatePointer}
+          onPointerDown={updatePointer}
+          onPointerLeave={() => setHoverH(null)}
+        >
+          <desc id={descId}>
+            Omjer tržišne cijene Bitcoina u gramima zlata prema modelu PL0_USD
+            podijeljenom dnevnom cijenom zlata od 5. 10. 2009. do{" "}
+            {formatDate(lastDate)}
+          </desc>
+
+          {ratioTicks.map((ratio) => {
+            const y = toY(Math.log10(ratio))
+            const isBase = ratio === 1
+            return (
+              <g key={ratio}>
+                <line
+                  x1={padLeft}
+                  x2={width - padRight}
+                  y1={y}
+                  y2={y}
+                  stroke={
+                    isBase ? "var(--foreground)" : "var(--bg-grid-line)"
+                  }
+                  strokeOpacity={isBase ? 0.55 : 1}
+                  strokeWidth={isBase ? 1.4 : 1}
+                />
+                <text
+                  x={padLeft - 8}
+                  y={y + 4}
+                  textAnchor="end"
+                  className="bitcoin-gold-axis-text"
+                >
+                  {formatNumber(ratio, 2)}× ({formatDeviation(ratio)})
+                </text>
+              </g>
+            )
+          })}
+
+          {visibleHalvings.map((hMark) => {
+            const x = toX(hMark)
+            return (
+              <g key={hMark}>
+                <line
+                  x1={x}
+                  x2={x}
+                  y1={padTop}
+                  y2={height - padBottom}
+                  stroke="var(--bg-halving-line)"
+                  strokeWidth={1}
+                  strokeDasharray="4 4"
+                />
+                <text
+                  x={x}
+                  y={padTop - 8}
+                  textAnchor="middle"
+                  className="bitcoin-gold-halving-label"
+                >
+                  H{hMark}
+                </text>
+              </g>
+            )
+          })}
+
+          {visibleYearTicks.map((tick) => (
+            <text
+              key={tick.year}
+              x={toX(tick.h)}
+              y={height - 14}
+              textAnchor="middle"
+              className="bitcoin-gold-axis-text"
+            >
+              {tick.year}
+            </text>
+          ))}
+
+          <path
+            d={path}
+            fill="none"
+            stroke="var(--bg-model-line)"
+            strokeWidth={1.9}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          {activePoint ? (
+            <g pointerEvents="none">
+              <line
+                x1={toX(activePoint.h)}
+                x2={toX(activePoint.h)}
+                y1={padTop}
+                y2={height - padBottom}
+                stroke="var(--foreground)"
+                strokeOpacity={0.35}
+                strokeWidth={1}
+                strokeDasharray="3 3"
+              />
+              <circle
+                cx={toX(activePoint.h)}
+                cy={toY(Math.log10(activePoint.deviationRatio))}
+                r={5}
+                fill="var(--bg-model-line)"
+                stroke="var(--paper)"
+                strokeWidth={2}
+              />
+            </g>
+          ) : null}
+        </svg>
+
+        <div className="bitcoin-gold-tooltip" aria-live="polite">
+          {activePoint ? (
+            <>
+              <div>
+                <strong>{formatDate(activePoint.date)}</strong>{" "}
+                <span>· H {formatNumber(activePoint.h, 2)}</span>
+              </div>
+              <div>
+                <span>Odstupanje: </span>
+                <strong>{formatDeviation(activePoint.deviationRatio)}</strong>{" "}
+                <span>({formatNumber(activePoint.deviationRatio, 2)}×)</span>
+              </div>
+              <div>
+                <span>
+                  Tržišno: {formatGrams(activePoint.value)} g · Model:{" "}
+                  {formatGrams(activePoint.modelValue)} g
+                </span>
+              </div>
+            </>
+          ) : (
+            <span>
+              Vrijednost 1,0× označava da je tržišna cijena točno na modelu
+              PL0_USD / dnevno zlato.
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div className="bitcoin-gold-legend" aria-label="Legenda grafa odstupanja">
+        <span className="bitcoin-gold-legend-item">
+          <span
+            className="bitcoin-gold-legend-swatch bitcoin-gold-legend-swatch--model"
+            aria-hidden="true"
+          />
+          Odstupanje od PL0_USD / dnevno zlato
+        </span>
+        <span>Logaritamska skala omjera</span>
       </div>
     </article>
   )
@@ -615,6 +1107,9 @@ export function BitcoinGold() {
   const [dataSource, setDataSource] = useState<"api" | "fallback" | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [rangeMode, setRangeMode] = useState<GoldChartRangeMode>("history")
+  const [showFlatGoldProjection, setShowFlatGoldProjection] = useState(false)
+  const [showFixedSlope538, setShowFixedSlope538] = useState(false)
   const activeRequest = useRef<AbortController | null>(null)
 
   const handleData = useCallback(
@@ -646,61 +1141,94 @@ export function BitcoinGold() {
     })
   }
 
+  const handleToggleFlatGold = () => {
+    setShowFlatGoldProjection((prev) => {
+      const next = !prev
+      if (next && rangeMode !== "h12") {
+        setRangeMode("h12")
+      }
+      return next
+    })
+  }
+
   const analysis = useMemo<{
-    fit: PowerLawFit
+    evaluation: Pl0GoldEvaluation
     forward: GoldChartPreparedData
     inverse: GoldChartPreparedData
     currentGramsPerBtc: number
     currentModelGramsPerBtc: number
+    currentPl0Usd: number
+    lastBtcUsd: number
+    lastGoldUsd: number
+    bitsPerGram: number
     satsPerGram: number
     btcPerGram: number
-    modelSatsPerGram: number
-    h5Grams: number
-    h12Grams: number
+    modelBitsPerGram: number
+    h5FlatGrams: number
+    h12FlatGrams: number
     firstDate: string
     lastDate: string
   } | null>(() => {
     if (!dataset || dataset.points.length === 0) return null
-    const fit = fitPowerLaw(dataset.points, "grams")
+    const evaluation = evaluatePl0GoldModel(dataset.points)
+    const chartOptions = {
+      rangeMode,
+      showFlatGoldProjection,
+      showFixedSlope538,
+      endH: MAX_GOLD_MODEL_H,
+    }
     const forward = prepareGoldChartData(
       dataset.points,
-      fit,
+      evaluation,
       dataset.yearMarks,
       "btc-in-gold",
-      MAX_GOLD_MODEL_H
+      chartOptions
     )
     const inverse = prepareGoldChartData(
       dataset.points,
-      fit,
+      evaluation,
       dataset.yearMarks,
       "gold-in-btc",
-      MAX_GOLD_MODEL_H
+      chartOptions
     )
     const lastPoint = dataset.points[dataset.points.length - 1]
     const currentGramsPerBtc = lastPoint.grams
-    const currentModelGramsPerBtc = modelPrice(lastPoint.h, fit)
+    const currentPl0Usd = pl0UsdPrice(lastPoint.h)
+    const currentModelGramsPerBtc = pl0GramsAtGold(
+      lastPoint.h,
+      lastPoint.goldUsd
+    )
+    const bitsPerGram =
+      goldGramsToBits(1, currentGramsPerBtc) ??
+      BITS_PER_BTC / currentGramsPerBtc
     const satsPerGram =
-      goldGramsToSats(1, currentGramsPerBtc) ?? SATS_PER_BTC / currentGramsPerBtc
-    const btcPerGram = goldGramsToBtc(1, currentGramsPerBtc) ?? 1 / currentGramsPerBtc
-    const modelSatsPerGram =
-      goldGramsToSats(1, currentModelGramsPerBtc) ??
-      SATS_PER_BTC / currentModelGramsPerBtc
+      goldGramsToSats(1, currentGramsPerBtc) ??
+      SATS_PER_BTC / currentGramsPerBtc
+    const btcPerGram =
+      goldGramsToBtc(1, currentGramsPerBtc) ?? 1 / currentGramsPerBtc
+    const modelBitsPerGram =
+      goldGramsToBits(1, currentModelGramsPerBtc) ??
+      BITS_PER_BTC / currentModelGramsPerBtc
 
     return {
-      fit,
+      evaluation,
       forward,
       inverse,
       currentGramsPerBtc,
       currentModelGramsPerBtc,
+      currentPl0Usd,
+      lastBtcUsd: lastPoint.btcUsd,
+      lastGoldUsd: lastPoint.goldUsd,
+      bitsPerGram,
       satsPerGram,
       btcPerGram,
-      modelSatsPerGram,
-      h5Grams: modelPrice(5, fit),
-      h12Grams: modelPrice(12, fit),
+      modelBitsPerGram,
+      h5FlatGrams: pl0GramsAtGold(5, lastPoint.goldUsd),
+      h12FlatGrams: pl0GramsAtGold(12, lastPoint.goldUsd),
       firstDate: dataset.points[0].date,
       lastDate: lastPoint.date,
     }
-  }, [dataset])
+  }, [dataset, rangeMode, showFixedSlope538, showFlatGoldProjection])
 
   const statusText = useMemo(() => {
     if (loading && !dataset) {
@@ -713,13 +1241,13 @@ export function BitcoinGold() {
       return "Podaci za prikaz trenutačno nisu dostupni."
     }
     if (dataSource === "api" && dataset?.update?.status === "fresh") {
-      return `Podaci uživo (/api/bitcoin-gold) · dnevna serija do ${formatDate(
-        analysis.lastDate
-      )}`
+      return `Podaci uživo (/api/bitcoin-gold) · dnevna serija od ${formatDate(
+        analysis.firstDate
+      )} do ${formatDate(analysis.lastDate)}`
     }
-    return `Lokalna arhiva podataka · dnevna serija do ${formatDate(
-      analysis.lastDate
-    )}`
+    return `Lokalna arhiva podataka · dnevna serija od ${formatDate(
+      analysis.firstDate
+    )} do ${formatDate(analysis.lastDate)}`
   }, [analysis, dataSource, dataset, error, loading])
 
   return (
@@ -739,14 +1267,13 @@ export function BitcoinGold() {
               </a>
 
               <p className="bitcoin-gold-eyebrow">
-                MATERIJALNO MJERILO · ZAKON POTENCIJE
+                MATERIJALNO MJERILO · PL0_USD / DNEVNO ZLATO
               </p>
               <h1>Bitcoin i zlato: dugoročni trend demonetizacije</h1>
               <p className="bitcoin-gold-lead">
-                Kad cijenu Bitcoina mjerite u gramima zlata umjesto u eurima ili
-                dolarima, uklanjate inflaciju fiat valuta i promatrate čistu
-                dugoročnu promjenu monetarne premije između dvaju oskudnih
-                dobara.
+                Odnos Bitcoina i zlata od 5. 10. 2009. usklađen s dolarskim
+                modelom PL0 (10^1,47 × H^5,38) podijeljenim sa stvarnom dnevnom
+                cijenom zlata — bez inflacije fiat valuta na osi cijene.
               </p>
             </div>
 
@@ -770,7 +1297,11 @@ export function BitcoinGold() {
               <div className="bitcoin-gold-status-text">
                 <span
                   className="bitcoin-gold-status-dot"
-                  data-mode={dataSource === "api" ? "api" : "fallback"}
+                  data-mode={
+                    dataSource === "api" && dataset?.update?.status === "fresh"
+                      ? "api"
+                      : "fallback"
+                  }
                   aria-hidden="true"
                 />
                 <span>{statusText}</span>
@@ -795,62 +1326,69 @@ export function BitcoinGold() {
               <div className="bitcoin-gold-kpi-grid">
                 <article className="bitcoin-gold-kpi-card">
                   <span className="bitcoin-gold-kpi-label">
-                    1 BTC u gramima zlata
+                    1 BTC u gramima zlata (tržišno)
                   </span>
                   <strong className="bitcoin-gold-kpi-value">
                     {formatGrams(analysis.currentGramsPerBtc)} g
                   </strong>
                   <span className="bitcoin-gold-kpi-meta">
-                    Model: {formatGrams(analysis.currentModelGramsPerBtc)} g ·{" "}
+                    {formatDate(analysis.lastDate)} · BTC{" "}
+                    {integerFormatter.format(Math.round(analysis.lastBtcUsd))}{" "}
+                    USD · zlato{" "}
+                    {integerFormatter.format(Math.round(analysis.lastGoldUsd))}{" "}
+                    USD/oz
+                  </span>
+                </article>
+
+                <article className="bitcoin-gold-kpi-card bitcoin-gold-kpi-card--highlight">
+                  <span className="bitcoin-gold-kpi-label">
+                    Model PL0_USD / dnevno zlato
+                  </span>
+                  <strong className="bitcoin-gold-kpi-value">
+                    {formatGrams(analysis.currentModelGramsPerBtc)} g
+                  </strong>
+                  <span className="bitcoin-gold-kpi-meta">
+                    Odstupanje:{" "}
                     {formatDeviation(
                       analysis.currentGramsPerBtc /
                         analysis.currentModelGramsPerBtc
-                    )}
-                  </span>
-                </article>
-
-                <article className="bitcoin-gold-kpi-card">
-                  <span className="bitcoin-gold-kpi-label">
-                    1 gram zlata u satsima
-                  </span>
-                  <strong className="bitcoin-gold-kpi-value">
-                    {integerFormatter.format(Math.round(analysis.satsPerGram))}{" "}
-                    sats
-                  </strong>
-                  <span className="bitcoin-gold-kpi-meta">
-                    {formatBtc(analysis.btcPerGram)} BTC · model{" "}
-                    {integerFormatter.format(
-                      Math.round(analysis.modelSatsPerGram)
                     )}{" "}
-                    sats
+                    · PL0{" "}
+                    {integerFormatter.format(
+                      Math.round(analysis.currentPl0Usd)
+                    )}{" "}
+                    USD
+                  </span>
+                </article>
+
+                <article className="bitcoin-gold-kpi-card bitcoin-gold-kpi-card--highlight">
+                  <span className="bitcoin-gold-kpi-label">
+                    R² modela (od 5. 10. 2009.)
+                  </span>
+                  <strong className="bitcoin-gold-kpi-value">
+                    {formatR2Percent(analysis.evaluation.rSquared)}
+                  </strong>
+                  <span className="bitcoin-gold-kpi-meta">
+                    10^1,47 × H^5,38 / zlato_t ·{" "}
+                    {integerFormatter.format(analysis.evaluation.n)} dana
                   </span>
                 </article>
 
                 <article className="bitcoin-gold-kpi-card">
                   <span className="bitcoin-gold-kpi-label">
-                    R² modela dugoročnog trenda
+                    1 gram zlata u bitovima
                   </span>
                   <strong className="bitcoin-gold-kpi-value">
-                    {r2Formatter.format(analysis.fit.rSquared)}
+                    {integerFormatter.format(Math.round(analysis.bitsPerGram))}{" "}
+                    bita
                   </strong>
                   <span className="bitcoin-gold-kpi-meta">
-                    g/BTC = {formatNumber(10 ** analysis.fit.intercept, 4)} × H^
-                    {formatNumber(analysis.fit.slope, 2)} ·{" "}
-                    {integerFormatter.format(analysis.fit.n)} dana
-                  </span>
-                </article>
-
-                <article className="bitcoin-gold-kpi-card">
-                  <span className="bitcoin-gold-kpi-label">
-                    Projekcija modela (H5 · H12)
-                  </span>
-                  <strong className="bitcoin-gold-kpi-value">
-                    {integerFormatter.format(Math.round(analysis.h5Grams))} g
-                  </strong>
-                  <span className="bitcoin-gold-kpi-meta">
-                    H5 (~2028.) · do{" "}
-                    {integerFormatter.format(Math.round(analysis.h12Grams))} g na
-                    H12 (~2056.)
+                    {integerFormatter.format(Math.round(analysis.satsPerGram))}{" "}
+                    sats · model:{" "}
+                    {integerFormatter.format(
+                      Math.round(analysis.modelBitsPerGram)
+                    )}{" "}
+                    bita
                   </span>
                 </article>
               </div>
@@ -861,23 +1399,117 @@ export function BitcoinGold() {
         <section className="bitcoin-gold-section">
           <div className="bitcoin-gold-shell">
             {analysis ? (
-              <div className="bitcoin-gold-charts-stack">
-                <GoldLogChart
-                  title="Bitcoin u gramima zlata"
-                  subtitle={`1 BTC = ${formatGrams(analysis.currentGramsPerBtc)} g zlata · model ${formatGrams(analysis.currentModelGramsPerBtc)} g (${formatDeviation(analysis.currentGramsPerBtc / analysis.currentModelGramsPerBtc)}) · ${formatDate(analysis.lastDate)}`}
-                  ariaLabel="Logaritamski graf cijene Bitcoina izražene u gramima zlata i zakona potencije do H12"
-                  fullscreenHref={FULLSCREEN_CHART_PATH}
-                  prepared={analysis.forward}
-                />
+              <>
+                <div
+                  className="bitcoin-gold-controls"
+                  aria-label="Postavke prikaza grafova"
+                >
+                  <div className="bitcoin-gold-control-group">
+                    <span
+                      className="bitcoin-gold-control-label"
+                      id="gold-range-label"
+                    >
+                      Raspon X-osi
+                    </span>
+                    <div
+                      className="bitcoin-gold-btn-row"
+                      role="group"
+                      aria-labelledby="gold-range-label"
+                    >
+                      <button
+                        type="button"
+                        className="bitcoin-gold-ctrl-btn"
+                        aria-pressed={rangeMode === "history"}
+                        onClick={() => setRangeMode("history")}
+                      >
+                        Povijest do danas (2009.–2026.)
+                      </button>
+                      <button
+                        type="button"
+                        className="bitcoin-gold-ctrl-btn"
+                        aria-pressed={rangeMode === "recent"}
+                        onClick={() => setRangeMode("recent")}
+                      >
+                        Krupni plan 2020.–2026.
+                      </button>
+                      <button
+                        type="button"
+                        className="bitcoin-gold-ctrl-btn"
+                        aria-pressed={rangeMode === "h12"}
+                        onClick={() => setRangeMode("h12")}
+                      >
+                        Puni raspon do H12 (~2056.)
+                      </button>
+                    </div>
+                  </div>
 
-                <GoldLogChart
-                  title="Gram zlata u Bitcoinu"
-                  subtitle={`1 g zlata = ${formatBtc(analysis.btcPerGram)} BTC (${integerFormatter.format(Math.round(analysis.satsPerGram))} sats) · model ${formatBtc(1 / analysis.currentModelGramsPerBtc)} BTC · ${formatDate(analysis.lastDate)}`}
-                  ariaLabel="Logaritamski graf vrijednosti jednog grama zlata u Bitcoinima i obrnuti zakon potencije do H12"
-                  fullscreenHref={`${FULLSCREEN_CHART_PATH}?view=inverse`}
-                  prepared={analysis.inverse}
-                />
-              </div>
+                  <div className="bitcoin-gold-control-group">
+                    <span
+                      className="bitcoin-gold-control-label"
+                      id="gold-layers-label"
+                    >
+                      Dodatne linije
+                    </span>
+                    <div
+                      className="bitcoin-gold-btn-row"
+                      role="group"
+                      aria-labelledby="gold-layers-label"
+                    >
+                      <button
+                        type="button"
+                        className="bitcoin-gold-ctrl-btn"
+                        aria-pressed={showFlatGoldProjection}
+                        onClick={handleToggleFlatGold}
+                      >
+                        Nastavak uz zlato ={" "}
+                        {integerFormatter.format(
+                          Math.round(analysis.lastGoldUsd)
+                        )}{" "}
+                        USD/oz
+                      </button>
+                      <button
+                        type="button"
+                        className="bitcoin-gold-ctrl-btn bitcoin-gold-ctrl-btn--purple"
+                        aria-pressed={showFixedSlope538}
+                        onClick={() => setShowFixedSlope538((v) => !v)}
+                      >
+                        Fiksni nagib H^5,38
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bitcoin-gold-charts-stack">
+                  <GoldLogChart
+                    title="Bitcoin u gramima zlata"
+                    subtitle={`Tržišno: ${formatGrams(analysis.currentGramsPerBtc)} g · Model PL0_USD / dnevno zlato: ${formatGrams(analysis.currentModelGramsPerBtc)} g (${formatDeviation(analysis.currentGramsPerBtc / analysis.currentModelGramsPerBtc)}) · ${formatDate(analysis.lastDate)}`}
+                    ariaLabel="Logaritamski graf cijene Bitcoina u gramima zlata i modela PL0_USD podijeljenog dnevnom cijenom zlata od 5. 10. 2009."
+                    fullscreenHref={FULLSCREEN_CHART_PATH}
+                    prepared={analysis.forward}
+                    showFlatGoldProjection={showFlatGoldProjection}
+                    showFixedSlope538={showFixedSlope538}
+                    lastGoldUsd={analysis.lastGoldUsd}
+                    lastDate={analysis.lastDate}
+                  />
+
+                  <GoldLogChart
+                    title="Gram zlata u Bitcoinu (obrnuti prikaz)"
+                    subtitle={`1 g zlata = ${formatBtc(analysis.btcPerGram)} BTC (${integerFormatter.format(Math.round(analysis.bitsPerGram))} bita) · Model: ${formatBtc(1 / analysis.currentModelGramsPerBtc)} BTC (${integerFormatter.format(Math.round(analysis.modelBitsPerGram))} bita)`}
+                    ariaLabel="Logaritamski graf vrijednosti jednog grama zlata u Bitcoinima i obrnutog modela PL0_USD podijeljenog dnevnom cijenom zlata od 5. 10. 2009."
+                    fullscreenHref={`${FULLSCREEN_CHART_PATH}?view=inverse`}
+                    prepared={analysis.inverse}
+                    showFlatGoldProjection={showFlatGoldProjection}
+                    showFixedSlope538={showFixedSlope538}
+                    lastGoldUsd={analysis.lastGoldUsd}
+                    lastDate={analysis.lastDate}
+                  />
+
+                  <GoldDeviationChart
+                    prepared={analysis.forward}
+                    lastDate={analysis.lastDate}
+                  />
+                </div>
+              </>
             ) : (
               <div
                 className="bitcoin-gold-chart-card"
@@ -919,17 +1551,28 @@ export function BitcoinGold() {
                   <strong>Razdoblje uzorka:</strong>{" "}
                   {formatDate(analysis.firstDate)} –{" "}
                   {formatDate(analysis.lastDate)} (
-                  {integerFormatter.format(analysis.fit.n)} dnevnih vrijednosti).
+                  {integerFormatter.format(analysis.evaluation.n)} dnevnih
+                  vrijednosti). Kad bi cijena zlata ostala fiksna na{" "}
+                  {integerFormatter.format(Math.round(analysis.lastGoldUsd))}{" "}
+                  USD/oz, nastavak modela dao bi{" "}
+                  {integerFormatter.format(Math.round(analysis.h5FlatGrams))} g
+                  na H5 (~2028.) i{" "}
+                  {integerFormatter.format(Math.round(analysis.h12FlatGrams))} g
+                  na H12 (~2056.).
                 </p>
               ) : null}
               <p>
-                <strong>Metodologija:</strong> Bitcoin se prikazuje dan za
-                danom prema dnevnoj cijeni i kumulativnoj visini bloka (H =
-                blokovi / 210.000). Kad nema nove objave za zlato ili tečaj
-                ESB-a, primjerice vikendom i blagdanima, koristi se posljednja
-                dostupna vrijednost (najviše 7 kalendarskih dana za zlato).
-                Koeficijenti zakona potencije računaju se metodom najmanjih
-                kvadrata u logaritamskom prostoru.
+                <strong>Metodologija:</strong> Uzorak počinje 5. 10. 2009. kako
+                bi bio usklađen sa stranicom{" "}
+                <a href={LONG_TERM_TREND_PATH}>Dugoročni trend Bitcoina</a>.
+                Rane pred-burzovne cijene do 18. 7. 2010. (205 trgovanih dana)
+                preuzete su iz Bitcoin Wave arhive, a od 19. 7. 2010. koristi se
+                neprekinuta dnevna Coin Metrics serija i kumulativna visina
+                bloka (H = blokovi / 210.000). Modelska linija primjenjuje
+                dolarsku formulu PL0 (10^1,47 × H^5,38) podijeljenu sa stvarnom
+                dnevnom cijenom zlata (World Gold Council, najviše 7 dana star
+                zadnji objavljeni tečaj). R² se automatski preračunava u
+                logaritamskom prostoru svakim novim dnevnim podatkom.
               </p>
               <p>
                 Izvori i poveznice:{" "}

@@ -1,7 +1,18 @@
 import test from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
-import { dailyModelSeries, fitPowerLaw, modelPrice, validatePoints, withGramEuroPrices, GRAMS_PER_TROY_OUNCE, BLOCKS_PER_H } from "../../public/dugorocni-trend/zlato/model.mjs"
+import {
+  BLOCKS_PER_H,
+  GRAMS_PER_TROY_OUNCE,
+  PL0_INTERCEPT_LOG10,
+  PL0_SLOPE,
+  dailyModelSeries,
+  evaluatePl0GoldModel,
+  pl0GramsAtGold,
+  pl0UsdPrice,
+  validatePoints,
+  withGramEuroPrices,
+} from "../../public/dugorocni-trend/zlato/model.mjs"
 
 test("model hover follows every historical day at its real block height and every projected day through H12", () => {
   const points = [
@@ -27,16 +38,16 @@ test("model hover follows every historical day at its real block height and ever
   assert.throws(() => dailyModelSeries(points, 4))
 })
 
-test("both chart directions use reciprocal prices on identical daily model dates", () => {
-  const points = ["2026-10-02", "2026-10-03", "2026-10-04"].map((date, i) => ({ date, h: 4 + i * .001, grams: 600 + i * 4 }))
-  const fit = fitPowerLaw(points, "grams")
-  const series = dailyModelSeries(points)
-  const forward = series.map(p => ({ date: p.date, h: p.h, value: modelPrice(p.h, fit) }))
-  const inverse = series.map(p => ({ date: p.date, h: p.h, value: 1 / modelPrice(p.h, fit) }))
-  forward.forEach((p, i) => {
-    assert.equal(p.date, inverse[i].date)
-    assert.equal(p.h, inverse[i].h)
-    assert.ok(Math.abs(p.value * inverse[i].value - 1) < 1e-12)
+test("both chart directions use reciprocal PL0_USD/gold model prices", () => {
+  const points = [
+    { date: "2026-10-02", h: 4.616, goldUsd: 4000, grams: 600 },
+    { date: "2026-10-03", h: 4.617, goldUsd: 4050, grams: 605 },
+    { date: "2026-10-04", h: 4.618, goldUsd: 4100, grams: 610 },
+  ]
+  const forward = points.map(p => pl0GramsAtGold(p.h, p.goldUsd))
+  const inverse = forward.map(g => 1 / g)
+  forward.forEach((v, i) => {
+    assert.ok(Math.abs(v * inverse[i] - 1) < 1e-12)
   })
 })
 
@@ -51,76 +62,48 @@ test("EUR conversion uses only known reference rates and preserves the physical 
   assert.throws(() => withGramEuroPrices(points, { "2026-01-02": 0 }))
 })
 
-test("gram model has the same exponent, R² and deviations as the ounce model", () => {
+test("evaluates exact PL0_USD / daily gold fit and rejects invalid inputs", () => {
+  assert.equal(PL0_INTERCEPT_LOG10, 1.47)
+  assert.equal(PL0_SLOPE, 5.38)
+  const points = [0.5, 1, 2, 4].map((h, i) => {
+    const goldUsd = 1000 + i * 500
+    return { h, goldUsd, grams: pl0GramsAtGold(h, goldUsd) }
+  })
+  const evaluation = evaluatePl0GoldModel(points)
+  assert.equal(evaluation.rSquared, 1)
+  assert.ok(Math.abs(pl0UsdPrice(1) - 10 ** 1.47) < 1e-10)
+  assert.throws(() => evaluatePl0GoldModel([]))
+  assert.throws(() => evaluatePl0GoldModel([1, 2, 3].map(h => ({ h, goldUsd: 1000, grams: 0 }))))
+})
+
+test("snapshot starts 2009-10-05, stays ordered and matches continuous daily data from 2010-07-19", () => {
   const data = JSON.parse(readFileSync(new URL("../../public/dugorocni-trend/zlato/btc-gold.json", import.meta.url)))
   const fx = JSON.parse(readFileSync(new URL("../../public/dugorocni-trend/zlato/eur-usd.json", import.meta.url)))
+  assert.equal(data.version, 4)
   const points = withGramEuroPrices(validatePoints(data.points), fx.rates)
-  const oz = fitPowerLaw(points), g = fitPowerLaw(points, "grams")
-  assert.ok(Math.abs(oz.slope - g.slope) < 1e-12)
-  assert.ok(Math.abs(oz.rSquared - g.rSquared) < 1e-12)
-  const last = points.at(-1)
-  assert.ok(Math.abs(modelPrice(last.h, g) / modelPrice(last.h, oz) - GRAMS_PER_TROY_OUNCE) < 1e-10)
-  assert.ok(Math.abs(last.grams / modelPrice(last.h, g) - last.ounces / modelPrice(last.h, oz)) < 1e-12)
-  assert.equal(last.fxDate, last.date)
-})
-
-test("recovers an exact power law in gold units", () => {
-  const points = [0.3, 0.6, 1, 2, 3, 4].map(h => ({ h, ounces: .025 * h ** 5.2 }))
-  const fit = fitPowerLaw(points)
-  assert.ok(Math.abs(fit.slope - 5.2) < 1e-12)
-  assert.ok(Math.abs(modelPrice(5, fit) - .025 * 5 ** 5.2) < 1e-10)
-  assert.equal(fit.rSquared, 1)
-})
-
-test("changing the unit rescales the model without changing its slope or fit", () => {
-  const points = [{ h: .5, ounces: .01 }, { h: 1, ounces: 1 }, { h: 2, ounces: 12 }, { h: 4, ounces: 70 }]
-  const oz = fitPowerLaw(points)
-  const grams = fitPowerLaw(points.map(p => ({ ...p, ounces: p.ounces * 31.1034768 })))
-  assert.ok(Math.abs(oz.slope - grams.slope) < 1e-12)
-  assert.ok(Math.abs(oz.rSquared - grams.rSquared) < 1e-12)
-  assert.ok(Math.abs(modelPrice(3, grams) / modelPrice(3, oz) - 31.1034768) < 1e-10)
-})
-
-test("rejects invalid regression inputs", () => {
-  assert.throws(() => fitPowerLaw([]))
-  assert.throws(() => fitPowerLaw([1, 2, 3].map(h => ({ h, ounces: 0 }))))
-  assert.throws(() => fitPowerLaw([1, 2, 3].map(ounces => ({ h: 1, ounces }))))
-})
-
-test("snapshot is ordered, positive and contains real paired ratios", () => {
-  const data = JSON.parse(readFileSync(new URL("../../public/dugorocni-trend/zlato/btc-gold.json", import.meta.url)))
-  const points = validatePoints(data.points)
-  assert.ok(points.length > 4000)
-  assert.equal(points[0].date, "2010-07-19")
+  assert.ok(points.length > 6000)
+  assert.equal(points[0].date, "2009-10-05")
   assert.equal(points.at(-1).date, "2026-10-01")
   assert.ok(points.find(p => p.date === "2012-11-28").h >= 1)
   assert.ok(points.find(p => p.date === "2012-11-27").h < 1)
   assert.ok(points.find(p => p.date === "2020-05-11").h >= 3)
-  assert.ok(fitPowerLaw(points).slope > 0)
-  const altered = points.map(p => ({ ...p }))
-  altered[0].ounces *= 2
-  assert.throws(() => validatePoints(altered))
-  assert.throws(() => validatePoints([points[0], points[0], points[1]]))
-})
 
-test("archived history covers every calendar day with no future or over-age gold reference", () => {
-  const data = JSON.parse(readFileSync(new URL("../../public/dugorocni-trend/zlato/btc-gold.json", import.meta.url)))
-  assert.equal(data.version, 3)
-  const points = validatePoints(data.points)
+  const evaluation = evaluatePl0GoldModel(points)
+  assert.ok(evaluation.rSquared > 0.965 && evaluation.rSquared < 0.98)
+
   for (let i = 0; i < points.length; i++) {
     const point = points[i]
     assert.match(point.goldDate, /^\d{4}-\d{2}-\d{2}$/)
     const age = (Date.parse(point.date) - Date.parse(point.goldDate)) / 86_400_000
     assert.ok(age >= 0 && age <= 7)
-    if (i) assert.equal(Date.parse(point.date) - Date.parse(points[i - 1].date), 86_400_000)
+    if (i && point.date >= "2010-07-19" && points[i - 1].date >= "2010-07-19") {
+      assert.equal(Date.parse(point.date) - Date.parse(points[i - 1].date), 86_400_000)
+    }
+    assert.ok(Math.abs(point.grams / point.ounces - GRAMS_PER_TROY_OUNCE) < 1e-10)
   }
-  const friday = points.find(p => p.date === "2026-09-25")
-  const saturday = points.find(p => p.date === "2026-09-26")
-  const sunday = points.find(p => p.date === "2026-09-27")
-  assert.equal(saturday.goldDate, friday.date)
-  assert.equal(sunday.goldDate, friday.date)
-  assert.equal(saturday.goldUsd, friday.goldUsd)
-  assert.equal(sunday.goldUsd, friday.goldUsd)
-  assert.notEqual(saturday.btcUsd, friday.btcUsd)
-  assert.ok(saturday.h > friday.h && sunday.h > saturday.h)
+
+  const altered = points.map(p => ({ ...p }))
+  altered[0].ounces *= 2
+  assert.throws(() => validatePoints(altered))
+  assert.throws(() => validatePoints([points[0], points[0], points[1]]))
 })

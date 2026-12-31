@@ -22,7 +22,7 @@ figcaption { padding: 8px 0 20px; }
 .legend { display: flex; gap: 12px 28px; flex-wrap: wrap; font-size: 13px; }
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
 i { display: inline-block; width: 28px; height: 0; border-top: 3px solid; }
-i.price { border-color: #0677f9; } i.model { border-color: #087f23; }
+i.price { border-color: #1d63b8; } i.model { border-color: #d95d00; }
 figcaption p { font-size: 12px; }
 details { border-top: 1px solid #e1e7eb; padding: 16px 0 0; }
 summary { cursor: pointer; font-size: 13px; line-height: 1.5; width: fit-content; }

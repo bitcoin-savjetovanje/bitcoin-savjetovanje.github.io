@@ -1,5 +1,7 @@
 // One value per completed calendar day. Bitcoin prices and block counts are
 // daily observations; gold uses the last published quote, with its date retained.
+export const GOLD_DATASET_VERSION = 4
+export const CONTINUOUS_DAILY_START = "2010-07-19"
 export const GOLD_REFRESH_SECONDS = 6 * 60 * 60
 export const GOLD_RETRY_SECONDS = 15 * 60
 export const GOLD_CACHE_SECONDS = 30 * 24 * 60 * 60
@@ -45,13 +47,13 @@ function record(value: unknown): value is Record<string, unknown> { return value
 function positive(value: unknown): value is number { return typeof value === "number" && Number.isFinite(value) && value > 0 }
 
 export function validateGoldDataset(value: unknown): GoldDataset {
-  if (!record(value) || value.version !== 3 || !Array.isArray(value.points) || value.points.length < 3 || !Array.isArray(value.yearMarks)) throw new Error("Invalid daily snapshot")
+  if (!record(value) || value.version !== GOLD_DATASET_VERSION || !Array.isArray(value.points) || value.points.length < 3 || !Array.isArray(value.yearMarks)) throw new Error("Invalid daily snapshot")
   let previous = "", h = 0
   for (const p of value.points) {
     if (!record(p) || typeof p.date !== "string" || typeof p.fxDate !== "string" || typeof p.goldDate !== "string") throw new Error("Invalid observation")
     const day = dateMs(p.date), goldDay = dateMs(p.goldDate)
     dateMs(p.fxDate)
-    if ((previous && day !== dateMs(previous) + DAY) || goldDay > day || day - goldDay > 7 * DAY) throw new Error("Invalid daily gold reference")
+    if ((previous && p.date >= CONTINUOUS_DAILY_START && previous >= CONTINUOUS_DAILY_START && day !== dateMs(previous) + DAY) || goldDay > day || day - goldDay > 7 * DAY) throw new Error("Invalid daily gold reference")
     if (p.date <= previous || ![p.h, p.btcUsd, p.goldUsd, p.ounces, p.grams, p.btcEur, p.goldEurPerGram, p.usdPerEur].every(positive) || Number(p.h) <= h || p.fxDate > p.date) throw new Error("Invalid observation")
     const near = (a: number, b: number) => Math.abs(a - b) <= Math.max(1e-10, Math.abs(b) * 1e-10)
     if (!near(Number(p.ounces), Number(p.btcUsd) / Number(p.goldUsd)) ||

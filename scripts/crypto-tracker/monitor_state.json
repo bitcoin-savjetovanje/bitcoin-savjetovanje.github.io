@@ -125,8 +125,7 @@
       "title": "Reducing the stateless SHRINCS signature size: constructions, trade-offs, and open research",
       "url": "https://delvingbitcoin.org/t/reducing-the-stateless-shrincs-signature-size-constructions-trade-offs-and-open-research/3454",
       "posts_count": 19,
-      "last_posted_at": "2026-12-30T20:11:54.187Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-30T20:11:54.187Z"
     },
     "3495": {
       "id": "3495",
@@ -311,8 +310,7 @@
       "title": "Hiding PQC delegation in EC private keys",
       "url": "https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665",
       "posts_count": 3,
-      "last_posted_at": "2026-12-31T14:05:27.962Z",
-      "delta_posts": 2
+      "last_posted_at": "2026-12-31T14:05:27.962Z"
     },
     "3663": {
       "id": "3663",
@@ -339,8 +337,9 @@
       "id": "3789",
       "title": "Waystone: Bitcoin cryptography upgrade proposal",
       "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
-      "posts_count": 295,
-      "last_posted_at": "2026-12-28T17:37:40.684Z"
+      "posts_count": 298,
+      "last_posted_at": "2027-01-01T15:00:58.358Z",
+      "delta_posts": 3
     },
     "3810": {
       "id": "3810",
@@ -354,23 +353,23 @@
       "title": "SHRINCS SF+SL Key Review",
       "url": "https://delvingbitcoin.org/t/shrincs-sf-sl-key-review/3808",
       "posts_count": 13,
-      "last_posted_at": "2026-12-30T23:00:42.286Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-30T23:00:42.286Z"
     },
     "3809": {
       "id": "3809",
       "title": "SHRINCS Signing Performance on Hardware Wallets",
       "url": "https://delvingbitcoin.org/t/shrincs-signing-performance-on-hardware-wallets/3809",
-      "posts_count": 5,
-      "last_posted_at": "2026-12-27T19:37:54.619Z"
+      "posts_count": 6,
+      "last_posted_at": "2026-12-31T18:37:42.201Z",
+      "delta_posts": 1
     },
     "3835": {
       "id": "3835",
       "title": "Hashstone: Hashcover + P-521",
       "url": "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
-      "posts_count": 282,
-      "last_posted_at": "2026-12-31T11:22:05.289Z",
-      "delta_posts": 9
+      "posts_count": 285,
+      "last_posted_at": "2027-01-01T01:55:34.181Z",
+      "delta_posts": 3
     },
     "3838": {
       "id": "3838",
@@ -468,8 +467,9 @@
       "id": "3953",
       "title": "Freestone: opt-in Tripwire per leaf on top of Hashstone?",
       "url": "https://delvingbitcoin.org/t/freestone-opt-in-tripwire-per-leaf-on-top-of-hashstone/3953",
-      "posts_count": 12,
-      "last_posted_at": "2026-12-28T19:41:09.897Z"
+      "posts_count": 13,
+      "last_posted_at": "2026-12-31T18:36:50.872Z",
+      "delta_posts": 1
     },
     "3951": {
       "id": "3951",
@@ -531,8 +531,9 @@
       "id": "4051",
       "title": "[BIP Draft] P2MR fields for PSBT",
       "url": "https://delvingbitcoin.org/t/bip-draft-p2mr-fields-for-psbt/4051",
-      "posts_count": 2,
-      "last_posted_at": "2026-12-30T14:34:05.892Z"
+      "posts_count": 5,
+      "last_posted_at": "2027-01-01T14:52:02.865Z",
+      "delta_posts": 3
     },
     "4092": {
       "id": "4092",
@@ -573,8 +574,9 @@
       "id": "4113",
       "title": "Introducing SHRINCS-ZK: Post-Quantum Bitcoin Upgrade (BIP Draft & Reference Implementation)",
       "url": "https://delvingbitcoin.org/t/introducing-shrincs-zk-post-quantum-bitcoin-upgrade-bip-draft-reference-implementation/4113",
-      "posts_count": 1,
-      "last_posted_at": "2026-12-30T21:31:46.408Z"
+      "posts_count": 2,
+      "last_posted_at": "2027-01-01T11:46:36.114Z",
+      "delta_posts": 1
     },
     "4107": {
       "id": "4107",
@@ -582,6 +584,34 @@
       "url": "https://delvingbitcoin.org/t/should-p2mr-support-odd-valued-leaf-versions/4107",
       "posts_count": 2,
       "last_posted_at": "2026-12-30T20:53:50.896Z"
+    },
+    "4181": {
+      "id": "4181",
+      "title": "Freeze pre-2011 untouched coins before quantum does it for us",
+      "url": "https://delvingbitcoin.org/t/freeze-pre-2011-untouched-coins-before-quantum-does-it-for-us/4181",
+      "posts_count": 2,
+      "last_posted_at": "2027-01-01T14:48:33.752Z"
+    },
+    "4179": {
+      "id": "4179",
+      "title": "Bitcoin Optech Workshop: Wallet Support for a Cryptography Upgrade",
+      "url": "https://delvingbitcoin.org/t/bitcoin-optech-workshop-wallet-support-for-a-cryptography-upgrade/4179",
+      "posts_count": 1,
+      "last_posted_at": "2027-01-01T13:01:24.166Z"
+    },
+    "4171": {
+      "id": "4171",
+      "title": "Silent Payments v1: surviving a secp256k1 break",
+      "url": "https://delvingbitcoin.org/t/silent-payments-v1-surviving-a-secp256k1-break/4171",
+      "posts_count": 1,
+      "last_posted_at": "2027-01-01T00:33:13.996Z"
+    },
+    "4161": {
+      "id": "4161",
+      "title": "Efficient post-quantum block compression algorithms",
+      "url": "https://delvingbitcoin.org/t/efficient-post-quantum-block-compression-algorithms/4161",
+      "posts_count": 1,
+      "last_posted_at": "2026-12-31T19:22:14.886Z"
     }
   },
   "github_bips_prs": {
@@ -630,7 +660,7 @@
     "2382": {
       "title": "bip360: follow-ups to the spend-path test vectors",
       "state": "open",
-      "updated_at": "2026-12-30T15:34:19Z",
+      "updated_at": "2026-12-31T22:41:17Z",
       "url": "https://github.com/bitcoin/bips/pull/2382"
     },
     "2406": {
@@ -947,7 +977,7 @@
     "144": {
       "title": "derive negative test vectors for signature verification",
       "state": "open",
-      "updated_at": "2026-12-31T11:21:04Z",
+      "updated_at": "2026-12-31T16:38:53Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/144"
     },
     "157": {
@@ -1501,7 +1531,8 @@
     "urn:uuid:e2845e5f-2415-7df2-ea28-5d67e970f221",
     "urn:uuid:31d6ba08-c85f-fdfe-09ab-68563f26292f",
     "urn:uuid:6fa186a8-619e-9b1d-239d-f8e807f9ddc5",
-    "urn:uuid:6f26470e-f742-3c9f-5928-940cb3dd79f3"
+    "urn:uuid:6f26470e-f742-3c9f-5928-940cb3dd79f3",
+    "urn:uuid:5ec13b5c-eeab-1c70-eebd-b385ac80df00"
   ],
-  "last_checked_utc": "2026-12-31T16:18:33Z"
+  "last_checked_utc": "2027-01-01T16:35:22Z"
 }

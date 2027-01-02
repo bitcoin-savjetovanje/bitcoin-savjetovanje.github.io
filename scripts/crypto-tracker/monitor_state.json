@@ -338,8 +338,7 @@
       "title": "Waystone: Bitcoin cryptography upgrade proposal",
       "url": "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789",
       "posts_count": 298,
-      "last_posted_at": "2027-01-01T15:00:58.358Z",
-      "delta_posts": 3
+      "last_posted_at": "2027-01-01T15:00:58.358Z"
     },
     "3810": {
       "id": "3810",
@@ -360,16 +359,14 @@
       "title": "SHRINCS Signing Performance on Hardware Wallets",
       "url": "https://delvingbitcoin.org/t/shrincs-signing-performance-on-hardware-wallets/3809",
       "posts_count": 6,
-      "last_posted_at": "2026-12-31T18:37:42.201Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-31T18:37:42.201Z"
     },
     "3835": {
       "id": "3835",
       "title": "Hashstone: Hashcover + P-521",
       "url": "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835",
       "posts_count": 285,
-      "last_posted_at": "2027-01-01T01:55:34.181Z",
-      "delta_posts": 3
+      "last_posted_at": "2027-01-01T01:55:34.181Z"
     },
     "3838": {
       "id": "3838",
@@ -468,8 +465,7 @@
       "title": "Freestone: opt-in Tripwire per leaf on top of Hashstone?",
       "url": "https://delvingbitcoin.org/t/freestone-opt-in-tripwire-per-leaf-on-top-of-hashstone/3953",
       "posts_count": 13,
-      "last_posted_at": "2026-12-31T18:36:50.872Z",
-      "delta_posts": 1
+      "last_posted_at": "2026-12-31T18:36:50.872Z"
     },
     "3951": {
       "id": "3951",
@@ -532,8 +528,7 @@
       "title": "[BIP Draft] P2MR fields for PSBT",
       "url": "https://delvingbitcoin.org/t/bip-draft-p2mr-fields-for-psbt/4051",
       "posts_count": 5,
-      "last_posted_at": "2027-01-01T14:52:02.865Z",
-      "delta_posts": 3
+      "last_posted_at": "2027-01-01T14:52:02.865Z"
     },
     "4092": {
       "id": "4092",
@@ -575,8 +570,7 @@
       "title": "Introducing SHRINCS-ZK: Post-Quantum Bitcoin Upgrade (BIP Draft & Reference Implementation)",
       "url": "https://delvingbitcoin.org/t/introducing-shrincs-zk-post-quantum-bitcoin-upgrade-bip-draft-reference-implementation/4113",
       "posts_count": 2,
-      "last_posted_at": "2027-01-01T11:46:36.114Z",
-      "delta_posts": 1
+      "last_posted_at": "2027-01-01T11:46:36.114Z"
     },
     "4107": {
       "id": "4107",
@@ -589,8 +583,9 @@
       "id": "4181",
       "title": "Freeze pre-2011 untouched coins before quantum does it for us",
       "url": "https://delvingbitcoin.org/t/freeze-pre-2011-untouched-coins-before-quantum-does-it-for-us/4181",
-      "posts_count": 2,
-      "last_posted_at": "2027-01-01T14:48:33.752Z"
+      "posts_count": 24,
+      "last_posted_at": "2027-01-02T14:42:05.759Z",
+      "delta_posts": 22
     },
     "4179": {
       "id": "4179",
@@ -612,6 +607,20 @@
       "url": "https://delvingbitcoin.org/t/efficient-post-quantum-block-compression-algorithms/4161",
       "posts_count": 1,
       "last_posted_at": "2026-12-31T19:22:14.886Z"
+    },
+    "4187": {
+      "id": "4187",
+      "title": "How can Bitcoin add new signatures without splitting the chain? SHRINCS and P-521 verification, proved in C and in Rust",
+      "url": "https://delvingbitcoin.org/t/how-can-bitcoin-add-new-signatures-without-splitting-the-chain-shrincs-and-p-521-verification-proved-in-c-and-in-rust/4187",
+      "posts_count": 3,
+      "last_posted_at": "2027-01-02T13:36:24.306Z"
+    },
+    "4207": {
+      "id": "4207",
+      "title": "EPOQUE - Efficient Witness Encryption for NP from Generalized Affine Determinant Programs. Towards Post-Quantum WE",
+      "url": "https://delvingbitcoin.org/t/epoque-efficient-witness-encryption-for-np-from-generalized-affine-determinant-programs-towards-post-quantum-we/4207",
+      "posts_count": 1,
+      "last_posted_at": "2027-01-01T22:55:40.701Z"
     }
   },
   "github_bips_prs": {
@@ -654,7 +663,7 @@
     "2396": {
       "title": "bip360: run the spend-path vectors in p2mr.py",
       "state": "open",
-      "updated_at": "2026-12-30T22:30:15Z",
+      "updated_at": "2027-01-01T17:16:45Z",
       "url": "https://github.com/bitcoin/bips/pull/2396"
     },
     "2382": {
@@ -678,7 +687,7 @@
     "2407": {
       "title": "BIP 363: SHRINCS: a hash-based semi-stateful signature scheme",
       "state": "open",
-      "updated_at": "2026-12-31T10:59:32Z",
+      "updated_at": "2027-01-02T05:09:44Z",
       "url": "https://github.com/bitcoin/bips/pull/2407"
     },
     "2408": {
@@ -708,7 +717,7 @@
     "2413": {
       "title": "bip360: clarify tree hashing and script validation",
       "state": "closed",
-      "updated_at": "2026-12-18T15:34:24Z",
+      "updated_at": "2027-01-01T16:48:55Z",
       "url": "https://github.com/bitcoin/bips/pull/2413"
     },
     "2415": {
@@ -794,6 +803,12 @@
       "state": "closed",
       "updated_at": "2026-12-30T20:58:28Z",
       "url": "https://github.com/bitcoin/bips/pull/2444"
+    },
+    "2376": {
+      "title": "bip360: fix PQC lightning vector, run PQC vectors, fix typos",
+      "state": "closed",
+      "updated_at": "2027-01-01T16:48:55Z",
+      "url": "https://github.com/bitcoin/bips/pull/2376"
     }
   },
   "shrincs_commits": [
@@ -893,7 +908,10 @@
     "e02d53ba30672e7d2c006201050700a0078421f2",
     "3f17646d67910f6fe2b4e8db2f832008c234001d",
     "816bbbe8cac7e9117dbcd4a79be6a9115bc303c9",
-    "996038b14399a3ed4e28f4ebfdab2760dfd839d8"
+    "996038b14399a3ed4e28f4ebfdab2760dfd839d8",
+    "8cc4588ea1e48d3fcc80e09e4038def0b4a8ce72",
+    "45677568c598015b84bb74c0dca49c05ad3cd81d",
+    "6e35014a0b236392662e73a74f9871e3c83e531a"
   ],
   "shrincs_prs": {
     "141": {
@@ -977,7 +995,7 @@
     "144": {
       "title": "derive negative test vectors for signature verification",
       "state": "open",
-      "updated_at": "2026-12-31T16:38:53Z",
+      "updated_at": "2027-01-02T00:18:55Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/144"
     },
     "157": {
@@ -1305,21 +1323,21 @@
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/232"
     },
     "235": {
-      "title": "tools: keep the pre-commit hook in LF line endings",
-      "state": "open",
-      "updated_at": "2026-12-31T15:52:38Z",
+      "title": "dx: use LF line endings for all source files",
+      "state": "closed",
+      "updated_at": "2027-01-02T00:31:37Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/235"
     },
     "234": {
       "title": "test: cover WOTS+C grinding boundaries and exhaustion propagation",
       "state": "open",
-      "updated_at": "2026-12-25T17:04:44Z",
+      "updated_at": "2027-01-02T11:08:58Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/234"
     },
     "233": {
       "title": "tools: reject missing constant markers",
       "state": "open",
-      "updated_at": "2026-12-30T22:06:28Z",
+      "updated_at": "2027-01-02T00:38:36Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/233"
     },
     "236": {
@@ -1333,6 +1351,12 @@
       "state": "closed",
       "updated_at": "2026-12-30T00:45:12Z",
       "url": "https://github.com/SHRINCS/shrincs-bip/pull/238"
+    },
+    "241": {
+      "title": "separate stateful and stateless signing APIs",
+      "state": "open",
+      "updated_at": "2027-01-01T23:23:07Z",
+      "url": "https://github.com/SHRINCS/shrincs-bip/pull/241"
     }
   },
   "bitcoindev_ids": [
@@ -1534,5 +1558,5 @@
     "urn:uuid:6f26470e-f742-3c9f-5928-940cb3dd79f3",
     "urn:uuid:5ec13b5c-eeab-1c70-eebd-b385ac80df00"
   ],
-  "last_checked_utc": "2027-01-01T16:35:22Z"
+  "last_checked_utc": "2027-01-02T15:16:09Z"
 }
